@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8230f67f2a080ae4f965004a0a078a3f, type: 3}
   m_Name: Knight
   m_EditorClassIdentifier: 
-  charcterName: 
+  charcterName: Knight
   maxHealth: 70
+  regenerationAmount: 1
   moveSpeed: 4
   jumpForce: 5
