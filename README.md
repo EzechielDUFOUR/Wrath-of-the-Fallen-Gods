@@ -1,3 +1,3 @@
--> Pull the repo
--> Add from disk (in Unity Hub)
--> Enjoy!
+- Pull the repo
+- Add from disk (in Unity Hub)
+- Enjoy!
