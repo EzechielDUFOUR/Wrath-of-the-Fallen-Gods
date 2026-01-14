@@ -23,20 +23,20 @@ public class EnemyHealth : MonoBehaviour
         
     }
 
-    public bool IsTargetable()
-    {
-        if((currentHealth - reservedDamage) > 0)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
+    // public bool IsTargetable()
+    // {
+    //     if((currentHealth - reservedDamage) > 0)
+    //     {
+    //         return true;
+    //     }
+    //     else
+    //     {
+    //         return false;
+    //     }
+    // }
 
-    public void ReserveDamage(float amount)
-    {
-        reservedDamage += amount;
-    }
+    // public void ReserveDamage(float amount)
+    // {
+    //     reservedDamage += amount;
+    // }
 }

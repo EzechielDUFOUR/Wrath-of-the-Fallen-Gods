@@ -21,9 +21,6 @@ public class FullscreenHotkeyHandler : MonoBehaviour
         }
     }
 }
-
-// Below code from: https://gist.github.com/fnuecke/d4275087cc7969257eae0f939fac3d2f
-// My Improvement: Fixed bug where stuck in fullscreen after re-compiling
 public static class FullscreenGameView
 {
     static readonly Type GameViewType = Type.GetType("UnityEditor.GameView,UnityEditor");
@@ -39,6 +36,8 @@ public static class FullscreenGameView
     [MenuItem("Window/General/Game (Fullscreen) %#&2", priority = 2)]
     public static void Toggle()
     {
+
+
         if (GameViewType == null)
         {
             Debug.LogError("GameView type not found.");

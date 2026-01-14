@@ -15,6 +15,6 @@ MonoBehaviour:
   weaponName: Revolver
   attackDamage: 3
   attackSpeed: 1
-  attackRange: 25
-  bulletSpeed: 20
-  bulletPrefab: {fileID: 1488927089643814748, guid: 463746e1604703145b4a4e4ab79feb92, type: 3}
+  attackRange: 43.3
+  bulletSpeed: 47.7
+  bulletPrefab: {fileID: 1488927089643814748, guid: e42f565f5ddc88f48b039ebaa4f8a396, type: 3}

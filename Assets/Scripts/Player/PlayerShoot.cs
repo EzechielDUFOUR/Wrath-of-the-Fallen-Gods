@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 // PlayerShoot s'occupe de l'instanciation des balles au bon timing. Il décide de quand et vers qui tirer.
@@ -6,41 +7,70 @@ public class PlayerShoot : MonoBehaviour
 {
 
 public Transform player;
-public GameObject bulletPrefab;
 public Transform bulletParent;
 public LayerMask enemyLayer;
-public WeaponData currentWeapon;
-
-private float timer;
+public List<WeaponData> equippedWeapons;
+private List<float> weaponTimers;
 
 
     void Start()
     {
-        timer = 0f;
+        equippedWeapons = WeaponManager.Instance.equippedWeapons;
+        weaponTimers = new List<float>();
+        for(int i = 0; i < equippedWeapons.Count; i++)
+        {
+            weaponTimers.Add(0f); // On initialise tous les timers à 0;
+        }
     }
 
     void Update()
-    {
-        timer += Time.deltaTime;
-        if(timer < currentWeapon.attackSpeed)
-        {
+    { 
+
+        if(equippedWeapons.Count == 0)
             return;
+
+        // On détermine l'arme avec la plus grande portée
+
+        float maxRange = 0f;
+        foreach(var weapon in equippedWeapons)
+        {
+            if(weapon.attackRange > maxRange)
+            {
+                maxRange = weapon.attackRange;
+            }
         }
 
-        Transform target = FindClosestEnemy();
-        if(target != null)
+        // On détermine la cible la plus proche
+
+        Transform target = FindClosestEnemy(maxRange, player);
+
+        // Pour chaque arme, tirer si la cible est dans l'attackRange
+
+        for(int i = 0; i < equippedWeapons.Count; i++)
         {
-            Shoot(target);
-            timer = 0f;
+            weaponTimers[i] += Time.deltaTime;
+
+            if(weaponTimers[i] < equippedWeapons[i].attackSpeed)
+            continue;
+
+            if(target != null)
+            {
+                float dist = (target.position - transform.position).sqrMagnitude; // distance au carré
+                if(dist <= equippedWeapons[i].attackRange * equippedWeapons[i].attackRange) // on compare avec la distance au carré
+                {
+                    Shoot(target, equippedWeapons[i]);
+                    weaponTimers[i] = 0f;
+                }
+            }
         }
     }
 
 
-    Transform FindClosestEnemy()
+    public Transform FindClosestEnemy(float range, Transform center)
     {
         // On doit identifier l'ennemi le plus proche, ce sera la target.
         // Pour cela on crée une sphère autour du joueur de rayon attackRange
-        Collider[] hits = Physics.OverlapSphere(player.position, currentWeapon.attackRange, enemyLayer); // Collider[] renvoie un tableau de tous les éléments qui rentrent en collision avec la sphere (sachant le layermask)
+        Collider[] hits = Physics.OverlapSphere(center.position, range, enemyLayer); // Collider[] renvoie un tableau de tous les éléments qui rentrent en collision avec la sphere (sachant le layermask)
         
         float closestDist = float.MaxValue;
         Transform closestEnemy = null;
@@ -53,7 +83,7 @@ private float timer;
         {
             EnemyHealth enemyHealthScript = c.GetComponent<EnemyHealth>();
             
-            if(enemyHealthScript != null && enemyHealthScript.IsTargetable())
+            if(enemyHealthScript != null)
             {
                 float distSqr = (c.transform.position - player.position).sqrMagnitude; // On utilise les distances au carré pour éviter les racines et optimiser le code
                 if(distSqr < closestDist) 
@@ -69,22 +99,20 @@ private float timer;
 
     }
 
-        void Shoot(Transform target)
+        void Shoot(Transform target, WeaponData currentWeapon)
     {
         Vector3 spawnPos = transform.position;
-        GameObject bulletGO = Instantiate(bulletPrefab, spawnPos, Quaternion.identity, bulletParent); // On instancie le bullet à la position du joueur
+        GameObject bulletGO = Instantiate(currentWeapon.bulletPrefab, spawnPos, Quaternion.identity, bulletParent); // On instancie le bullet à la position du joueur
        
         // On définit toutes les variables au bulletGO qu'on vient d'instancier
         Bullet bulletScript = bulletGO.GetComponent<Bullet>(); // return le script attaché au GO Bullet.
         if(bulletScript == null) return;
 
-        EnemyHealth enemyHealthScript = target.GetComponent<EnemyHealth>();
+        // EnemyHealth enemyHealthScript = target.GetComponent<EnemyHealth>();
         bulletScript.target = target;
         bulletScript.speed = currentWeapon.bulletSpeed;
         bulletScript.damage = currentWeapon.attackDamage;
-        
-        enemyHealthScript.ReserveDamage(currentWeapon.attackDamage); // On réserve les dégâts pour ne plus rendre la cible targettable si le nombre de bullets est suffisant pour tuer
-        
+        bulletScript.attackRange = currentWeapon.attackRange;
+        bulletScript.playerShoot = this;
     }
 }
-

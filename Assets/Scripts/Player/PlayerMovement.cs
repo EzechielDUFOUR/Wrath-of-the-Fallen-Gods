@@ -14,13 +14,9 @@ public class PlayerMovement : MonoBehaviour
     private float groundDistance = .1f;
     private bool isJumping;
 
-    void Awake()
-    {
-        characterType = CharacterManager.Instance.characterPicked;
-    }
-
     void Start()
     {
+        characterType = CharacterManager.Instance.characterPicked;
         Application.targetFrameRate = 280;
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;

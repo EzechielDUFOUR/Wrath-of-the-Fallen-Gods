@@ -12,10 +12,11 @@ public class PlayerHealth : MonoBehaviour
 
     void Awake()
     {
-        characterType = CharacterManager.Instance.characterPicked;
+
     }
     void Start()
     {
+        characterType = CharacterManager.Instance.characterPicked;
         timer = 0f;
         currentHealth = characterType.maxHealth;
     }
