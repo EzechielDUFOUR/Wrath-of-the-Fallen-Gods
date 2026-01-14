@@ -4,7 +4,7 @@ public class EnemySpawner : MonoBehaviour
 {
     public Transform player;
     public GameObject enemyPrefab;
-    [SerializeField] private float spawnRate = .5f, spawnRadius = 40f, spawnOffset = 10f; // spawnRate = temps entre deux spawns
+    [SerializeField] private float spawnRate = .001f, spawnRadius = 40f, spawnOffset = 10f; // spawnRate = temps entre deux spawns
     private float timer;
     public Transform enemyParent;
     public LayerMask groundMask;
