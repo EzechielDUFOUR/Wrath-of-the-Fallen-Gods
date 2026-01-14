@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -6,12 +7,17 @@ public class PlayerMovement : MonoBehaviour
     public Transform groundCheck;
     public LayerMask groundMask;
     public Transform cameraTransform;
-    public CharacterData characterClass;
+    public CharacterData characterType;
 
     [SerializeField] private bool isGrounded;
     private Rigidbody rb;
     private float groundDistance = .1f;
     private bool isJumping;
+
+    void Awake()
+    {
+        characterType = CharacterManager.Instance.characterPicked;
+    }
 
     void Start()
     {
@@ -27,7 +33,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (isGrounded && Input.GetButtonDown("Jump"))
         {
-            rb.linearVelocity = new Vector3(rb.linearVelocity.x, characterClass.jumpForce, rb.linearVelocity.z);
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, characterType.jumpForce, rb.linearVelocity.z);
         }
     }
 
@@ -48,7 +54,7 @@ public class PlayerMovement : MonoBehaviour
         move = (forward * z + right * x).normalized;
 
         // Appliquer la vélocité seulement sur XZ, garder Y pour la gravité/saut
-        Vector3 moveVelocity = move * characterClass.moveSpeed;
+        Vector3 moveVelocity = move * characterType.moveSpeed;
         moveVelocity.y = rb.linearVelocity.y;
         rb.linearVelocity = moveVelocity;
     }

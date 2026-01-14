@@ -6,7 +6,7 @@ public class EnemyBehaviour : MonoBehaviour
     private Rigidbody rb;
     private Vector3 target, direction;
     public Transform player;
-    [SerializeField] private float enemyVelocity = 3f;
+    public EnemyData enemyType;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created 
     void Start()
@@ -20,6 +20,6 @@ public class EnemyBehaviour : MonoBehaviour
     {
         target = player.position;
         direction = (target - transform.position).normalized;
-        rb.linearVelocity = new Vector3(direction.x * enemyVelocity, rb.linearVelocity.y, direction.z * enemyVelocity);
+        rb.linearVelocity = new Vector3(direction.x * enemyType.enemyVelocity, rb.linearVelocity.y, direction.z * enemyType.enemyVelocity);
     }
 }

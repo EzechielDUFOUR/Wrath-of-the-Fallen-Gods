@@ -3,9 +3,10 @@ using UnityEngine;
 public class EnemyHealth : MonoBehaviour
 {
     [SerializeField] public float maxHealth = 3f, currentHealth, reservedDamage; // reservedDamage prend en compte les damage qui SERONT appliqués à l'ennemi
+    public EnemyData enemyType;
     void Start()
     {
-        currentHealth = maxHealth;
+        currentHealth = enemyType.enemyMaxHealth;
     }
 
     void Update()

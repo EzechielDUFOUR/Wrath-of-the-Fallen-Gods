@@ -1,18 +1,23 @@
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
 public class PlayerHealth : MonoBehaviour
 {
 
     public float currentHealth; 
-    public CharacterData characterClass; // Gère les différentes classes de personnages qui ont des caractéristiques spécifiques
+    public CharacterData characterType; // Gère les différentes classes de personnages qui ont des caractéristiques spécifiques
     
     private bool isInvincible = false;
     private float timer, invincibilityDuration = .5f;
-    
+
+    void Awake()
+    {
+        characterType = CharacterManager.Instance.characterPicked;
+    }
     void Start()
     {
         timer = 0f;
-        currentHealth = characterClass.maxHealth;
+        currentHealth = characterType.maxHealth;
     }
 
     void Update()

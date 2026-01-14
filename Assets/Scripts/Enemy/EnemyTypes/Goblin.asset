@@ -9,9 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8230f67f2a080ae4f965004a0a078a3f, type: 3}
-  m_Name: Gunman
+  m_Script: {fileID: 11500000, guid: 4bd2121e9c3c63b4c8d4a406d695969a, type: 3}
+  m_Name: Goblin
   m_EditorClassIdentifier: 
-  maxHealth: 50
-  moveSpeed: 5
-  jumpForce: 6
+  enemyName: Goblin
+  enemyVelocity: 3
+  enemyDamage: 1
+  enemyMaxHealth: 3

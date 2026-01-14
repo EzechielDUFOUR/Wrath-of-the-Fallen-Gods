@@ -1,0 +1,16 @@
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "EnemyData", menuName = "Scriptable Objects/EnemyData")]
+public class EnemyData : ScriptableObject
+{
+    public string enemyName;
+
+    [Header("Movement")]
+    public float enemyVelocity;
+    
+    [Header("Attack")]
+    public float enemyDamage;
+    public float enemyMaxHealth;
+    
+    // Probabilité de spawn à ajouter ?
+}
