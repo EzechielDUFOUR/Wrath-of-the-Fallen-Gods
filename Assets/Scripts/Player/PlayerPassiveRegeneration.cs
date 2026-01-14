@@ -2,15 +2,30 @@ using UnityEngine;
 
 public class PlayerPassiveRegeneration : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private CharacterData characterType;
+    private PlayerHealth playerHealth;
+    private float timer;
+    [SerializeField] private float regenerationRate;
+
+    void Awake()
+    {
+        characterType = CharacterManager.Instance.characterPicked;
+        playerHealth = GetComponent<PlayerHealth>();
+
+    }
     void Start()
     {
-        
+        timer = 0f;
     }
 
-    // Update is called once per frame
     void Update()
     {
+        timer += Time.deltaTime;
+        if(playerHealth.currentHealth <= characterType.maxHealth && timer >= regenerationRate)
+        {
+            playerHealth.Heal(characterType.regenerationAmount);
+            timer = 0f;
+        }
         
     }
 }

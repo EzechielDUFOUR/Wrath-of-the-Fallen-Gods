@@ -7,6 +7,7 @@ public class CharacterData : ScriptableObject
 
     [Header("Health")]
     public float maxHealth;
+    public float regenerationAmount;
 
     [Header("Movement")]
     public float moveSpeed;

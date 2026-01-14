@@ -46,6 +46,13 @@ public class PlayerHealth : MonoBehaviour
         timer = 0f;
     }
 
+    public void Heal(float amount)
+    {
+        currentHealth += amount;
+        if(currentHealth >= characterType.maxHealth)
+            currentHealth = characterType.maxHealth;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if(other.CompareTag("Enemy") && !isInvincible)
