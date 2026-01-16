@@ -6,6 +6,9 @@ public class Bullet : MonoBehaviour
     public float speed, damage, attackRange, retargetRange = .3f;
     public PlayerShoot playerShoot;
 
+    private bool reserveCleared = false;
+    private EnemyHealth initialTargetHealth;
+    private Transform initialTarget;
     private Vector3 startPos, dir;
     private float retargetCooldown = .1f, retargetTimer = 0f;
 
@@ -14,8 +17,10 @@ public class Bullet : MonoBehaviour
     void Start()
     {
         startPos = transform.position;
+        initialTarget = target;
         if(target != null)
         {
+            initialTargetHealth = target.GetComponent<EnemyHealth>();
             dir = (target.position - transform.position).normalized;
         }
         else
@@ -67,8 +72,30 @@ public class Bullet : MonoBehaviour
             if(enemyHealth != null)
             {
                 enemyHealth.TakeDamage(damage);
+                if(enemyHealth == initialTargetHealth && !reserveCleared)
+                {
+                    initialTargetHealth.UnRegisterBullet(this, damage);
+                    reserveCleared = true;
+                }
             }
             Destroy(gameObject);
+        }
+    }
+
+    public void ClearInitialTarget()
+    {
+        reserveCleared = true;
+        initialTarget = null;
+        initialTargetHealth = null;
+        target = null;
+    }
+
+    void OnDestroy()
+    {
+        // Si la target est détruite, on retire les dégâts réservés.
+        if(initialTarget != null && !reserveCleared)
+        {
+            initialTargetHealth.UnRegisterBullet(this, damage);
         }
     }
 

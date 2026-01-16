@@ -40,9 +40,7 @@ private List<float> weaponTimers;
             }
         }
 
-        // On détermine la cible la plus proche
-
-        Transform target = FindClosestEnemy(maxRange, player);
+      
 
         // Pour chaque arme, tirer si la cible est dans l'attackRange
 
@@ -53,10 +51,12 @@ private List<float> weaponTimers;
             if(weaponTimers[i] < equippedWeapons[i].attackSpeed)
             continue;
 
+              // On détermine la cible la plus proche
+
+            Transform target = FindClosestEnemy(equippedWeapons[i].attackRange, player);
+
             if(target != null)
             {
-                float dist = (target.position - transform.position).sqrMagnitude; // distance au carré
-                if(dist <= equippedWeapons[i].attackRange * equippedWeapons[i].attackRange) // on compare avec la distance au carré
                 {
                     Shoot(target, equippedWeapons[i]);
                     weaponTimers[i] = 0f;
@@ -86,7 +86,7 @@ private List<float> weaponTimers;
             if(enemyHealthScript != null)
             {
                 float distSqr = (c.transform.position - player.position).sqrMagnitude; // On utilise les distances au carré pour éviter les racines et optimiser le code
-                if(distSqr < closestDist) 
+                if(distSqr < closestDist && enemyHealthScript.IsTargetable()) 
                 {
                     closestDist = distSqr;
                     closestEnemy = c.transform;
@@ -108,11 +108,19 @@ private List<float> weaponTimers;
         Bullet bulletScript = bulletGO.GetComponent<Bullet>(); // return le script attaché au GO Bullet.
         if(bulletScript == null) return;
 
-        // EnemyHealth enemyHealthScript = target.GetComponent<EnemyHealth>();
+        EnemyHealth enemyHealthScript = target.GetComponent<EnemyHealth>();
         bulletScript.target = target;
         bulletScript.speed = currentWeapon.bulletSpeed;
         bulletScript.damage = currentWeapon.attackDamage;
         bulletScript.attackRange = currentWeapon.attackRange;
         bulletScript.playerShoot = this;
+        
+        // On réserve les dégâts pour ne plus rendre la cible targettable si le nombre de bullets est suffisant pour tuer
+        enemyHealthScript.RegisterBullet(bulletScript, currentWeapon.attackDamage); 
+
+        // Ce système de reservedamage sera à reconsidérer lors de l'ajout d'effet de brulûres /
+        // de dégâts de zone. Actuellement la logique du code est correcte, mais dans les faits : 
+        // Le sniper ramasse miette le minigun : on a l'impression que des balles sont tirées 
+        // en trop mais c'est parce que les balles de sniper dépassent celles du minigun.
     }
 }
