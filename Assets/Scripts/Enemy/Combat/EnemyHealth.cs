@@ -6,6 +6,8 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] public float maxHealth = 3f, currentHealth, reservedDamage; // reservedDamage prend en compte les damage qui SERONT appliqués à l'ennemi
     public EnemyData enemyType;
     private List<Bullet> targettingBullets = new List<Bullet>();
+    public DropTable dropTable; // droptable spécifique au mob ? 
+    public Transform lootParent;
     void Start()
     {
         currentHealth = enemyType.enemyMaxHealth;
@@ -29,6 +31,16 @@ public class EnemyHealth : MonoBehaviour
             }
         }
         targettingBullets.Clear();
+        // dropTable.Roll(); // loots
+
+        // for(int i = 0; i < dropTable.dropResult.Count; i++)
+        // {
+        //     for(int j = 0; i < dropTable.dropResult[i].amount; j++)
+        //     {
+                
+        //         Instantiate(dropTable.dropResult[i].entry.itemRef.prefab, transform.position, Quaternion.identity, lootParent);
+        //     }
+        // }
         Destroy(gameObject);
     }
     
