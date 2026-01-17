@@ -1297,6 +1297,9 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 64
+  environmentMask:
+    serializedVersion: 2
+    m_Bits: 128
   cameraTransform: {fileID: 330585546}
   characterType: {fileID: 0}
   isGrounded: 0

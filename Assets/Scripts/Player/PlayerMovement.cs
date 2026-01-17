@@ -6,6 +6,7 @@ public class PlayerMovement : MonoBehaviour
 
     public Transform groundCheck;
     public LayerMask groundMask;
+    public LayerMask environmentMask;
     public Transform cameraTransform;
     public CharacterData characterType;
 
@@ -25,7 +26,7 @@ public class PlayerMovement : MonoBehaviour
   
     void Update()
     {
-        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask) || Physics.CheckSphere(groundCheck.position, groundDistance, environmentMask);
 
         if (isGrounded && Input.GetButtonDown("Jump"))
         {

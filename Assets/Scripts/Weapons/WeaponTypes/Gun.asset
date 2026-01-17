@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: Gun
   attackDamage: 1
-  attackSpeed: 1.8
+  attackSpeed: 0.74
   attackRange: 20
   bulletSpeed: 15
   bulletPrefab: {fileID: 1488927089643814748, guid: e42f565f5ddc88f48b039ebaa4f8a396, type: 3}

@@ -66,6 +66,7 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)  // Fonctionne avec un collider ayant l'option isTrigger activée. Utiliser OnCollisionEnter n'aurait pas nécessité isTrigger mais bien d'avoir un rigidBody, ce qu'on va éviter par souci d'optimisation
     {
+        Debug.Log("Collision avec : " + other.gameObject.name + " | Layer : " + LayerMask.LayerToName(other.gameObject.layer));
         if (other.CompareTag("Enemy")) // Ou si on heurte un mur... à ajouter)
         {
             EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>(); // On utilise la méthode TakeDamage issue de EnemyHealth pour toucher l'ennemi
@@ -79,6 +80,18 @@ public class Bullet : MonoBehaviour
                 }
             }
             Destroy(gameObject);
+        }
+        
+        // Si le boulet heurte l'environnement on détruit le boulet
+        if (other.gameObject.layer == LayerMask.NameToLayer("Environment"))
+        {
+            if(!reserveCleared && initialTargetHealth != null)
+            {
+                initialTargetHealth.UnRegisterBullet(this, damage);
+                reserveCleared = true;
+            }
+            Destroy(gameObject);
+
         }
     }
 
