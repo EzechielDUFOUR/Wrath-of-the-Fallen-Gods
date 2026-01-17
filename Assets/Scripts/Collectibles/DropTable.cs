@@ -60,6 +60,8 @@ public class DropTable : ScriptableObject // Table des drops possibles
     {
         float weightIndex = 0f;
         for(int j = 0; j < entries.Count; j++)
+        {
+            if (!entries[j].isGuaranteed)
             {
                 weightIndex += entries[j].weight;
                 if(weightIndex >= pick)
@@ -67,9 +69,9 @@ public class DropTable : ScriptableObject // Table des drops possibles
                     AddToDropResult(entries[j]);
                     break;
                 }
-
             }
-            weightIndex = 0f;
+        }
+        weightIndex = 0f;
     }
 
     private void AddGuaranteedDrops() // On ajoute les drops garantis

@@ -8,6 +8,8 @@ public class EnemyHealth : MonoBehaviour
     private List<Bullet> targettingBullets = new List<Bullet>();
     public DropTable dropTable; // droptable spécifique au mob ? 
     public Transform lootParent;
+    [SerializeField] private float lootDropRange = 1.5f;
+    public LayerMask groundMask;
     void Start()
     {
         currentHealth = enemyType.enemyMaxHealth;
@@ -31,16 +33,22 @@ public class EnemyHealth : MonoBehaviour
             }
         }
         targettingBullets.Clear();
-        // dropTable.Roll(); // loots
+        dropTable.Roll(); // loots
 
-        // for(int i = 0; i < dropTable.dropResult.Count; i++)
-        // {
-        //     for(int j = 0; i < dropTable.dropResult[i].amount; j++)
-        //     {
-                
-        //         Instantiate(dropTable.dropResult[i].entry.itemRef.prefab, transform.position, Quaternion.identity, lootParent);
-        //     }
-        // }
+        for(int i = 0; i < dropTable.dropResult.Count; i++)
+        {
+            for(int j = 0; j < dropTable.dropResult[i].amount; j++)
+            {
+                Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(0, lootDropRange);
+                Vector3 position = transform.position + new Vector3(randomCircle.x, 0f, randomCircle.y);
+                RaycastHit hit;
+                if (Physics.Raycast(position + Vector3.up * lootDropRange, Vector3.down, out hit, 2*lootDropRange, groundMask)) // On projette le raycast et on cherche une collision entre celui ci et le terrain
+                {
+                    position.y = hit.point.y;
+                }
+                Instantiate(dropTable.dropResult[i].entry.itemRef.prefab, position, Quaternion.identity, lootParent);
+            }
+        }
         Destroy(gameObject);
     }
     

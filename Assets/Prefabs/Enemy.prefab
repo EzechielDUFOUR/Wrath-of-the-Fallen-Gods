@@ -170,3 +170,9 @@ MonoBehaviour:
   currentHealth: 0
   reservedDamage: 0
   enemyType: {fileID: 11400000, guid: 6b2d5826680a13040a90db822ca9e36e, type: 2}
+  dropTable: {fileID: 11400000, guid: e5db27947e435bb4ea0290a7f9cc475e, type: 2}
+  lootParent: {fileID: 0}
+  lootDropRange: 1.5
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 64

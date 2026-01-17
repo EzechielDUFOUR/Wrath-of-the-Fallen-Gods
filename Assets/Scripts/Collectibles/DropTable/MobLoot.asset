@@ -18,7 +18,7 @@ MonoBehaviour:
     weight: 0
     chance: 1
     minAmount: 1
-    maxAmount: 5
+    maxAmount: 2
     isGuaranteed: 1
     groupID: 
-  maxDrops: 5
+  maxDrops: 1
