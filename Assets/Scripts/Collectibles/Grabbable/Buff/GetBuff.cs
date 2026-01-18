@@ -6,7 +6,8 @@ public class GetBuff : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            // Ici tu peux appliquer le buff au joueur
+            if(CompareTag("Magnet"))
+                GameEvents.MagnetCollected(); // On déclenche l'event
             Destroy(gameObject);
         }
     }

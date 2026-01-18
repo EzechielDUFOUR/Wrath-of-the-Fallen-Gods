@@ -2,7 +2,20 @@ using UnityEngine;
 
 public class GrabXP : MonoBehaviour
 {
+    public Transform player;
     public PlayerLevel playerLevel;
+    [SerializeField] private float attractSpeed = 5f;
+    private bool isAttracted = false;
+
+
+    void Update()
+    {
+        if(isAttracted && player != null)
+        {
+            transform.position = Vector3.MoveTowards(transform.position, player.position, attractSpeed * Time.deltaTime);
+        }    
+    }
+
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -18,4 +31,25 @@ public class GrabXP : MonoBehaviour
         }
     }
 
+    // L'event OnMagnetCollected est créé dans GameEvents.cs
+    // L'event OnMagnetCollected est déclenché dans GetBuff.cs (quand on le ramasse)
+    // On abonne les orbes d'xp à l'event. Quand celui ci est appelé, la méthode abonnée est appelée.
+    
+    void OnEnable() // quand l'élément devient actif
+    {
+        GameEvents.OnMagnetCollected += AttractAllXPOrbs; // On abonne la méthode à l'event (lors de l'instanciation)
+    }
+
+    void OnDisable()
+    {
+        GameEvents.OnMagnetCollected -= AttractAllXPOrbs; // On désabonne la méthode lors du destroy
+    }
+
+    public void AttractAllXPOrbs()
+    {
+        if (player == null)
+            player = GameObject.FindGameObjectWithTag("Player")?.transform;
+        isAttracted = true;
+    }
 }
+
