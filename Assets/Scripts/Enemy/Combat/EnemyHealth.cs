@@ -35,6 +35,21 @@ public class EnemyHealth : MonoBehaviour
         targettingBullets.Clear();
         dropTable.Roll(); // loots
 
+        InstantiateLoot();
+        Destroy(gameObject);
+    }
+    
+    public void TakeDamage(float damage)
+    {
+        currentHealth = Mathf.Max(0, currentHealth-damage);
+    }
+
+    public bool IsTargetable()
+    {
+        return (currentHealth - reservedDamage) > 0;
+    }
+    private void InstantiateLoot()
+    {
         for(int i = 0; i < dropTable.dropResult.Count; i++)
         {
             for(int j = 0; j < dropTable.dropResult[i].amount; j++)
@@ -46,29 +61,24 @@ public class EnemyHealth : MonoBehaviour
                 {
                     position.y = hit.point.y;
                 }
-                Instantiate(dropTable.dropResult[i].entry.itemRef.prefab, position, Quaternion.identity, lootParent);
+                var lootObj = Instantiate(dropTable.dropResult[i].entry.itemRef.prefab, position, Quaternion.identity, lootParent);
+
+                // Puis ajuste la position selon la taille réelle
+                float yOffset = 0f;
+                var lootCollider = lootObj.GetComponent<Collider>();
+                if (lootCollider != null)
+                    yOffset = lootCollider.bounds.extents.y;
+                else
+                {
+                    var lootRenderer = lootObj.GetComponent<Renderer>();
+                    if (lootRenderer != null)
+                        yOffset = lootRenderer.bounds.extents.y;
+                }
+                // Décale l'objet pour qu'il soit posé sur le sol
+                lootObj.transform.position += Vector3.up * yOffset;
             }
         }
-        Destroy(gameObject);
     }
-    
-    public void TakeDamage(float damage)
-    {
-        currentHealth = Mathf.Max(0, currentHealth-damage);
-    }
-
-    public bool IsTargetable()
-    {
-        if((currentHealth - reservedDamage) > 0)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
-    
     public void RegisterBullet(Bullet bullet, float damage)
     {
         targettingBullets.Add(bullet);

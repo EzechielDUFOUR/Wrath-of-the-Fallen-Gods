@@ -12,5 +12,4 @@ public class CharacterData : ScriptableObject
     [Header("Movement")]
     public float moveSpeed;
     public float jumpForce;
-
 }

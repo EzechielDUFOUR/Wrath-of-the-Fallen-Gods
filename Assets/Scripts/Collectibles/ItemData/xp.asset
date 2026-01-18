@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: xp
   m_EditorClassIdentifier: 
   itemName: XP
-  prefab: {fileID: 8590042616870596433, guid: bbd27a1c2de9f544cb7fcd1dae6c9995, type: 3}
+  prefab: {fileID: 2605721389706840743, guid: a817ea47a21a4d2449ca7a8896788687, type: 3}
