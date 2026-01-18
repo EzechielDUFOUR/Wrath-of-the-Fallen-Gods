@@ -3,7 +3,6 @@ using UnityEngine;
 public class GrabXP : MonoBehaviour
 {
     public PlayerLevel playerLevel;
-
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))

@@ -48,6 +48,19 @@ public class EnemyHealth : MonoBehaviour
     {
         return (currentHealth - reservedDamage) > 0;
     }
+    
+    public void RegisterBullet(Bullet bullet, float damage)
+    {
+        targettingBullets.Add(bullet);
+        reservedDamage += damage;
+    }
+
+    public void UnRegisterBullet(Bullet bullet, float damage)
+    {
+        targettingBullets.Remove(bullet);
+        reservedDamage -= damage;
+    }
+
     private void InstantiateLoot()
     {
         for(int i = 0; i < dropTable.dropResult.Count; i++)
@@ -61,7 +74,7 @@ public class EnemyHealth : MonoBehaviour
                 {
                     position.y = hit.point.y;
                 }
-                var lootObj = Instantiate(dropTable.dropResult[i].entry.itemRef.prefab, position, Quaternion.identity, lootParent);
+                var lootObj = Instantiate(dropTable.dropResult[i].entry.itemRef.prefab, position, dropTable.dropResult[i].entry.itemRef.prefab.transform.rotation, lootParent);
 
                 // Puis ajuste la position selon la taille réelle
                 float yOffset = 0f;
@@ -79,15 +92,5 @@ public class EnemyHealth : MonoBehaviour
             }
         }
     }
-    public void RegisterBullet(Bullet bullet, float damage)
-    {
-        targettingBullets.Add(bullet);
-        reservedDamage += damage;
-    }
-
-    public void UnRegisterBullet(Bullet bullet, float damage)
-    {
-        targettingBullets.Remove(bullet);
-        reservedDamage -= damage;
-    }
 }
+

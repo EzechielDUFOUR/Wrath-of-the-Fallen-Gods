@@ -73,6 +73,11 @@ public class Bullet : MonoBehaviour
             {
                 enemyHealth.TakeDamage(damage);
             }
+            if(!reserveCleared && initialTargetHealth != null)
+            {
+                initialTargetHealth.UnRegisterBullet(this, damage);
+                reserveCleared = true;
+            }
             Destroy(gameObject);
         }
         

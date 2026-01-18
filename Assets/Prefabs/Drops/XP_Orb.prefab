@@ -69,6 +69,10 @@ PrefabInstance:
       value: XP_Orb
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: df7438ba5bd086d46994759cb7edfb5c, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: df7438ba5bd086d46994759cb7edfb5c, type: 3}
       propertyPath: m_TagString
       value: XP
       objectReference: {fileID: 0}

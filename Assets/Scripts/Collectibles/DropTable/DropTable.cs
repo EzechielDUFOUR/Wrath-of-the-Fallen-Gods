@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using NUnit.Framework.Constraints;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -21,7 +22,9 @@ public struct DropResult
 public class DropTable : ScriptableObject // Table des drops possibles
 {
     public List<DropEntry> entries; // Liste des loots
-    public int maxDrops; // Nombre maximum de drops
+    public int maxDrops; // Nombre maximum de drops non garantis
+    public float buffChance = 0.035f;
+    public BuffTable buffTable;
 
     public List<DropResult> dropResult = new List<DropResult>(); // Liste des loots qu'on return lors du roll
 
@@ -44,6 +47,14 @@ public class DropTable : ScriptableObject // Table des drops possibles
         }
 
         AddGuaranteedDrops(); // On ajoute ensuite tous les drops garantis
+
+        // Puis on ajoute un buff
+        if(Random.value < buffChance)
+        {
+            DropEntry buffEntry = buffTable.Roll();
+            if(buffEntry != null)
+                dropResult.Add(new DropResult(buffEntry, 1));
+        }
     }
 
     private float GetTotalWeight()

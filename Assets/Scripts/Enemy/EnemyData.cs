@@ -11,6 +11,9 @@ public class EnemyData : ScriptableObject
     [Header("Attack")]
     public float enemyDamage;
     public float enemyMaxHealth;
+
+    [Header("Loot")]
+    public DropTable dropTable;
     
     // Probabilité de spawn à ajouter ?
 }
