@@ -82,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: c587261f5d4d95a4c8d13815ccf28c47, type: 2}
     - target: {fileID: 919132149155446097, guid: d214255a1d0e64f4b8d201a9cfce7d84, type: 3}
       propertyPath: m_Name
-      value: Arrow
+      value: JumpBoost
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d214255a1d0e64f4b8d201a9cfce7d84, type: 3}
       propertyPath: m_Layer
@@ -108,9 +108,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d214255a1d0e64f4b8d201a9cfce7d84, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7051747751000174229}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d214255a1d0e64f4b8d201a9cfce7d84, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1486362098116619177}
   m_SourcePrefab: {fileID: 100100000, guid: d214255a1d0e64f4b8d201a9cfce7d84, type: 3}
 --- !u!1 &9004461771467376768 stripped
 GameObject:
@@ -176,16 +173,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da43b069dbd9cbb47b5c488c0b189c10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1486362098116619177
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9004461771467376768}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce9bb4228fcfeea45ab529d564076ba0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  jumpBoost: 2

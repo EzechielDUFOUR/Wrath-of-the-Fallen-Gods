@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: magnet
   m_EditorClassIdentifier: 
   itemName: Magnet
-  prefab: {fileID: 3118819965791323862, guid: 6c8cebb5689230746934c0dff46c168b, type: 3}
+  prefab: {fileID: 4104390490492953635, guid: b5eb8e0c6e9c84f41bf13f19368ddfc2, type: 3}
