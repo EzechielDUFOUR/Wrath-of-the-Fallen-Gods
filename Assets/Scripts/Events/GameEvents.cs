@@ -8,6 +8,12 @@ public class GameEvents : MonoBehaviour
     {
         OnMagnetCollected?.Invoke();
     }
+    
+    public static event Action OnJumpBoostCollected;
+    public static void JumpBoostCollected()
+    {
+        OnJumpBoostCollected?.Invoke();
+    }
 }
 
 // GetBuff appelle MagnetCollected. Ici, ça invoque OnMagnetCollected, l'event ; il se déclenche.

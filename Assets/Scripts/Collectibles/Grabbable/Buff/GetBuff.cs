@@ -8,6 +8,9 @@ public class GetBuff : MonoBehaviour
         {
             if(CompareTag("Magnet"))
                 GameEvents.MagnetCollected(); // On déclenche l'event
+            
+            if(CompareTag("JumpBoost"))
+                GameEvents.JumpBoostCollected();
             Destroy(gameObject);
         }
     }
