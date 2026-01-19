@@ -22,5 +22,5 @@ MonoBehaviour:
     isGuaranteed: 1
     groupID: 
   maxDrops: 1
-  buffChance: 0.0175
+  buffChance: 0.5
   buffTable: {fileID: 11400000, guid: 6634392e7b6693440bd2d68adc02c9b5, type: 2}

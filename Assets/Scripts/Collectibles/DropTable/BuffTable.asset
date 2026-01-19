@@ -21,3 +21,11 @@ MonoBehaviour:
     maxAmount: 0
     isGuaranteed: 0
     groupID: 
+  - name: JumpBoost
+    type: 3
+    itemRef: {fileID: 11400000, guid: e1b69fe7181b14b4b98eda7e53da35b9, type: 2}
+    weight: 1
+    minAmount: 0
+    maxAmount: 0
+    isGuaranteed: 0
+    groupID: 

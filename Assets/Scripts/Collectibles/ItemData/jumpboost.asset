@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 604c5d9ac303a394599af5f152020076, type: 3}
   m_Name: jumpboost
   m_EditorClassIdentifier: 
-  itemName: 
-  prefab: {fileID: 0}
+  itemName: JumpBoost
+  prefab: {fileID: 9004461771467376768, guid: 8ac4229595d3d3647954c8eed3346c7e, type: 3}
