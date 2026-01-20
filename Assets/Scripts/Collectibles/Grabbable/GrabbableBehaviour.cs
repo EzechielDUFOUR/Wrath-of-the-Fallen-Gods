@@ -1,17 +1,19 @@
-using Mono.Cecil;
 using UnityEngine;
 
 public class GrabbableBehaviour : MonoBehaviour
 {
     private Transform target;
     private float speed;
+    private float playerMoveSpeed;
 
-    [SerializeField] private float maxSpeed = 8f;
+    [SerializeField] private float maxSpeed;
     [SerializeField] private float acceleration = 20f;
 
     public void StartAttract(Transform player)
     {
         target = player;
+        playerMoveSpeed = PlayerData.Instance.moveSpeed;
+        maxSpeed = 1.5f * playerMoveSpeed;
     }
 
     void Update()
@@ -31,4 +33,5 @@ public class GrabbableBehaviour : MonoBehaviour
         target = null;
         speed = 0f;
     }
+    
 }

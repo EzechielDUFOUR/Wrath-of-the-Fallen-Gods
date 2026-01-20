@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 604c5d9ac303a394599af5f152020076, type: 3}
   m_Name: speedboost
   m_EditorClassIdentifier: 
-  itemName: 
-  prefab: {fileID: 0}
+  itemName: SpeedBoost
+  prefab: {fileID: 8974764359300091460, guid: 3224b6e28733e504b8b1f1a67212969c, type: 3}

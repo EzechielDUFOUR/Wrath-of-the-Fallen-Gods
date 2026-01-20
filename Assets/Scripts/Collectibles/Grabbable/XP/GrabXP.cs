@@ -4,9 +4,13 @@ public class GrabXP : MonoBehaviour
 {
     public Transform player;
     public PlayerLevel playerLevel;
-    [SerializeField] private float attractSpeed = 5f;
+    private float attractSpeed;
     private bool isAttracted = false;
 
+    void Awake()
+    {
+        attractSpeed = 1.5f * PlayerData.Instance.moveSpeed;
+    }
 
     void Update()
     {

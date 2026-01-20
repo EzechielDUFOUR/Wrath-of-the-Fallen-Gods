@@ -1,17 +1,24 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class BuffManager : MonoBehaviour
 {
     public static BuffManager Instance {get; private set; }
+    [SerializeField] private float buffDuration = 15f;
+    
     [Header("JumpBoost")]
     [SerializeField] private float jumpBoost = 2f; // boost du jumpBoost
-    [SerializeField] private float buffDuration = 15f;
+
+    [Header("SpeedBoost")]
+    [SerializeField] private float speedBoost = 2f;
+
 
     private Coroutine jumpBoostCoroutine;
+    private Coroutine speedBoostCoroutine;
     private float baseJumpForce;
+    private float baseMoveSpeed;
     private bool isJumpBoostActive = false;
+    private bool isSpeedBoostActive = false;
     // liste weaponsequipped; liste buffs;
 
     void Awake()
@@ -28,11 +35,37 @@ public class BuffManager : MonoBehaviour
     void OnEnable()
     {
         GameEvents.OnJumpBoostCollected += BoostJumpHeight;
+        GameEvents.OnSpeedBoostCollected += BoostMoveSpeed;
+        GameEvents.OnHeartBuffCollected += GainHealth;
     }
     void OnDisable()
     {
         GameEvents.OnJumpBoostCollected -= BoostJumpHeight;
+        GameEvents.OnSpeedBoostCollected -= BoostMoveSpeed;
+        GameEvents.OnHeartBuffCollected -= GainHealth;
     }
+
+    void GainHealth()
+    {
+        PlayerHealth.Instance.Heal(PlayerHealth.Instance.maxHealth/2);
+    }
+
+    void BoostMoveSpeed()
+    {
+        if(speedBoostCoroutine != null)
+        {
+            StopCoroutine(SpeedBoostCoroutine());
+        }
+        if (!isSpeedBoostActive)
+        {
+            baseMoveSpeed = PlayerData.Instance.moveSpeed;
+        }
+
+        isSpeedBoostActive = true;
+        PlayerData.Instance.moveSpeed = baseMoveSpeed * speedBoost;
+        jumpBoostCoroutine = StartCoroutine(SpeedBoostCoroutine());
+    }
+
     void BoostJumpHeight()
     {
         if(jumpBoostCoroutine != null)
@@ -51,10 +84,17 @@ public class BuffManager : MonoBehaviour
 
     IEnumerator JumpBoostCoroutine() // On ajoute le buff, on attend, on le retire
     {
-
         yield return new WaitForSeconds(buffDuration);
         PlayerData.Instance.jumpForce = baseJumpForce;
         isJumpBoostActive = false;
         jumpBoostCoroutine = null;
+    }
+
+    IEnumerator SpeedBoostCoroutine()
+    {
+        yield return new WaitForSeconds(buffDuration);
+        PlayerData.Instance.moveSpeed = baseMoveSpeed;
+        isSpeedBoostActive = false;
+        speedBoostCoroutine = null;
     }
 }

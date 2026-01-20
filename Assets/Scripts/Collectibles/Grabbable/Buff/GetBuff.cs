@@ -11,6 +11,11 @@ public class GetBuff : MonoBehaviour
             
             if(CompareTag("JumpBoost"))
                 GameEvents.JumpBoostCollected();
+                
+            if(CompareTag("SpeedBoost"))
+                GameEvents.SpeedBoostCollected();
+            if(CompareTag("HeartBuff"))
+                GameEvents.HeartBuffCollected();
             Destroy(gameObject);
         }
     }

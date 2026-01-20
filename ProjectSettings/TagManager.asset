@@ -8,6 +8,7 @@ TagManager:
   - XP
   - Magnet
   - JumpBoost
+  - SpeedBoost
   layers:
   - Default
   - TransparentFX
