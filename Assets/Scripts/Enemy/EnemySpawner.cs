@@ -6,7 +6,7 @@ public class EnemySpawner : MonoBehaviour
     public GameObject enemyPrefab;
     [SerializeField] private float spawnRate = .001f, spawnRadius = 40f, spawnOffset = 10f; // spawnRate = temps entre deux spawns
     private float spawnTimer, increaseSpawnRateTimer;
-    [Tooltip("Time to wait for increasing spawnRate")]
+    [Tooltip("Time to wait to increase spawnRate")]
     [SerializeField] private float increaseSpawnRateInterval = 30f;
     public Transform enemyParent;
     public LayerMask groundMask;
@@ -33,7 +33,7 @@ public class EnemySpawner : MonoBehaviour
         increaseSpawnRateTimer += Time.deltaTime;
         if(increaseSpawnRateTimer > increaseSpawnRateInterval)
         {
-            spawnRate = spawnRate / 1.3f;
+            spawnRate = spawnRate / 1.2f;
             increaseSpawnRateTimer = 0f;
         }
 

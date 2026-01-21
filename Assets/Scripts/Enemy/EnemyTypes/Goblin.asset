@@ -15,5 +15,5 @@ MonoBehaviour:
   enemyName: Goblin
   enemyVelocity: 3
   enemyDamage: 1
-  enemyMaxHealth: 3
+  enemyMaxHealth: 6
   dropTable: {fileID: 11400000, guid: e5db27947e435bb4ea0290a7f9cc475e, type: 2}

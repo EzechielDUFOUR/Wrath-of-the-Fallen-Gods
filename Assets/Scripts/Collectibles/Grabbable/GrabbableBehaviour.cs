@@ -13,7 +13,7 @@ public class GrabbableBehaviour : MonoBehaviour
     {
         target = player;
         playerMoveSpeed = PlayerData.Instance.moveSpeed;
-        maxSpeed = 1.5f * playerMoveSpeed;
+        maxSpeed = 3f * playerMoveSpeed;
     }
 
     void Update()
@@ -22,7 +22,6 @@ public class GrabbableBehaviour : MonoBehaviour
             return;
 
         Vector3 dir = target.position - transform.position;
-        float distance = dir.magnitude;
 
         speed = Mathf.MoveTowards(speed, maxSpeed, acceleration * Time.deltaTime);
         transform.position += dir.normalized * speed * Time.deltaTime;

@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 604c5d9ac303a394599af5f152020076, type: 3}
   m_Name: heartbuff
   m_EditorClassIdentifier: 
-  itemName: 
-  prefab: {fileID: 0}
+  itemName: Heart Buff
+  prefab: {fileID: 5912382995842563664, guid: bccf1c1d1a6ebd3429b369e5e5c4bdae, type: 3}

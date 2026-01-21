@@ -4,19 +4,20 @@ public class GrabXP : MonoBehaviour
 {
     public Transform player;
     public PlayerLevel playerLevel;
+    private float maxAttractSpeed;
     private float attractSpeed;
+    private float acceleration = 20f;
     private bool isAttracted = false;
-
-    void Awake()
-    {
-        attractSpeed = 1.5f * PlayerData.Instance.moveSpeed;
-    }
 
     void Update()
     {
         if(isAttracted && player != null)
         {
-            transform.position = Vector3.MoveTowards(transform.position, player.position, attractSpeed * Time.deltaTime);
+            Vector3 dir = player.position - transform.position;
+            maxAttractSpeed = 3f * PlayerData.Instance.moveSpeed;
+            attractSpeed = Mathf.MoveTowards(attractSpeed, maxAttractSpeed, acceleration*Time.deltaTime);
+
+            transform.position += attractSpeed * Time.deltaTime * dir.normalized;
         }    
     }
 
@@ -31,7 +32,6 @@ public class GrabXP : MonoBehaviour
                 playerLevel.IncreaseXP(1);
             }
             Destroy(gameObject);
-            
         }
     }
 

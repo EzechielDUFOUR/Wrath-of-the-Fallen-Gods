@@ -1268,7 +1268,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 1292912682}
   enemyPrefab: {fileID: 8024674357532484570, guid: 2b061b87f53eaa347bff9b72350d428b, type: 3}
-  spawnRate: 0.5
+  spawnRate: 1
   spawnRadius: 40
   spawnOffset: 15
   increaseSpawnRateInterval: 30
@@ -1492,6 +1492,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentHealth: 0
   characterType: {fileID: 0}
+  maxHealth: 0
 --- !u!114 &1292912686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2451,8 +2452,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca4149fb34bedda4fa2982cd8143e37d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  jumpBoost: 2
   buffDuration: 15
+  jumpBoost: 2
+  speedBoost: 2
 --- !u!1 &2100608171
 GameObject:
   m_ObjectHideFlags: 0

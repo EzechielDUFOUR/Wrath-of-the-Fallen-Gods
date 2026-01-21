@@ -9,7 +9,7 @@ public class PlayerLevel : MonoBehaviour
     }
     public int GetXPRequired(int level)
     {
-        return Mathf.RoundToInt(10 *  Mathf.Pow(1.25f, level)); // fonction de définition des niveaux d'xp exponentiels
+        return Mathf.RoundToInt(5 *  Mathf.Pow(1.25f, level)); // fonction de définition des niveaux d'xp exponentiels
     }
 
     public void LevelUp()
