@@ -76,19 +76,9 @@ public class EnemyHealth : MonoBehaviour
                 }
                 var lootObj = Instantiate(dropTable.dropResult[i].entry.itemRef.prefab, position, dropTable.dropResult[i].entry.itemRef.prefab.transform.rotation, lootParent);
 
-                // Puis ajuste la position selon la taille réelle
-                float yOffset = 0f;
-                var lootCollider = lootObj.GetComponent<Collider>();
-                if (lootCollider != null)
-                    yOffset = lootCollider.bounds.extents.y;
-                else
-                {
-                    var lootRenderer = lootObj.GetComponent<Renderer>();
-                    if (lootRenderer != null)
-                        yOffset = lootRenderer.bounds.extents.y;
-                }
+                
                 // Décale l'objet pour qu'il soit posé sur le sol
-                lootObj.transform.position += Vector3.up * yOffset;
+                lootObj.transform.position += Vector3.up;
             }
         }
     }

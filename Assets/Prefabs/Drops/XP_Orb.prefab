@@ -133,7 +133,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 0}
   playerLevel: {fileID: 0}
-  attractSpeed: 22
 --- !u!114 &2056175114357171300
 MonoBehaviour:
   m_ObjectHideFlags: 0
