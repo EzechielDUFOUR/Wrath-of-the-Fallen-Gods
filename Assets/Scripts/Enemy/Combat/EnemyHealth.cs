@@ -3,13 +3,13 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    [SerializeField] public float maxHealth = 3f, currentHealth, reservedDamage; // reservedDamage prend en compte les damage qui SERONT appliqués à l'ennemi
+    public float maxHealth = 3f, currentHealth, reservedDamage; // reservedDamage prend en compte les damage qui SERONT appliqués à l'ennemi
     public EnemyData enemyType;
-    private List<Bullet> targettingBullets = new List<Bullet>();
     public DropTable dropTable; // droptable spécifique au mob ? 
     public Transform lootParent;
-    [SerializeField] private float lootDropRange = 1.5f;
     public LayerMask groundMask;
+    [SerializeField] private float lootDropRange = 1.5f;
+    private List<Bullet> targettingBullets = new List<Bullet>();
     void Start()
     {
         currentHealth = enemyType.enemyMaxHealth;
@@ -74,7 +74,7 @@ public class EnemyHealth : MonoBehaviour
                 {
                     position.y = hit.point.y;
                 }
-                var lootObj = Instantiate(dropTable.dropResult[i].entry.itemRef.prefab, position, dropTable.dropResult[i].entry.itemRef.prefab.transform.rotation, lootParent);
+                GameObject lootObj = Instantiate(dropTable.dropResult[i].entry.itemRef.prefab, position, dropTable.dropResult[i].entry.itemRef.prefab.transform.rotation, lootParent);
 
                 
                 // Décale l'objet pour qu'il soit posé sur le sol

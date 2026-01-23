@@ -7,15 +7,13 @@ public class GetBuff : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             if(CompareTag("Magnet"))
-                GameEvents.MagnetCollected(); // On déclenche l'event
-            
+                PowerupEventBus.Instance.TriggerEvent(PowerupType.PowerupTypes.Magnet);
             if(CompareTag("JumpBoost"))
-                GameEvents.JumpBoostCollected();
-                
+                PowerupEventBus.Instance.TriggerEvent(PowerupType.PowerupTypes.JumpBoost);
             if(CompareTag("SpeedBoost"))
-                GameEvents.SpeedBoostCollected();
+                PowerupEventBus.Instance.TriggerEvent(PowerupType.PowerupTypes.SpeedBoost);
             if(CompareTag("HeartBuff"))
-                GameEvents.HeartBuffCollected();
+                PowerupEventBus.Instance.TriggerEvent(PowerupType.PowerupTypes.HeartBuff);
             Destroy(gameObject);
         }
     }

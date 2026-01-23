@@ -34,19 +34,15 @@ public class GrabXP : MonoBehaviour
             Destroy(gameObject);
         }
     }
-
-    // L'event OnMagnetCollected est créé dans GameEvents.cs
-    // L'event OnMagnetCollected est déclenché dans GetBuff.cs (quand on le ramasse)
-    // On abonne les orbes d'xp à l'event. Quand celui ci est appelé, la méthode abonnée est appelée.
     
     void OnEnable() // quand l'élément devient actif
     {
-        GameEvents.OnMagnetCollected += AttractAllXPOrbs; // On abonne la méthode à l'event (lors de l'instanciation)
+        PowerupEventBus.Instance.Subscribe(PowerupType.PowerupTypes.Magnet, AttractAllXPOrbs);
     }
 
     void OnDisable()
     {
-        GameEvents.OnMagnetCollected -= AttractAllXPOrbs; // On désabonne la méthode lors du destroy
+        PowerupEventBus.Instance.Unsubscribe(PowerupType.PowerupTypes.Magnet, AttractAllXPOrbs);
     }
 
     public void AttractAllXPOrbs()

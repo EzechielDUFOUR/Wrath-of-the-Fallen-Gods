@@ -7,10 +7,10 @@ public class BuffManager : MonoBehaviour
     [SerializeField] private float buffDuration = 15f;
     
     [Header("JumpBoost")]
-    [SerializeField] private float jumpBoost = 2f; // boost du jumpBoost
+    [SerializeField] private float jumpBoostMultiplier = 2f; // boost du jumpBoost
 
     [Header("SpeedBoost")]
-    [SerializeField] private float speedBoost = 2f;
+    [SerializeField] private float speedBoostMultiplier = 2f;
 
 
     private Coroutine jumpBoostCoroutine;
@@ -34,15 +34,21 @@ public class BuffManager : MonoBehaviour
 
     void OnEnable()
     {
-        GameEvents.OnJumpBoostCollected += BoostJumpHeight;
-        GameEvents.OnSpeedBoostCollected += BoostMoveSpeed;
-        GameEvents.OnHeartBuffCollected += GainHealth;
+        if (PowerupEventBus.Instance != null){
+        PowerupEventBus.Instance.Subscribe(PowerupType.PowerupTypes.JumpBoost, BoostJumpHeight);
+        PowerupEventBus.Instance.Subscribe(PowerupType.PowerupTypes.SpeedBoost, BoostMoveSpeed);
+        PowerupEventBus.Instance.Subscribe(PowerupType.PowerupTypes.HeartBuff, GainHealth);
+        // magnet géré dans grabXP
+        }
     }
     void OnDisable()
     {
-        GameEvents.OnJumpBoostCollected -= BoostJumpHeight;
-        GameEvents.OnSpeedBoostCollected -= BoostMoveSpeed;
-        GameEvents.OnHeartBuffCollected -= GainHealth;
+        if (PowerupEventBus.Instance != null){
+        PowerupEventBus.Instance.Unsubscribe(PowerupType.PowerupTypes.JumpBoost, BoostJumpHeight);
+        PowerupEventBus.Instance.Unsubscribe(PowerupType.PowerupTypes.SpeedBoost, BoostMoveSpeed);
+        PowerupEventBus.Instance.Unsubscribe(PowerupType.PowerupTypes.HeartBuff, GainHealth);
+        // magnet géré dans grabXP
+        }
     }
 
     void GainHealth()
@@ -62,7 +68,7 @@ public class BuffManager : MonoBehaviour
         }
 
         isSpeedBoostActive = true;
-        PlayerData.Instance.moveSpeed = baseMoveSpeed * speedBoost;
+        PlayerData.Instance.moveSpeed = baseMoveSpeed * speedBoostMultiplier;
         jumpBoostCoroutine = StartCoroutine(SpeedBoostCoroutine());
     }
 
@@ -78,7 +84,7 @@ public class BuffManager : MonoBehaviour
         }
 
         isJumpBoostActive = true;
-        PlayerData.Instance.jumpForce = baseJumpForce * jumpBoost;
+        PlayerData.Instance.jumpForce = baseJumpForce * jumpBoostMultiplier;
         jumpBoostCoroutine = StartCoroutine(JumpBoostCoroutine());
     }
 

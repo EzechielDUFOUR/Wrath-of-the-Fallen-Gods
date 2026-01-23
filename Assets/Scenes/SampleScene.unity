@@ -251,7 +251,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 20.7}
+  m_AnchoredPosition: {x: 0, y: 20.699951}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &256378314
@@ -406,7 +406,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.15212339, y: 0.000000013518378, z: -0.0000000020806779, w: 0.98836154}
+  m_LocalRotation: {x: 0.15212339, y: -0.000000012525381, z: 0.0000000019278408, w: 0.98836154}
   m_LocalPosition: {x: -1.8591188, y: 3.975202, z: -10.860097}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -809,6 +809,50 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6fea54fa91038a14aa7476d5d83487af, type: 2}
   - {fileID: 11400000, guid: 897770728dae09344bc5c98182c5fbe0, type: 2}
   - {fileID: 11400000, guid: e4ffc0ba77d1e9c44a0e989fb56f0ab3, type: 2}
+--- !u!1 &563739992
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 563739993}
+  - component: {fileID: 563739994}
+  m_Layer: 0
+  m_Name: PowerupEventBus
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &563739993
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563739992}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2100962592}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &563739994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563739992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09bda552e1763e4429ae8582f96b1804, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &579360057 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7835896725307859918, guid: 90ea683795fae6c4b8471e559773b8ae, type: 3}
@@ -1413,6 +1457,7 @@ MonoBehaviour:
   spawnOffset: 15
   increaseSpawnRateInterval: 30
   enemyParent: {fileID: 1117213934}
+  lootParent: {fileID: 1590245207}
   groundMask:
     serializedVersion: 2
     m_Bits: 64
@@ -1737,6 +1782,7 @@ GameObject:
   - component: {fileID: 1375677507}
   - component: {fileID: 1375677506}
   - component: {fileID: 1375677505}
+  - component: {fileID: 1375677511}
   m_Layer: 0
   m_Name: FreeLook Camera
   m_TagString: Untagged
@@ -1962,13 +2008,52 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1375677504}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.15212339, y: 0.000000013518378, z: -0.0000000020806772, w: 0.98836154}
+  m_LocalRotation: {x: 0.15212339, y: -0.000000012525381, z: 0.0000000019278406, w: 0.98836154}
   m_LocalPosition: {x: -1.8591188, y: 3.975202, z: -10.860097}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1444200448}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1375677511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1375677504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbe43d662878a7c43bcd44d43c9e2094, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollideAgainst:
+    serializedVersion: 2
+    m_Bits: 64
+  IgnoreTag: 
+  TransparentLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  MinimumDistanceFromTarget: 0.3
+  AvoidObstacles:
+    Enabled: 1
+    DistanceLimit: 0
+    MinimumOcclusionTime: 0
+    CameraRadius: 0.4
+    UseFollowTarget:
+      Enabled: 0
+      YOffset: 0
+    Strategy: 0
+    MaximumEffort: 4
+    SmoothingTime: 0
+    Damping: 0.4
+    DampingWhenOccluded: 0.2
+  ShotQualityEvaluation:
+    Enabled: 0
+    OptimalDistance: 10
+    NearLimit: 5
+    FarLimit: 30
+    MaxQualityBoost: 0.2
 --- !u!1 &1381412677
 GameObject:
   m_ObjectHideFlags: 0
@@ -2744,8 +2829,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buffDuration: 15
-  jumpBoost: 2
-  speedBoost: 2
+  jumpBoostMultiplier: 2
+  speedBoostMultiplier: 2
 --- !u!1 &2100608171
 GameObject:
   m_ObjectHideFlags: 0
@@ -2858,6 +2943,7 @@ Transform:
   - {fileID: 420928160}
   - {fileID: 1942237733}
   - {fileID: 2089455979}
+  - {fileID: 563739993}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1111302845008603996

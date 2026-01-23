@@ -9,6 +9,7 @@ public class EnemySpawner : MonoBehaviour
     [Tooltip("Time to wait to increase spawnRate")]
     [SerializeField] private float increaseSpawnRateInterval = 30f;
     public Transform enemyParent;
+    public Transform lootParent;
     public LayerMask groundMask;
     
     void Start()
@@ -51,6 +52,7 @@ public class EnemySpawner : MonoBehaviour
             spawnPos.y = hit.point.y; // la hauteur de spawn de l'ennemi est le point d'intersection entre le raycast et le terrain
             GameObject enemyGO = Instantiate(enemyPrefab, spawnPos, Quaternion.identity, enemyParent); // quaternion == rotation de l'obj, .identity = pas de rotation. Il sera instancié en tant que fils du enemyparent
             enemyGO.GetComponent<EnemyBehaviour>().player = player; // On assigne le player au Transform player dans le component enemybehaviour
+            enemyGO.GetComponent<EnemyHealth>().lootParent = lootParent; // On assigne le lootParent utilisé dans le enemy instancié
         }
     }
 }
