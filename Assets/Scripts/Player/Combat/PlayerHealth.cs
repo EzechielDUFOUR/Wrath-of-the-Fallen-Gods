@@ -6,8 +6,8 @@ public class PlayerHealth : MonoBehaviour
     public float currentHealth; 
     public CharacterData characterType; // Gère les différentes classes de personnages qui ont des caractéristiques spécifiques
     public float maxHealth;
-    private bool isInvincible = false;
-    private float timer, invincibilityDuration = .5f;
+    public bool isInvincible = false;
+    private float timer, invincibilityDuration = .15f;
 
     void Awake()
     {
@@ -46,9 +46,11 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
+        if(isInvincible) return;
         currentHealth -= amount;
         isInvincible = true;
         timer = 0f;
+        Debug.Log("Taking damage");
     }
 
     public void Heal(float amount)
@@ -56,13 +58,5 @@ public class PlayerHealth : MonoBehaviour
         currentHealth += amount;
         if(currentHealth >= characterType.maxHealth)
             currentHealth = characterType.maxHealth;
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if(other.CompareTag("Enemy") && !isInvincible)
-        {
-            TakeDamage(10f); // Changer les damages dynamiquement
-        }
     }
 }

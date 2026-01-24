@@ -15,6 +15,6 @@ MonoBehaviour:
   enemyName: Big Goblin
   enemyPrefab: {fileID: 8024674357532484570, guid: 50c0504d54c203446b7ae8fb9054bce5, type: 3}
   enemyVelocity: 3
-  enemyDamage: 6
+  enemyDamage: 15
   enemyMaxHealth: 30
   dropTable: {fileID: 11400000, guid: a62eb80b8b1116742bf565f1f7348a3d, type: 2}

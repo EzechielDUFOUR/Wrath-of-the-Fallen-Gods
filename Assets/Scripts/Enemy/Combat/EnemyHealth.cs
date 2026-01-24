@@ -64,6 +64,8 @@ public class EnemyHealth : MonoBehaviour
 
     private void InstantiateLoot()
     {
+        float raycastDistance = 30f;
+        
         for(int i = 0; i < dropTable.dropResult.Count; i++)
         {
             for(int j = 0; j < dropTable.dropResult[i].amount; j++)
@@ -71,7 +73,7 @@ public class EnemyHealth : MonoBehaviour
                 Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(0, lootDropRange);
                 Vector3 position = transform.position + new Vector3(randomCircle.x, 0f, randomCircle.y);
                 RaycastHit hit;
-                if (Physics.Raycast(position + Vector3.up * lootDropRange, Vector3.down, out hit, 2*lootDropRange, groundMask)) // On projette le raycast et on cherche une collision entre celui ci et le terrain
+                if (Physics.Raycast(position + Vector3.up * lootDropRange, Vector3.down, out hit, raycastDistance, groundMask)) // On projette le raycast et on cherche une collision entre celui ci et le terrain
                 {
                     position.y = hit.point.y;
                 }

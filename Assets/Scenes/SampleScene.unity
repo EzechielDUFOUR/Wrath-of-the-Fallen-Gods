@@ -1678,6 +1678,7 @@ MonoBehaviour:
   currentHealth: 0
   characterType: {fileID: 0}
   maxHealth: 0
+  isInvincible: 0
 --- !u!114 &1292912686
 MonoBehaviour:
   m_ObjectHideFlags: 0
