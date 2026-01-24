@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f0e8ace2934bc1c4a8e57c810b4a0134, type: 3}
-  m_Name: MobLoot
+  m_Name: SkeletonLoot
   m_EditorClassIdentifier: 
   entries:
   - name: XP
@@ -22,5 +22,5 @@ MonoBehaviour:
     isGuaranteed: 1
     groupID: 
   maxDrops: 1
-  buffChance: 0.5
+  buffChance: 0.0125
   buffTable: {fileID: 11400000, guid: 6634392e7b6693440bd2d68adc02c9b5, type: 2}

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Goblin
   m_EditorClassIdentifier: 
   enemyName: Goblin
+  enemyPrefab: {fileID: 8024674357532484570, guid: 63d7a4dc43609644b97722edc7773ee9, type: 3}
   enemyVelocity: 3
   enemyDamage: 1
   enemyMaxHealth: 6

@@ -3,7 +3,7 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     public Transform player;
-    public GameObject enemyPrefab;
+    private GameObject enemyPrefab;
     [SerializeField] private float spawnRate = .001f, spawnRadius = 40f, spawnOffset = 10f; // spawnRate = temps entre deux spawns
     private float spawnTimer, increaseSpawnRateTimer;
     [Tooltip("Time to wait to increase spawnRate")]
@@ -11,6 +11,7 @@ public class EnemySpawner : MonoBehaviour
     public Transform enemyParent;
     public Transform lootParent;
     public LayerMask groundMask;
+    public MobTable mobTable;
     
     void Start()
     {
@@ -37,11 +38,9 @@ public class EnemySpawner : MonoBehaviour
             spawnRate = spawnRate / 1.2f;
             increaseSpawnRateTimer = 0f;
         }
-
-
     }
 
-    void SpawnEnemy()
+    void SpawnEnemy(/*enemyPrefab*/)
     {
         Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(spawnOffset, spawnRadius); // On définit des positions aléatoires et XZ
         Vector3 spawnPos = player.position + new Vector3(randomCircle.x, 0f, randomCircle.y);// On crée un cercle de spawn autour du joueur
@@ -49,6 +48,7 @@ public class EnemySpawner : MonoBehaviour
         RaycastHit hit;
         if (Physics.Raycast(spawnPos, Vector3.down, out hit, 2*spawnRadius, groundMask)) // On projette le raycast et on cherche une collision entre celui ci et le terrain
         {
+            enemyPrefab = mobTable.Roll();
             spawnPos.y = hit.point.y; // la hauteur de spawn de l'ennemi est le point d'intersection entre le raycast et le terrain
             GameObject enemyGO = Instantiate(enemyPrefab, spawnPos, Quaternion.identity, enemyParent); // quaternion == rotation de l'obj, .identity = pas de rotation. Il sera instancié en tant que fils du enemyparent
             enemyGO.GetComponent<EnemyBehaviour>().player = player; // On assigne le player au Transform player dans le component enemybehaviour

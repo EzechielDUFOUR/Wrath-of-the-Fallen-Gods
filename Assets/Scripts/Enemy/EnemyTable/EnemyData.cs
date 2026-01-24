@@ -4,6 +4,7 @@ using UnityEngine;
 public class EnemyData : ScriptableObject
 {
     public string enemyName;
+    public GameObject enemyPrefab;
 
     [Header("Movement")]
     public float enemyVelocity;
