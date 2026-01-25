@@ -15,7 +15,7 @@ MonoBehaviour:
   entries:
   - name: XP
     type: 0
-    itemRef: {fileID: 0}
+    itemRef: {fileID: 11400000, guid: e753c01dd0aaf174ab0bac7bacc91704, type: 2}
     weight: 0
     minAmount: 15
     maxAmount: 30
