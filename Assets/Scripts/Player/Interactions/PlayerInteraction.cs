@@ -6,7 +6,6 @@ public class PlayerInteraction : MonoBehaviour
     public LayerMask interactableMask;
     [SerializeField] private float interactRange;
     private IInteractable currentInteractable;
-    private float maxInteractAngle = 70;
     void Update()
     {
         // On regarde en permanence si le joueur regarde un objet interactable
@@ -52,7 +51,7 @@ public class PlayerInteraction : MonoBehaviour
         foreach(var hit in hits)
         {
             IInteractable interactable = hit.GetComponentInParent<IInteractable>();
-            if(interactable != null && IsInInteractAngle(hit.transform.position, lookDirection))
+            if(interactable != null)
             {
                 float distSqr = (transform.position - hit.transform.position).sqrMagnitude;
                 if (distSqr < minDistSqr)
@@ -63,12 +62,5 @@ public class PlayerInteraction : MonoBehaviour
             }
         }
         return nearest;
-    }
-
-    private bool IsInInteractAngle(Vector3 targetPosition, Vector3 lookDirection)
-    {
-        Vector3 dirInteractable = (targetPosition - transform.position).normalized;
-        float angle = Vector3.Angle(lookDirection, dirInteractable);
-        return angle < maxInteractAngle;
     }
 }

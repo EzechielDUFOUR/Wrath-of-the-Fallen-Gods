@@ -20,6 +20,7 @@ public struct DropResult
 public class DropTable : ScriptableObject // Table des drops possibles
 {
     public List<DropEntry> entries; // Liste des loots
+    public int minDrops;
     public int maxDrops; // Nombre maximum de drops non garantis
     public float buffChance = 0.035f;
     public BuffTable buffTable;
@@ -28,7 +29,7 @@ public class DropTable : ScriptableObject // Table des drops possibles
 
     public void Roll() // On return les drops, la quantité de drops étant aléatoire, selon maxDrops
     {
-        int dropAmount = Random.Range(1, maxDrops + 1);
+        int dropAmount = Random.Range(minDrops, maxDrops + 1);
         dropResult.Clear();
 
         // On additionne tous les poids

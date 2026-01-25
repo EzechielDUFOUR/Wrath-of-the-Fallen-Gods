@@ -1,11 +1,12 @@
 using UnityEngine;
 
-public enum DropType { XP, Item, Weapon, Buff, Money}
+public enum DropType { XP, Item, Weapon, Buff, Money, Upgrade}
 
 [System.Serializable]
 public class DropEntry
 {
     public string name;
+    public string description;
     public DropType type;
     public ItemData itemRef;
 

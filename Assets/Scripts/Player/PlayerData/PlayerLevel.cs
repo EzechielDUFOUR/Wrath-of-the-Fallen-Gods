@@ -27,6 +27,7 @@ public class PlayerLevel : MonoBehaviour
         if(playerData.xpAmount >= GetXPRequired(playerData.playerLevel))
         {
             playerData.xpAmount -= GetXPRequired(playerData.playerLevel);
+            GameEvents.Instance?.ChangeState(GameEvents.GameState.LevelUp); // on trigger l'event de levelup
             LevelUp();
         }
     }
