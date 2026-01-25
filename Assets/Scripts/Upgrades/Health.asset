@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9560fdb8132d2b741997adcbf1ce3d89, type: 3}
   m_Name: Health
   m_EditorClassIdentifier: 
-  entryName: 
-  description: 
+  entryName: Health
+  description: Improve health by 20%
   weight: 1
   stackable: 0

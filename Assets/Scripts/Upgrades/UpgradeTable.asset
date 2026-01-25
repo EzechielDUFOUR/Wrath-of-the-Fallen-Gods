@@ -12,4 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a82b3383d09600b4fb0052f1aea61cf7, type: 3}
   m_Name: UpgradeTable
   m_EditorClassIdentifier: 
-  entries: []
+  entries:
+  - {fileID: 11400000, guid: 7c8ddeaa1dda968489e7b0520497658b, type: 2}
+  - {fileID: 11400000, guid: 6c5e3aa72080d994596ceb3f8ab91a8e, type: 2}
+  - {fileID: 11400000, guid: 73f24dd6dfa765f47a8b906192c9e303, type: 2}
+  - {fileID: 11400000, guid: 0d7f53f084edf944cb74d8192cfd8013, type: 2}

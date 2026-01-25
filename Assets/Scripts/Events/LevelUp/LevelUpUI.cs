@@ -1,13 +1,21 @@
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LevelUpUI : MonoBehaviour
 {
+    [SerializeField] private Transform player;
     [SerializeField] private GameObject levelUpMenu;
-    [SerializeField] private DropTable upgradesTable;
+    [SerializeField] private UpgradeTable upgradesTable;
+    [SerializeField] private TextMeshProUGUI option1, option2, option3;
+    [SerializeField] private Button option1Btn, option2Btn, option3Btn;
+    private List<UpgradeEntry> currentOptions;
 
     void Start()
     {
         levelUpMenu.SetActive(false);
+
     }
 
     void OnEnable()
@@ -25,6 +33,9 @@ public class LevelUpUI : MonoBehaviour
         if(newState == GameEvents.GameState.LevelUp)
         {
             // On affiche le menu
+            RollUpgrades();
+
+            ShowUpgrades();
             levelUpMenu.SetActive(true);
         }
         else
@@ -33,14 +44,30 @@ public class LevelUpUI : MonoBehaviour
         }
     }
 
-    public void OnContinueButtonClicked()
-    {
-        GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);
-    }
-
     void RollUpgrades()
     {
-        upgradesTable.Roll();
+        currentOptions = upgradesTable.RollUniqueOptions(3);
+    }
+
+    void ShowUpgrades()
+    {
+        option1.text = currentOptions[0].entryName + " : " + currentOptions[0].description;
+        option1Btn.onClick.RemoveAllListeners();
+        option1Btn.onClick.AddListener(() => ApplyUpgrade(currentOptions[0]));
+
+        option2.text = currentOptions[1].entryName + " : " + currentOptions[1].description;
+        option2Btn.onClick.RemoveAllListeners();
+        option2Btn.onClick.AddListener(() => ApplyUpgrade(currentOptions[1]));
+
+        option3.text = currentOptions[2].entryName + " : " + currentOptions[2].description;
+        option3Btn.onClick.RemoveAllListeners();
+        option3Btn.onClick.AddListener(() => ApplyUpgrade(currentOptions[2]));
+    }
+
+    public void ApplyUpgrade(UpgradeEntry upgrade)
+    {
+        
+        GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);
     }
 }
 

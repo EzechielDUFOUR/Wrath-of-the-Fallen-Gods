@@ -7,4 +7,9 @@ public class UpgradeEntry : ScriptableObject
     [TextArea] public string description;
     public float weight = 1f;
     public bool stackable = false;
+
+    public virtual void Apply(Transform player)
+    {
+        
+    }
 }
