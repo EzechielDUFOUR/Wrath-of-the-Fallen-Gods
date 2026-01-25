@@ -6,7 +6,7 @@ public class PlayerInteraction : MonoBehaviour
     public LayerMask interactableMask;
     [SerializeField] private float interactRange;
     private IInteractable currentInteractable;
-    private float maxInteractAngle = 45;
+    private float maxInteractAngle = 70;
     void Update()
     {
         // On regarde en permanence si le joueur regarde un objet interactable
@@ -23,7 +23,23 @@ public class PlayerInteraction : MonoBehaviour
     {
         Collider[] hits = Physics.OverlapSphere(transform.position, interactRange, interactableMask);
         currentInteractable = GetNearestInteractable(hits);
-        
+        if(currentInteractable != null)
+        {
+            MonoBehaviour currentInteractableMb = currentInteractable as MonoBehaviour;
+            if(currentInteractableMb != null)
+            {
+                Vector3 interactablePosition = currentInteractableMb.transform.position;
+                InteractionUIManager.Instance.ShowText("E" ,interactablePosition);
+            }
+            else
+            {
+                InteractionUIManager.Instance.HideText();
+            }
+        }
+        else
+        {
+            InteractionUIManager.Instance.HideText();
+        }
         
     }
 
