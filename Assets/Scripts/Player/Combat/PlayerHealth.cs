@@ -56,7 +56,7 @@ public class PlayerHealth : MonoBehaviour
     public void Heal(float amount)
     {
         currentHealth += amount;
-        if(currentHealth >= characterType.maxHealth)
-            currentHealth = characterType.maxHealth;
+        if(currentHealth >= PlayerData.Instance.maxHealth)
+            currentHealth = PlayerData.Instance.maxHealth;
     }
 }

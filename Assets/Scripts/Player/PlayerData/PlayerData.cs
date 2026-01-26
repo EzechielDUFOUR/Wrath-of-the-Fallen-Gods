@@ -10,6 +10,7 @@ public class PlayerData : MonoBehaviour
     public int xpAmount;
     public float jumpForce;
     public float moveSpeed;
+    public float maxHealth;
 
     private void Awake()
     {
@@ -23,8 +24,9 @@ public class PlayerData : MonoBehaviour
 
     public void Start()
     {
-        PlayerData.Instance.jumpForce = CharacterManager.Instance.characterPicked.jumpForce;
-        PlayerData.Instance.moveSpeed = CharacterManager.Instance.characterPicked.moveSpeed;
+        jumpForce = CharacterManager.Instance.characterPicked.jumpForce;
+        moveSpeed = CharacterManager.Instance.characterPicked.moveSpeed;
+        maxHealth = CharacterManager.Instance.characterPicked.maxHealth;
     }
 }
 

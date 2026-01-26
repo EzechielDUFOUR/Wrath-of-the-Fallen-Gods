@@ -66,7 +66,6 @@ public class LevelUpUI : MonoBehaviour
 
     public void ApplyUpgrade(UpgradeEntry upgrade)
     {
-        
         GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);
     }
 }

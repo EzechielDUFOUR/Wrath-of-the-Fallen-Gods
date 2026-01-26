@@ -15,7 +15,7 @@ public class GameStateManager : MonoBehaviour
 
     void Start()
     {
-        // on start au lobby
+        GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);
     }
 
     void HandleStateChange(GameEvents.GameState newState)

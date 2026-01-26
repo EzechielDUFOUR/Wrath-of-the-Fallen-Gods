@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
     private float groundDistance = .1f;
     private bool isJumping;
 
+    
     void Start()
     {
         playerData = GetComponent<PlayerData>();
