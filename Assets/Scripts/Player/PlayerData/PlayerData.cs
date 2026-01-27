@@ -12,6 +12,11 @@ public class PlayerData : MonoBehaviour
     public float moveSpeed;
     public float maxHealth;
 
+    public float coefHealth = 1f;
+    public float coefDamage = 1f;
+    public float coefAttackSpeed = 1f;
+    public float coefMoveSpeed = 1f;
+
     private void Awake()
     {
         if(Instance != null && Instance)

@@ -10,6 +10,7 @@ TagManager:
   - JumpBoost
   - SpeedBoost
   - HeartBuff
+  - FireBuff
   layers:
   - Default
   - TransparentFX

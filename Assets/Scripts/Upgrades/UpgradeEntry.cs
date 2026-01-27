@@ -8,6 +8,8 @@ public class UpgradeEntry : ScriptableObject
     public float weight = 1f;
     public bool stackable = false;
 
+    public int rarity;
+
     public virtual void Apply(Transform player)
     {
         

@@ -51,21 +51,40 @@ public class LevelUpUI : MonoBehaviour
 
     void ShowUpgrades()
     {
-        option1.text = currentOptions[0].entryName + " : " + currentOptions[0].description;
+        option1.text = currentOptions[0].rarity + " " + currentOptions[0].entryName + " : " + currentOptions[0].description;
         option1Btn.onClick.RemoveAllListeners();
         option1Btn.onClick.AddListener(() => ApplyUpgrade(currentOptions[0]));
 
-        option2.text = currentOptions[1].entryName + " : " + currentOptions[1].description;
+        option2.text = currentOptions[1].rarity + " " + currentOptions[1].entryName + " : " + currentOptions[1].description;
         option2Btn.onClick.RemoveAllListeners();
         option2Btn.onClick.AddListener(() => ApplyUpgrade(currentOptions[1]));
 
-        option3.text = currentOptions[2].entryName + " : " + currentOptions[2].description;
+        option3.text = currentOptions[2].rarity + " " + currentOptions[2].entryName + " : " + currentOptions[2].description;
         option3Btn.onClick.RemoveAllListeners();
         option3Btn.onClick.AddListener(() => ApplyUpgrade(currentOptions[2]));
     }
 
     public void ApplyUpgrade(UpgradeEntry upgrade)
     {
+
+        switch (upgrade.entryName)
+        {
+            case "AttackDamage" :
+                PlayerData.Instance.coefDamage+=0.05f;
+                break;
+            case "AttackSpeed" :
+                PlayerData.Instance.coefAttackSpeed+=0.1f;
+                break;
+            case "MoveSpeed" :
+                PlayerData.Instance.coefMoveSpeed+=0.1f;
+                break;
+            case "Health" :
+                PlayerData.Instance.coefHealth+=0.05f;
+                break;
+            default:
+                break;
+        }
+
         GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);
     }
 }

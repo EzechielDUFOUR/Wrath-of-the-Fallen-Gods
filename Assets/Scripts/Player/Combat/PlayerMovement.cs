@@ -7,7 +7,6 @@ public class PlayerMovement : MonoBehaviour
     public LayerMask groundMask;
     public LayerMask environmentMask;
     public Transform cameraTransform;
-    public PlayerData playerData;
 
     [SerializeField] private bool isGrounded;
     private Rigidbody rb;
@@ -17,7 +16,6 @@ public class PlayerMovement : MonoBehaviour
     
     void Start()
     {
-        playerData = GetComponent<PlayerData>();
         Application.targetFrameRate = 280;
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
@@ -30,7 +28,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (isGrounded && Input.GetButtonDown("Jump"))
         {
-            rb.linearVelocity = new Vector3(rb.linearVelocity.x, playerData.jumpForce, rb.linearVelocity.z);
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, PlayerData.Instance.jumpForce, rb.linearVelocity.z);
         }
     }
 
@@ -51,7 +49,7 @@ public class PlayerMovement : MonoBehaviour
         move = (forward * z + right * x).normalized;
 
         // Appliquer la vélocité seulement sur XZ, garder Y pour la gravité/saut
-        Vector3 moveVelocity = move * playerData.moveSpeed;
+        Vector3 moveVelocity = move * PlayerData.Instance.moveSpeed * PlayerData.Instance.coefMoveSpeed;
         moveVelocity.y = rb.linearVelocity.y;
         rb.linearVelocity = moveVelocity;
     }

@@ -1,3 +1,4 @@
+using System.Reflection;
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
@@ -8,15 +9,9 @@ public class PlayerHealth : MonoBehaviour
     public float maxHealth;
     public bool isInvincible = false;
     private float timer, invincibilityDuration = .15f;
+    private float oldCoef;
 
     void Awake()
-    {
-        characterType = CharacterManager.Instance.characterPicked;
-        timer = 0f;
-        currentHealth = characterType.maxHealth;
-        maxHealth = currentHealth;
-    }
-    void Start()
     {
         if(Instance != null && Instance != this)
         {
@@ -24,10 +19,27 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
         Instance = this;
+
+        characterType = CharacterManager.Instance.characterPicked;
+        timer = 0f;
+
     }
+
+    void Start()
+    {
+        currentHealth = characterType.maxHealth * PlayerData.Instance.coefHealth;
+        maxHealth = currentHealth;
+        oldCoef = PlayerData.Instance.coefHealth;        
+    }
+
 
     void Update()
     {
+        if (oldCoef != PlayerData.Instance.coefHealth)
+        {
+            maxHealth = (maxHealth/oldCoef)*PlayerData.Instance.coefHealth;
+            oldCoef = PlayerData.Instance.coefHealth;
+        }
         if (isInvincible)
         {
             timer += Time.deltaTime;

@@ -16,3 +16,4 @@ MonoBehaviour:
   description: Improve health by 20%
   weight: 1
   stackable: 0
+  increment: 0.4

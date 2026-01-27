@@ -13,6 +13,8 @@ public class UpgradeTable : ScriptableObject
         for(int i = 0; i < count; i++)
         {
             int idx = Random.Range(0, pool.Count);
+            int rarity = Random.Range(0,5);
+            pool[idx].rarity = rarity;
             results.Add(pool[idx]);
             pool.RemoveAt(idx);
         }
