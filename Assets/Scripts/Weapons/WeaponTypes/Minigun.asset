@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponName: Minigun
   attackDamage: 0.2
-  attackSpeed: 0.25
+  attackSpeed: 4
   attackRange: 25
   bulletSpeed: 20
   bulletPrefab: {fileID: 1488927089643814748, guid: e42f565f5ddc88f48b039ebaa4f8a396, type: 3}

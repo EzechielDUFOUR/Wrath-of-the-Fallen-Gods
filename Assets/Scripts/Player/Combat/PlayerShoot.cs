@@ -48,7 +48,9 @@ private List<float> weaponTimers;
         {
             weaponTimers[i] += Time.deltaTime;
 
-            if(weaponTimers[i] < equippedWeapons[i].attackSpeed)
+            float interval = 1f / (equippedWeapons[i].attackSpeed * PlayerData.Instance.coefAttackSpeed);
+
+            if(weaponTimers[i] < interval)
             continue;
 
               // On détermine la cible la plus proche
@@ -110,13 +112,13 @@ private List<float> weaponTimers;
 
         EnemyHealth enemyHealthScript = target.GetComponent<EnemyHealth>();
         bulletScript.target = target;
-        bulletScript.speed = currentWeapon.bulletSpeed;
-        bulletScript.damage = currentWeapon.attackDamage;
+        bulletScript.speed = currentWeapon.bulletSpeed * PlayerData.Instance.coefAttackSpeed;
+        bulletScript.damage = currentWeapon.attackDamage * PlayerData.Instance.coefDamage;
         bulletScript.attackRange = currentWeapon.attackRange;
         bulletScript.playerShoot = this;
         
         // On réserve les dégâts pour ne plus rendre la cible targettable si le nombre de bullets est suffisant pour tuer
-        enemyHealthScript.RegisterBullet(bulletScript, currentWeapon.attackDamage); 
+        enemyHealthScript.RegisterBullet(bulletScript, currentWeapon.attackDamage * PlayerData.Instance.coefDamage); 
 
         // Ce système de reservedamage sera à reconsidérer lors de l'ajout d'effet de brulûres /
         // de dégâts de zone. Actuellement la logique du code est correcte, mais dans les faits : 

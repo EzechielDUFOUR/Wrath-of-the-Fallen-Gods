@@ -12,10 +12,12 @@ public class PlayerData : MonoBehaviour
     public float moveSpeed;
     public float maxHealth;
 
+    // coefs pour les upgrade
     public float coefHealth = 1f;
     public float coefDamage = 1f;
     public float coefAttackSpeed = 1f;
     public float coefMoveSpeed = 1f;
+    public float coefBulletSpeed = 1f;
 
     private void Awake()
     {

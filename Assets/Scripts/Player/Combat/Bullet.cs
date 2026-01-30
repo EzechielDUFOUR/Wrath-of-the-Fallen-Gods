@@ -27,10 +27,12 @@ public class Bullet : MonoBehaviour
         {
             dir = transform.forward;
         }
+
     }
 
     void Update()
     {
+
         transform.rotation = Quaternion.LookRotation(dir); // crée un quaternion qui oriente l'objet pour qu'il regarde dans sa direciton
                 
         if((startPos - transform.position).sqrMagnitude > attackRange*attackRange)

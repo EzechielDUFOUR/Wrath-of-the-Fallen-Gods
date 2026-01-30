@@ -12,7 +12,7 @@ public class GrabbableBehaviour : MonoBehaviour
     public void StartAttract(Transform player)
     {
         target = player;
-        playerMoveSpeed = PlayerData.Instance.moveSpeed;
+        playerMoveSpeed = PlayerData.Instance.moveSpeed * PlayerData.Instance.coefMoveSpeed;
         maxSpeed = 3f * playerMoveSpeed;
     }
 

@@ -62,11 +62,13 @@ public class LevelUpUI : MonoBehaviour
         option3.text = currentOptions[2].rarity + " " + currentOptions[2].entryName + " : " + currentOptions[2].description;
         option3Btn.onClick.RemoveAllListeners();
         option3Btn.onClick.AddListener(() => ApplyUpgrade(currentOptions[2]));
+
+        // On affiche toutes les données de l'upgrade et on applique le bon upgrade au clic
     }
 
     public void ApplyUpgrade(UpgradeEntry upgrade)
     {
-
+        // à faire : on roll une rarity à l'upgrade et selon la rarity on a un coef plus ou moins grand
         switch (upgrade.entryName)
         {
             case "AttackDamage" :
@@ -74,6 +76,7 @@ public class LevelUpUI : MonoBehaviour
                 break;
             case "AttackSpeed" :
                 PlayerData.Instance.coefAttackSpeed+=0.1f;
+                PlayerData.Instance.coefBulletSpeed+=0.1f;
                 break;
             case "MoveSpeed" :
                 PlayerData.Instance.coefMoveSpeed+=0.1f;

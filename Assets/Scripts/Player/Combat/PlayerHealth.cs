@@ -37,7 +37,7 @@ public class PlayerHealth : MonoBehaviour
     {
         if (oldCoef != PlayerData.Instance.coefHealth)
         {
-            maxHealth = (maxHealth/oldCoef)*PlayerData.Instance.coefHealth;
+            maxHealth = Mathf.Round(maxHealth / oldCoef * PlayerData.Instance.coefHealth * 2f) / 2f;
             oldCoef = PlayerData.Instance.coefHealth;
         }
         if (isInvincible)
@@ -68,7 +68,7 @@ public class PlayerHealth : MonoBehaviour
     public void Heal(float amount)
     {
         currentHealth += amount;
-        if(currentHealth >= PlayerData.Instance.maxHealth)
-            currentHealth = PlayerData.Instance.maxHealth;
+        if(currentHealth >= maxHealth)
+            currentHealth = maxHealth;
     }
 }

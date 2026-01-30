@@ -21,7 +21,7 @@ public class PlayerPassiveRegeneration : MonoBehaviour
     void Update()
     {
         timer += Time.deltaTime;
-        if(playerHealth.currentHealth <= characterType.maxHealth && timer >= regenerationRate)
+        if(playerHealth.currentHealth <= playerHealth.maxHealth && timer >= regenerationRate)
         {
             playerHealth.Heal(characterType.regenerationAmount);
             timer = 0f;
