@@ -77,7 +77,7 @@ public class Bullet : MonoBehaviour
                 {
                     EnemyStatusManager status = other.GetComponent<EnemyStatusManager>();
                     if(status != null)
-                        status.ApplyStatus(EffectType.Burn, 5f, 10f, 1f);
+                        status.ApplyStatus(EffectType.Burn, 5f, 10f, 1f, EffectCategory.Tick);
                 }
             }
             if(!reserveCleared && initialTargetHealth != null)

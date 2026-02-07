@@ -24,7 +24,7 @@ public class EnemySpawner : MonoBehaviour
     {
         // On fait spawn dans un spawnradius des ennemis avec spawnrate
         spawnTimer += Time.deltaTime; // On ajoute le temps écoulé entre deux frames
-        if(spawnTimer >= spawnRate)
+        if(spawnTimer >= 1/spawnRate)
         {
             SpawnEnemy();
             
@@ -36,7 +36,7 @@ public class EnemySpawner : MonoBehaviour
         increaseSpawnRateTimer += Time.deltaTime;
         if(increaseSpawnRateTimer > increaseSpawnRateInterval)
         {
-            spawnRate = spawnRate / 1.2f;
+            spawnRate = spawnRate * 1.2f;
             increaseSpawnRateTimer = 0f;
         }
     }
