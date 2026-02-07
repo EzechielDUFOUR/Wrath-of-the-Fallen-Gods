@@ -18,6 +18,7 @@ public class PlayerData : MonoBehaviour
     public float coefAttackSpeed = 1f;
     public float coefMoveSpeed = 1f;
     public float coefBulletSpeed = 1f;
+    public bool hasFireBuff;
 
     private void Awake()
     {
@@ -34,10 +35,6 @@ public class PlayerData : MonoBehaviour
         jumpForce = CharacterManager.Instance.characterPicked.jumpForce;
         moveSpeed = CharacterManager.Instance.characterPicked.moveSpeed;
         maxHealth = CharacterManager.Instance.characterPicked.maxHealth;
+        hasFireBuff = false;
     }
 }
-
-
-
-
-

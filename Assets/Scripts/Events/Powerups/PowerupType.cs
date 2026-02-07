@@ -8,6 +8,7 @@ public class PowerupType : MonoBehaviour
         SpeedBoost,
         JumpBoost,
         HeartBuff,
+        FireBuff,
     }
 
     // On définit tous les types de powerups. Ils seront réutilisés par PowerupEventBus, GetBuff, et BuffManager.

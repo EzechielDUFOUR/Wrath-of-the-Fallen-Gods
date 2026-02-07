@@ -32,7 +32,6 @@ public class Bullet : MonoBehaviour
 
     void Update()
     {
-
         transform.rotation = Quaternion.LookRotation(dir); // crée un quaternion qui oriente l'objet pour qu'il regarde dans sa direciton
                 
         if((startPos - transform.position).sqrMagnitude > attackRange*attackRange)
@@ -74,6 +73,12 @@ public class Bullet : MonoBehaviour
             if(enemyHealth != null)
             {
                 enemyHealth.TakeDamage(damage);
+                if (PlayerData.Instance.hasFireBuff)
+                {
+                    EnemyStatusManager status = other.GetComponent<EnemyStatusManager>();
+                    if(status != null)
+                        status.ApplyStatus(EffectType.Burn, 5f, 10f, 1f);
+                }
             }
             if(!reserveCleared && initialTargetHealth != null)
             {

@@ -9,9 +9,4 @@ public class UpgradeEntry : ScriptableObject
     public bool stackable = false;
 
     public int rarity;
-
-    public virtual void Apply(Transform player)
-    {
-        
-    }
 }

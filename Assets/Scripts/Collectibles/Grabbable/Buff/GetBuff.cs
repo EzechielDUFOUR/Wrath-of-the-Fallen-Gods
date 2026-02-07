@@ -14,6 +14,8 @@ public class GetBuff : MonoBehaviour
                 PowerupEventBus.Instance.TriggerEvent(PowerupType.PowerupTypes.SpeedBoost);
             if(CompareTag("HeartBuff"))
                 PowerupEventBus.Instance.TriggerEvent(PowerupType.PowerupTypes.HeartBuff);
+            if(CompareTag("FireBuff"))
+                PowerupEventBus.Instance.TriggerEvent(PowerupType.PowerupTypes.FireBuff);
             Destroy(gameObject);
         }
     }

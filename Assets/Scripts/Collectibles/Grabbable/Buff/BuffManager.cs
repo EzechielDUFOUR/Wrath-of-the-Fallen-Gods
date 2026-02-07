@@ -15,10 +15,12 @@ public class BuffManager : MonoBehaviour
 
     private Coroutine jumpBoostCoroutine;
     private Coroutine speedBoostCoroutine;
+    private Coroutine fireBuffCoroutine;
     private float baseJumpForce;
     private float baseMoveSpeed;
     private bool isJumpBoostActive = false;
     private bool isSpeedBoostActive = false;
+    private bool isFireBuffActive = false;
     // liste weaponsequipped; liste buffs;
 
     void Awake()
@@ -38,6 +40,7 @@ public class BuffManager : MonoBehaviour
         PowerupEventBus.Instance.Subscribe(PowerupType.PowerupTypes.JumpBoost, BoostJumpHeight);
         PowerupEventBus.Instance.Subscribe(PowerupType.PowerupTypes.SpeedBoost, BoostMoveSpeed);
         PowerupEventBus.Instance.Subscribe(PowerupType.PowerupTypes.HeartBuff, GainHealth);
+        PowerupEventBus.Instance.Subscribe(PowerupType.PowerupTypes.FireBuff, Burn);
         // magnet géré dans grabXP
         }
     }
@@ -47,6 +50,7 @@ public class BuffManager : MonoBehaviour
         PowerupEventBus.Instance.Unsubscribe(PowerupType.PowerupTypes.JumpBoost, BoostJumpHeight);
         PowerupEventBus.Instance.Unsubscribe(PowerupType.PowerupTypes.SpeedBoost, BoostMoveSpeed);
         PowerupEventBus.Instance.Unsubscribe(PowerupType.PowerupTypes.HeartBuff, GainHealth);
+        PowerupEventBus.Instance.Unsubscribe(PowerupType.PowerupTypes.FireBuff, Burn);
         // magnet géré dans grabXP
         }
     }
@@ -56,11 +60,26 @@ public class BuffManager : MonoBehaviour
         PlayerHealth.Instance.Heal(PlayerHealth.Instance.maxHealth/2);
     }
 
+    void Burn()
+    {
+        if(fireBuffCoroutine != null)
+        {
+            StopCoroutine(fireBuffCoroutine);
+        }
+        if (!isFireBuffActive)
+        {
+            PlayerData.Instance.hasFireBuff = false;
+        }
+        isFireBuffActive = true;
+        PlayerData.Instance.hasFireBuff = true;
+        fireBuffCoroutine = StartCoroutine(FireBuffCoroutine());
+    }
+
     void BoostMoveSpeed()
     {
         if(speedBoostCoroutine != null)
         {
-            StopCoroutine(SpeedBoostCoroutine());
+            StopCoroutine(speedBoostCoroutine);
         }
         if (!isSpeedBoostActive)
         {
@@ -69,7 +88,7 @@ public class BuffManager : MonoBehaviour
 
         isSpeedBoostActive = true;
         PlayerData.Instance.moveSpeed = baseMoveSpeed * speedBoostMultiplier;
-        jumpBoostCoroutine = StartCoroutine(SpeedBoostCoroutine());
+        speedBoostCoroutine = StartCoroutine(SpeedBoostCoroutine());
     }
 
     void BoostJumpHeight()
@@ -102,5 +121,13 @@ public class BuffManager : MonoBehaviour
         PlayerData.Instance.moveSpeed = baseMoveSpeed;
         isSpeedBoostActive = false;
         speedBoostCoroutine = null;
+    }
+
+    IEnumerator FireBuffCoroutine()
+    {
+        yield return new WaitForSeconds(buffDuration);
+        PlayerData.Instance.hasFireBuff = false;
+        isFireBuffActive = false;
+        fireBuffCoroutine = null;
     }
 }

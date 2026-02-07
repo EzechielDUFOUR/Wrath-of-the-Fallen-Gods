@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEditor.Search.Providers;
 
 [CreateAssetMenu(fileName = "MobTable", menuName = "Scriptable Objects/MobTable")]
 public class MobTable : ScriptableObject
