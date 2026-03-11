@@ -6,7 +6,7 @@ public class WeaponManager : MonoBehaviour
     public static WeaponManager Instance {get; private set;}
         
     [Header("Equipped Weapons")]
-    public List<WeaponData> equippedWeapons = new List<WeaponData>(); // On crée une liste d'armes équipées. Chaque arme étant de type weaponData
+    public WeaponData equippedWeapon; // On crée une liste d'armes équipées. Chaque arme étant de type weaponData
 
         private void Awake()
         {
@@ -22,17 +22,6 @@ public class WeaponManager : MonoBehaviour
 
     public void AddWeapon(WeaponData weapon)
     {
-        if (!equippedWeapons.Contains(weapon))
-        {
-            equippedWeapons.Add(weapon);
-        }
-    }
-
-    public void RemoveWeapon(WeaponData weapon)
-    {
-        if (equippedWeapons.Contains(weapon))
-        {
-            equippedWeapons.Remove(weapon);
-        }
+        equippedWeapon = weapon;
     }
 }

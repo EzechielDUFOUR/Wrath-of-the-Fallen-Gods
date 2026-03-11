@@ -1103,11 +1103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 336742afd7574384099f4aae14393be7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  equippedWeapons:
-  - {fileID: 11400000, guid: 547e3adc08c221846929db52f7545ec7, type: 2}
-  - {fileID: 11400000, guid: 6fea54fa91038a14aa7476d5d83487af, type: 2}
-  - {fileID: 11400000, guid: 897770728dae09344bc5c98182c5fbe0, type: 2}
-  - {fileID: 11400000, guid: e4ffc0ba77d1e9c44a0e989fb56f0ab3, type: 2}
+  equippedWeapon: {fileID: 11400000, guid: 6fea54fa91038a14aa7476d5d83487af, type: 2}
 --- !u!4 &506839242 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 185560168259651595, guid: fc50d00da0625bf4cade98953523907e, type: 3}
@@ -2559,7 +2555,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   cameraTransform: {fileID: 330585546}
-  playerData: {fileID: 0}
   isGrounded: 0
 --- !u!114 &1292912684
 MonoBehaviour:
@@ -2578,7 +2573,7 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
-  equippedWeapons: []
+  equippedWeapon: {fileID: 0}
 --- !u!114 &1292912685
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2626,6 +2621,12 @@ MonoBehaviour:
   jumpForce: 0
   moveSpeed: 0
   maxHealth: 0
+  coefHealth: 1
+  coefDamage: 1
+  coefAttackSpeed: 1
+  coefMoveSpeed: 1
+  coefBulletSpeed: 1
+  hasFireBuff: 0
 --- !u!114 &1292912688
 MonoBehaviour:
   m_ObjectHideFlags: 0

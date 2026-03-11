@@ -9,62 +9,43 @@ public class PlayerShoot : MonoBehaviour
 public Transform player;
 public Transform bulletParent;
 public LayerMask enemyLayer;
-public List<WeaponData> equippedWeapons;
-private List<float> weaponTimers;
+public WeaponData equippedWeapon;
+private float weaponTimer;
 
 
     void Start()
     {
-        equippedWeapons = WeaponManager.Instance.equippedWeapons;
-        weaponTimers = new List<float>();
-        for(int i = 0; i < equippedWeapons.Count; i++)
-        {
-            weaponTimers.Add(0f); // On initialise tous les timers à 0;
-        }
+        equippedWeapon = WeaponManager.Instance.equippedWeapon;
+        weaponTimer = 0f;
     }
 
     void Update()
     { 
-
-        if(equippedWeapons.Count == 0)
+        if(equippedWeapon == null)
             return;
-
-        // On détermine l'arme avec la plus grande portée
-
-        float maxRange = 0f;
-        foreach(var weapon in equippedWeapons)
-        {
-            if(weapon.attackRange > maxRange)
-            {
-                maxRange = weapon.attackRange;
-            }
-        }
 
       
 
         // Pour chaque arme, tirer si la cible est dans l'attackRange
 
-        for(int i = 0; i < equippedWeapons.Count; i++)
-        {
-            weaponTimers[i] += Time.deltaTime;
+            weaponTimer += Time.deltaTime;
 
-            float interval = 1f / (equippedWeapons[i].attackSpeed * PlayerData.Instance.coefAttackSpeed);
+            float interval = 1f / (equippedWeapon.attackSpeed * PlayerData.Instance.coefAttackSpeed);
 
-            if(weaponTimers[i] < interval)
-            continue;
+            if(weaponTimer >= interval){
 
               // On détermine la cible la plus proche
 
-            Transform target = FindClosestEnemy(equippedWeapons[i].attackRange, player);
+            Transform target = FindClosestEnemy(equippedWeapon.attackRange, player);
 
             if(target != null)
             {
                 {
-                    Shoot(target, equippedWeapons[i]);
-                    weaponTimers[i] = 0f;
+                    Shoot(target, equippedWeapon);
+                    weaponTimer = 0f;
                 }
             }
-        }
+            }
     }
 
 
