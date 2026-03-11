@@ -1,9 +1,17 @@
 using UnityEngine;
 
+public enum WeaponType
+{
+    RANGE,
+    CONTACT
+}
+
 [CreateAssetMenu(fileName = "WeaponData", menuName = "Scriptable Objects/WeaponData")]
+
 public class WeaponData : ScriptableObject
 {
     public string weaponName;
+    public WeaponType weaponType;
 
     [Header("Combat")]
     public float attackDamage;
@@ -12,5 +20,5 @@ public class WeaponData : ScriptableObject
     public float bulletSpeed;
 
     [Header("Projectile")]
-    public GameObject bulletPrefab;
+    public GameObject projectilePrefab;
 }

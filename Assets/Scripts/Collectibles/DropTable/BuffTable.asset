@@ -22,15 +22,6 @@ MonoBehaviour:
     maxAmount: 0
     isGuaranteed: 0
     groupID: 
-  - name: JumpBoost
-    description: 
-    type: 3
-    itemRef: {fileID: 11400000, guid: e1b69fe7181b14b4b98eda7e53da35b9, type: 2}
-    weight: 1
-    minAmount: 0
-    maxAmount: 0
-    isGuaranteed: 0
-    groupID: 
   - name: SpeedBoost
     description: 
     type: 3
@@ -44,16 +35,7 @@ MonoBehaviour:
     description: 
     type: 3
     itemRef: {fileID: 11400000, guid: 3a63e43d06f7d5448b7b54f651bf257c, type: 2}
-    weight: 10
-    minAmount: 0
-    maxAmount: 0
-    isGuaranteed: 0
-    groupID: 
-  - name: FireBuff
-    description: 
-    type: 3
-    itemRef: {fileID: 11400000, guid: 92243d618a246674ca821e84b157b07e, type: 2}
-    weight: 100
+    weight: 1
     minAmount: 0
     maxAmount: 0
     isGuaranteed: 0

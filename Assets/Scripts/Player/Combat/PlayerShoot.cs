@@ -81,7 +81,7 @@ private float weaponTimer;
         void Shoot(Transform target, WeaponData currentWeapon)
     {
         Vector3 spawnPos = transform.position;
-        GameObject bulletGO = Instantiate(currentWeapon.bulletPrefab, spawnPos, Quaternion.identity, bulletParent); // On instancie le bullet à la position du joueur
+        GameObject bulletGO = Instantiate(currentWeapon.projectilePrefab, spawnPos, Quaternion.identity, bulletParent); // On instancie le bullet à la position du joueur
        
         // On définit toutes les variables au bulletGO qu'on vient d'instancier
         Bullet bulletScript = bulletGO.GetComponent<Bullet>(); // return le script attaché au GO Bullet.

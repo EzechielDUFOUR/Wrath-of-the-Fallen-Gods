@@ -15,7 +15,6 @@ public class LevelUpUI : MonoBehaviour
     void Start()
     {
         levelUpMenu.SetActive(false);
-
     }
 
     void OnEnable()
