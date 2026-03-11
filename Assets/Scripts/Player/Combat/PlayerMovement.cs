@@ -16,7 +16,7 @@ public class PlayerMovement : MonoBehaviour
     
     void Start()
     {
-        Application.targetFrameRate = 280;
+        // Application.targetFrameRate = 280;
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
     }

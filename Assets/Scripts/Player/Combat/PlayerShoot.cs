@@ -24,17 +24,13 @@ private float weaponTimer;
         if(equippedWeapon == null)
             return;
 
-      
+        weaponTimer += Time.deltaTime;
 
-        // Pour chaque arme, tirer si la cible est dans l'attackRange
+        float interval = 1f / (equippedWeapon.attackSpeed * PlayerData.Instance.coefAttackSpeed);
 
-            weaponTimer += Time.deltaTime;
+        if(weaponTimer >= interval){
 
-            float interval = 1f / (equippedWeapon.attackSpeed * PlayerData.Instance.coefAttackSpeed);
-
-            if(weaponTimer >= interval){
-
-              // On détermine la cible la plus proche
+            // On détermine la cible la plus proche
 
             Transform target = FindClosestEnemy(equippedWeapon.attackRange, player);
 
@@ -45,7 +41,7 @@ private float weaponTimer;
                     weaponTimer = 0f;
                 }
             }
-            }
+        }
     }
 
 
