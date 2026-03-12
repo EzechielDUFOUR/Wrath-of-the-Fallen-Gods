@@ -8,14 +8,12 @@ public class EnemyBehaviour : MonoBehaviour
     public Transform player;
     public EnemyData enemyType;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
     }
 
-    // Update is called once per frame
     void Update()
     {
         target = player.position;

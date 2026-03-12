@@ -9,34 +9,31 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 23444064ff1d84346b809abd86bcab66, type: 3}
-  m_Name: BuffTable
+  m_Script: {fileID: 11500000, guid: ec224aa1327ae364a9c5698cf16f2c25, type: 3}
+  m_Name: PowerUpTable
   m_EditorClassIdentifier: 
-  buffs:
+  PowerUps:
   - name: Magnet
     description: 
-    type: 3
+    type: 1
     itemRef: {fileID: 11400000, guid: 01aabe496a317ad4c9e28f1f34492c30, type: 2}
     weight: 1
     minAmount: 0
     maxAmount: 0
     isGuaranteed: 0
-    groupID: 
-  - name: SpeedBoost
+  - name: Speed
     description: 
-    type: 3
+    type: 1
     itemRef: {fileID: 11400000, guid: 94f4784f6c5343747b8968a2db51c1aa, type: 2}
     weight: 1
     minAmount: 0
     maxAmount: 0
     isGuaranteed: 0
-    groupID: 
-  - name: HeartBuff
+  - name: Heart
     description: 
-    type: 3
+    type: 1
     itemRef: {fileID: 11400000, guid: 3a63e43d06f7d5448b7b54f651bf257c, type: 2}
     weight: 1
     minAmount: 0
     maxAmount: 0
     isGuaranteed: 0
-    groupID: 

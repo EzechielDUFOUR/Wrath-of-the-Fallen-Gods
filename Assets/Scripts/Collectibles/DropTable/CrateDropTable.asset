@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entries:
   - name: XP
+    description: 
     type: 0
     itemRef: {fileID: 11400000, guid: e753c01dd0aaf174ab0bac7bacc91704, type: 2}
     weight: 0
@@ -21,6 +22,7 @@ MonoBehaviour:
     maxAmount: 30
     isGuaranteed: 1
     groupID: 
+  minDrops: 0
   maxDrops: 0
-  buffChance: 1
-  buffTable: {fileID: 11400000, guid: 6634392e7b6693440bd2d68adc02c9b5, type: 2}
+  powerUpChance: 1
+  powerUpTable: {fileID: 11400000, guid: 6634392e7b6693440bd2d68adc02c9b5, type: 2}

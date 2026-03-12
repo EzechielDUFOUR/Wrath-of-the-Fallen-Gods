@@ -1,9 +1,10 @@
 using UnityEngine;
 
-public class CharacterManager : MonoBehaviour
+public class DivinityManager : MonoBehaviour
 {
-    public static CharacterManager Instance {get; private set;}
-    public CharacterData characterPicked;
+    public static DivinityManager Instance {get; private set;}
+    public DivinityData mainDivinity;
+    public DivinityData secondaryDivinity = null;
 
     private void Awake()
     {
@@ -13,8 +14,9 @@ public class CharacterManager : MonoBehaviour
             return;
         }
         Instance = this;
-        
-        //DontDestroyOnLoad(gameObject)         // On verra si c'est utile 
     }
+
+
+
     // Grâce à ceci on va pouvoir drag le characterType qu'on veut dans characterManager et ça va influencer toutes les instances utilisant characterType
 }

@@ -22,7 +22,6 @@ public class EnemyAttack : MonoBehaviour
     {
         player.TakeDamage(enemyData.enemyDamage);
         attackTimer = 0f;
-        Debug.Log("Attacking player");
     }
 
     private void OnTriggerEnter(Collider other)

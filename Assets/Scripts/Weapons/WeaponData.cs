@@ -17,7 +17,7 @@ public class WeaponData : ScriptableObject
     public float attackDamage;
     public float attackSpeed;
     public float attackRange;
-    public float bulletSpeed;
+    public float projectileSpeed;
 
     [Header("Projectile")]
     public GameObject projectilePrefab;

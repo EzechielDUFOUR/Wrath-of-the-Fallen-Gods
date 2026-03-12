@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum DropType { XP, Item, Weapon, Buff, Money, Upgrade}
+public enum DropType { XP, PowerUp, Upgrade}
 
 [System.Serializable]
 public class DropEntry
@@ -16,6 +16,4 @@ public class DropEntry
     public int minAmount = 1;
     public int maxAmount = 1;
     public bool isGuaranteed = false;
-
-    public string groupID = ""; // "sous-type" = weapon, buff, common...
 }

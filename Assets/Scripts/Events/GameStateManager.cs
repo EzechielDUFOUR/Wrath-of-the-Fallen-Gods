@@ -45,12 +45,14 @@ public class GameStateManager : MonoBehaviour
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
                 break;
+
+            // Changement de samplescene pour le lobby ?
                 
-            case GameEvents.GameState.Lobby:
-                Time.timeScale = 0f;
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = false;
-                break;
+            // case GameEvents.GameState.Lobby:
+            //     Time.timeScale = 0f;
+            //     Cursor.lockState = CursorLockMode.None;
+            //     Cursor.visible = false;
+            //     break;
         }
     }
 }

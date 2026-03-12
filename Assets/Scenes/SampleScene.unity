@@ -1161,7 +1161,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 709577877538230961, guid: fc50d00da0625bf4cade98953523907e, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 8959567785222638311, guid: fc50d00da0625bf4cade98953523907e, type: 3}
       propertyPath: lootParent
@@ -2334,7 +2334,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 1292912682}
-  bulletParent: {fileID: 1300273018}
+  projectileParent: {fileID: 0}
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -2352,7 +2352,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentHealth: 0
-  characterType: {fileID: 0}
   maxHealth: 0
   isInvincible: 0
 --- !u!114 &1292912686
@@ -2381,17 +2380,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerLevel: 0
-  goldAmount: 0
   xpAmount: 0
-  jumpForce: 0
-  moveSpeed: 0
-  maxHealth: 0
+  jumpForce: 5
+  moveSpeed: 5
+  maxHealth: 10
+  regenerationAmount: 0.1
+  critRate: 1
+  critDamage: 1.5
+  amount: 1
+  armor: 0
+  duration: 0
+  luck: 0
+  dodgeProbablity: 0
   coefHealth: 1
   coefDamage: 1
   coefAttackSpeed: 1
   coefMoveSpeed: 1
-  coefBulletSpeed: 1
-  hasFireBuff: 0
+  coefProjectileSpeed: 1
+  coefAttackRange: 1
+  coefDuration: 1
 --- !u!114 &1292912688
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3914,7 +3921,7 @@ GameObject:
   - component: {fileID: 1923680854}
   - component: {fileID: 1923680855}
   m_Layer: 0
-  m_Name: CharacterManager
+  m_Name: DivinityManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3947,7 +3954,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 166ac1e2d540f4442892f03cea6f9b78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterPicked: {fileID: 11400000, guid: 3e149249e90ac9a4b94c9575215960a2, type: 2}
+  mainDivinity: {fileID: 11400000, guid: 210ad707774d5754cb8967363c3213e5, type: 2}
+  secondaryDivinity: {fileID: 0}
 --- !u!1 &1981369699
 GameObject:
   m_ObjectHideFlags: 0
@@ -4361,8 +4369,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca4149fb34bedda4fa2982cd8143e37d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buffDuration: 15
-  speedBoostMultiplier: 2
+  powerUpDuration: 15
+  speedPowerUpMultiplier: 2
 --- !u!1 &2100608171
 GameObject:
   m_ObjectHideFlags: 0

@@ -5,7 +5,6 @@ public class PlayerHealth : MonoBehaviour
 {
     public static PlayerHealth Instance{get; private set;}
     public float currentHealth; 
-    public CharacterData characterType; // Gère les différentes classes de personnages qui ont des caractéristiques spécifiques
     public float maxHealth;
     public bool isInvincible = false;
     private float timer, invincibilityDuration = .15f;
@@ -19,15 +18,13 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
         Instance = this;
-
-        characterType = CharacterManager.Instance.characterPicked;
         timer = 0f;
 
     }
 
     void Start()
     {
-        currentHealth = characterType.maxHealth * PlayerData.Instance.coefHealth;
+        currentHealth = PlayerData.Instance.maxHealth * PlayerData.Instance.coefHealth;
         maxHealth = currentHealth;
         oldCoef = PlayerData.Instance.coefHealth;        
     }
@@ -62,7 +59,6 @@ public class PlayerHealth : MonoBehaviour
         currentHealth -= amount;
         isInvincible = true;
         timer = 0f;
-        Debug.Log("Taking damage");
     }
 
     public void Heal(float amount)

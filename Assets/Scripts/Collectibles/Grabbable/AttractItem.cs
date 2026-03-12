@@ -20,3 +20,7 @@ public class AttractItem : MonoBehaviour
         }
     }
 }
+
+// Script attaché au player : il vérifie qui il doit grab. Ensuite il appelle la méthode startAttract() 
+// de GrabbableBehaviour, qui attire l'item vers le player en modifiant sa position selon la vitesse actuelle du joueur
+// après application des coef + buffs

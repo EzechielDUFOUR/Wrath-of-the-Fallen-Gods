@@ -9,7 +9,7 @@ public class EnemyHealth : MonoBehaviour
     public Transform lootParent;
     public LayerMask groundMask;
     [SerializeField] private float lootDropRange = 1.5f;
-    private List<Bullet> targettingBullets = new List<Bullet>();
+    private List<Projectile> targettingProjectiles = new List<Projectile>();
     void Awake()
     {
         currentHealth = enemyType.enemyMaxHealth;
@@ -26,14 +26,14 @@ public class EnemyHealth : MonoBehaviour
 
     void Die()
     {
-        foreach(Bullet bullet in targettingBullets)
+        foreach(Projectile projectile in targettingProjectiles)
         {
-            if(bullet != null)
+            if(projectile != null)
             {
-                bullet.ClearInitialTarget();
+                projectile.ClearInitialTarget();
             }
         }
-        targettingBullets.Clear();
+        targettingProjectiles.Clear();
         dropTable.Roll(); // loots
 
         InstantiateLoot();
@@ -50,15 +50,15 @@ public class EnemyHealth : MonoBehaviour
         return (currentHealth - reservedDamage) > 0;
     }
     
-    public void RegisterBullet(Bullet bullet, float damage)
+    public void RegisterProjectile(Projectile projectile, float damage)
     {
-        targettingBullets.Add(bullet);
+        targettingProjectiles.Add(projectile);
         reservedDamage += damage;
     }
 
-    public void UnRegisterBullet(Bullet bullet, float damage)
+    public void UnRegisterProjectile(Projectile projectile, float damage)
     {
-        targettingBullets.Remove(bullet);
+        targettingProjectiles.Remove(projectile);
         reservedDamage -= damage;
     }
 

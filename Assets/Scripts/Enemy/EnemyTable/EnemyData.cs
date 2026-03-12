@@ -16,5 +16,5 @@ public class EnemyData : ScriptableObject
     [Header("Loot")]
     public DropTable dropTable;
     
-    // Probabilité de spawn à ajouter ?
+    // Probabilité de spawn gérée dans la mobtable
 }

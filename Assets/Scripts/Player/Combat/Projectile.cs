@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Bullet : MonoBehaviour
+public class Projectile : MonoBehaviour
 {
     public Transform target;
     public float speed, damage, attackRange, retargetRange = .3f;
@@ -12,7 +12,7 @@ public class Bullet : MonoBehaviour
     private Vector3 startPos, dir;
     private float retargetCooldown = .1f, retargetTimer = 0f;
 
-    // Si la target meurt, le bullet va chercher à se retarget très proche de lui. S'il ne peut pas il va tout droit 
+    // Si la target meurt, le projectile va chercher à se retarget très proche de lui. S'il ne peut pas il va tout droit 
     // jusqu'à soit se retarget, soit dépasser l'attackrange et se destroy.
     void Start()
     {
@@ -27,7 +27,6 @@ public class Bullet : MonoBehaviour
         {
             dir = transform.forward;
         }
-
     }
 
     void Update()
@@ -73,16 +72,16 @@ public class Bullet : MonoBehaviour
             if(enemyHealth != null)
             {
                 enemyHealth.TakeDamage(damage);
-                if (PlayerData.Instance.hasFireBuff)
-                {
-                    EnemyStatusManager status = other.GetComponent<EnemyStatusManager>();
-                    if(status != null)
-                        status.ApplyStatus(EffectType.Burn, 5f, 10f, 1f, EffectCategory.Tick);
-                }
+                // if (PlayerData.Instance.hasFireBuff)
+                // {
+                //     EnemyStatusManager status = other.GetComponent<EnemyStatusManager>();
+                //     if(status != null)
+                //         status.ApplyStatus(EffectType.Burn, 5f, 10f, 1f, EffectCategory.Tick);
+                // }
             }
             if(!reserveCleared && initialTargetHealth != null)
             {
-                initialTargetHealth.UnRegisterBullet(this, damage);
+                initialTargetHealth.UnRegisterProjectile(this, damage);
                 reserveCleared = true;
             }
             Destroy(gameObject);
@@ -93,7 +92,7 @@ public class Bullet : MonoBehaviour
         {
             if(!reserveCleared && initialTargetHealth != null)
             {
-                initialTargetHealth.UnRegisterBullet(this, damage);
+                initialTargetHealth.UnRegisterProjectile(this, damage);
                 reserveCleared = true;
             }
             Destroy(gameObject);
@@ -114,7 +113,7 @@ public class Bullet : MonoBehaviour
         // Si la target est détruite, on retire les dégâts réservés.
         if(initialTarget != null && !reserveCleared)
         {
-            initialTargetHealth.UnRegisterBullet(this, damage);
+            initialTargetHealth.UnRegisterProjectile(this, damage);
         }
     }
 

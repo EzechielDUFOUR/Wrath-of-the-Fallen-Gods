@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class GrabXP : MonoBehaviour
+public class GetXP : MonoBehaviour
 {
     public Transform player;
     public PlayerLevel playerLevel;
@@ -14,7 +14,7 @@ public class GrabXP : MonoBehaviour
         if(isAttracted && player != null)
         {
             Vector3 dir = player.position - transform.position;
-            maxAttractSpeed = 3f * PlayerData.Instance.moveSpeed;
+            maxAttractSpeed = 3f * PlayerData.Instance.moveSpeed * PlayerData.Instance.coefMoveSpeed;
             attractSpeed = Mathf.MoveTowards(attractSpeed, maxAttractSpeed, acceleration*Time.deltaTime);
 
             transform.position += attractSpeed * Time.deltaTime * dir.normalized;
@@ -34,6 +34,9 @@ public class GrabXP : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+    // Le script gère l'attraction des orbes d'xp lors de la prise d'un magnet + l'augmentation du 
+    // niveau lors du trigger enter
     
     void OnEnable() // quand l'élément devient actif
     {

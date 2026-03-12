@@ -75,7 +75,7 @@ public class LevelUpUI : MonoBehaviour
                 break;
             case "AttackSpeed" :
                 PlayerData.Instance.coefAttackSpeed+=0.1f;
-                PlayerData.Instance.coefBulletSpeed+=0.1f;
+                PlayerData.Instance.coefProjectileSpeed+=0.1f;
                 break;
             case "MoveSpeed" :
                 PlayerData.Instance.coefMoveSpeed+=0.1f;
@@ -85,6 +85,46 @@ public class LevelUpUI : MonoBehaviour
                 break;
             default:
                 break;
+        }
+
+        switch (DivinityManager.Instance.mainDivinity.levelUpgrade)
+        {
+            case DivinityStats.HEALTH: 
+                PlayerData.Instance.coefHealth += DivinityManager.Instance.mainDivinity.levelUpgradeValue;
+                break;
+            // case DivinityStats.REGENERATION:
+            //     regenerationAmount += DivinityManager.Instance.mainDivinity.bonusValue;
+            //     break;
+            // case DivinityStats.ATTACK:
+            //     coefDamage += DivinityManager.Instance.mainDivinity.bonusValue;
+            //     break;
+            // case DivinityStats.ATTACK_SPEED:
+            //     coefAttackSpeed += DivinityManager.Instance.mainDivinity.bonusValue;
+            //     break;
+            // case DivinityStats.MOVE_SPEED:
+            //     moveSpeed += DivinityManager.Instance.mainDivinity.bonusValue;
+            //     break;
+            // case DivinityStats.ATTACK_RANGE:
+            //     coefAttackRange += DivinityManager.Instance.mainDivinity.bonusValue;
+            //     break;
+            // case DivinityStats.AMOUNT:
+            //     amount += DivinityManager.Instance.mainDivinity.bonusValue;
+            //     break;
+            // case DivinityStats.DURATION:
+            //     duration += DivinityManager.Instance.mainDivinity.bonusValue;
+            //     break;
+            // case DivinityStats.CRIT_RATE:
+            //     critRate += DivinityManager.Instance.mainDivinity.bonusValue;
+            //     break;
+            // case DivinityStats.DODGE:
+            //     dodgeProbablity += DivinityManager.Instance.mainDivinity.bonusValue;
+            //     break;
+            // case DivinityStats.LUCK:
+            //     luck += DivinityManager.Instance.mainDivinity.bonusValue;
+            //     break;
+            // case DivinityStats.ARMOR:
+            //     armor += DivinityManager.Instance.mainDivinity.bonusValue;
+            //     break;
         }
 
         GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CrateInteractable : MonoBehaviour, IInteractable
 {
-    // Le spawnwer de crate devra instancier dynamiquement crateDropTable, groundMask, lootParent
+    // Le spawner de crate devra instancier dynamiquement crateDropTable, groundMask, lootParent
     
     public DropTable crateDropTable;
     [SerializeField] private float lootDropRange = 1.5f;

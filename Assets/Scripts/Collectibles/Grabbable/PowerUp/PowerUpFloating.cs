@@ -1,9 +1,8 @@
 using System.Threading;
 using UnityEngine;
 
-public class BuffFloating : MonoBehaviour
+public class PowerUpFloating : MonoBehaviour
 {
-
     private float floatingTimer = 0f;
     private bool isAscending;
 

@@ -22,8 +22,8 @@ public class DropTable : ScriptableObject // Table des drops possibles
     public List<DropEntry> entries; // Liste des loots
     public int minDrops;
     public int maxDrops; // Nombre maximum de drops non garantis
-    public float buffChance = 0.035f;
-    public BuffTable buffTable;
+    public float powerUpChance = 0.035f;
+    public PowerUpTable powerUpTable;
 
     public List<DropResult> dropResult = new List<DropResult>(); // Liste des loots qu'on return lors du roll
 
@@ -47,12 +47,12 @@ public class DropTable : ScriptableObject // Table des drops possibles
 
         AddGuaranteedDrops(); // On ajoute ensuite tous les drops garantis
 
-        // Puis on ajoute un buff
-        if(Random.value < buffChance)
+        // Puis on ajoute un powerUp
+        if(Random.value < powerUpChance)
         {
-            DropEntry buffEntry = buffTable.Roll();
-            if(buffEntry != null)
-                dropResult.Add(new DropResult(buffEntry, 1));
+            DropEntry powerUpEntry = powerUpTable.Roll();
+            if(powerUpEntry != null)
+                dropResult.Add(new DropResult(powerUpEntry, 1));
         }
     }
 

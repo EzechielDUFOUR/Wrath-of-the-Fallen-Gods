@@ -7,10 +7,10 @@ TagManager:
   - Enemy
   - XP
   - Magnet
-  - JumpBoost
-  - SpeedBoost
+  - SpeedPowerUp
+  - HeartPowerUp
   - HeartBuff
-  - FireBuff
+  - SpeedBoost
   layers:
   - Default
   - TransparentFX

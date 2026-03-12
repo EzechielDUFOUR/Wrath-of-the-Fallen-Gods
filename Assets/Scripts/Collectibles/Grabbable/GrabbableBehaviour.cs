@@ -32,5 +32,6 @@ public class GrabbableBehaviour : MonoBehaviour
         target = null;
         speed = 0f;
     }
-    
 }
+
+// L'item se rapproche du player quand la fonction est trigger par attractItem.cs (attachée au player)
