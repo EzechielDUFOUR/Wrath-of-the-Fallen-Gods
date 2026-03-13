@@ -75,7 +75,6 @@ private float weaponTimer;
         }
 
         return closestEnemy;
-
     }
 
         void Shoot(Transform target, WeaponData currentWeapon)

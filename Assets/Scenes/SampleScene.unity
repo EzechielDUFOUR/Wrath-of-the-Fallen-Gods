@@ -2321,6 +2321,8 @@ MonoBehaviour:
     m_Bits: 128
   cameraTransform: {fileID: 330585546}
   isGrounded: 0
+  slideForce: 10
+  isSliding: 0
 --- !u!114 &1292912684
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2334,7 +2336,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 1292912682}
-  projectileParent: {fileID: 0}
+  projectileParent: {fileID: 1300273018}
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -4336,7 +4338,7 @@ GameObject:
   - component: {fileID: 2089455979}
   - component: {fileID: 2089455980}
   m_Layer: 0
-  m_Name: BuffManager
+  m_Name: PowerUpManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

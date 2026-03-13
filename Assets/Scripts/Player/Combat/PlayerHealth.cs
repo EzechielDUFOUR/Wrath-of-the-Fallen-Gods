@@ -66,5 +66,6 @@ public class PlayerHealth : MonoBehaviour
         currentHealth += amount;
         if(currentHealth >= maxHealth)
             currentHealth = maxHealth;
+        currentHealth = Mathf.Round(currentHealth * 100f) / 100f;
     }
 }
