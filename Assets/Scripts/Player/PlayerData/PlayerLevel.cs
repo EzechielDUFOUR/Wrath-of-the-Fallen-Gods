@@ -27,8 +27,38 @@ public class PlayerLevel : MonoBehaviour
         if(playerData.xpAmount >= GetXPRequired(playerData.playerLevel))
         {
             playerData.xpAmount -= GetXPRequired(playerData.playerLevel);
-            GameEvents.Instance?.ChangeState(GameEvents.GameState.LevelUp); // on trigger l'event de levelup
             LevelUp();
+            ApplyLevelUpgradeBonus();
+            GameEvents.Instance?.ChangeState(GameEvents.GameState.LevelUp); // on trigger l'event de levelup
         }
     }
+
+    // Selon la divinité choisie, une stat spécifique s'up à chaque levelup
+    private void ApplyLevelUpgradeBonus()
+{
+    float value = DivinityManager.Instance.mainDivinity.levelUpgradeValue;
+
+    switch (DivinityManager.Instance.mainDivinity.levelUpgrade)
+    {
+        case DivinityStats.HEALTH:
+            playerData.coefHealth += value;
+            break;
+        // case DivinityStats.ATTACK:
+        //     playerData.coefDamage += value;
+        //     break;
+        // case DivinityStats.ATTACK_SPEED:
+        //     playerData.coefAttackSpeed += value;
+        //     playerData.coefProjectileSpeed += value;
+        //     break;
+        // case DivinityStats.MOVE_SPEED:
+        //     playerData.coefMoveSpeed += value;
+        //     break;
+        // default:
+        //     break;
+
+        // ...
+        // ...
+        // ...
+    }
+}
 }

@@ -42,6 +42,7 @@ public class PlayerInteraction : MonoBehaviour
         
     }
 
+    // On affiche l'interactable le plus proche dans la range d'interaction
     private IInteractable GetNearestInteractable(Collider[] hits)
     {
         IInteractable nearest = null;

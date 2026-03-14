@@ -1,0 +1,127 @@
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class LevelUpUI : MonoBehaviour
+{
+    // Multiplicateurs de bonus selon la rareté
+    private static float[] rarityMultipliers = {1f, 1.2f, 1.5f, 2f, 3f};
+
+    [SerializeField] private Transform player;
+    [SerializeField] private GameObject levelUpMenu;
+    [SerializeField] private UpgradeTable upgradesTable;
+    [SerializeField] private TextMeshProUGUI option1, option2, option3;
+    [SerializeField] private Button option1Btn, option2Btn, option3Btn;
+    private List<UpgradeEntry> currentOptions;
+
+    void Start()
+    {
+        levelUpMenu.SetActive(false);
+    }
+
+    void OnEnable()
+    {
+        GameEvents.Instance.OnStateChange += HandleStateChange;
+    }
+
+    void OnDisable()
+    {
+        GameEvents.Instance.OnStateChange -= HandleStateChange;
+    }
+
+    void HandleStateChange(GameEvents.GameState newState)
+    {
+        if(newState == GameEvents.GameState.LevelUp)
+        {
+            // On affiche le menu
+            RollUpgrades();
+
+            ShowUpgrades();
+            levelUpMenu.SetActive(true);
+        }
+        else
+        {
+            levelUpMenu.SetActive(false);
+        }
+    }
+
+    void RollUpgrades()
+    {
+        currentOptions = upgradesTable.RollUniqueOptions(3);
+    }
+
+    void ShowUpgrades()
+    {
+        for(int i = 0; i < currentOptions.Count; i++)
+        {
+            var upgrade = currentOptions[i];
+            float multiplier = rarityMultipliers[(int)upgrade.rarity];
+            float optionBonus = upgrade.baseMultiplier * multiplier;
+            
+            float before = 0f, after = 0f;
+
+            if(upgrade.affectedStat == DivinityStats.ATTACK)
+                before = PlayerData.Instance.coefDamage;
+            else if(upgrade.affectedStat == DivinityStats.ATTACK_SPEED)
+                before = PlayerData.Instance.coefAttackSpeed;
+            else if(upgrade.affectedStat == DivinityStats.MOVE_SPEED)
+                before = PlayerData.Instance.coefMoveSpeed;
+            else if(upgrade.affectedStat == DivinityStats.HEALTH)
+                before = PlayerData.Instance.coefHealth;
+
+            after = before + optionBonus;
+            string txt = $"{upgrade.rarity} : {upgrade.entryName} : {upgrade.description} (coef : {before:F2} -> {after:F2})";
+            if (i == 0) option1.text = txt;
+            else if (i == 1) option2.text = txt;
+            else if (i == 2) option3.text = txt;
+        }
+
+        option1Btn.onClick.RemoveAllListeners();
+        option1Btn.onClick.AddListener(() => ApplyUpgrade(currentOptions[0]));
+        option2Btn.onClick.RemoveAllListeners();
+        option2Btn.onClick.AddListener(() => ApplyUpgrade(currentOptions[1]));
+        option3Btn.onClick.RemoveAllListeners();
+        option3Btn.onClick.AddListener(() => ApplyUpgrade(currentOptions[2]));
+        // On affiche toutes les données de l'upgrade et on applique le bon upgrade au clic
+
+        // Selon la divinité choisie, une stat spécifique s'up à chaque levelup
+
+    }
+
+    // On applique l'upgrade avec le multiplicateur
+    public void ApplyUpgrade(UpgradeEntry upgrade)
+    {
+        float multiplier = rarityMultipliers[(int)upgrade.rarity]; // le multiplier est au même index que la rareté
+        
+        switch (upgrade.affectedStat)
+        {
+            case DivinityStats.ATTACK :
+                PlayerData.Instance.coefDamage += upgrade.baseMultiplier * multiplier;
+                break;
+
+            case DivinityStats.ATTACK_SPEED :
+                PlayerData.Instance.coefAttackSpeed += upgrade.baseMultiplier * multiplier;
+                PlayerData.Instance.coefProjectileSpeed += upgrade.baseMultiplier * multiplier;
+                break;
+
+            case DivinityStats.MOVE_SPEED :
+                PlayerData.Instance.coefMoveSpeed+= upgrade.baseMultiplier * multiplier;
+                break;
+
+            case DivinityStats.HEALTH :
+                PlayerData.Instance.coefHealth+= upgrade.baseMultiplier * multiplier;
+                break;
+
+            default:
+                break;
+        }
+
+        // Une fois qu'on a choisi notre carte à upgrade, on retourne en jeu
+        GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);
+    }
+}
+
+// Soit on est en GameState LevelUp et on affiche le menu ; soit on ne l'est pas et on ne l'affiche pas.
+

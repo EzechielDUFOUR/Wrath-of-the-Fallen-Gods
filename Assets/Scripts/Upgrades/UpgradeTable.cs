@@ -1,9 +1,21 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum Rarity
+{
+    Common = 0,
+    Uncommon = 1,
+    Rare = 2,
+    Epic = 3,
+    Legendary = 4
+}
+
 [CreateAssetMenu(fileName = "UpgradeTable", menuName = "Scriptable Objects/UpgradeTable")]
 public class UpgradeTable : ScriptableObject
 {
+    // Probabilités des raretés
+    private static float[] rarityWeights = {55f, 25f, 12f, 6f, 2f};
+
     public List<UpgradeEntry> entries;
 
     public List<UpgradeEntry> RollUniqueOptions(int count)
@@ -13,11 +25,32 @@ public class UpgradeTable : ScriptableObject
         for(int i = 0; i < count; i++)
         {
             int idx = Random.Range(0, pool.Count);
-            int rarity = Random.Range(0,5);
-            pool[idx].rarity = rarity;
+            pool[idx].rarity = RollRarityWeighted();
             results.Add(pool[idx]);
             pool.RemoveAt(idx);
         }
         return results;
+    }
+
+    // On pick un nombre entre 0 et le total des weights
+    // On parcourt les poids cumulés: la rareté correspond à la première tranche où le nombre tiré est inférieur au cumul
+    // ex : si pick = 70, on tombe dans "Uncommon" (60+25=85), donc rareté = uncommon
+    private Rarity RollRarityWeighted()
+    {
+        float total = 0f;
+        foreach(var w in rarityWeights)
+        {
+            total += w;
+        }
+        float pick = Random.Range(0f, total);
+        float cumulative = 0f;
+        for(int i = 0; i < rarityWeights.Length; i++)
+        {
+            cumulative += rarityWeights[i];
+            if(pick < cumulative)
+                return (Rarity)i;
+                // On roll une valeur de rareté et on la cast pour obtenir le nom
+        }
+        return Rarity.Common;
     }
 }

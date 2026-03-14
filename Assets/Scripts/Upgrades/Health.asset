@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Health
   m_EditorClassIdentifier: 
   entryName: Health
-  description: Improve health by 20%
+  affectedStat: 0
+  description: Improve health
   weight: 1
   stackable: 0
-  increment: 0.4
+  baseMultiplier: 0.1
+  rarity: 1

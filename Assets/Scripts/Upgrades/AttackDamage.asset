@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: AttackDamage
   m_EditorClassIdentifier: 
   entryName: AttackDamage
-  description: Increase attack damage by 15%
+  affectedStat: 2
+  description: Increase attack damage
   weight: 1
   stackable: 0
-  increment: 0.4
+  baseMultiplier: 0.1
+  rarity: 0

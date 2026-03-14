@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: MoveSpeed
   m_EditorClassIdentifier: 
   entryName: MoveSpeed
-  description: 'Increase move speed by 30% '
+  affectedStat: 4
+  description: Increase move speed
   weight: 1
   stackable: 0
-  increment: 0.4
+  baseMultiplier: 0.1
+  rarity: 0
