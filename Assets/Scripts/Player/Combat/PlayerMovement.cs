@@ -12,7 +12,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float slideForce = 300f;
     private CapsuleCollider capsuleCollider;
     private Rigidbody rb;
-    private float groundDistance = .1f;
+    private float groundDistance = .01f;
     private bool isJumping;
     public bool isSliding;
     private float originalHeight;
@@ -20,6 +20,11 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 moveVelocity;
     private float slidingTimer;
     private Vector3 slideDirection;
+    [SerializeField] private Vector3 groundCheckHalfExtents = new Vector3(0.22f, 0.05f, 0.22f);
+    [SerializeField] private float groundCheckYOffset = 0.02f;
+    [SerializeField] private float slideLockDuration = 0.25f;
+    private float slideLockTimer = 0f;
+
     
     void Start()
     {
@@ -36,34 +41,41 @@ public class PlayerMovement : MonoBehaviour
         x = Input.GetAxisRaw("Horizontal");
         z = Input.GetAxisRaw("Vertical");
         
-
-
         // jump 
-        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask) || Physics.CheckSphere(groundCheck.position, groundDistance, environmentMask);
+        Vector3 boxCenter = groundCheck.position + Vector3.up * groundCheckYOffset;
+        LayerMask combinedMask = groundMask | environmentMask;
 
-        if (isGrounded && Input.GetButtonDown("Jump"))
-        {
-            rb.linearVelocity = new Vector3(rb.linearVelocity.x, PlayerData.Instance.jumpForce, rb.linearVelocity.z);
-        }
+        isGrounded = Physics.CheckBox(
+            boxCenter,
+            groundCheckHalfExtents,
+            Quaternion.identity,
+            combinedMask,
+            QueryTriggerInteraction.Ignore
+        );
+
+        if (slideLockTimer > 0f) slideLockTimer -= Time.deltaTime;
+        // RaycastHit hit;
+        // isGrounded = Physics.Raycast(transform.position, Vector3.down, out hit, 1.01f, groundMask);
 
         // slide / crouching
-        if(isGrounded)
+        if ((Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKey(KeyCode.LeftShift)) && !isSliding && isGrounded && slideLockTimer <= 0f)
         {
-            if (Input.GetKeyDown(KeyCode.LeftControl) && !isSliding)
-            {
-                StartSlide(); 
-            }
+            StartSlide();
         }
-        if(isSliding && !Input.GetKey(KeyCode.LeftControl))
+        if(isSliding && !Input.GetKey(KeyCode.LeftShift))
         {
             StopSlide();
         }
-
+        if ((isGrounded || isSliding) && Input.GetButtonDown("Jump"))
+        {
+            StopSlide();
+            slideLockTimer = slideLockDuration;
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, PlayerData.Instance.jumpForce, rb.linearVelocity.z);
+        }
     }
 
     void FixedUpdate()
     {
-
         // Mouvement relatif à la caméra
         Vector3 dir = Vector3.zero;
 
@@ -79,7 +91,13 @@ public class PlayerMovement : MonoBehaviour
         moveVelocity = dir * PlayerData.Instance.moveSpeed * PlayerData.Instance.coefMoveSpeed;
         moveVelocity.y = rb.linearVelocity.y;
 
-        if (isSliding)
+        if (new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).sqrMagnitude > new Vector2(moveVelocity.x, moveVelocity.z).sqrMagnitude)
+        {
+            moveVelocity.x = dir.x * Mathf.Abs(rb.linearVelocity.x);
+            moveVelocity.z = dir.z * Mathf.Abs(rb.linearVelocity.z);
+        }
+
+        if (isSliding && isGrounded)
         {
             SlidingMovement();
         }
@@ -93,20 +111,10 @@ public class PlayerMovement : MonoBehaviour
     {
         isSliding = true;
         slidingTimer = 0f;
-
-        // On capture la direction actuelle du mouvement pour ne pas qu'elle change si on tourne la caméra
-        Vector3 forward = cameraTransform.forward;
-        forward.y = 0;
-        slideDirection = forward.normalized * z + cameraTransform.right.normalized * x;
-        
-        // Si le joueur ne bouge pas, on le fait glisser vers l'avant par défaut
-        if (slideDirection.magnitude < 0.1f) slideDirection = forward.normalized;
-        
         // Clouer au sol
         rb.AddForce(Vector3.down * 5f, ForceMode.Impulse);
-
         // Petit boost initial
-        rb.AddForce(slideDirection * slideForce, ForceMode.Impulse);
+        // rb.AddForce(slideDirection * slideForce, ForceMode.Impulse);
     }
 
     void StopSlide()
@@ -116,33 +124,44 @@ public class PlayerMovement : MonoBehaviour
 
     void SlidingMovement()
     {
-        slidingTimer += Time.fixedDeltaTime;
-        
-        // On définit une durée de glissade (ex: 1.5 seconde)
-        float duration = 1.5f;
-        float ratio = slidingTimer / duration;
+        float angle = GetSlopeAngle();
+        if (angle == 0 || angle == -1){
+            slidingTimer += Time.fixedDeltaTime;
+            float duration = 1.5f;
+            float ratio = slidingTimer / duration;
 
-        if (ratio >= 1f)
-        {
-            StopSlide();
-            return;
+            Vector3 currentVel = rb.linearVelocity;
+            Vector3 targetVel = Vector3.zero;
+            targetVel.y = currentVel.y;
+
+            rb.linearVelocity = Vector3.Lerp(currentVel, targetVel, ratio * Time.fixedDeltaTime * 2f);
+
+            rb.AddForce(Vector3.down * 2f, ForceMode.Impulse);
         }
-
-        // On réduit la vitesse actuelle progressivement vers 0 (sur X et Z uniquement)
-        Vector3 currentVel = rb.linearVelocity;
-        Vector3 targetVel = Vector3.zero;
-        targetVel.y = currentVel.y; // On garde la gravité
-
-        // On applique un freinage progressif (Lerp)
-        rb.linearVelocity = Vector3.Lerp(currentVel, targetVel, ratio * Time.fixedDeltaTime * 2f);
+        else if(angle > 0)
+        {
+            rb.AddForce(Vector3.down * .03f * angle, ForceMode.Impulse);
+        }
     }
 
     void OnDrawGizmosSelected()
     {
-        if (groundCheck == null)
-            return;
+        if (groundCheck == null) return;
+
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(groundCheck.position, groundDistance);
+        Vector3 boxCenter = groundCheck.position + Vector3.up * groundCheckYOffset;
+        Gizmos.DrawWireCube(boxCenter, groundCheckHalfExtents * 2f);
+    }
+
+    float GetSlopeAngle()
+    {
+        RaycastHit hit;
+        if(Physics.Raycast(groundCheck.position, Vector3.down, out hit, groundDistance, groundMask))
+        {
+            float angle = Vector3.Angle(hit.normal, Vector3.up);
+            return angle;
+        }
+        return 0f;
     }
 }
 

@@ -87,6 +87,7 @@ public class LevelUpUI : MonoBehaviour
         // On affiche toutes les données de l'upgrade et on applique le bon upgrade au clic
 
         // Selon la divinité choisie, une stat spécifique s'up à chaque levelup
+        // -> géré dans playerLevel.cs
 
     }
 

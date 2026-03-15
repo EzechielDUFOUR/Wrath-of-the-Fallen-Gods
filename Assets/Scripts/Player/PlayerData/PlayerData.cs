@@ -41,6 +41,8 @@ public class PlayerData : MonoBehaviour
             return;
         }
         Instance = this;
+
+        // Gestion du bonus défini par la divinité
         switch (DivinityManager.Instance.mainDivinity.bonus)
         {
             case DivinityStats.HEALTH: 
@@ -81,6 +83,7 @@ public class PlayerData : MonoBehaviour
                 break;
         }
 
+        // Gestion du malu défini par la divinité
         switch (DivinityManager.Instance.mainDivinity.malus)
         {
             case DivinityStats.HEALTH: 
