@@ -2696,11 +2696,21 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   cameraTransform: {fileID: 330585546}
-  isGrounded: 0
-  slideForce: 300
-  isSliding: 0
   groundCheckHalfExtents: {x: 0.22, y: 0.05, z: 0.22}
   groundCheckYOffset: 0.02
+  groundFriction: 15
+  airFriction: 2.5
+  slideFriction: 1.5
+  slopeRayDistance: 0.5
+  minSlopeAngle: 2
+  slideSlopeAccel: 22
+  groundAdhesionLerp: 20
+  slideLockDuration: 0.25
+  landingGraceDuration: 0.08
+  isGrounded: 0
+  isSliding: 0
+  currentSlopeAngle: 0
+  currentSpeed: 0
 --- !u!1 &1300273017
 GameObject:
   m_ObjectHideFlags: 0
