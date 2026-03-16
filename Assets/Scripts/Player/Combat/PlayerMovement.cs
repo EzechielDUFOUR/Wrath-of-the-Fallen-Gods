@@ -1,211 +1,205 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider))]
 public class PlayerMovement : MonoBehaviour
 {
-    [Header("References")]
-    public Transform groundCheck;
-    public LayerMask groundMask;
-    public LayerMask environmentMask;
-    public Transform cameraTransform;
-
-    [Header("Rotation")]
-    [SerializeField] private float modelTurnSpeed = 12f;
-    public Transform playerModel;
-
-    [Header("Ground Check")]
+    [Header("Detection Settings")]
+    [SerializeField] private Transform groundCheck;
+    [SerializeField] private LayerMask groundMask;
+    [SerializeField] private LayerMask environmentMask;
     [SerializeField] private Vector3 groundCheckHalfExtents = new Vector3(0.22f, 0.05f, 0.22f);
-    [SerializeField] private float   groundCheckYOffset = 0.02f;
+    [SerializeField] private float groundCheckYOffset = 0.02f;
+    [SerializeField] private float slopeRaycastDistance = 0.8f;
 
-    [Header("Friction / Momentum")]
-    [SerializeField] private float groundFriction = 15f;   // snappy au sol
-    [SerializeField] private float airFriction    = 2.5f;  // lent en air → conserve momentum + permet le turn-gain
-    [SerializeField] private float slideFriction  = 1.5f;  // très lent en slide
+    [Header("Movement Settings")]
+    [SerializeField] private Transform cameraTransform;
+    [SerializeField] private float slideForce = 300f;
+    [SerializeField] private float slideFriction = 1f;
+    [SerializeField] private float stopSpeedThreshold = 0.5f;
 
-    [Header("Slope")]
-    [SerializeField] private float slopeRayDistance   = 0.5f;
-    [SerializeField] private float minSlopeAngle      = 2f;
-    [SerializeField] private float slideSlopeAccel    = 22f;  // ForceMode.Acceleration downslope
-    [SerializeField] private float groundAdhesionLerp = 20f;  // colle à la surface
+    [Header("State (Debug)")]
+    [SerializeField] private bool isGrounded;
+    public bool isSliding;
 
-    [Header("Slide")]
-    [SerializeField] private float slideLockDuration = 0.25f;
+    private Rigidbody rb;
+    private float horizontalInput;
+    private float verticalInput;
+    private LayerMask combinedMask;
+    
+    [SerializeField] private Animator _animator;
+    [SerializeField] private Transform playerModel;
 
-    [Header("Landing Grace")]
-    [SerializeField] private float landingGraceDuration = 0.08f; // ~5 frames à 60Hz, conserve momentum à l'atterrissage
-
-    [Header("Debug")]
-    [SerializeField] private bool  isGrounded;
-    [SerializeField] private bool  isSliding;
-    [SerializeField] private float currentSlopeAngle;
-    [SerializeField] private float currentSpeed;
-
-    private Rigidbody       rb;
-    private CapsuleCollider capsuleCollider;
-    private float           originalHeight;
-    private float           x, z;
-    private float           slideLockTimer;
-    private float           landingGraceTimer;
-    private bool            wasGrounded;
-    private Vector3         slopeNormal = Vector3.up;
-
-    // ─────────────────────────────────────────────────────────────────────────
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
-        capsuleCollider   = GetComponent<CapsuleCollider>();
-        originalHeight    = capsuleCollider.height;
+        
+        // On combine les masques une seule fois pour optimiser
+        combinedMask = groundMask | environmentMask;
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
     void Update()
     {
-        x = Input.GetAxisRaw("Horizontal");
-        z = Input.GetAxisRaw("Vertical");
-
-        // Ground check
-        isGrounded = Physics.CheckBox(
-            groundCheck.position + Vector3.up * groundCheckYOffset,
-            groundCheckHalfExtents,
-            Quaternion.identity,
-            groundMask | environmentMask,
-            QueryTriggerInteraction.Ignore);
-
-        // Slope data
-        slopeNormal       = GetSlopeNormal();
-        currentSlopeAngle = Vector3.Angle(slopeNormal, Vector3.up);
-
-        // Landing grace : démarre à l'atterrissage hors slide
-        if (isGrounded && !wasGrounded)
-            landingGraceTimer = isSliding ? 0f : landingGraceDuration;
-        if (landingGraceTimer > 0f)
-            landingGraceTimer -= Time.deltaTime;
-
-        wasGrounded = isGrounded;
-
-        if (slideLockTimer > 0f)
-            slideLockTimer -= Time.deltaTime;
-
-        // Slide input
-        if (Input.GetKeyDown(KeyCode.LeftShift) && !isSliding && isGrounded && slideLockTimer <= 0f)
-            StartSlide();
-
-        // ── Jump AVANT le stop-slide ──────────────────────────────────────────
-        // Si on relâche Shift et saute dans la même frame, isSliding est encore
-        // true ici → le saut parte correctement avec le momentum du slide.
-        if ((isGrounded || isSliding) && Input.GetButtonDown("Jump"))
+        HandleInputs();
+        CheckGround();
+        HandleJump();
+        HandleSlideState();
+        Vector3 moveDirection = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
+        if (moveDirection.magnitude > 0.1f)
         {
-            StopSlide();
-            slideLockTimer = slideLockDuration;
-
-            Vector3 vel = rb.linearVelocity;
-            vel -= slopeNormal * Vector3.Dot(vel, slopeNormal);
-            vel += slopeNormal * PlayerData.Instance.jumpForce;
-            rb.linearVelocity = vel;
+            Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
+            playerModel.rotation = Quaternion.Slerp(playerModel.rotation, targetRotation, Time.deltaTime * 10f);
         }
-
-        // Stop-slide après le jump : évite d'annuler isSliding avant la vérification
-        if (isSliding && !Input.GetKey(KeyCode.LeftShift))
-            StopSlide();
-
-        currentSpeed = new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude;
+        _animator.SetFloat("Speed", rb.linearVelocity.magnitude);
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
     void FixedUpdate()
     {
-        // ── wishVec NON normalisé ─────────────────────────────────────────────
-        // Clé du comportement Megabonk : chaque axe ajoute directement sa composante
-        // comme dans Doom. Diagonale = √2 × baseSpeed. Pas de cap.
-        // En air, le Lerp lent vers cette wishVel fait que tourner la caméra
-        // pivote la cible sans effacer la vélocité existante → gain de vitesse naturel.
-        Vector3 forward = cameraTransform.forward; forward.y = 0f; forward.Normalize();
-        Vector3 right   = cameraTransform.right;   right.y   = 0f; right.Normalize();
-
-        Vector3 wishVel = (forward * z + right * x)              // non normalisé
-                        * PlayerData.Instance.moveSpeed
-                        * PlayerData.Instance.coefMoveSpeed;
-        wishVel.y = 0f;
-
-        Vector3 currentXZ = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-
-        // ── Friction selon l'état ─────────────────────────────────────────────
-        bool inGrace = landingGraceTimer > 0f;
-
-        if (playerModel != null)
-            {
-            // Priorité à la vélocité réelle, fallback sur l'input si quasi immobile
-            Vector3 lookDir = currentXZ.sqrMagnitude > 0.0001f ? currentXZ : wishVel;
-            lookDir.y = 0f;
-
-            if (lookDir.sqrMagnitude > 0.0001f)
-            {
-            Quaternion targetRot = Quaternion.LookRotation(lookDir.normalized, Vector3.up);
-            playerModel.rotation = Quaternion.Slerp(
-            playerModel.rotation,
-            targetRot,
-            modelTurnSpeed * Time.fixedDeltaTime
-            );
-            }
-            }
-
-        if (!inGrace)
+        if (isSliding)
         {
-            float friction = isSliding  ? slideFriction  :
-                             isGrounded ? groundFriction  : airFriction;
-
-            // En slide on lerp vers zéro (décélération progressive)
-            // Dans tous les autres cas on lerp vers wishVel
-            Vector3 target = isSliding ? Vector3.zero : wishVel;
-
-            Vector3 newXZ = Vector3.Lerp(currentXZ, target, friction * Time.fixedDeltaTime);
-            rb.linearVelocity = new Vector3(newXZ.x, rb.linearVelocity.y, newXZ.z);
+            SlidingMovement();
         }
-        // else : grace frames → zéro friction, momentum intact
-
-        // ── Accélération downslope en slide ──────────────────────────────────
-        if (isSliding && isGrounded && currentSlopeAngle > minSlopeAngle)
+        else
         {
-            Vector3 downSlope = Vector3.ProjectOnPlane(Vector3.down, slopeNormal).normalized;
-            rb.AddForce(downSlope * slideSlopeAccel, ForceMode.Acceleration);
-        }
-
-        // ── Adhérence à la pente ─────────────────────────────────────────────
-        // Projette la vélocité sur le plan de la pente au lieu d'utiliser
-        // AddForce(Vector3.down) : colle le joueur dans les deux sens (montée/descente)
-        if (isGrounded && currentSlopeAngle > minSlopeAngle && rb.linearVelocity.y <= 0.1f)
-        {
-            Vector3 projected = Vector3.ProjectOnPlane(rb.linearVelocity, slopeNormal);
-            rb.linearVelocity = Vector3.Lerp(
-                rb.linearVelocity, projected,
-                groundAdhesionLerp * Time.fixedDeltaTime);
+            StandardMovement();
         }
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    void StartSlide()
+    private void HandleInputs()
     {
-        isSliding         = true;
-        landingGraceTimer = 0f; // le slide annule la grace
+        horizontalInput = Input.GetAxisRaw("Horizontal");
+        verticalInput = Input.GetAxisRaw("Vertical");
     }
 
-    void StopSlide() => isSliding = false;
-
-    Vector3 GetSlopeNormal()
+    private void CheckGround()
     {
-        if (Physics.Raycast(groundCheck.position, Vector3.down, out RaycastHit hit,
-                            slopeRayDistance, groundMask))
-            return hit.normal;
-        return Vector3.up;
+        Vector3 boxCenter = groundCheck.position + Vector3.up * groundCheckYOffset;
+        isGrounded = Physics.CheckBox(boxCenter, groundCheckHalfExtents, Quaternion.identity, combinedMask, QueryTriggerInteraction.Ignore);
     }
 
-    void OnDrawGizmosSelected()
+    private void HandleJump()
+    {
+        if (isGrounded && Input.GetButtonDown("Jump"))
+        {
+            // Application directe de la force de saut via PlayerData
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, PlayerData.Instance.jumpForce, rb.linearVelocity.z);
+        }
+    }
+
+    private void HandleSlideState()
+    {
+        // Start slide
+        if (Input.GetKey(KeyCode.LeftShift) && !isSliding && isGrounded)
+        {
+            isSliding = true;
+        }
+        
+        // Stop slide
+        if (isSliding && !Input.GetKey(KeyCode.LeftShift))
+        {
+            isSliding = false;
+        }
+    }
+
+
+    private void StandardMovement()
+    {
+        Vector3 moveDir = GetCameraRelativeDirection();
+
+        // Calcul de la vitesse cible
+        Vector3 targetVelocity = moveDir * PlayerData.Instance.moveSpeed * PlayerData.Instance.coefMoveSpeed;
+        targetVelocity.y = rb.linearVelocity.y;
+
+        // Conservation d'élan : Si on va déjà plus vite que la vitesse cible, on garde notre vélocité actuelle dans la nouvelle direction
+        float currentSpeedXZ = new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).sqrMagnitude;
+        float targetSpeedXZ = new Vector2(targetVelocity.x, targetVelocity.z).sqrMagnitude;
+
+        if (currentSpeedXZ > targetSpeedXZ)
+        {
+            float magnitude = Mathf.Sqrt(currentSpeedXZ);
+            targetVelocity.x = moveDir.x * magnitude;
+            targetVelocity.z = moveDir.z * magnitude;
+        }
+
+        rb.linearVelocity = targetVelocity;
+
+
+    }
+
+    private void SlidingMovement()
+    {
+        Vector3 inputDir = GetCameraRelativeDirection();
+        float currentSpeed = new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude;
+
+        // 1. Redirection Brute (Air & Sol)
+        if (inputDir.magnitude > 0.1f && currentSpeed > 1f)
+        {
+            Vector3 newVel = inputDir * currentSpeed;
+            newVel.y = rb.linearVelocity.y;
+            rb.linearVelocity = newVel;
+        }
+
+        // 2. Physique du Slide (Pente vs Plat)
+        RaycastHit hit;
+        bool onSlope = Physics.Raycast(groundCheck.position, Vector3.down, out hit, slopeRaycastDistance, groundMask);
+
+        if (isGrounded)
+        {
+            if (onSlope)
+            {
+                Vector3 slopeDir = Vector3.ProjectOnPlane(cameraTransform.forward, hit.normal).normalized;
+                float angle = Vector3.Angle(Vector3.up, hit.normal);
+                bool isDescending = slopeDir.y < -0.05f;
+
+                if (isDescending && angle > 5f)
+                {
+                    // Accélération dynamique basée sur PlayerData
+                    rb.AddForce(slopeDir * slideForce * PlayerData.Instance.coefMoveSpeed * Time.fixedDeltaTime, ForceMode.Acceleration);
+                }
+                else
+                {
+                    ApplyFriction();
+                }
+            }
+            else
+            {
+                ApplyFriction();
+            }
+        }
+        // Si en l'air (!isGrounded), la vitesse est conservée naturellement (pas de friction)
+    }
+
+    private void ApplyFriction()
+    {
+        if (!isGrounded) return;
+
+        Vector3 vel = rb.linearVelocity;
+        vel.x = Mathf.Lerp(vel.x, 0, Time.fixedDeltaTime * slideFriction);
+        vel.z = Mathf.Lerp(vel.z, 0, Time.fixedDeltaTime * slideFriction);
+        rb.linearVelocity = vel;
+
+        if (new Vector2(vel.x, vel.z).magnitude < stopSpeedThreshold)
+        {
+            isSliding = false;
+        }
+    }
+
+    private Vector3 GetCameraRelativeDirection()
+    {
+        Vector3 forward = cameraTransform.forward;
+        Vector3 right = cameraTransform.right;
+        forward.y = 0f;
+        right.y = 0f;
+        return (forward.normalized * verticalInput + right.normalized * horizontalInput).normalized;
+    }
+
+    
+    private void OnDrawGizmosSelected()
     {
         if (groundCheck == null) return;
         Gizmos.color = Color.red;
-        Gizmos.DrawWireCube(
-            groundCheck.position + Vector3.up * groundCheckYOffset,
-            groundCheckHalfExtents * 2f);
+        Vector3 boxCenter = groundCheck.position + Vector3.up * groundCheckYOffset;
+        Gizmos.DrawWireCube(boxCenter, groundCheckHalfExtents * 2f);
+        Gizmos.DrawLine(groundCheck.position, groundCheck.position + Vector3.down * slopeRaycastDistance);
     }
-    
 }
