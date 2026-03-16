@@ -50,7 +50,8 @@ public class PlayerMovement : MonoBehaviour
             Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
             playerModel.rotation = Quaternion.Slerp(playerModel.rotation, targetRotation, Time.deltaTime * 10f);
         }
-        _animator.SetFloat("Speed", rb.linearVelocity.magnitude);
+        _animator.SetFloat("Speed", new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude);
+        _animator.SetBool("Grounded", isGrounded);
     }
 
     void FixedUpdate()
