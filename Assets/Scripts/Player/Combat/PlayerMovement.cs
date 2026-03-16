@@ -8,6 +8,10 @@ public class PlayerMovement : MonoBehaviour
     public LayerMask environmentMask;
     public Transform cameraTransform;
 
+    [Header("Rotation")]
+    [SerializeField] private float modelTurnSpeed = 12f;
+    public Transform playerModel;
+
     [Header("Ground Check")]
     [SerializeField] private Vector3 groundCheckHalfExtents = new Vector3(0.22f, 0.05f, 0.22f);
     [SerializeField] private float   groundCheckYOffset = 0.02f;
@@ -128,6 +132,23 @@ public class PlayerMovement : MonoBehaviour
         // ── Friction selon l'état ─────────────────────────────────────────────
         bool inGrace = landingGraceTimer > 0f;
 
+        if (playerModel != null)
+            {
+            // Priorité à la vélocité réelle, fallback sur l'input si quasi immobile
+            Vector3 lookDir = currentXZ.sqrMagnitude > 0.0001f ? currentXZ : wishVel;
+            lookDir.y = 0f;
+
+            if (lookDir.sqrMagnitude > 0.0001f)
+            {
+            Quaternion targetRot = Quaternion.LookRotation(lookDir.normalized, Vector3.up);
+            playerModel.rotation = Quaternion.Slerp(
+            playerModel.rotation,
+            targetRot,
+            modelTurnSpeed * Time.fixedDeltaTime
+            );
+            }
+            }
+
         if (!inGrace)
         {
             float friction = isSliding  ? slideFriction  :
@@ -186,4 +207,5 @@ public class PlayerMovement : MonoBehaviour
             groundCheck.position + Vector3.up * groundCheckYOffset,
             groundCheckHalfExtents * 2f);
     }
+    
 }
