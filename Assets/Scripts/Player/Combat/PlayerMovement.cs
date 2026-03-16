@@ -52,6 +52,7 @@ public class PlayerMovement : MonoBehaviour
         }
         _animator.SetFloat("Speed", new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude);
         _animator.SetBool("Grounded", isGrounded);
+        _animator.SetBool("Sliding", isSliding);
     }
 
     void FixedUpdate()
