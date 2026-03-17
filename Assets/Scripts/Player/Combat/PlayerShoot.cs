@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 // PlayerShoot s'occupe de l'instanciation des balles au bon timing. Il décide de quand et vers qui tirer.
@@ -11,6 +10,7 @@ public Transform projectileParent;
 public LayerMask enemyLayer;
 public WeaponData equippedWeapon;
 private float weaponTimer;
+[SerializeField] private Transform center;
 
 
     void Start()
@@ -79,7 +79,7 @@ private float weaponTimer;
 
         void Shoot(Transform target, WeaponData currentWeapon)
     {
-        Vector3 spawnPos = transform.position;
+        Vector3 spawnPos = center.position;
         GameObject projectileGO = Instantiate(currentWeapon.projectilePrefab, spawnPos, Quaternion.identity, projectileParent); // On instancie le projectile à la position du joueur
        
         // On définit toutes les variables au projectileGO qu'on vient d'instancier

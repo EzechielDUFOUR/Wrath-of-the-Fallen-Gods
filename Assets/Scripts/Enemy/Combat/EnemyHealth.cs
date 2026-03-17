@@ -8,7 +8,6 @@ public class EnemyHealth : MonoBehaviour
     public DropTable dropTable; // droptable spécifique au mob ? 
     public Transform lootParent;
     public LayerMask groundMask;
-    [SerializeField] private float lootDropRange = 1.5f;
     private List<Projectile> targettingProjectiles = new List<Projectile>();
     void Awake()
     {
@@ -36,7 +35,7 @@ public class EnemyHealth : MonoBehaviour
         targettingProjectiles.Clear();
         dropTable.Roll(); // loots
 
-        InstantiateLoot();
+        LootManager.Instance.InstantiateLoot(dropTable, lootParent, transform);
         Destroy(gameObject);
     }
     
@@ -62,27 +61,27 @@ public class EnemyHealth : MonoBehaviour
         reservedDamage -= damage;
     }
 
-    private void InstantiateLoot()
-    {
-        float raycastDistance = 30f;
+    // private void InstantiateLoot()
+    // {
+    //     float raycastDistance = 30f;
         
-        for(int i = 0; i < dropTable.dropResult.Count; i++)
-        {
-            for(int j = 0; j < dropTable.dropResult[i].amount; j++)
-            {
-                Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(0, lootDropRange);
-                Vector3 position = transform.position + new Vector3(randomCircle.x, 0f, randomCircle.y);
-                RaycastHit hit;
-                if (Physics.Raycast(position + Vector3.up * lootDropRange, Vector3.down, out hit, raycastDistance, groundMask)) // On projette le raycast et on cherche une collision entre celui ci et le terrain
-                {
-                    position.y = hit.point.y;
-                }
-                GameObject lootObj = Instantiate(dropTable.dropResult[i].entry.itemRef.prefab, position, dropTable.dropResult[i].entry.itemRef.prefab.transform.rotation, lootParent);
+    //     for(int i = 0; i < dropTable.dropResult.Count; i++)
+    //     {
+    //         for(int j = 0; j < dropTable.dropResult[i].amount; j++)
+    //         {
+    //             Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(0, lootDropRange);
+    //             Vector3 position = transform.position + new Vector3(randomCircle.x, 0f, randomCircle.y);
+    //             RaycastHit hit;
+    //             if (Physics.Raycast(position + Vector3.up * lootDropRange, Vector3.down, out hit, raycastDistance, groundMask)) // On projette le raycast et on cherche une collision entre celui ci et le terrain
+    //             {
+    //                 position.y = hit.point.y;
+    //             }
+    //             GameObject lootObj = Instantiate(dropTable.dropResult[i].entry.itemRef.prefab, position, dropTable.dropResult[i].entry.itemRef.prefab.transform.rotation, lootParent);
 
-                // Décale l'objet pour qu'il soit posé sur le sol
-                lootObj.transform.position += Vector3.up;
-            }
-        }
-    }
+    //             // Décale l'objet pour qu'il soit posé sur le sol
+    //             lootObj.transform.position += Vector3.up;
+    //         }
+    //     }
+    // }
 }
 

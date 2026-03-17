@@ -9,6 +9,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: bb2b2c86d515cce4a8baaf9a554da8dc, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bb2b2c86d515cce4a8baaf9a554da8dc, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bb2b2c86d515cce4a8baaf9a554da8dc, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bb2b2c86d515cce4a8baaf9a554da8dc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.03
       objectReference: {fileID: 0}
@@ -47,6 +59,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: bb2b2c86d515cce4a8baaf9a554da8dc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: bb2b2c86d515cce4a8baaf9a554da8dc, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -4683669308469848369, guid: bb2b2c86d515cce4a8baaf9a554da8dc, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -115,6 +131,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   crateDropTable: {fileID: 11400000, guid: b456f410bdb0dfe4aa2fc3335d1741bb, type: 2}
   lootDropRange: 1.5
+  lootParent: {fileID: 0}
   groundMask:
     serializedVersion: 2
     m_Bits: 64
