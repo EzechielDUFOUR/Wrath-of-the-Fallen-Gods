@@ -27,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
     private LayerMask combinedMask;
     
     [SerializeField] private Animator _animator;
+    [SerializeField] private float maxAnimationSpeed;
     [SerializeField] private Transform playerModel;
 
     void Start()
@@ -51,6 +52,14 @@ public class PlayerMovement : MonoBehaviour
             playerModel.rotation = Quaternion.Slerp(playerModel.rotation, targetRotation, Time.deltaTime * 10f);
         }
         _animator.SetFloat("Speed", new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude);
+        if (new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude < maxAnimationSpeed)
+        {
+            _animator.SetFloat("AnimationSpeed", new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude);
+        }
+        else
+        {
+            _animator.SetFloat("maxAnimationSpeed", maxAnimationSpeed);
+        }
         _animator.SetBool("Grounded", isGrounded);
         _animator.SetBool("Sliding", isSliding);
     }

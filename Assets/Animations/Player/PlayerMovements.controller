@@ -48,7 +48,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -203655887218126122, guid: b1b6a24c32a133546a7b0a13105a50f2, type: 3}
+  m_Motion: {fileID: -203655887218126122, guid: f6b4907bed977cc4e995f73caa1577c4, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -199,7 +199,7 @@ AnimatorController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Running
+  m_Name: PlayerMovements
   serializedVersion: 5
   m_AnimatorParameters:
   - m_Name: Speed
