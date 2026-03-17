@@ -2709,6 +2709,7 @@ MonoBehaviour:
   isGrounded: 0
   isSliding: 0
   _animator: {fileID: 1808483680}
+  maxAnimationSpeed: 25
   playerModel: {fileID: 979899928}
 --- !u!136 &1292912692
 CapsuleCollider:
