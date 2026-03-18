@@ -3,11 +3,11 @@ using TMPro;
 
 public class PlayerLevelUI : MonoBehaviour
 {
-    public Transform player;
     private TextMeshProUGUI playerLevelText;
     private PlayerData playerData;
     void Start()
     {
+        PlayerSetup player = GameManager.Instance.player;
         playerLevelText = GetComponent<TextMeshProUGUI>();
         playerData = player.GetComponent<PlayerData>();
     }

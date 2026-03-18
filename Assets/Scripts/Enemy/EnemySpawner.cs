@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public Transform player;
     private GameObject enemyPrefab;
     [SerializeField] private float spawnRate = .001f, spawnRadius = 40f, spawnOffset = 10f; // spawnRate = temps entre deux spawns
     private float spawnTimer, increaseSpawnRateTimer;
@@ -43,6 +42,7 @@ public class EnemySpawner : MonoBehaviour
 
     void SpawnEnemy()
     {
+        Transform player = GameManager.Instance.player.transform;
         Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(spawnOffset, spawnRadius); // On définit des positions aléatoires et XZ
         Vector3 spawnPos = player.position + new Vector3(randomCircle.x, 0f, randomCircle.y);// On crée un cercle de spawn autour du joueur
         spawnPos.y = player.position.y + spawnRadius; // On place le raycast au dessus du joueur

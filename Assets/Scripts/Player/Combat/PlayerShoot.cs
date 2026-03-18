@@ -17,6 +17,7 @@ private float weaponTimer;
     {
         equippedWeapon = WeaponManager.Instance.equippedWeapon;
         weaponTimer = 0f;
+        projectileParent = new GameObject("ProjectilesContainer").transform;
     }
 
     void Update()

@@ -37,6 +37,7 @@ public class PlayerMovement : MonoBehaviour
         
         // On combine les masques une seule fois pour optimiser
         combinedMask = groundMask | environmentMask;
+        cameraTransform = Camera.main.transform;
     }
 
     void Update()

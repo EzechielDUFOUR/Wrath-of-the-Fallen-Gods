@@ -2,20 +2,27 @@ using UnityEngine;
 using UnityEngine.UI;
 
 
-public class XpBar : MonoBehaviour
+public class XPBar : MonoBehaviour
 {
-public Transform player;
-private PlayerData playerData;
-private PlayerLevel playerLevel;
-public Slider slider;
+    private PlayerData playerData;
+    private PlayerLevel playerLevel;
+    public Slider slider;
     void Start()
     {
-        playerData = player.GetComponent<PlayerData>();
-        playerLevel = player.GetComponent<PlayerLevel>();
+        PlayerSetup player = GameManager.Instance.player;
+        if(player != null)
+        {
+            playerData = player.GetComponent<PlayerData>();
+            playerLevel = player.GetComponent<PlayerLevel>();
+        }
+
     }
     void Update()
     {
-        slider.maxValue = playerLevel.GetXPRequired(playerData.playerLevel);
-        slider.value = playerData.xpAmount;
+        if(playerData != null && playerLevel != null)
+        {
+            slider.maxValue = playerLevel.GetXPRequired(playerData.playerLevel);
+            slider.value = playerData.xpAmount;
+        }
     }
 }

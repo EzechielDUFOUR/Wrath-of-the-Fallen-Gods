@@ -6,6 +6,10 @@ public class PlayerInteraction : MonoBehaviour
     public LayerMask interactableMask;
     [SerializeField] private float interactRange;
     private IInteractable currentInteractable;
+    void Start()
+    {
+        mainCamera = Camera.main.transform;
+    }
     void Update()
     {
         // On regarde en permanence si le joueur regarde un objet interactable
