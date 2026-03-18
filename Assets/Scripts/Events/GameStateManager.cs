@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameStateManager : MonoBehaviour
 {
@@ -15,7 +16,9 @@ public class GameStateManager : MonoBehaviour
 
     void Start()
     {
-        GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);
+        // GameEvents.Instance.ChangeState(GameEvents.GameState.Lobby);
+
+        // on commencera au menu
     }
 
     void HandleStateChange(GameEvents.GameState newState)
@@ -23,6 +26,10 @@ public class GameStateManager : MonoBehaviour
         switch (newState)
         {
             case GameEvents.GameState.Gameplay:
+                if (SceneManager.GetActiveScene().name != "GameScene")
+                {
+                    SceneManager.LoadScene("GameScene");
+                }
                 Time.timeScale = 1f;
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;
@@ -45,14 +52,13 @@ public class GameStateManager : MonoBehaviour
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
                 break;
-
-            // Changement de samplescene pour le lobby ?
                 
-            // case GameEvents.GameState.Lobby:
-            //     Time.timeScale = 0f;
-            //     Cursor.lockState = CursorLockMode.None;
-            //     Cursor.visible = false;
-            //     break;
+            case GameEvents.GameState.Lobby:
+                SceneManager.LoadScene("MenuScene");
+                Time.timeScale = 0f;
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = false;
+                break;
         }
     }
 }

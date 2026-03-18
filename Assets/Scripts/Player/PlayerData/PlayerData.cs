@@ -83,7 +83,7 @@ public class PlayerData : MonoBehaviour
                 break;
         }
 
-        // Gestion du malu défini par la divinité
+        // Gestion du malus défini par la divinité
         switch (DivinityManager.Instance.mainDivinity.malus)
         {
             case DivinityStats.HEALTH: 
