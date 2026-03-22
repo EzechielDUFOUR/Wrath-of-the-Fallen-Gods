@@ -1,9 +1,11 @@
-using System.Collections.Generic;
 using UnityEngine;
+using System;
+using System.Collections.Generic;
 
 public class EnemyHealth : MonoBehaviour
 {
     public float maxHealth, currentHealth, reservedDamage; // reservedDamage prend en compte les damage qui SERONT appliqués à l'ennemi
+    public static event Action OnEnemyDied;
     public EnemyData enemyType;
     public DropTable dropTable; // droptable spécifique au mob ? 
     public Transform lootParent;
@@ -36,6 +38,12 @@ public class EnemyHealth : MonoBehaviour
         dropTable.Roll(); // loots
 
         LootManager.Instance.InstantiateLoot(dropTable, lootParent, transform);
+
+        OnEnemyDied?.Invoke();
+        // On invoke l'event OnEnemyDied lors de la mort de l'ennemi.
+        // Dans KillCounter.cs on a abonné IncrementCounter qui se fait donc trigger par l'event.
+        // Résultat : le compteur de kills est incrémenté
+
         Destroy(gameObject);
     }
     
@@ -61,27 +69,5 @@ public class EnemyHealth : MonoBehaviour
         reservedDamage -= damage;
     }
 
-    // private void InstantiateLoot()
-    // {
-    //     float raycastDistance = 30f;
-        
-    //     for(int i = 0; i < dropTable.dropResult.Count; i++)
-    //     {
-    //         for(int j = 0; j < dropTable.dropResult[i].amount; j++)
-    //         {
-    //             Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(0, lootDropRange);
-    //             Vector3 position = transform.position + new Vector3(randomCircle.x, 0f, randomCircle.y);
-    //             RaycastHit hit;
-    //             if (Physics.Raycast(position + Vector3.up * lootDropRange, Vector3.down, out hit, raycastDistance, groundMask)) // On projette le raycast et on cherche une collision entre celui ci et le terrain
-    //             {
-    //                 position.y = hit.point.y;
-    //             }
-    //             GameObject lootObj = Instantiate(dropTable.dropResult[i].entry.itemRef.prefab, position, dropTable.dropResult[i].entry.itemRef.prefab.transform.rotation, lootParent);
-
-    //             // Décale l'objet pour qu'il soit posé sur le sol
-    //             lootObj.transform.position += Vector3.up;
-    //         }
-    //     }
-    // }
 }
 
