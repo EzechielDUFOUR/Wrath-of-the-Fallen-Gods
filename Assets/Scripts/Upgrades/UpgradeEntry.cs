@@ -4,10 +4,9 @@ using UnityEngine;
 public class UpgradeEntry : ScriptableObject
 {
     public string entryName;
-    public DivinityStats affectedStat;
+    public Stats affectedStat;
     [TextArea] public string description;
     public float weight = 1f;
-    public bool stackable = false;
     public float baseMultiplier;
 
     public Rarity rarity;

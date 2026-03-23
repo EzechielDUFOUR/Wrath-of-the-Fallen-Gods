@@ -1,32 +1,33 @@
 using UnityEngine;
 
-public enum DivinityStats
+public enum Stats
 {
     HEALTH,
     REGENERATION,
-    ATTACK,
+    ATTACK_DAMAGE,
     ATTACK_SPEED,
+    PROJECTILE_SPEED,
     MOVE_SPEED,
     ATTACK_RANGE,
     AMOUNT,
     DURATION,
     CRIT_RATE,
-    DODGE,
+    CRIT_DAMAGE,
+    DODGE_PROBABILITY,
     LUCK,
-    ARMOR
+    ARMOR,
+    JUMP_FORCE
 }
 
 [CreateAssetMenu(fileName = "Divinity", menuName = "Scriptable Objects/DivinityData")]
 
-
-
 public class DivinityData : ScriptableObject
 {
     public string divinityName;
-    public DivinityStats bonus;
+    public Stats bonus;
     public float bonusValue;
-    public DivinityStats malus;
+    public Stats malus;
     public float malusValue;
-    public DivinityStats levelUpgrade;
+    public Stats levelUpgrade;
     public float levelUpgradeValue;
 }

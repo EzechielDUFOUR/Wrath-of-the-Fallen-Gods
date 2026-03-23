@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 // PlayerShoot s'occupe de l'instanciation des balles au bon timing. Il décide de quand et vers qui tirer.
 
@@ -33,53 +34,75 @@ private float weaponTimer;
 
             // On détermine la cible la plus proche
 
-            Transform target = FindClosestEnemy(equippedWeapon.attackRange, player);
+            List<Transform> target = FindClosestEnemy(equippedWeapon.attackRange * PlayerData.Instance.coefAttackRange, player, (int)PlayerData.Instance.amount);
 
-            if(target != null)
+            if(target.Count != 0)
             {
+                foreach(Transform t in target)
                 {
-                    Shoot(target, equippedWeapon);
-                    weaponTimer = 0f;
+                    Shoot(t, equippedWeapon);
+                    Debug.Log(t);
                 }
+                weaponTimer = 0f;
             }
         }
     }
 
 
-    public Transform FindClosestEnemy(float range, Transform center)
+    public List<Transform> FindClosestEnemy(float range, Transform center, int enemiesAmount)
     {
         // On doit identifier l'ennemi le plus proche, ce sera la target.
         // Pour cela on crée une sphère autour du joueur de rayon attackRange
         Collider[] hits = Physics.OverlapSphere(center.position, range, enemyLayer); // Collider[] renvoie un tableau de tous les éléments qui rentrent en collision avec la sphere (sachant le layermask)
         
-        float closestDist = float.MaxValue;
-        Transform closestEnemy = null;
-        
         // Il faudrait prévoir la mort de l'ennemi pour éviter de tirer inutilement
         // Pour cela on implémente un système de ReservedDamge ; si le joueur a tiré suffisamment de projectiles pour que l'ennemi soit tué, 
         // alors celui-ci deviendra untargetable et empêchera de gaspiller des DPS
 
-        foreach(Collider c in hits)
+        List<Transform> ClosestEnemies = new List<Transform>();
+
+        if (enemiesAmount >= hits.Length)
         {
-            EnemyHealth enemyHealthScript = c.GetComponent<EnemyHealth>();
-            
-            if(enemyHealthScript != null)
+            foreach(Collider c in hits)
             {
-                float distSqr = (c.transform.position - player.position).sqrMagnitude; // On utilise les distances au carré pour éviter les racines et optimiser le code
-                if(distSqr < closestDist && enemyHealthScript.IsTargetable()) 
-                {
-                    closestDist = distSqr;
-                    closestEnemy = c.transform;
-                }
+                EnemyHealth enemyHealthScript = c.GetComponent<EnemyHealth>();
+                if (enemyHealthScript != null && enemyHealthScript.IsTargetable())
+                    ClosestEnemies.Add(c.transform);
             }
-
         }
+        else
+        {
+            for (int i=0; i<enemiesAmount; i++)
+            {
+                float closestDist = float.MaxValue;
+                Transform closestEnemy = null;
 
-        return closestEnemy;
+                foreach(Collider c in hits)
+                {
+                    EnemyHealth enemyHealthScript = c.GetComponent<EnemyHealth>();
+                    
+                    if(enemyHealthScript != null)
+                    {
+                        float distSqr = (c.transform.position - player.position).sqrMagnitude; // On utilise les distances au carré pour éviter les racines et optimiser le code
+                        if(distSqr < closestDist && enemyHealthScript.IsTargetable()) 
+                        {
+                            if (!ClosestEnemies.Contains(c.transform)){
+                                closestDist = distSqr;
+                                closestEnemy = c.transform;
+                            }
+                        }
+                    }
+                }
+                if (closestEnemy != null) ClosestEnemies.Add(closestEnemy);
+            }
+            
+        }
+        return ClosestEnemies;
     }
 
         void Shoot(Transform target, WeaponData currentWeapon)
     {
+        if (target == null) return;
         Vector3 spawnPos = center.position;
         GameObject projectileGO = Instantiate(currentWeapon.projectilePrefab, spawnPos, Quaternion.identity, projectileParent); // On instancie le projectile à la position du joueur
        

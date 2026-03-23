@@ -40,17 +40,17 @@ public class PlayerLevel : MonoBehaviour
 
     switch (DivinityManager.Instance.mainDivinity.levelUpgrade)
     {
-        case DivinityStats.HEALTH:
+        case Stats.HEALTH:
             playerData.coefHealth += value;
             break;
-        // case DivinityStats.ATTACK:
+        // case Stats.ATTACK_DAMAGE:
         //     playerData.coefDamage += value;
         //     break;
-        // case DivinityStats.ATTACK_SPEED:
+        // case Stats.ATTACK_SPEED:
         //     playerData.coefAttackSpeed += value;
         //     playerData.coefProjectileSpeed += value;
         //     break;
-        // case DivinityStats.MOVE_SPEED:
+        // case Stats.MOVE_SPEED:
         //     playerData.coefMoveSpeed += value;
         //     break;
         // default:

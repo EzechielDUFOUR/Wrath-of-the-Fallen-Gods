@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class Projectile : MonoBehaviour
 {
@@ -33,7 +34,7 @@ public class Projectile : MonoBehaviour
     {
         transform.rotation = Quaternion.LookRotation(dir); // crée un quaternion qui oriente l'objet pour qu'il regarde dans sa direciton
                 
-        if((startPos - transform.position).sqrMagnitude > attackRange*attackRange)
+        if((startPos - transform.position).sqrMagnitude > PlayerData.Instance.coefAttackRange * PlayerData.Instance.coefAttackRange * attackRange*attackRange)
             {
                 Destroy(gameObject);
             }
@@ -50,16 +51,15 @@ public class Projectile : MonoBehaviour
             if(retargetTimer >= retargetCooldown)
             {
                 retargetTimer = 0f;
-                Transform newTarget = playerShoot.FindClosestEnemy(retargetRange, transform);
-                if(newTarget != null)
+                List<Transform> newTarget = playerShoot.FindClosestEnemy(retargetRange, transform, 1);
+                if(newTarget.Count != 0)
                 {
-                    target = newTarget;
-                    dir = (target.position - transform.position).normalized;
+                    target = newTarget[0];
+                    if (target != null) dir = (target.position - transform.position).normalized;
                 }
             }
         }
-        transform.position += dir * speed * Time.deltaTime;
-
+        transform.position += dir * speed * PlayerData.Instance.coefProjectileSpeed * Time.deltaTime;
     }
 
 
@@ -72,12 +72,6 @@ public class Projectile : MonoBehaviour
             if(enemyHealth != null)
             {
                 enemyHealth.TakeDamage(damage);
-                // if (PlayerData.Instance.hasFireBuff)
-                // {
-                //     EnemyStatusManager status = other.GetComponent<EnemyStatusManager>();
-                //     if(status != null)
-                //         status.ApplyStatus(EffectType.Burn, 5f, 10f, 1f, EffectCategory.Tick);
-                // }
             }
             if(!reserveCleared && initialTargetHealth != null)
             {
