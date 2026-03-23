@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entryName: AttackSpeed
   affectedStat: 3
-  description: Increase attack speed
+  description: Increases attack speed
   weight: 1
-  stackable: 0
   baseMultiplier: 0.1
-  rarity: 1
+  rarity: 0

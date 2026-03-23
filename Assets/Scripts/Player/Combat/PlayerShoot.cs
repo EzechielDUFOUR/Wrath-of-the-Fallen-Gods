@@ -117,6 +117,11 @@ private float weaponTimer;
         projectileScript.attackRange = currentWeapon.attackRange;
         projectileScript.playerShoot = this;
         
+        if ( Random.Range(0f, 100) <= PlayerData.Instance.critRate)
+        {
+            projectileScript.damage *= PlayerData.Instance.critDamage;
+        }
+
         // On réserve les dégâts pour ne plus rendre la cible targettable si le nombre de projectiles est suffisant pour tuer
         enemyHealthScript.RegisterProjectile(projectileScript, currentWeapon.attackDamage * PlayerData.Instance.coefDamage); 
 

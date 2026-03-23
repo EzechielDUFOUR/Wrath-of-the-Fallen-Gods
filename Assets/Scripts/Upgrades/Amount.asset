@@ -12,10 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9560fdb8132d2b741997adcbf1ce3d89, type: 3}
   m_Name: Amount
   m_EditorClassIdentifier: 
-  entryName: MoveSpeed
-  affectedStat: 4
-  description: Increase move speed
+  entryName: Amount
+  affectedStat: 7
+  description: Increases amount of projectiles
   weight: 1
-  stackable: 0
-  baseMultiplier: 0.1
+  baseMultiplier: 1
   rarity: 0

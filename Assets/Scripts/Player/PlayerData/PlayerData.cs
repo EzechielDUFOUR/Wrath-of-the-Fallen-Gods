@@ -19,7 +19,7 @@ public class PlayerData : MonoBehaviour
     public float armor = 0f; // on prend moins de dégâts
     // public List<EnchantEntry>() Enchants = new List<>();
     public float duration = 0f;
-    public float luck = 0f;
+    public float luck = 1f;
     public float dodgeProbablity = 0f;
 
 

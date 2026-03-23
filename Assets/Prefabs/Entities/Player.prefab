@@ -204,7 +204,7 @@ MonoBehaviour:
   amount: 1
   armor: 0
   duration: 0
-  luck: 0
+  luck: 1
   dodgeProbablity: 0
   coefHealth: 1
   coefDamage: 1
@@ -212,7 +212,6 @@ MonoBehaviour:
   coefMoveSpeed: 1
   coefProjectileSpeed: 1
   coefAttackRange: 1
-  coefDuration: 1
 --- !u!114 &7147903841146204017
 MonoBehaviour:
   m_ObjectHideFlags: 0

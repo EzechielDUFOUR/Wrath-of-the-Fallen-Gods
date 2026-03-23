@@ -176,6 +176,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XP_Particles
       objectReference: {fileID: 0}
+    - target: {fileID: 4912737639885063943, guid: 9b93c8ce3aae91c4cbf16deac70549ee, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5048247806095523414, guid: 9b93c8ce3aae91c4cbf16deac70549ee, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.002

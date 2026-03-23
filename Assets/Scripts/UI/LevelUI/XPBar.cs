@@ -67,6 +67,6 @@ public class XPBar : MonoBehaviour
 
         // Fill main bar immediately
         if (xpBarFillImage != null)
-            xpBarFillImage.DOFillAmount(ratio, 0.25f).SetEase(Ease.InOutSine);
+            xpBarFillImage.DOFillAmount(ratio, 0.25f).SetEase(Ease.InOutSine).SetUpdate(true);
     }
 }

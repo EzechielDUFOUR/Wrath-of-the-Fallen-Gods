@@ -14,7 +14,7 @@ public enum Rarity
 public class UpgradeTable : ScriptableObject
 {
     // Probabilités des raretés
-    private static float[] rarityWeights = {55f, 25f, 12f, 6f, 2f};
+    private float[] rarityWeights = {55f, 25f, 12f, 6f, 2f};
 
     public List<UpgradeEntry> entries;
 
@@ -38,6 +38,7 @@ public class UpgradeTable : ScriptableObject
     private Rarity RollRarityWeighted()
     {
         float total = 0f;
+        rarityWeights = GetBalancedWeights(PlayerData.Instance.luck);
         foreach(var w in rarityWeights)
         {
             total += w;
@@ -52,5 +53,22 @@ public class UpgradeTable : ScriptableObject
                 // On roll une valeur de rareté et on la cast pour obtenir le nom
         }
         return Rarity.Common;
+    }
+
+    private float[] GetBalancedWeights(float luck) {
+        float[] weights = (float[])rarityWeights.Clone();
+        
+        for (int i = 0; i < weights.Length; i++) {
+            weights[i] = weights[i] * Mathf.Pow(luck, i);
+        }
+        
+        float total = 0;
+        foreach (float w in weights) total += w;
+
+        for (int i = 0; i < weights.Length; i++) {
+            weights[i] = (weights[i] / total) * 100f;
+        }
+
+        return weights;
     }
 }

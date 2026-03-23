@@ -72,8 +72,24 @@ public class LevelUpUI : MonoBehaviour
                 before = PlayerData.Instance.coefHealth;
             else if(upgrade.affectedStat == Stats.AMOUNT)
                 before = PlayerData.Instance.amount;
-
-
+            else if(upgrade.affectedStat == Stats.REGENERATION)
+                before = PlayerData.Instance.regenerationAmount;
+            else if(upgrade.affectedStat == Stats.PROJECTILE_SPEED)
+                before = PlayerData.Instance.coefProjectileSpeed;
+            else if(upgrade.affectedStat == Stats.ATTACK_RANGE)
+                before = PlayerData.Instance.coefAttackRange;
+            else if(upgrade.affectedStat == Stats.CRIT_RATE)
+                before = PlayerData.Instance.critRate;
+            else if(upgrade.affectedStat == Stats.CRIT_DAMAGE)
+                before = PlayerData.Instance.critDamage;
+            else if(upgrade.affectedStat == Stats.DODGE_PROBABILITY)
+                before = PlayerData.Instance.dodgeProbablity;
+            else if(upgrade.affectedStat == Stats.LUCK)
+                before = PlayerData.Instance.luck;
+            else if(upgrade.affectedStat == Stats.ARMOR)
+                before = PlayerData.Instance.armor;
+            else if(upgrade.affectedStat == Stats.JUMP_FORCE)
+                before = PlayerData.Instance.jumpForce;
 
             after = before + optionBonus;
             string txt = $"{upgrade.rarity} : {upgrade.entryName} : {upgrade.description} (coef : {before:F2} -> {after:F2})";
@@ -102,38 +118,38 @@ public class LevelUpUI : MonoBehaviour
         
         switch (upgrade.affectedStat)
         {
-            case Stats.ATTACK_DAMAGE :
+            case Stats.ATTACK_DAMAGE:
                 PlayerData.Instance.coefDamage += upgrade.baseMultiplier * multiplier;
                 break;
-            case Stats.ATTACK_SPEED :
+            case Stats.ATTACK_SPEED:
                 PlayerData.Instance.coefAttackSpeed += upgrade.baseMultiplier * multiplier;
                 PlayerData.Instance.coefProjectileSpeed += upgrade.baseMultiplier * multiplier;
                 break;
-            case Stats.MOVE_SPEED :
+            case Stats.MOVE_SPEED:
                 PlayerData.Instance.coefMoveSpeed+= upgrade.baseMultiplier * multiplier;
                 break;
-            case Stats.HEALTH :
+            case Stats.HEALTH:
                 PlayerData.Instance.coefHealth+= upgrade.baseMultiplier * multiplier;
                 break;
-            case Stats.REGENERATION : 
+            case Stats.REGENERATION: 
                 PlayerData.Instance.regenerationAmount += upgrade.baseMultiplier * multiplier;
                 break;
-            case Stats.PROJECTILE_SPEED :
+            case Stats.PROJECTILE_SPEED:
                 PlayerData.Instance.coefProjectileSpeed += upgrade.baseMultiplier * multiplier;
                 break;
-            case Stats.ATTACK_RANGE : 
+            case Stats.ATTACK_RANGE: 
                 PlayerData.Instance.coefAttackRange += upgrade.baseMultiplier * multiplier;
                 break;
-            case Stats.AMOUNT : 
+            case Stats.AMOUNT: 
                 PlayerData.Instance.amount += upgrade.baseMultiplier * multiplier;
                 break;
             // case Stats.DURATION : 
             //     PlayerData.Instance.duration += upgrade.baseMultiplier * multiplier;
             //     break;
-            case Stats.CRIT_RATE :
+            case Stats.CRIT_RATE:
                 PlayerData.Instance.critRate += upgrade.baseMultiplier * multiplier;
                 break;
-            case Stats.CRIT_DAMAGE : 
+            case Stats.CRIT_DAMAGE: 
                 PlayerData.Instance.critDamage += upgrade.baseMultiplier * multiplier;
                 break;
             case Stats.DODGE_PROBABILITY:
