@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entryName: Luck
   affectedStat: 12
-  description: Increase luck
+  description: Increases luck
   weight: 1
   baseMultiplier: 0.1
-  rarity: 0
+  rarity: 4
