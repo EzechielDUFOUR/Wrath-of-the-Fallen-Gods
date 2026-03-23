@@ -28,7 +28,7 @@ public class InteractionUIManager : MonoBehaviour
     public void ShowText(string text, Vector3 worldPosition)
     {
         interactionText.text = text;
-        interactionUI.transform.position = worldPosition + Vector3.up;
+        interactionUI.transform.position = worldPosition;
         interactionUI.gameObject.SetActive(true);
     }
 

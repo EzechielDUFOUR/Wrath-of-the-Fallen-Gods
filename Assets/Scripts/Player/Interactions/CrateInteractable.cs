@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CrateInteractable : MonoBehaviour, IInteractable
+public class CrateInteractable : MonoBehaviour, IInteractable, IInteractionPromptAnchor
 {
     // Le spawner de crate devra instancier dynamiquement crateDropTable, groundMask, lootParent
     
@@ -29,5 +29,10 @@ public class CrateInteractable : MonoBehaviour, IInteractable
         crateDropTable.Roll();
         LootManager.Instance.InstantiateLoot(crateDropTable, lootParent, transform);
         Destroy(gameObject);
+    }
+
+    public Vector3 GetPromptWorldPosition(Transform viewerCamera)
+    {
+        return transform.position + Vector3.up;
     }
 }

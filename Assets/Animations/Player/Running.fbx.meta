@@ -382,13 +382,13 @@ ModelImporter:
         length: 0
         modified: 0
     skeleton:
-    - name: PlayerModel(Clone)
+    - name: mashallah(Clone)
       parentName: 
       position: {x: 0, y: 0, z: 0}
       rotation: {x: 0, y: 0, z: 0, w: 1}
       scale: {x: 1, y: 1, z: 1}
     - name: Armature
-      parentName: PlayerModel(Clone)
+      parentName: mashallah(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.000000037748947, y: 0, z: -0, w: 1}
       scale: {x: 1, y: 1, z: 1}
@@ -667,26 +667,46 @@ ModelImporter:
       position: {x: -0, y: 0.06935456, z: 0}
       rotation: {x: 0, y: -0, z: -0, w: 1}
       scale: {x: 1, y: 1, z: 1}
+    - name: Cylinder
+      parentName: mashallah(Clone)
+      position: {x: 0.0004700259, y: 0.9287459, z: -0.0014819812}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 22.802465, y: 22.802465, z: 4.5368924}
+    - name: Plane.001
+      parentName: mashallah(Clone)
+      position: {x: -0.000000014901161, y: 0.00000011920929, z: 2.3283064e-10}
+      rotation: {x: 0.709287, y: 0.03478931, z: -0.70340145, w: 0.030463707}
+      scale: {x: 20.881008, y: 20.881014, z: 20.881014}
+    - name: Sangle
+      parentName: mashallah(Clone)
+      position: {x: 0.000000022351742, y: 0, z: 0.0000000037252903}
+      rotation: {x: 0.33197007, y: 0.6243364, z: -0.6243363, w: -0.33197007}
+      scale: {x: 38.15351, y: 18.695274, z: 2.0196369}
+    - name: Sphere.001
+      parentName: mashallah(Clone)
+      position: {x: -4.656613e-10, y: 0, z: -0.00000004749745}
+      rotation: {x: -0.3395345, y: -6.673096e-17, z: 6.6730956e-17, w: 0.9405936}
+      scale: {x: 13.0674515, y: 12.391427, z: 12.391427}
     - name: crete
-      parentName: PlayerModel(Clone)
+      parentName: mashallah(Clone)
       position: {x: -5.4593927e-23, y: -0.00000010093281, z: -0.00000004698694}
       rotation: {x: -0.43916273, y: 5.0986463e-17, z: -5.0986434e-17, w: 0.8984075}
       scale: {x: 13.107155, y: 13.107152, z: 13.107152}
     - name: geometry_0
-      parentName: PlayerModel(Clone)
+      parentName: mashallah(Clone)
       position: {x: 6.626459e-25, y: 5.9164568e-30, z: 2.210637e-24}
       rotation: {x: -0.7071069, y: 0.0000000042410258, z: 0.0000000031017429, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: geometry_0.001
-      parentName: PlayerModel(Clone)
+      parentName: mashallah(Clone)
       position: {x: -0.0000000017627364, y: 0.000000034556724, z: -0.000000006924705}
       rotation: {x: -0.7071069, y: -7.7708173e-10, z: 0.0000000015278224, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
-    - name: hair
-      parentName: PlayerModel(Clone)
-      position: {x: -5.4593927e-23, y: -0.00000010093281, z: -0.00000004698694}
-      rotation: {x: -0.43916273, y: 5.0986463e-17, z: -5.0986434e-17, w: 0.8984075}
-      scale: {x: 13.107155, y: 13.107152, z: 13.107152}
+    - name: geometry_0.002
+      parentName: mashallah(Clone)
+      position: {x: 6.626459e-25, y: 5.9164568e-30, z: 2.210637e-24}
+      rotation: {x: -0.7071069, y: 0.0000000042410258, z: 0.0000000031017429, w: 0.7071067}
+      scale: {x: 101.80172, y: 101.80172, z: 101.80172}
     armTwist: 0.5
     foreArmTwist: 0.5
     upperLegTwist: 0.5
@@ -699,7 +719,7 @@ ModelImporter:
     hasTranslationDoF: 0
     hasExtraRoot: 1
     skeletonHasParents: 1
-  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: f31846b785a35714994f5874c1e8826f, type: 3}
+  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: 940f9b0de2c3dd04a8bc32fc842280eb, type: 3}
   autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 3
   humanoidOversampling: 1

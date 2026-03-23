@@ -41,7 +41,6 @@ private float weaponTimer;
                 foreach(Transform t in target)
                 {
                     Shoot(t, equippedWeapon);
-                    Debug.Log(t);
                 }
                 weaponTimer = 0f;
             }

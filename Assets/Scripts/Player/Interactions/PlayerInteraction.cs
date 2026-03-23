@@ -31,7 +31,7 @@ public class PlayerInteraction : MonoBehaviour
             MonoBehaviour currentInteractableMb = currentInteractable as MonoBehaviour;
             if(currentInteractableMb != null)
             {
-                Vector3 interactablePosition = currentInteractableMb.transform.position;
+                Vector3 interactablePosition = ResolvePromptPosition(currentInteractable);
                 InteractionUIManager.Instance.ShowText("E" ,interactablePosition);
             }
             else
@@ -46,6 +46,22 @@ public class PlayerInteraction : MonoBehaviour
         
     }
 
+        private Vector3 ResolvePromptPosition(IInteractable interactable)
+    {
+        if (interactable is IInteractionPromptAnchor anchorProvider)
+        {
+            return anchorProvider.GetPromptWorldPosition(mainCamera);
+        }
+
+        MonoBehaviour mb = interactable as MonoBehaviour;
+        if (mb != null)
+        {
+            return mb.transform.position + Vector3.up;
+        }
+
+        return transform.position + Vector3.up;
+    }
+
     // On affiche l'interactable le plus proche dans la range d'interaction
     private IInteractable GetNearestInteractable(Collider[] hits)
     {
@@ -56,7 +72,7 @@ public class PlayerInteraction : MonoBehaviour
         foreach(var hit in hits)
         {
             IInteractable interactable = hit.GetComponentInParent<IInteractable>();
-            if(interactable != null)
+            if(interactable != null && interactable.CanInteract())
             {
                 float distSqr = (transform.position - hit.transform.position).sqrMagnitude;
                 if (distSqr < minDistSqr)
