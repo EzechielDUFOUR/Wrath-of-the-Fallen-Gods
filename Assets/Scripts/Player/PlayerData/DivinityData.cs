@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.ComponentModel;
 
 public enum Stats
 {
@@ -19,11 +20,39 @@ public enum Stats
     JUMP_FORCE
 }
 
+public enum Divinity
+{
+    [Description("Dionysos")]
+    DIONYSOS,
+    [Description("Apollon")]
+    APOLLON,
+    [Description("Hermès")]
+    HERMES,
+    [Description("Zeus")]
+    ZEUS,
+    [Description("Athéna")]
+    ATHENA,
+    [Description("Arès")]
+    ARES,
+    [Description("Artémis")]
+    ARTEMIS,
+    [Description("Poséidon")]
+    POSEIDON,
+    [Description("Hadès")]
+    HADES,
+    [Description("Aphrodite")]
+    APHRODITE,
+    [Description("Héra")]
+    HERA,
+    [Description("Héphaïstos")]
+    HEPHAISTOS,
+}
+
 [CreateAssetMenu(fileName = "Divinity", menuName = "Scriptable Objects/DivinityData")]
 
 public class DivinityData : ScriptableObject
 {
-    public string divinityName;
+    public Divinity divinityName;
     public Stats bonus;
     public float bonusValue;
     public Stats malus;

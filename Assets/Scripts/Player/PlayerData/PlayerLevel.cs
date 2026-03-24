@@ -28,37 +28,43 @@ public class PlayerLevel : MonoBehaviour
         {
             playerData.xpAmount -= GetXPRequired(playerData.playerLevel);
             LevelUp();
-            ApplyLevelUpgradeBonus();
+            ApplyLevelUpgradeBonus(DivinityManager.Instance.mainDivinity);
+
+            // Dès que les 2 statues sont activées on assigne une secondaryDivinity : 
+            // Si on l'assigne alors on a le bonus associé à la divinité pour chaque niveau
+            if(DivinityManager.Instance.secondaryDivinity != null)
+                ApplyLevelUpgradeBonus(DivinityManager.Instance.secondaryDivinity);
+
             GameEvents.Instance?.ChangeState(GameEvents.GameState.LevelUp); // on trigger l'event de levelup
         }
     }
 
     // Selon la divinité choisie, une stat spécifique s'up à chaque levelup
-    private void ApplyLevelUpgradeBonus()
-{
-    float value = DivinityManager.Instance.mainDivinity.levelUpgradeValue;
-
-    switch (DivinityManager.Instance.mainDivinity.levelUpgrade)
+    private void ApplyLevelUpgradeBonus(DivinityData divinity)
     {
-        case Stats.HEALTH:
-            playerData.coefHealth += value;
-            break;
-        // case Stats.ATTACK_DAMAGE:
-        //     playerData.coefDamage += value;
-        //     break;
-        // case Stats.ATTACK_SPEED:
-        //     playerData.coefAttackSpeed += value;
-        //     playerData.coefProjectileSpeed += value;
-        //     break;
-        // case Stats.MOVE_SPEED:
-        //     playerData.coefMoveSpeed += value;
-        //     break;
-        // default:
-        //     break;
+        float value = divinity.levelUpgradeValue;
 
-        // ...
-        // ...
-        // ...
+        switch (divinity.levelUpgrade)
+        {
+            case Stats.HEALTH:
+                playerData.coefHealth += value;
+                break;
+            case Stats.ATTACK_DAMAGE:
+                playerData.coefDamage += value;
+                break;
+            // case Stats.ATTACK_SPEED:
+            //     playerData.coefAttackSpeed += value;
+            //     playerData.coefProjectileSpeed += value;
+            //     break;
+            // case Stats.MOVE_SPEED:
+            //     playerData.coefMoveSpeed += value;
+            //     break;
+            // default:
+            //     break;
+
+            // ...
+            // ...
+            // ...
+        }
     }
-}
 }

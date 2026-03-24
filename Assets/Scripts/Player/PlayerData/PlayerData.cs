@@ -29,7 +29,6 @@ public class PlayerData : MonoBehaviour
     public float coefAttackSpeed = 1f;
     public float coefMoveSpeed = 1f;
     public float coefProjectileSpeed = 1f;
-    // pas encore appliqués
     public float coefAttackRange = 1f;
     
     private void Awake()
@@ -122,10 +121,5 @@ public class PlayerData : MonoBehaviour
                 armor -= DivinityManager.Instance.mainDivinity.malusValue;
                 break;
         }
-    }
-
-    public void Start()
-    {
-
     }
 }

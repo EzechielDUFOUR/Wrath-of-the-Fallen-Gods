@@ -5,19 +5,20 @@ public class Statue : MonoBehaviour, IInteractable, IInteractionPromptAnchor
     private bool isActivated = false;
     [SerializeField] private Transform[] promptAnchors;
     [SerializeField] private float fallbackHeight = 0.8f;
+    [SerializeField] private Divinity divinity; // géré aléatoirement lors de l'instanciation
 
     public void Interact()
     {
         if (CanInteract())
         {
-            ActivateStatue();
+            ActivateStatue(divinity);
             isActivated = true;
         }
     }
 
-    public void ActivateStatue()
+    public void ActivateStatue(Divinity divinity)
     {
-        StatueManager.Instance.RegisterStatue();
+        StatueManager.Instance.RegisterStatue(divinity);
         return;
     }
 

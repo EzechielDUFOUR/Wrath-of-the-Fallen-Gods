@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8230f67f2a080ae4f965004a0a078a3f, type: 3}
   m_Name: Dionysos
   m_EditorClassIdentifier: 
-  divinityName: Dionysos
+  divinityName: 0
   bonus: 0
   bonusValue: 10
-  malus: 4
+  malus: 5
   malusValue: 1
   levelUpgrade: 0
   levelUpgradeValue: 0.1
