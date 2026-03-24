@@ -12,8 +12,8 @@ public class LevelUpUI : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private GameObject levelUpMenu;
     [SerializeField] private UpgradeTable upgradesTable;
-    [SerializeField] private TextMeshProUGUI option1, option2, option3;
-    [SerializeField] private Button option1Btn, option2Btn, option3Btn;
+    [SerializeField] private TextMeshProUGUI name1, name2, name3, desc1, desc2, desc3, values1, values2, values3;
+    [SerializeField] private UpgradeCard card1, card2, card3;
     private List<UpgradeEntry> currentOptions;
 
     void Start()
@@ -24,6 +24,7 @@ public class LevelUpUI : MonoBehaviour
     void OnEnable()
     {
         GameEvents.Instance.OnStateChange += HandleStateChange;
+        
     }
 
     void OnDisable()
@@ -92,18 +93,34 @@ public class LevelUpUI : MonoBehaviour
                 before = PlayerData.Instance.jumpForce;
 
             after = before + optionBonus;
-            string txt = $"{upgrade.rarity} : {upgrade.entryName} : {upgrade.description} (coef : {before:F2} -> {after:F2})";
-            if (i == 0) option1.text = txt;
-            else if (i == 1) option2.text = txt;
-            else if (i == 2) option3.text = txt;
+            // string txt = $"{upgrade.rarity} : {upgrade.entryName} : {upgrade.description} (coef : {before:F2} -> {after:F2})";
+            if (i == 0)
+            {
+                name1.text = upgrade.entryName;
+                desc1.text = upgrade.description;
+                values1.text = $"(coef : {before:F2} -> {after:F2})";
+            }
+            else if (i == 1)
+            {
+                name2.text = upgrade.entryName;
+                desc2.text = upgrade.description;
+                values2.text = $"(coef : {before:F2} -> {after:F2})";
+            }
+            else if (i == 2)
+            {
+                name3.text = upgrade.entryName;
+                desc3.text = upgrade.description;
+                values3.text = $"(coef : {before:F2} -> {after:F2})";
+            }
         }
 
-        option1Btn.onClick.RemoveAllListeners();
-        option1Btn.onClick.AddListener(() => ApplyUpgrade(currentOptions[0]));
-        option2Btn.onClick.RemoveAllListeners();
-        option2Btn.onClick.AddListener(() => ApplyUpgrade(currentOptions[1]));
-        option3Btn.onClick.RemoveAllListeners();
-        option3Btn.onClick.AddListener(() => ApplyUpgrade(currentOptions[2]));
+        card1.OnCardClicked = null;
+        card2.OnCardClicked = null;
+        card3.OnCardClicked = null;
+
+        card1.OnCardClicked += () => ApplyUpgrade(currentOptions[0]);
+        card2.OnCardClicked += () => ApplyUpgrade(currentOptions[1]);
+        card3.OnCardClicked += () => ApplyUpgrade(currentOptions[2]);
         // On affiche toutes les données de l'upgrade et on applique le bon upgrade au clic
 
         // Selon la divinité choisie, une stat spécifique s'up à chaque levelup
