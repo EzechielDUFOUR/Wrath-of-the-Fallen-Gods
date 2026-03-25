@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Zeus
   m_EditorClassIdentifier: 
   divinityName: 3
-  bonus: 2
+  bonus: 3
   bonusValue: 10
   malus: 5
   malusValue: 1
-  levelUpgrade: 2
+  levelUpgrade: 3
   levelUpgradeValue: 0.1
