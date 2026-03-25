@@ -20,11 +20,8 @@ public class UpgradeCard : MonoBehaviour, IPointerClickHandler
 
 public void OnPointerClick(PointerEventData eventData)
 {
-    Debug.Log("Le clic de souris a physiquement touché la carte !"); // Test inconditionnel
-
     if (eventData.button == PointerEventData.InputButton.Left && flipped)
     {
-        Debug.Log("Clic validé et carte retournée");
         OnCardClicked?.Invoke();
     }
 }
