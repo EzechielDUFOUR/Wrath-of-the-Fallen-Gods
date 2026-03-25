@@ -514,6 +514,7 @@ GameObject:
   - component: {fileID: 8431910931709826442}
   - component: {fileID: 2260387555380173753}
   - component: {fileID: -2362390373049247716}
+  - component: {fileID: 3594091980688877696}
   m_Layer: 9
   m_Name: Athena
   m_TagString: Untagged
@@ -581,4 +582,25 @@ MonoBehaviour:
   - {fileID: 890969723937420874}
   - {fileID: 4237076800327317331}
   fallbackHeight: 0.8
-  divinity: 3
+  divinity: 4
+--- !u!65 &3594091980688877696
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9101769340448689968}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.2, y: 4.5, z: 2.2}
+  m_Center: {x: 0, y: 2.25, z: 0}

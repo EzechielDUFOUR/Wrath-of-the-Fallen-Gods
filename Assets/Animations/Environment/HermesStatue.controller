@@ -20,7 +20,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 6712369695479197947, guid: c057ac07e36e6eb459a83fb4c2238e23, type: 3}
+  m_Motion: {fileID: -6167941627313934329, guid: 5447eb2728504424aa829e7191dc5214, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -32,7 +32,7 @@ AnimatorController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Statue
+  m_Name: HermesStatue
   serializedVersion: 5
   m_AnimatorParameters: []
   m_AnimatorLayers:
