@@ -2685,7 +2685,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1666991920}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
   m_Name: 
@@ -3455,7 +3455,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2787768468254749734}
-  - component: {fileID: 6735045734109761454}
   - component: {fileID: 6735045734109761456}
   - component: {fileID: 6735045734109761455}
   m_Layer: 0
@@ -3474,7 +3473,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2787768467155501023}
-  - component: {fileID: 6735045732993205335}
   - component: {fileID: 6735045732993205337}
   - component: {fileID: 6735045732993205336}
   m_Layer: 0
@@ -3495,7 +3493,6 @@ GameObject:
   - component: {fileID: 2787768467288330755}
   - component: {fileID: 6735045732858145165}
   - component: {fileID: 6735045732858145164}
-  - component: {fileID: 6735045732858145163}
   m_Layer: 0
   m_Name: FrontCard
   m_TagString: Untagged
@@ -3979,7 +3976,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 8.72, y: 11.44}
+  m_SizeDelta: {x: 6.8, y: 10.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2787768467288330755
 RectTransform:
@@ -4001,7 +3998,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 8.72, y: 11.44}
+  m_SizeDelta: {x: 6.8, y: 10.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &2787768468254749734
 RectTransform:
@@ -4023,7 +4020,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 8.72, y: 11.44}
+  m_SizeDelta: {x: 6.8, y: 10.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2790980194903105814
 CanvasRenderer:
@@ -4497,7 +4494,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 8.72, y: 11.44}
+  m_SizeDelta: {x: 6.8, y: 10.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &4527687117550754155
 RectTransform:
@@ -4516,7 +4513,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 8.72, y: 11.44}
+  m_SizeDelta: {x: 6.8, y: 10.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &4527687117684257975
 RectTransform:
@@ -4535,7 +4532,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 8.72, y: 11.44}
+  m_SizeDelta: {x: 6.8, y: 10.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4628877254628520028
 GameObject:
@@ -5035,7 +5032,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 8c66a2ba12926e840a6cefe0ad950ea8, type: 3}
+  m_Sprite: {fileID: -1882556513, guid: 8c66a2ba12926e840a6cefe0ad950ea8, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5109,7 +5106,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 8c66a2ba12926e840a6cefe0ad950ea8, type: 3}
+  m_Sprite: {fileID: -1882556513, guid: 8c66a2ba12926e840a6cefe0ad950ea8, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5147,7 +5144,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 8c66a2ba12926e840a6cefe0ad950ea8, type: 3}
+  m_Sprite: {fileID: -1882556513, guid: 8c66a2ba12926e840a6cefe0ad950ea8, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5165,52 +5162,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6645215951991042828}
   m_CullTransparentMesh: 1
---- !u!61 &6735045732858145163
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 479655142207171380}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0.1075778, y: -0.032248497}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 8.72, y: 11.44}
-    newSize: {x: 8.72, y: 11.44}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 6.915392, y: 10.430233}
-  m_EdgeRadius: 0
 --- !u!114 &6735045732858145164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5231,7 +5182,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 506b0acd5b08e6042ba7112545ff287b, type: 3}
+  m_Sprite: {fileID: -1443978283, guid: 506b0acd5b08e6042ba7112545ff287b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5249,52 +5200,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 479655142207171380}
   m_CullTransparentMesh: 1
---- !u!61 &6735045732993205335
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 479655142072092392}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0.1075778, y: -0.032248497}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 8.72, y: 11.44}
-    newSize: {x: 8.72, y: 11.44}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 6.915392, y: 10.430233}
-  m_EdgeRadius: 0
 --- !u!114 &6735045732993205336
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5315,7 +5220,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 506b0acd5b08e6042ba7112545ff287b, type: 3}
+  m_Sprite: {fileID: -1443978283, guid: 506b0acd5b08e6042ba7112545ff287b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5333,52 +5238,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 479655142072092392}
   m_CullTransparentMesh: 1
---- !u!61 &6735045734109761454
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 479655141023730961}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0.1075778, y: -0.032248497}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 8.72, y: 11.44}
-    newSize: {x: 8.72, y: 11.44}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 6.915392, y: 10.430233}
-  m_EdgeRadius: 0
 --- !u!114 &6735045734109761455
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5399,7 +5258,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 506b0acd5b08e6042ba7112545ff287b, type: 3}
+  m_Sprite: {fileID: -1443978283, guid: 506b0acd5b08e6042ba7112545ff287b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6824,7 +6683,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 6.8, y: 10.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &8602172973822741001
 RectTransform:
@@ -6845,7 +6704,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 175, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 6.8, y: 10.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &8602172973958080469
 RectTransform:

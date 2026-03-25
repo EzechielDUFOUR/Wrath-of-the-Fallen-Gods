@@ -98,19 +98,19 @@ public class LevelUpUI : MonoBehaviour
             {
                 name1.text = upgrade.entryName;
                 desc1.text = upgrade.description;
-                values1.text = $"(coef : {before:F2} -> {after:F2})";
+                values1.text = $"{before:F2} -> {after:F2}";
             }
             else if (i == 1)
             {
                 name2.text = upgrade.entryName;
                 desc2.text = upgrade.description;
-                values2.text = $"(coef : {before:F2} -> {after:F2})";
+                values2.text = $"{before:F2} -> {after:F2}";
             }
             else if (i == 2)
             {
                 name3.text = upgrade.entryName;
                 desc3.text = upgrade.description;
-                values3.text = $"(coef : {before:F2} -> {after:F2})";
+                values3.text = $"{before:F2} -> {after:F2}";
             }
         }
 
