@@ -1,11 +1,14 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 using System.Linq;
 
 public class StatueManager : MonoBehaviour
 {
     public static StatueManager Instance {get; private set;}
+    public event Action<Divinity> OnStatuesActivated;
     private List<Divinity> statuesActivated = new List<Divinity>();
+    private bool eventHasBeenTriggered = false;
     private void Awake()
     {
         if(Instance != null && Instance != this){
@@ -17,29 +20,22 @@ public class StatueManager : MonoBehaviour
 
     public void RegisterStatue(Divinity divinity)
     {
+        if(eventHasBeenTriggered)
+            return;
+
         Debug.Log("Statue Registered");
+    
         statuesActivated.Add(divinity); // on ajoute la divinité dans la liste des statues activées
         int count = statuesActivated.Count(d => d == divinity);
-        if(count == 2) // si 2 statues du même type sont activées on appelle l'event
+        if(count == 1)
+        {
+            OnStatuesActivated?.Invoke(divinity);
+        }
+        else if(count == 2)
         {
             DivinityData data = DivinityManager.Instance.GetDivinityData(divinity);
             DivinityManager.Instance.secondaryDivinity = data;
-            EventStatue();
-            // ...
-            // il faut désactiver la possibilité d'activer une statue quand on a déjà appelé l'event
-            // (avec event ?)
-
-            
+            eventHasBeenTriggered = true;
         }
-    }
-
-    private void EventStatue()
-    {
-        // ...
-        // Le joueur débloque une autre upgrade de niveau : celle liée à la divinité qu'il a prié 2 fois
-        // Il débloque aussi la compétence associée
-        // LES STATUES INSTANCIEES NE DOIVENT PAS AVOIR LA MAINDIVINITY DU PLAYER
-        Debug.Log("All 2 Statues registered ! Event incoming");
-        return;
     }
 }

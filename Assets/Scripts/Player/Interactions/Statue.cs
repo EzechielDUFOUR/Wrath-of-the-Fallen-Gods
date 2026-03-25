@@ -7,6 +7,17 @@ public class Statue : MonoBehaviour, IInteractable, IInteractionPromptAnchor
     [SerializeField] private float fallbackHeight = 0.8f;
     [SerializeField] private Divinity divinity; // géré aléatoirement lors de l'instanciation
 
+
+    void Start()
+    {
+        StatueManager.Instance.OnStatuesActivated += MakeUninteractable;
+    }
+
+    void OnDisable()
+    {
+        StatueManager.Instance.OnStatuesActivated -= MakeUninteractable;
+    }
+
     public void Interact()
     {
         if (CanInteract())
@@ -14,6 +25,12 @@ public class Statue : MonoBehaviour, IInteractable, IInteractionPromptAnchor
             ActivateStatue(divinity);
             isActivated = true;
         }
+    }
+
+    public void MakeUninteractable(Divinity divinityToKeep)
+    {
+        if(divinity != divinityToKeep)
+            isActivated = true;
     }
 
     public void ActivateStatue(Divinity divinity)
