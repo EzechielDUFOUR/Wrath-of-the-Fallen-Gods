@@ -19,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("State (Debug)")]
     [SerializeField] private bool isGrounded;
+    [SerializeField] private bool isJumping;
     public bool isSliding;
 
     private Rigidbody rb;
@@ -55,8 +56,11 @@ public class PlayerMovement : MonoBehaviour
             playerModel.rotation = Quaternion.Slerp(playerModel.rotation, targetRotation, Time.deltaTime * 10f);
         }
         
-        // Animations
-        _animator.SetFloat("Speed", new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude);
+        // Animations //
+
+        _animator.SetFloat("HorizontalSpeed", new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude);
+        _animator.SetFloat("VerticalSpeed", rb.linearVelocity.y);
+
         if (new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude < maxAnimationSpeed)
         {
             _animator.SetFloat("AnimationSpeed", new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude);
@@ -65,6 +69,7 @@ public class PlayerMovement : MonoBehaviour
         {
             _animator.SetFloat("maxAnimationSpeed", maxAnimationSpeed);
         }
+        _animator.SetBool("Jumping", isJumping);
         _animator.SetBool("Grounded", isGrounded);
         _animator.SetBool("Sliding", isSliding);
     }
@@ -91,6 +96,7 @@ public class PlayerMovement : MonoBehaviour
     {
         Vector3 boxCenter = groundCheck.position + Vector3.up * groundCheckYOffset;
         isGrounded = Physics.CheckBox(boxCenter, groundCheckHalfExtents, Quaternion.identity, combinedMask, QueryTriggerInteraction.Ignore);
+        if(isGrounded == false) isJumping = false;
     }
 
     private void HandleJump()
@@ -98,6 +104,7 @@ public class PlayerMovement : MonoBehaviour
         if (isGrounded && Input.GetButtonDown("Jump"))
         {
             // Application directe de la force de saut via PlayerData
+            isJumping = true;
             rb.linearVelocity = new Vector3(rb.linearVelocity.x, PlayerData.Instance.jumpForce, rb.linearVelocity.z);
         }
     }

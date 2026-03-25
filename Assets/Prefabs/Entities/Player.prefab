@@ -2290,6 +2290,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   groundCheck: {fileID: 3388285251479908489}
+  landingCheck: {fileID: 0}
   groundMask:
     serializedVersion: 2
     m_Bits: 64
@@ -2304,6 +2305,7 @@ MonoBehaviour:
   slideFriction: 1.5
   stopSpeedThreshold: 0.5
   isGrounded: 0
+  isLanding: 0
   isSliding: 0
   _animator: {fileID: 6642072501951760548}
   maxAnimationSpeed: 25
