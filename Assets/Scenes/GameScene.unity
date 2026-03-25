@@ -251,6 +251,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1857516822}
     m_Modifications:
+    - target: {fileID: 6469058594615485956, guid: cfe434d31cc3583488fc7a4827795d65, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7bed1f3e5e4985745b841ad713a9afc8, type: 2}
     - target: {fileID: 8431910931709826442, guid: cfe434d31cc3583488fc7a4827795d65, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2762,7 +2766,7 @@ MonoBehaviour:
     ScreenPosition: {x: 0, y: 0.02}
     DeadZone:
       Enabled: 1
-      Size: {x: 0.1, y: 0.1}
+      Size: {x: 0.08, y: 0.1}
     HardLimits:
       Enabled: 0
       Size: {x: 0.8, y: 0.8}
@@ -2795,7 +2799,7 @@ MonoBehaviour:
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
   OrbitStyle: 0
-  Radius: 10
+  Radius: 8
   Orbits:
     Top:
       Radius: 2
