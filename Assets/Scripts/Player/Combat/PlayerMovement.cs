@@ -7,6 +7,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundMask;
     [SerializeField] private LayerMask environmentMask;
+    [SerializeField] private LayerMask interactableMask;
     [SerializeField] private Vector3 groundCheckHalfExtents = new Vector3(0.22f, 0.05f, 0.22f);
     [SerializeField] private float groundCheckYOffset = 0.02f;
     [SerializeField] private float slopeRaycastDistance = 0.8f;
@@ -37,7 +38,7 @@ public class PlayerMovement : MonoBehaviour
         rb.freezeRotation = true;
         
         // On combine les masques une seule fois pour optimiser
-        combinedMask = groundMask | environmentMask;
+        combinedMask = groundMask | environmentMask | interactableMask;
         cameraTransform = Camera.main.transform;
     }
 
