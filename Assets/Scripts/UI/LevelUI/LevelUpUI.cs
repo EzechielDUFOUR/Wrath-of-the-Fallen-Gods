@@ -8,6 +8,13 @@ public class LevelUpUI : MonoBehaviour
 {
     // Multiplicateurs de bonus selon la rareté
     private static float[] rarityMultipliers = {1f, 1.2f, 1.5f, 2f, 3f};
+    private static readonly Color32[] rarityColors = {
+        new Color32(0xD7, 0xD7, 0xD7, 0xFF), // gray
+        new Color32(0x3F, 0xFF, 0x00, 0xFF), // green
+        new Color32(0x00, 0x87, 0xFF, 0xFF), // blue
+        new Color32(0xBC, 0x00, 0xFF, 0xFF), // purple
+        new Color32(0xFF, 0xC4, 0x00, 0xFF)  // yellow
+    };
 
     [SerializeField] private Transform player;
     [SerializeField] private GameObject levelUpMenu;
@@ -38,9 +45,11 @@ public class LevelUpUI : MonoBehaviour
         {
             // On affiche le menu
             RollUpgrades();
-
-            ShowUpgrades();
             levelUpMenu.SetActive(true);
+            ShowUpgrades();
+            card1.PlayEntrance();
+            card2.PlayEntrance();
+            card3.PlayEntrance();
         }
         else
         {
@@ -99,18 +108,21 @@ public class LevelUpUI : MonoBehaviour
                 name1.text = upgrade.entryName;
                 desc1.text = upgrade.description;
                 values1.text = $"{before:F2} -> {after:F2}";
+                card1.SetCardColors(rarityColors[(int)upgrade.rarity]);
             }
             else if (i == 1)
             {
                 name2.text = upgrade.entryName;
                 desc2.text = upgrade.description;
                 values2.text = $"{before:F2} -> {after:F2}";
+                card2.SetCardColors(rarityColors[(int)upgrade.rarity]);
             }
             else if (i == 2)
             {
                 name3.text = upgrade.entryName;
                 desc3.text = upgrade.description;
                 values3.text = $"{before:F2} -> {after:F2}";
+                card3.SetCardColors(rarityColors[(int)upgrade.rarity]);
             }
         }
 
@@ -192,4 +204,3 @@ public class LevelUpUI : MonoBehaviour
 }
 
 // Soit on est en GameState LevelUp et on affiche le menu ; soit on ne l'est pas et on ne l'affiche pas.
-

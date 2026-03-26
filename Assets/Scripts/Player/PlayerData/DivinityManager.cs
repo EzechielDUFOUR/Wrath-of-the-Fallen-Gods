@@ -18,7 +18,7 @@ public class DivinityManager : MonoBehaviour
             return;
         }
         Instance = this;
-        mainDivinity = data.selectedDivinity;
+        if(data != null && data.selectedDivinity != null) mainDivinity = data.selectedDivinity;
         divinityDatabase = new Dictionary<Divinity, DivinityData>();
         foreach(var data in allDivinitiesData){
             divinityDatabase.Add(data.divinityName, data);

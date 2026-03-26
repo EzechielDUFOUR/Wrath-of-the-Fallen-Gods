@@ -26,7 +26,7 @@ Shader "Sprites/Default"
 
         Cull Back
         Lighting Off
-        ZWrite Off
+        ZWrite On
         Blend One OneMinusSrcAlpha
 
         Pass

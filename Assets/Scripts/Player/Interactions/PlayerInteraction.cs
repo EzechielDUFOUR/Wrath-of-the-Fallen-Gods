@@ -6,6 +6,7 @@ public class PlayerInteraction : MonoBehaviour
     public LayerMask interactableMask;
     [SerializeField] private float interactRange;
     private IInteractable currentInteractable;
+    private MonoBehaviour previousInteractableMb;
     void Start()
     {
         mainCamera = Camera.main.transform;
@@ -29,20 +30,35 @@ public class PlayerInteraction : MonoBehaviour
         if(currentInteractable != null)
         {
             MonoBehaviour currentInteractableMb = currentInteractable as MonoBehaviour;
+            if(previousInteractableMb != null && previousInteractableMb != currentInteractableMb)
+            {
+                var prevOutline = previousInteractableMb.GetComponent<Outline>();
+                if(prevOutline != null) prevOutline.enabled = false;
+            }
             if(currentInteractableMb != null)
             {
                 Vector3 interactablePosition = ResolvePromptPosition(currentInteractable);
                 InteractionUIManager.Instance.ShowText("E" ,interactablePosition);
+                var outline = currentInteractableMb.GetComponent<Outline>();
+                if(outline != null) outline.enabled = true; // effet de glow autour de l'objet ciblé
             }
             else
             {
                 InteractionUIManager.Instance.HideText();
             }
+            previousInteractableMb = currentInteractableMb;
         }
         else
         {
+            if (previousInteractableMb != null)
+            {
+                var prevOutline = previousInteractableMb.GetComponent<Outline>(); 
+                if (prevOutline != null) prevOutline.enabled = false; // désactive l'outline
+                previousInteractableMb = null;
+            }
             InteractionUIManager.Instance.HideText();
         }
+        
         
     }
 

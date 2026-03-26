@@ -90,6 +90,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bb2b2c86d515cce4a8baaf9a554da8dc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8959567785222638311}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bb2b2c86d515cce4a8baaf9a554da8dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5190054911280599635}
   m_SourcePrefab: {fileID: 100100000, guid: bb2b2c86d515cce4a8baaf9a554da8dc, type: 3}
 --- !u!1 &709577877538230961 stripped
 GameObject:
@@ -130,8 +133,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   crateDropTable: {fileID: 11400000, guid: b456f410bdb0dfe4aa2fc3335d1741bb, type: 2}
-  lootDropRange: 1.5
   lootParent: {fileID: 0}
   groundMask:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &5190054911280599635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 709577877538230961}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2.59
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
