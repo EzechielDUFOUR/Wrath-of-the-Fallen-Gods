@@ -8,12 +8,12 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Magnet_Angle
-    second: {fileID: 2100000, guid: 9a5847a01a608be49b1a244c7675da85, type: 2}
+    second: {fileID: -3951012026534713637, guid: e96411cd56cc45c4dafb8c583860a511, type: 3}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Magnet_Extremity
-    second: {fileID: 2100000, guid: b00f4505da6168241ab73e10ab5f58af, type: 2}
+    second: {fileID: 2100000, guid: 7348bf2aa3458504cb13fe10541c74b0, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
