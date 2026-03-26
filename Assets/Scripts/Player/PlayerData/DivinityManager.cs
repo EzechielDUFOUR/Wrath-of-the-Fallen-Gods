@@ -8,6 +8,7 @@ public class DivinityManager : MonoBehaviour
     private Dictionary<Divinity, DivinityData> divinityDatabase;
     public DivinityData mainDivinity;
     public DivinityData secondaryDivinity = null;
+    public GameData data;
 
     private void Awake()
     {
@@ -17,7 +18,7 @@ public class DivinityManager : MonoBehaviour
             return;
         }
         Instance = this;
-
+        mainDivinity = data.selectedDivinity;
         divinityDatabase = new Dictionary<Divinity, DivinityData>();
         foreach(var data in allDivinitiesData){
             divinityDatabase.Add(data.divinityName, data);

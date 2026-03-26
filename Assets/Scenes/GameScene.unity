@@ -3820,6 +3820,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f9f3d9f70d082a6479d132228ea032d1, type: 2}
   mainDivinity: {fileID: 11400000, guid: 210ad707774d5754cb8967363c3213e5, type: 2}
   secondaryDivinity: {fileID: 0}
+  data: {fileID: 11400000, guid: 79f30641b3954c04c82aa114af7a89a7, type: 2}
 --- !u!1 &1924052044
 GameObject:
   m_ObjectHideFlags: 0
