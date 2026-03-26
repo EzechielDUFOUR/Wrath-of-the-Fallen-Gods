@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9560fdb8132d2b741997adcbf1ce3d89, type: 3}
   m_Name: CritRate
   m_EditorClassIdentifier: 
-  entryName: CritRate
+  entryName: Crit Rate
   affectedStat: 9
   description: Increases Crit chance
   weight: 1
   baseMultiplier: 0.1
-  rarity: 0
+  rarity: 2

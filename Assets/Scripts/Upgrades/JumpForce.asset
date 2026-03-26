@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9560fdb8132d2b741997adcbf1ce3d89, type: 3}
   m_Name: JumpForce
   m_EditorClassIdentifier: 
-  entryName: JumpForce
+  entryName: Jump Force
   affectedStat: 14
   description: Increases jump force
   weight: 1
   baseMultiplier: 0.1
-  rarity: 0
+  rarity: 1

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9560fdb8132d2b741997adcbf1ce3d89, type: 3}
   m_Name: AttackSpeed
   m_EditorClassIdentifier: 
-  entryName: AttackSpeed
+  entryName: Attack Speed
   affectedStat: 3
   description: Increases attack speed
   weight: 1
