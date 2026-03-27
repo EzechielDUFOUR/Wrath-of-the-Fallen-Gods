@@ -2,5 +2,5 @@ using UnityEngine;
 
 public class DivinitySetter : MonoBehaviour
 {
-    [SerializeField] private Divinity divinity;
+    public DivinityData divinity;
 }

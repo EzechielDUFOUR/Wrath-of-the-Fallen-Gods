@@ -3,11 +3,11 @@ using UnityEngine;
 public class SelectionButton : MonoBehaviour
 {
     public GameData data;
-    public DivinityData divinity;
+    public RotateStatue rotateStatue;
 
     public void OnClickSelect()
     {
-        data.selectedDivinity = divinity;
+        data.selectedDivinity = rotateStatue.ConfirmSelection();
         UnityEngine.SceneManagement.SceneManager.LoadScene("GameScene");
     }
 }

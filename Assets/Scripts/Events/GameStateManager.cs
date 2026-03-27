@@ -57,8 +57,16 @@ public class GameStateManager : MonoBehaviour
                 SceneManager.LoadScene("MenuScene");
                 Time.timeScale = 0f;
                 Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = false;
+                Cursor.visible = true;
                 break;
+
+            case GameEvents.GameState.Selection:
+                SceneManager.LoadScene("SelectionScene");
+                Time.timeScale = 1f;
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+                break;
+
         }
     }
 }

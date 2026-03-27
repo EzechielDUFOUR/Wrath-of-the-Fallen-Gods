@@ -18,9 +18,7 @@ public class MainMenuManager : MonoBehaviour
         switch (actionType)
         {
             case MenuActionType.Play:
-                GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);
-                SceneManager.LoadScene("GameScene");
-                // SceneManager.UnloadSceneAsync("MenuScene");
+                GameEvents.Instance.ChangeState(GameEvents.GameState.Selection);
                 break;
             case MenuActionType.Settings:
                 //...
