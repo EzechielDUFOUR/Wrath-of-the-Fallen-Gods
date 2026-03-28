@@ -16,5 +16,5 @@ MonoBehaviour:
   affectedStat: 13
   description: Increases armor
   weight: 1
-  baseMultiplier: 0.5
+  baseMultiplier: 1
   rarity: 0

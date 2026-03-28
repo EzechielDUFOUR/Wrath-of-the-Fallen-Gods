@@ -16,5 +16,5 @@ MonoBehaviour:
   affectedStat: 10
   description: Increases Crit damage
   weight: 1
-  baseMultiplier: 0.5
+  baseMultiplier: 1.5
   rarity: 1

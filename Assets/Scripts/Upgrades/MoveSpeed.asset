@@ -16,5 +16,5 @@ MonoBehaviour:
   affectedStat: 5
   description: Increases move speed
   weight: 1
-  baseMultiplier: 0.15
+  baseMultiplier: 0.2
   rarity: 2

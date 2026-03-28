@@ -16,5 +16,5 @@ MonoBehaviour:
   affectedStat: 2
   description: Increases attack damage
   weight: 1
-  baseMultiplier: 0.15
+  baseMultiplier: 0.3
   rarity: 2
