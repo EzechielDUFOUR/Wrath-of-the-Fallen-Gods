@@ -16,5 +16,5 @@ MonoBehaviour:
   affectedStat: 0
   description: Improves health
   weight: 1
-  baseMultiplier: 0.1
+  baseMultiplier: 0.15
   rarity: 2

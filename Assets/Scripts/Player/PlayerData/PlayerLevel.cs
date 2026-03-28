@@ -58,11 +58,11 @@ public class PlayerLevel : MonoBehaviour
             case Stats.MOVE_SPEED:
                 playerData.coefMoveSpeed += value;
                 break;
-            case Stats.REGENERATION:
-                playerData.regenerationAmount += value;
-                break;
             case Stats.ATTACK_RANGE:
                 playerData.coefAttackRange += value;
+                break;
+            case Stats.REGENERATION:
+                playerData.regenerationAmount += value;
                 break;
             case Stats.AMOUNT:
                 playerData.amount += value;

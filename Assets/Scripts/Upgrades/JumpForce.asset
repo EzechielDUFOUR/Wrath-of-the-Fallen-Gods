@@ -16,5 +16,5 @@ MonoBehaviour:
   affectedStat: 14
   description: Increases jump force
   weight: 1
-  baseMultiplier: 0.1
+  baseMultiplier: 0.15
   rarity: 1

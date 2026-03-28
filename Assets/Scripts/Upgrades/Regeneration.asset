@@ -16,5 +16,5 @@ MonoBehaviour:
   affectedStat: 1
   description: Increases regeneration amount per tick
   weight: 1
-  baseMultiplier: 0.1
+  baseMultiplier: 0.2
   rarity: 0

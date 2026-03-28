@@ -16,5 +16,5 @@ MonoBehaviour:
   affectedStat: 9
   description: Increases Crit chance
   weight: 1
-  baseMultiplier: 0.25
+  baseMultiplier: 0.75
   rarity: 2
