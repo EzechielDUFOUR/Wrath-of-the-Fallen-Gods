@@ -56,7 +56,7 @@ public class PlayerHealth : MonoBehaviour
     public void TakeDamage(float amount)
     {
         if(isInvincible) return;
-        if (Random.Range(1, 101) <= PlayerData.Instance.dodgeProbablity) return;
+        if (Random.Range(1, 101) <= Mathf.Min(PlayerData.Instance.dodgeProbablity, 90)) return;
         currentHealth -= amount * Mathf.Max(0f, 1-PlayerData.Instance.armor);
         isInvincible = true;
         timer = 0f;

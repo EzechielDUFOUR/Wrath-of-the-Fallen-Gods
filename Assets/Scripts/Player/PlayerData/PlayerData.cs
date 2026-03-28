@@ -20,7 +20,7 @@ public class PlayerData : MonoBehaviour
     // public List<EnchantEntry>() Enchants = new List<>();
     public float duration = 0f;
     public float luck = 1f;
-    public float dodgeProbablity = 0f;
+    public float dodgeProbablity = 0f; // Au maximum à 90% dans playerHealth.cs
 
 
     // coefs pour les upgrade

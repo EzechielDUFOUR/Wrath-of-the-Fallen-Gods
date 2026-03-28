@@ -52,19 +52,38 @@ public class PlayerLevel : MonoBehaviour
             case Stats.ATTACK_DAMAGE:
                 playerData.coefDamage += value;
                 break;
-            // case Stats.ATTACK_SPEED:
-            //     playerData.coefAttackSpeed += value;
-            //     playerData.coefProjectileSpeed += value;
-            //     break;
-            // case Stats.MOVE_SPEED:
-            //     playerData.coefMoveSpeed += value;
-            //     break;
-            // default:
-            //     break;
-
-            // ...
-            // ...
-            // ...
+            case Stats.ATTACK_SPEED:
+                playerData.coefAttackSpeed += value;
+                break;
+            case Stats.MOVE_SPEED:
+                playerData.coefMoveSpeed += value;
+                break;
+            case Stats.REGENERATION:
+                playerData.regenerationAmount += value;
+                break;
+            case Stats.ATTACK_RANGE:
+                playerData.coefAttackRange += value;
+                break;
+            case Stats.AMOUNT:
+                playerData.amount += value;
+                break;
+            case Stats.DURATION:
+                playerData.duration += value;
+                break;
+            case Stats.CRIT_RATE:
+                playerData.critRate += value;
+                break;
+            case Stats.DODGE_PROBABILITY:
+                playerData.dodgeProbablity += value;
+                break;
+            case Stats.LUCK:
+                playerData.luck += value;
+                break;
+            case Stats.ARMOR:
+                playerData.armor += value;
+                break;
+            default:
+                break;
         }
     }
 }

@@ -16,5 +16,5 @@ MonoBehaviour:
   affectedStat: 7
   description: Increases amount of projectiles
   weight: 1
-  baseMultiplier: 1
+  baseMultiplier: 0.1
   rarity: 0

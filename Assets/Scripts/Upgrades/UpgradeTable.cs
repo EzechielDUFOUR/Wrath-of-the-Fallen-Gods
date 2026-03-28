@@ -38,16 +38,16 @@ public class UpgradeTable : ScriptableObject
     private Rarity RollRarityWeighted()
     {
         float total = 0f;
-        rarityWeights = GetBalancedWeights(PlayerData.Instance.luck);
-        foreach(var w in rarityWeights)
+        float[] balancedWeights = GetBalancedWeights(PlayerData.Instance.luck);
+        foreach(var w in balancedWeights)
         {
             total += w;
         }
         float pick = Random.Range(0f, total);
         float cumulative = 0f;
-        for(int i = 0; i < rarityWeights.Length; i++)
+        for(int i = 0; i < balancedWeights.Length; i++)
         {
-            cumulative += rarityWeights[i];
+            cumulative += balancedWeights[i];
             if(pick < cumulative)
                 return (Rarity)i;
                 // On roll une valeur de rareté et on la cast pour obtenir le nom

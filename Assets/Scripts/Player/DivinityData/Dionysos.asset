@@ -18,4 +18,4 @@ MonoBehaviour:
   malus: 5
   malusValue: 1
   levelUpgrade: 0
-  levelUpgradeValue: 0.1
+  levelUpgradeValue: 0.2

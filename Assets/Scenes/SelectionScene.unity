@@ -725,7 +725,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   center: {fileID: 6714167425199281309}
-  sens: -1
+  sens: 1
 --- !u!114 &1136942814
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1262,7 +1262,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   center: {fileID: 6714167425199281309}
-  sens: 1
+  sens: -1
 --- !u!114 &1966737072
 MonoBehaviour:
   m_ObjectHideFlags: 0

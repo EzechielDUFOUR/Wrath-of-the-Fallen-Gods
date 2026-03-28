@@ -152,7 +152,6 @@ public class LevelUpUI : MonoBehaviour
                 break;
             case Stats.ATTACK_SPEED:
                 PlayerData.Instance.coefAttackSpeed += upgrade.baseMultiplier * multiplier;
-                PlayerData.Instance.coefProjectileSpeed += upgrade.baseMultiplier * multiplier;
                 break;
             case Stats.MOVE_SPEED:
                 PlayerData.Instance.coefMoveSpeed+= upgrade.baseMultiplier * multiplier;
