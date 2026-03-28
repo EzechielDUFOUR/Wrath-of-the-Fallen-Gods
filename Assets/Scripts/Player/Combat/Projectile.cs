@@ -82,7 +82,7 @@ public class Projectile : MonoBehaviour
         }
         
         // Si le boulet heurte l'environnement on détruit le boulet
-        if (other.gameObject.layer == LayerMask.NameToLayer("Environment"))
+        if (other.gameObject.layer == LayerMask.NameToLayer("Environment") || other.gameObject.layer == LayerMask.NameToLayer("Interactable") || other.gameObject.layer == LayerMask.NameToLayer("Ground"))
         {
             if(!reserveCleared && initialTargetHealth != null)
             {

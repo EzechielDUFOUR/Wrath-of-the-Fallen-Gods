@@ -57,7 +57,7 @@ public class PlayerHealth : MonoBehaviour
     {
         if(isInvincible) return;
         if (Random.Range(1, 101) <= Mathf.Min(PlayerData.Instance.dodgeProbablity, 90)) return;
-        currentHealth -= amount * Mathf.Max(0f, 1-PlayerData.Instance.armor);
+        currentHealth -= amount * Mathf.Max(5f, 1-PlayerData.Instance.armor);
         isInvincible = true;
         timer = 0f;
     }
