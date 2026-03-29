@@ -220,7 +220,7 @@ public class LevelUpUI : MonoBehaviour
                 PlayerData.Instance.coefAttackRange += upgrade.baseMultiplier * multiplier;
                 break;
             case Stats.AMOUNT: 
-                PlayerData.Instance.amount += upgrade.baseMultiplier * multiplier;
+                PlayerData.Instance.coefAmount += upgrade.baseMultiplier * multiplier;
                 break;
             // case Stats.DURATION : 
             //     PlayerData.Instance.duration += upgrade.baseMultiplier * multiplier;
