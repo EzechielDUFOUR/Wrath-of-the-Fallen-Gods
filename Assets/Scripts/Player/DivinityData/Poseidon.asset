@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   divinityName: 7
   bonus: 2
-  bonusValue: 1
+  bonusValue: 0.1
   malus: 5
   malusValue: 1
   levelUpgrade: 2
-  levelUpgradeValue: 0.1
+  levelUpgradeValue: 0.05
