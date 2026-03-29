@@ -7,27 +7,34 @@ public class PlayerData : MonoBehaviour
     public static PlayerData Instance {get; private set; }
     public int playerLevel = 0;
     public int xpAmount = 0;
+
+    [Header("BaseStats")]
     public float jumpForce = 5;
     public float moveSpeed = 5;
     public float maxHealth = 10;
-
-    // pas encore appliqués
-    public float regenerationAmount = 0.1f;
+    public float regenerationAmount = 1f;
     public float critRate = 1f;
-    public float critDamage = 1.5f;
+    public float critDamage = 1f;
     public float amount = 1;
-    public float armor = 0f; // on prend moins de dégâts
-    // public List<EnchantEntry>() Enchants = new List<>();
+    public float armor = 1f; // on prend moins de dégâts
     public float duration = 0f;
     public float luck = 1f;
-    public float dodgeProbablity = 0f; // Au maximum à 90% dans playerHealth.cs
+    public float dodgeProbablity = 1f; // Au maximum à 90% dans playerHealth.cs
+    // public List<EnchantEntry>() Enchants = new List<>();
 
-
+    [Header("Coefs")]
     // coefs pour les upgrade
+    public float coefMoveSpeed = 1f;
     public float coefHealth = 1f;
+    public float coefRegeneration = 0.01f;
+    public float coefCritRate = 0f;
+    public float coefCritDamage = 1f;
+    public float coefAmount = 1f;
+    public float coefArmor = 0f;
+    public float coefLuck = 1f;
+    public float coefDodge = 0f;
     public float coefDamage = 1f;
     public float coefAttackSpeed = 1f;
-    public float coefMoveSpeed = 1f;
     public float coefProjectileSpeed = 1f;
     public float coefAttackRange = 1f;
     

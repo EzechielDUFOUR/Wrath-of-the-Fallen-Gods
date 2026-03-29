@@ -38,7 +38,7 @@ public class UpgradeTable : ScriptableObject
     private Rarity RollRarityWeighted()
     {
         float total = 0f;
-        float[] balancedWeights = GetBalancedWeights(PlayerData.Instance.luck);
+        float[] balancedWeights = GetBalancedWeights(PlayerData.Instance.luck * PlayerData.Instance.coefLuck);
         foreach(var w in balancedWeights)
         {
             total += w;

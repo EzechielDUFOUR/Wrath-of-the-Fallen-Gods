@@ -7,8 +7,9 @@ public class PlayerHealth : MonoBehaviour
     public float currentHealth; 
     public float maxHealth;
     public bool isInvincible = false;
-    private float timer, invincibilityDuration = .15f;
+    private float invincibilityTimer, invincibilityDuration = .15f;
     private float oldCoef;
+    public float noDamageTimer;
 
     void Awake()
     {
@@ -18,7 +19,8 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
         Instance = this;
-        timer = 0f;
+        invincibilityTimer = 0f;
+        noDamageTimer = 0f;
 
     }
 
@@ -39,11 +41,11 @@ public class PlayerHealth : MonoBehaviour
         }
         if (isInvincible)
         {
-            timer += Time.deltaTime;
-            if(timer >= invincibilityDuration)
+            invincibilityTimer += Time.deltaTime;
+            if(invincibilityTimer >= invincibilityDuration)
             {
                 isInvincible = false;
-                timer = 0f;
+                invincibilityTimer = 0f;
             }
         }
         if(currentHealth <= 0)
@@ -51,15 +53,17 @@ public class PlayerHealth : MonoBehaviour
             currentHealth = 0;
             Destroy(gameObject); // mort (nulle pour l'instant)
         }
+        noDamageTimer += Time.deltaTime;
     }
 
     public void TakeDamage(float amount)
     {
         if(isInvincible) return;
-        if (Random.Range(1, 101) <= Mathf.Min(PlayerData.Instance.dodgeProbablity, 90)) return;
-        currentHealth -= amount * Mathf.Max(5f, 1-PlayerData.Instance.armor);
+        if (Random.Range(1, 101) <= (Mathf.Min(PlayerData.Instance.dodgeProbablity * PlayerData.Instance.coefDodge, 0.9f) * 100)) return;
+        currentHealth -= amount * Mathf.Max(0f, 1-(PlayerData.Instance.armor * PlayerData.Instance.coefArmor));
         isInvincible = true;
-        timer = 0f;
+        invincibilityTimer = 0f;
+        noDamageTimer = 0f;
     }
 
     public void Heal(float amount)

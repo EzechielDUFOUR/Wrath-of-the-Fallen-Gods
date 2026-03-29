@@ -38,7 +38,7 @@ public class PlayerInteraction : MonoBehaviour
             if(currentInteractableMb != null)
             {
                 Vector3 interactablePosition = ResolvePromptPosition(currentInteractable);
-                InteractionUIManager.Instance.ShowText("E" ,interactablePosition);
+                InteractionUIManager.Instance.ShowText("e" ,interactablePosition);
                 var outline = currentInteractableMb.GetComponent<Outline>();
                 if(outline != null) outline.enabled = true; // effet de glow autour de l'objet ciblé
             }

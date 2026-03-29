@@ -17,4 +17,4 @@ MonoBehaviour:
   description: Increases amount of projectiles
   weight: 1
   baseMultiplier: 0.5
-  rarity: 0
+  rarity: 1

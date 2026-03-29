@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entryName: Crit Damage
   affectedStat: 10
-  description: Increases Crit damage
+  description: Increases Crit damage multiplicator
   weight: 1
-  baseMultiplier: 1.5
-  rarity: 1
+  baseMultiplier: 0.25
+  rarity: 0

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entryName: Armor
   affectedStat: 13
-  description: Increases armor
+  description: Reduces damages taken in %
   weight: 1
-  baseMultiplier: 0.05
-  rarity: 1
+  baseMultiplier: 0.02
+  rarity: 3

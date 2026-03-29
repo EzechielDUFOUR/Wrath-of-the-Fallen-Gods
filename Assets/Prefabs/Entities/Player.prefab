@@ -2217,18 +2217,25 @@ MonoBehaviour:
   jumpForce: 5
   moveSpeed: 5
   maxHealth: 10
-  regenerationAmount: 0.3
+  regenerationAmount: 1
   critRate: 1
-  critDamage: 1.5
+  critDamage: 1
   amount: 1
-  armor: 0
+  armor: 1
   duration: 0
   luck: 1
-  dodgeProbablity: 0
+  dodgeProbablity: 1
+  coefMoveSpeed: 1
   coefHealth: 1
+  coefRegeneration: 0.01
+  coefCritRate: 0
+  coefCritDamage: 1
+  coefAmount: 1
+  coefArmor: 0
+  coefLuck: 1
+  coefDodge: 0
   coefDamage: 1
   coefAttackSpeed: 1
-  coefMoveSpeed: 1
   coefProjectileSpeed: 1
   coefAttackRange: 1
 --- !u!114 &7147903841146204017

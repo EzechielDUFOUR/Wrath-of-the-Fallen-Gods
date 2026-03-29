@@ -16,5 +16,5 @@ MonoBehaviour:
   affectedStat: 11
   description: Increases Dodge Probability
   weight: 1
-  baseMultiplier: 1.5
-  rarity: 0
+  baseMultiplier: 0.02
+  rarity: 1

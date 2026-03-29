@@ -34,7 +34,7 @@ private float weaponTimer;
 
             // On détermine la cible la plus proche
 
-            List<Transform> target = FindClosestEnemy(equippedWeapon.attackRange * PlayerData.Instance.coefAttackRange, player, (int)PlayerData.Instance.amount);
+            List<Transform> target = FindClosestEnemy(equippedWeapon.attackRange * PlayerData.Instance.coefAttackRange, player, (int)(PlayerData.Instance.amount * PlayerData.Instance.coefAmount));
 
             if(target.Count != 0)
             {
@@ -116,9 +116,9 @@ private float weaponTimer;
         projectileScript.attackRange = currentWeapon.attackRange;
         projectileScript.playerShoot = this;
         
-        if ( Random.Range(0f, 100) <= PlayerData.Instance.critRate)
+        if ( Random.Range(0f, 100) <= PlayerData.Instance.critRate * PlayerData.Instance.coefCritRate * 100)
         {
-            projectileScript.damage *= PlayerData.Instance.critDamage;
+            projectileScript.damage *= PlayerData.Instance.critDamage * PlayerData.Instance.coefCritDamage;
         }
 
         // On réserve les dégâts pour ne plus rendre la cible targettable si le nombre de projectiles est suffisant pour tuer

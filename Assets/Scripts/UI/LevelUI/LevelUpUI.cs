@@ -72,56 +72,107 @@ public class LevelUpUI : MonoBehaviour
             
             float before = 0f, after = 0f;
 
-            if(upgrade.affectedStat == Stats.ATTACK_DAMAGE)
-                before = PlayerData.Instance.coefDamage;
-            else if(upgrade.affectedStat == Stats.ATTACK_SPEED)
-                before = PlayerData.Instance.coefAttackSpeed;
-            else if(upgrade.affectedStat == Stats.MOVE_SPEED)
-                before = PlayerData.Instance.coefMoveSpeed;
-            else if(upgrade.affectedStat == Stats.HEALTH)
-                before = PlayerData.Instance.coefHealth;
-            else if(upgrade.affectedStat == Stats.AMOUNT)
-                before = PlayerData.Instance.amount;
-            else if(upgrade.affectedStat == Stats.REGENERATION)
-                before = PlayerData.Instance.regenerationAmount;
-            else if(upgrade.affectedStat == Stats.PROJECTILE_SPEED)
-                before = PlayerData.Instance.coefProjectileSpeed;
-            else if(upgrade.affectedStat == Stats.ATTACK_RANGE)
-                before = PlayerData.Instance.coefAttackRange;
-            else if(upgrade.affectedStat == Stats.CRIT_RATE)
-                before = PlayerData.Instance.critRate;
-            else if(upgrade.affectedStat == Stats.CRIT_DAMAGE)
-                before = PlayerData.Instance.critDamage;
-            else if(upgrade.affectedStat == Stats.DODGE_PROBABILITY)
-                before = PlayerData.Instance.dodgeProbablity;
-            else if(upgrade.affectedStat == Stats.LUCK)
-                before = PlayerData.Instance.luck;
-            else if(upgrade.affectedStat == Stats.ARMOR)
-                before = PlayerData.Instance.armor;
-            else if(upgrade.affectedStat == Stats.JUMP_FORCE)
-                before = PlayerData.Instance.jumpForce;
+            string symbol = "%";
 
-            after = before + optionBonus;
-            // string txt = $"{upgrade.rarity} : {upgrade.entryName} : {upgrade.description} (coef : {before:F2} -> {after:F2})";
+            if(upgrade.affectedStat == Stats.ATTACK_DAMAGE)
+            {
+                before = PlayerData.Instance.coefDamage;
+                after = before + optionBonus;
+                symbol="x";
+            }
+            else if(upgrade.affectedStat == Stats.ATTACK_SPEED)
+            {
+                before = PlayerData.Instance.coefAttackSpeed;
+                after = before + optionBonus;
+            }
+            else if(upgrade.affectedStat == Stats.MOVE_SPEED)
+            {
+                before = PlayerData.Instance.coefMoveSpeed;
+                after = before + optionBonus;
+            }
+            else if(upgrade.affectedStat == Stats.HEALTH)
+            {
+                before = PlayerData.Instance.maxHealth * PlayerData.Instance.coefHealth;
+                after = PlayerData.Instance.maxHealth * (PlayerData.Instance.coefHealth + optionBonus);
+                symbol = "";
+            }
+            else if(upgrade.affectedStat == Stats.AMOUNT)
+            {
+                before = PlayerData.Instance.amount * PlayerData.Instance.coefAmount;
+                after = PlayerData.Instance.amount * (PlayerData.Instance.coefAmount + optionBonus);
+                symbol = "";
+            }
+            else if(upgrade.affectedStat == Stats.REGENERATION)
+            {
+                before = PlayerData.Instance.regenerationAmount * PlayerData.Instance.coefRegeneration;
+                after = PlayerData.Instance.regenerationAmount * (PlayerData.Instance.coefRegeneration + optionBonus);
+                symbol = "";
+            }
+            else if(upgrade.affectedStat == Stats.PROJECTILE_SPEED)
+            {
+                before = PlayerData.Instance.coefProjectileSpeed;
+                after = before + optionBonus;
+            }
+            else if(upgrade.affectedStat == Stats.ATTACK_RANGE)
+            {
+                before = PlayerData.Instance.coefAttackRange;
+                after = before + optionBonus;
+            }
+            else if(upgrade.affectedStat == Stats.CRIT_RATE)
+            {
+                before = PlayerData.Instance.critRate * PlayerData.Instance.coefCritRate;
+                after = PlayerData.Instance.critRate * (PlayerData.Instance.coefCritRate + optionBonus);
+            }
+            else if(upgrade.affectedStat == Stats.CRIT_DAMAGE)
+            {
+                before = PlayerData.Instance.critDamage * PlayerData.Instance.coefCritDamage;
+                after = PlayerData.Instance.critDamage * (PlayerData.Instance.coefCritDamage + optionBonus);
+                symbol = "x";
+            }
+            else if(upgrade.affectedStat == Stats.DODGE_PROBABILITY)
+            {
+                before = PlayerData.Instance.dodgeProbablity * PlayerData.Instance.coefDodge;
+                after = PlayerData.Instance.dodgeProbablity * (PlayerData.Instance.coefDodge + optionBonus);
+            }
+            else if(upgrade.affectedStat == Stats.LUCK)
+            {
+                before = PlayerData.Instance.coefLuck * PlayerData.Instance.luck;
+                after = PlayerData.Instance.luck * (PlayerData.Instance.coefLuck + optionBonus);
+                symbol = "";
+            }
+            else if(upgrade.affectedStat == Stats.ARMOR)
+            {
+                before = PlayerData.Instance.armor * PlayerData.Instance.coefArmor;
+                after = PlayerData.Instance.armor * (PlayerData.Instance.coefArmor + optionBonus);
+            }
+            else if(upgrade.affectedStat == Stats.JUMP_FORCE)
+            {
+                before = PlayerData.Instance.jumpForce;
+                after = before + optionBonus;
+                symbol = "";
+            }
+
+            if (symbol == "%") {before*=100; after*=100;}
+
             if (i == 0)
             {
                 name1.text = upgrade.entryName;
                 desc1.text = upgrade.description;
-                values1.text = $"{before:F2} -> {after:F2}";
+                values1.text = $"{before.ToString("0.##")}{symbol} -> {after.ToString("0.##")}{symbol}";
                 card1.SetCardColors(rarityColors[(int)upgrade.rarity]);
             }
             else if (i == 1)
             {
                 name2.text = upgrade.entryName;
                 desc2.text = upgrade.description;
-                values2.text = $"{before:F2} -> {after:F2}";
+                values2.text = $"{before.ToString("0.##")}{symbol} -> {after.ToString("0.##")}{symbol}";
                 card2.SetCardColors(rarityColors[(int)upgrade.rarity]);
             }
             else if (i == 2)
             {
                 name3.text = upgrade.entryName;
                 desc3.text = upgrade.description;
-                values3.text = $"{before:F2} -> {after:F2}";
+                values3.text = $"{before.ToString("0.##")}{symbol} -> {after.ToString("0.##")}{symbol}";
                 card3.SetCardColors(rarityColors[(int)upgrade.rarity]);
             }
         }
@@ -160,7 +211,7 @@ public class LevelUpUI : MonoBehaviour
                 PlayerData.Instance.coefHealth+= upgrade.baseMultiplier * multiplier;
                 break;
             case Stats.REGENERATION: 
-                PlayerData.Instance.regenerationAmount += upgrade.baseMultiplier * multiplier;
+                PlayerData.Instance.coefRegeneration += upgrade.baseMultiplier * multiplier;
                 break;
             case Stats.PROJECTILE_SPEED:
                 PlayerData.Instance.coefProjectileSpeed += upgrade.baseMultiplier * multiplier;
@@ -175,19 +226,19 @@ public class LevelUpUI : MonoBehaviour
             //     PlayerData.Instance.duration += upgrade.baseMultiplier * multiplier;
             //     break;
             case Stats.CRIT_RATE:
-                PlayerData.Instance.critRate += upgrade.baseMultiplier * multiplier;
+                PlayerData.Instance.coefCritRate += upgrade.baseMultiplier * multiplier;
                 break;
             case Stats.CRIT_DAMAGE: 
-                PlayerData.Instance.critDamage += upgrade.baseMultiplier * multiplier;
+                PlayerData.Instance.coefCritDamage += upgrade.baseMultiplier * multiplier;
                 break;
             case Stats.DODGE_PROBABILITY:
-                PlayerData.Instance.dodgeProbablity += upgrade.baseMultiplier * multiplier;
+                PlayerData.Instance.coefDodge += upgrade.baseMultiplier * multiplier;
                 break;
             case Stats.LUCK:
-                PlayerData.Instance.luck += upgrade.baseMultiplier * multiplier;
+                PlayerData.Instance.coefLuck += upgrade.baseMultiplier * multiplier;
                 break;
             case Stats.ARMOR:
-                PlayerData.Instance.armor += upgrade.baseMultiplier * multiplier;
+                PlayerData.Instance.coefArmor += upgrade.baseMultiplier * multiplier;
                 break;
             case Stats.JUMP_FORCE:
                 PlayerData.Instance.jumpForce += upgrade.baseMultiplier * multiplier;
