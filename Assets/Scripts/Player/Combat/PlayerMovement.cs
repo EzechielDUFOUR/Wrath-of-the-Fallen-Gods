@@ -21,6 +21,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("State (Debug)")]
     [SerializeField] private bool isGrounded;
     [SerializeField] private bool isJumping;
+    [SerializeField] private bool isStunned;
     public bool isSliding;
 
     private Rigidbody rb;
@@ -42,8 +43,19 @@ public class PlayerMovement : MonoBehaviour
         cameraTransform = Camera.main.transform;
     }
 
+    public void SetStun(bool state)
+    {
+        isStunned = state;
+
+        if (isStunned)
+        {
+            rb.linearVelocity = Vector3.zero;
+        }
+    }
+
     void Update()
     {
+        if(isStunned) return;
         HandleInputs();
         CheckGround();
         HandleJump();
@@ -77,14 +89,9 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (isSliding)
-        {
-            SlidingMovement();
-        }
-        else
-        {
-            StandardMovement();
-        }
+        if(isStunned) return;
+        if (isSliding) SlidingMovement();
+        else StandardMovement();
     }
 
     private void HandleInputs()

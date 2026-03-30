@@ -11,7 +11,7 @@ AnimatorStateMachine:
   m_ChildStates:
   - serializedVersion: 1
     m_State: {fileID: -3979472480560686962}
-    m_Position: {x: 391.2432, y: 140.02069, z: 0}
+    m_Position: {x: 390, y: 140, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 7705279455372116005}
     m_Position: {x: 390, y: 300, z: 0}

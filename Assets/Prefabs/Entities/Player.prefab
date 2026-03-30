@@ -73,6 +73,7 @@ GameObject:
   m_Component:
   - component: {fileID: 778363434009121502}
   - component: {fileID: 6642072501951760548}
+  - component: {fileID: 907585637798994529}
   m_Layer: 0
   m_Name: PlayerModel
   m_TagString: Untagged
@@ -126,6 +127,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &907585637798994529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 109948722379753572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 009fe4d7a83b39b41b8fc4c2977ef9b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animator: {fileID: 6642072501951760548}
 --- !u!1 &166240297793351582
 GameObject:
   m_ObjectHideFlags: 0
@@ -2141,6 +2155,7 @@ MonoBehaviour:
   currentHealth: 0
   maxHealth: 0
   isInvincible: 0
+  noDamageTimer: 0
 --- !u!114 &4912778419375364044
 MonoBehaviour:
   m_ObjectHideFlags: 0

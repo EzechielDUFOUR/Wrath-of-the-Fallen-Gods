@@ -3,7 +3,12 @@ guid: 5c40525b303882e4381a838cae624190
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Island
+    second: {fileID: -6807819894101156291, guid: 95a7c86d074f48f42b72b2be8e903ff2, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
