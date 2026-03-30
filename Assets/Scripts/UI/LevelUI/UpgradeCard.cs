@@ -11,6 +11,7 @@ public class UpgradeCard : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
     public Image overlay;
     public Image frontCard;
     public Image backCard;
+    public Image icon;
     private float targetAlpha;
     private float darkOpacity = 100;
     private RectTransform rt;
@@ -146,5 +147,11 @@ public class UpgradeCard : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
     {
         frontCard.color = clr;
         backCard.color = clr;
+        icon.color = clr;
+    }
+
+    public void ChangeIcon(Sprite newSprite)
+    {
+        icon.sprite = newSprite;
     }
 }

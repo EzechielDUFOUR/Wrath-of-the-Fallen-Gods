@@ -16,6 +16,8 @@ public class LevelUpUI : MonoBehaviour
         new Color32(0xFF, 0xC4, 0x00, 0xFF)  // yellow
     };
 
+    public List<Sprite> spriteList;
+
     [SerializeField] private Transform player;
     [SerializeField] private GameObject levelUpMenu;
     [SerializeField] private UpgradeTable upgradesTable;
@@ -74,82 +76,98 @@ public class LevelUpUI : MonoBehaviour
 
             string symbol = "%";
 
+            Sprite sprite = null;
+
             if(upgrade.affectedStat == Stats.ATTACK_DAMAGE)
             {
                 before = PlayerData.Instance.coefDamage;
                 after = before + optionBonus;
                 symbol="x";
+                sprite = spriteList[0];
             }
             else if(upgrade.affectedStat == Stats.ATTACK_SPEED)
             {
                 before = PlayerData.Instance.coefAttackSpeed;
                 after = before + optionBonus;
+                sprite = spriteList[1];
             }
             else if(upgrade.affectedStat == Stats.MOVE_SPEED)
             {
                 before = PlayerData.Instance.coefMoveSpeed;
                 after = before + optionBonus;
+                sprite = spriteList[2];
             }
             else if(upgrade.affectedStat == Stats.HEALTH)
             {
                 before = PlayerData.Instance.maxHealth * PlayerData.Instance.coefHealth;
                 after = PlayerData.Instance.maxHealth * (PlayerData.Instance.coefHealth + optionBonus);
                 symbol = "";
+                sprite = spriteList[3];
             }
             else if(upgrade.affectedStat == Stats.AMOUNT)
             {
                 before = PlayerData.Instance.amount * PlayerData.Instance.coefAmount;
                 after = PlayerData.Instance.amount * (PlayerData.Instance.coefAmount + optionBonus);
                 symbol = "";
+                sprite = spriteList[4];
             }
             else if(upgrade.affectedStat == Stats.REGENERATION)
             {
                 before = PlayerData.Instance.regenerationAmount * PlayerData.Instance.coefRegeneration;
                 after = PlayerData.Instance.regenerationAmount * (PlayerData.Instance.coefRegeneration + optionBonus);
                 symbol = "";
+                sprite = spriteList[5];
             }
             else if(upgrade.affectedStat == Stats.PROJECTILE_SPEED)
             {
                 before = PlayerData.Instance.coefProjectileSpeed;
                 after = before + optionBonus;
+                sprite = spriteList[6];
             }
             else if(upgrade.affectedStat == Stats.ATTACK_RANGE)
             {
                 before = PlayerData.Instance.coefAttackRange;
                 after = before + optionBonus;
+                sprite = spriteList[7];
             }
             else if(upgrade.affectedStat == Stats.CRIT_RATE)
             {
                 before = PlayerData.Instance.critRate * PlayerData.Instance.coefCritRate;
                 after = PlayerData.Instance.critRate * (PlayerData.Instance.coefCritRate + optionBonus);
+                sprite = spriteList[8];
             }
             else if(upgrade.affectedStat == Stats.CRIT_DAMAGE)
             {
                 before = PlayerData.Instance.critDamage * PlayerData.Instance.coefCritDamage;
                 after = PlayerData.Instance.critDamage * (PlayerData.Instance.coefCritDamage + optionBonus);
                 symbol = "x";
+                sprite = spriteList[9];
             }
             else if(upgrade.affectedStat == Stats.DODGE_PROBABILITY)
             {
                 before = PlayerData.Instance.dodgeProbablity * PlayerData.Instance.coefDodge;
                 after = PlayerData.Instance.dodgeProbablity * (PlayerData.Instance.coefDodge + optionBonus);
+                sprite = spriteList[10];
             }
             else if(upgrade.affectedStat == Stats.LUCK)
             {
                 before = PlayerData.Instance.coefLuck * PlayerData.Instance.luck;
                 after = PlayerData.Instance.luck * (PlayerData.Instance.coefLuck + optionBonus);
                 symbol = "";
+                sprite = spriteList[11];
             }
             else if(upgrade.affectedStat == Stats.ARMOR)
             {
                 before = PlayerData.Instance.armor * PlayerData.Instance.coefArmor;
                 after = PlayerData.Instance.armor * (PlayerData.Instance.coefArmor + optionBonus);
+                sprite = spriteList[12];
             }
             else if(upgrade.affectedStat == Stats.JUMP_FORCE)
             {
                 before = PlayerData.Instance.jumpForce;
                 after = before + optionBonus;
                 symbol = "";
+                sprite = spriteList[13];
             }
 
             if (symbol == "%") {before*=100; after*=100;}
@@ -160,6 +178,7 @@ public class LevelUpUI : MonoBehaviour
                 desc1.text = upgrade.description;
                 values1.text = $"{before.ToString("0.##")}{symbol} -> {after.ToString("0.##")}{symbol}";
                 card1.SetCardColors(rarityColors[(int)upgrade.rarity]);
+                card1.ChangeIcon(sprite);
             }
             else if (i == 1)
             {
@@ -167,6 +186,7 @@ public class LevelUpUI : MonoBehaviour
                 desc2.text = upgrade.description;
                 values2.text = $"{before.ToString("0.##")}{symbol} -> {after.ToString("0.##")}{symbol}";
                 card2.SetCardColors(rarityColors[(int)upgrade.rarity]);
+                card2.ChangeIcon(sprite);
             }
             else if (i == 2)
             {
@@ -174,6 +194,7 @@ public class LevelUpUI : MonoBehaviour
                 desc3.text = upgrade.description;
                 values3.text = $"{before.ToString("0.##")}{symbol} -> {after.ToString("0.##")}{symbol}";
                 card3.SetCardColors(rarityColors[(int)upgrade.rarity]);
+                card3.ChangeIcon(sprite);
             }
         }
 
