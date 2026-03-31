@@ -2279,6 +2279,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attractRadius: 1.75
+  center: {fileID: 8797725383104504840}
   grabbableLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -2330,6 +2331,7 @@ MonoBehaviour:
   stopSpeedThreshold: 0.5
   isGrounded: 0
   isJumping: 0
+  isStunned: 0
   isSliding: 0
   _animator: {fileID: 6642072501951760548}
   maxAnimationSpeed: 25

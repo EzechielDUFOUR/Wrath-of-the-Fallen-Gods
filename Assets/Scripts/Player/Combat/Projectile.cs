@@ -5,7 +5,6 @@ public class Projectile : MonoBehaviour
 {
     public Transform target;
     public float speed, damage, attackRange, retargetRange = .3f;
-    public PlayerShoot playerShoot;
 
     private bool reserveCleared = false;
     private EnemyHealth initialTargetHealth;
@@ -51,11 +50,19 @@ public class Projectile : MonoBehaviour
             if(retargetTimer >= retargetCooldown)
             {
                 retargetTimer = 0f;
-                List<Transform> newTarget = playerShoot.FindClosestEnemy(retargetRange, transform, 1);
-                if(newTarget.Count != 0)
+                
+                // On vérifie que l'arme actuelle est une arme à distance (RangeWeaponData)
+                // Si c'est le cas, on la met dans la variable "rangeWeapon"
+                if (WeaponManager.Instance.equippedWeapon is RangeWeaponData rangeWeapon)
                 {
-                    target = newTarget[0];
-                    if (target != null) dir = (target.position - transform.position).normalized;
+                    // On utilise "rangeWeapon" pour accéder à la méthode !
+                    List<Transform> newTarget = rangeWeapon.FindClosestEnemies(retargetRange, transform, 1);
+                    
+                    if(newTarget.Count != 0)
+                    {
+                        target = newTarget[0];
+                        if (target != null) dir = (target.position - transform.position).normalized;
+                    }
                 }
             }
         }

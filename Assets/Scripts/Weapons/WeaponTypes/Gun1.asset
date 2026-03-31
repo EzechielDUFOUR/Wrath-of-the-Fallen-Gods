@@ -9,13 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7d8ac67d0b18e3499de83eb483b4e2f, type: 3}
-  m_Name: Gun
+  m_Script: {fileID: 11500000, guid: d5a6b6ddb4e38b4479a478b0ddf392b2, type: 3}
+  m_Name: Gun1
   m_EditorClassIdentifier: 
   weaponName: Gun
-  weaponType: 0
-  attackDamage: 3
+  attackDamage: 7.23
   attackSpeed: 0.75
-  attackRange: 20
-  projectileSpeed: 15
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  attackRange: 16.83
+  projectileSpeed: 8.64
   projectilePrefab: {fileID: 1488927089643814748, guid: e42f565f5ddc88f48b039ebaa4f8a396, type: 3}
+  projectileParent: {fileID: 0}

@@ -8,17 +8,20 @@ public enum WeaponType
 
 [CreateAssetMenu(fileName = "WeaponData", menuName = "Scriptable Objects/WeaponData")]
 
-public class WeaponData : ScriptableObject
+public abstract class WeaponData : ScriptableObject
 {
     public string weaponName;
-    public WeaponType weaponType;
+    //public WeaponType weaponType;
 
     [Header("Combat")]
     public float attackDamage;
     public float attackSpeed;
-    public float attackRange;
-    public float projectileSpeed;
+    public LayerMask enemyLayer;
 
-    [Header("Projectile")]
-    public GameObject projectilePrefab;
+    public abstract void Attack();
+    // public float attackRange;
+    // public float projectileSpeed;
+
+    //[Header("Projectile")]
+    //public GameObject projectilePrefab;
 }
