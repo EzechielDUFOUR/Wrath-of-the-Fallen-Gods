@@ -34,9 +34,9 @@ public class Projectile : MonoBehaviour
         transform.rotation = Quaternion.LookRotation(dir); // crée un quaternion qui oriente l'objet pour qu'il regarde dans sa direciton
                 
         if((startPos - transform.position).sqrMagnitude > PlayerData.Instance.coefAttackRange * PlayerData.Instance.coefAttackRange * attackRange*attackRange)
-            {
-                Destroy(gameObject);
-            }
+        {
+            Destroy(gameObject);
+        }
 
         if(target != null)
         {
@@ -73,7 +73,7 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)  // Fonctionne avec un collider ayant l'option isTrigger activée. Utiliser OnCollisionEnter n'aurait pas nécessité isTrigger mais bien d'avoir un rigidBody, ce qu'on va éviter par souci d'optimisation
     {
-        if (other.CompareTag("Enemy")) // Ou si on heurte un mur... à ajouter)
+        if (other.CompareTag("Enemy"))
         {
             EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>(); // On utilise la méthode TakeDamage issue de EnemyHealth pour toucher l'ennemi
             if(enemyHealth != null)
@@ -99,6 +99,10 @@ public class Projectile : MonoBehaviour
             Destroy(gameObject);
 
         }
+    }
+
+    public void DestroyProjectile(){
+        
     }
 
     public void ClearInitialTarget()

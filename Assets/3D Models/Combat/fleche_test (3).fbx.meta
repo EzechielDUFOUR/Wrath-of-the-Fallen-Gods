@@ -1,19 +1,14 @@
 fileFormatVersion: 2
-guid: 5c40525b303882e4381a838cae624190
+guid: e2e26b8b4ef17c847a0d73c4539af441
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Island
-    second: {fileID: -6807819894101156291, guid: 95a7c86d074f48f42b72b2be8e903ff2, type: 3}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
     materialSearch: 1
-    materialLocation: 1
+    materialLocation: 0
   animations:
     legacyGenerateAnimations: 4
     bakeSimulation: 0

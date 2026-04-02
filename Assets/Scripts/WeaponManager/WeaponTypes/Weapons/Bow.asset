@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Bow
   m_EditorClassIdentifier: 
   weaponName: Bow
-  attackDamage: 5
-  attackSpeed: 0.8
+  attackDamage: 7
+  attackSpeed: 0.75
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
-  attackRange: 36.4
-  projectileSpeed: 19.9
-  projectilePrefab: {fileID: 1488927089643814748, guid: e42f565f5ddc88f48b039ebaa4f8a396, type: 3}
+  attackRange: 17
+  projectileSpeed: 15
+  projectilePrefab: {fileID: 1488927089643814748, guid: a97fcc1c6703b4245a5b5f604f4fa9a1, type: 3}
   projectileParent: {fileID: 0}
