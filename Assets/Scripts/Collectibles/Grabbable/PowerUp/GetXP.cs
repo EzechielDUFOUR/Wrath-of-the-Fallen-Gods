@@ -2,8 +2,9 @@ using UnityEngine;
 
 public class GetXP : MonoBehaviour
 {
-    public Transform player;
+    private PlayerSetup player;
     public PlayerLevel playerLevel;
+    private Transform center;
     private float maxAttractSpeed;
     private float attractSpeed;
     private float acceleration = 20f;
@@ -13,9 +14,9 @@ public class GetXP : MonoBehaviour
     {
         if(isAttracted && player != null)
         {
-            Vector3 dir = player.position - transform.position;
+            Vector3 dir = center.transform.position - transform.position;
             maxAttractSpeed = 3f * PlayerData.Instance.moveSpeed * PlayerData.Instance.coefMoveSpeed;
-            attractSpeed = Mathf.MoveTowards(attractSpeed, maxAttractSpeed, acceleration*Time.deltaTime);
+            attractSpeed = Mathf.MoveTowards(attractSpeed, maxAttractSpeed, acceleration * Time.deltaTime);
 
             transform.position += attractSpeed * Time.deltaTime * dir.normalized;
         }    
@@ -50,8 +51,11 @@ public class GetXP : MonoBehaviour
 
     public void AttractAllXPOrbs()
     {
-        if (player == null)
-            player = GameObject.FindGameObjectWithTag("Player")?.transform;
+        if (player == null) 
+        {
+            player = GameManager.Instance.player;
+            center = player.centerPoint;
+        }
         isAttracted = true;
     }
 }

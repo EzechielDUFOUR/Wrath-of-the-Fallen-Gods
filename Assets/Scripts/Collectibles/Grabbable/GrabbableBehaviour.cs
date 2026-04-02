@@ -21,7 +21,7 @@ public class GrabbableBehaviour : MonoBehaviour
         if (target == null)
             return;
 
-        Vector3 dir = target.position + Vector3.up - transform.position; // le vector3.up permet de viser le centre du perso (sa taille est de 2)
+        Vector3 dir = target.position - transform.position;
 
         speed = Mathf.MoveTowards(speed, maxSpeed, acceleration * Time.deltaTime);
         transform.position += dir.normalized * speed * Time.deltaTime;
