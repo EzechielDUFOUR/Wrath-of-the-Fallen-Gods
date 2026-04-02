@@ -1,25 +1,10 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-[CreateAssetMenu(fileName = "NewRangeWeapon", menuName = "Scriptable Objects/Range Weapon")]
-public class RangeWeaponData : WeaponData
+public abstract class RangeWeaponData : WeaponData
 {
     public float attackRange;
     public float projectileSpeed;
-    public GameObject projectilePrefab;
-    public Transform projectileParent;
-
-    public override void Attack()
-    {
-        PlayerSetup player = GameManager.Instance.player;
-        Transform center = player.centerPoint;
-        List<Transform> targets = FindClosestEnemies(attackRange, center, (int)(PlayerData.Instance.amount * PlayerData.Instance.coefAmount));
-
-        foreach(Transform t in targets)
-        {
-            Shoot(t);
-        }
-    }
 
     public List<Transform> FindClosestEnemies(float range, Transform center, int enemiesAmount)
     {
@@ -72,19 +57,14 @@ public class RangeWeaponData : WeaponData
         return ClosestEnemies;
     }
 
-    public void Shoot(Transform target)
+    public void Shoot(Transform target, Transform projectileParent_, GameObject projectilePrefab_)
     {
         PlayerSetup player = GameManager.Instance.player;
         Transform center = player.centerPoint;
         if (target == null) return;
 
-        if (projectileParent == null)
-        {
-            var container = new GameObject("ProjectilesContainer");
-            projectileParent = container.transform;
-        }
         Vector3 spawnPos = center.position;
-        GameObject projectileGO = Instantiate(projectilePrefab, spawnPos, Quaternion.identity, projectileParent); // On instancie le projectile à la position du joueur
+        GameObject projectileGO = Instantiate(projectilePrefab_, spawnPos, Quaternion.identity, projectileParent_); // On instancie le projectile à la position du joueur
        
         // On définit toutes les variables au projectileGO qu'on vient d'instancier
         Projectile projectileScript = projectileGO.GetComponent<Projectile>(); // return le script attaché au GO Projectile.

@@ -1,0 +1,27 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+[CreateAssetMenu(fileName = "Bow", menuName = "Scriptable Objects/Bow")]
+public class Bow : RangeWeaponData
+{
+    public GameObject projectilePrefab;
+    public Transform projectileParent;
+
+    public override void Attack()
+    {
+        PlayerSetup player = GameManager.Instance.player;
+        Transform center = player.centerPoint;
+        List<Transform> targets = FindClosestEnemies(attackRange, center, (int)(PlayerData.Instance.amount * PlayerData.Instance.coefAmount));
+        
+        if (projectileParent == null)
+        {
+            var container = new GameObject("ProjectilesContainer");
+            projectileParent = container.transform;
+        }
+
+        foreach(Transform t in targets)
+        {
+            Shoot(t, projectileParent, projectilePrefab);
+        }
+    }
+}
