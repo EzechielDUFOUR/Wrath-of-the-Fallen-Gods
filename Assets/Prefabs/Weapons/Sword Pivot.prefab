@@ -662,6 +662,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6951339176444030889}
   - component: {fileID: 8041811766797372206}
+  - component: {fileID: 5046156299690834531}
   m_Layer: 0
   m_Name: Sword Pivot
   m_TagString: Untagged
@@ -698,6 +699,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48948dfe9d76b07488dacd46a7955fa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5046156299690834531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4260013859816019497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7772905295b74241b9a16b6eb4a7f26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponData: {fileID: 11400000, guid: 5ce63ab2ae30bed46b5cf124877c973c, type: 2}
 --- !u!1 &4547667962300949898
 GameObject:
   m_ObjectHideFlags: 0

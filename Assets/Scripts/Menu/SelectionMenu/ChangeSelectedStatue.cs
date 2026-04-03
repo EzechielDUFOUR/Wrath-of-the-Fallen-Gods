@@ -8,9 +8,11 @@ public class RotateStatue : MonoBehaviour
     [SerializeField] private Transform centerPoint;
     [SerializeField] private List<Transform> Statues;
     [SerializeField] private float duration = 1f;
+    [SerializeField] private GameData data;
     [SerializeField] private float spacing = 10f;
-    [SerializeField] private Button prevButton;
-    [SerializeField] private Button nextButton;
+    public Button prevButton, nextButton;
+    [SerializeField] private ChangeSelectedWeapon weaponSelector;
+
 
     private int currentIndex = 0;
     private bool isAnimating = false;
@@ -98,9 +100,9 @@ public class RotateStatue : MonoBehaviour
         if (prevButton != null) prevButton.interactable = value;
         if (nextButton != null) nextButton.interactable = value;
     }
-    public DivinityData ConfirmSelection()
+    public void ConfirmSelection()
     {
         var divinity = Statues[currentIndex].GetComponent<DivinitySetter>();
-        return divinity.divinity;
+        data.selectedDivinity = divinity.divinity;
     }
 }

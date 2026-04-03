@@ -4,5 +4,5 @@ using UnityEngine;
 public class GameData : ScriptableObject
 {
     public DivinityData selectedDivinity;
-    public DivinityData selectedWeapon;
+    public Transform selectedWeapon;
 }

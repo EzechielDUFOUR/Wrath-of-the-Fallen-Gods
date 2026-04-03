@@ -1296,6 +1296,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   equippedWeapon: {fileID: 11400000, guid: 5ce63ab2ae30bed46b5cf124877c973c, type: 2}
+  data: {fileID: 11400000, guid: 79f30641b3954c04c82aa114af7a89a7, type: 2}
 --- !u!4 &450484322 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8431910931709826442, guid: 9d20963621188ed419b139bb0232ebcc, type: 3}

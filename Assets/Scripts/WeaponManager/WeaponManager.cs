@@ -5,8 +5,9 @@ public class WeaponManager : MonoBehaviour
 {
     public static WeaponManager Instance {get; private set;}
         
-    [Header("Equipped Weapons")]
-    public WeaponData equippedWeapon; // On crée une liste d'armes équipées. Chaque arme étant de type weaponData
+    [Header("Equipped Weapon")]
+    public WeaponData equippedWeapon;
+    public GameData data;
 
         private void Awake()
         {
@@ -16,8 +17,8 @@ public class WeaponManager : MonoBehaviour
                 return;
             }
             Instance = this;
-            
-            //DontDestroyOnLoad(gameObject)         // On verra si c'est utile 
+            var weapon = data.selectedWeapon;
+            equippedWeapon = weapon.GetComponent<WeaponDataContainer>().weaponData;
         }
 
     public void AddWeapon(WeaponData weapon)
