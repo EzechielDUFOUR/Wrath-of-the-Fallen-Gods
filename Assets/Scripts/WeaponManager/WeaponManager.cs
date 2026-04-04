@@ -1,25 +1,83 @@
+using System.Collections;
 using UnityEngine;
-using System.Collections.Generic;
 
 public class WeaponManager : MonoBehaviour
 {
-    public static WeaponManager Instance {get; private set;}
-        
+    public static WeaponManager Instance { get; private set; }
+
     [Header("Equipped Weapon")]
     public WeaponData equippedWeapon;
     public GameData data;
 
-        private void Awake()
+    private Transform selectedWeaponPrefab;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
         {
-            if(Instance != null && Instance != this) // On vérifie si l'instance est unique. S'il y en a plusieurs on garde qu'une. Si y'en a pas on en crée.
-            {
-                Destroy(gameObject);
-                return;
-            }
-            Instance = this;
-            var weapon = data.selectedWeapon;
-            equippedWeapon = weapon.GetComponent<WeaponDataContainer>().weaponData;
+            Destroy(gameObject);
+            return;
         }
+
+        Instance = this;
+        ResolveSelectedWeaponData();
+    }
+
+    private IEnumerator Start()
+    {
+        yield return new WaitUntil(() => GameManager.Instance != null && GameManager.Instance.player != null);
+        EquipSelectedWeaponVisual();
+    }
+
+    private void ResolveSelectedWeaponData()
+    {
+        if (data == null)
+        {
+            Debug.LogError("WeaponManager: GameData reference is missing.");
+            return;
+        }
+
+        selectedWeaponPrefab = data.selectedWeapon;
+        if (selectedWeaponPrefab == null)
+        {
+            Debug.LogWarning("WeaponManager: no selected weapon prefab in GameData.");
+            return;
+        }
+
+        WeaponDataContainer container = selectedWeaponPrefab.GetComponent<WeaponDataContainer>();
+        if (container == null || container.weaponData == null)
+        {
+            Debug.LogError("WeaponManager: selected prefab has no WeaponDataContainer / weaponData.");
+            return;
+        }
+
+        equippedWeapon = container.weaponData;
+    }
+
+    private void EquipSelectedWeaponVisual()
+    {
+        if (selectedWeaponPrefab == null)
+        {
+            ResolveSelectedWeaponData();
+            if (selectedWeaponPrefab == null) return;
+        }
+
+        PlayerSetup player = GameManager.Instance.player;
+        if (player == null)
+        {
+            Debug.LogWarning("WeaponManager: player is not registered yet.");
+            return;
+        }
+
+        WeaponPoser poser = player.GetComponentInChildren<WeaponPoser>();
+        if (poser == null)
+        {
+            Debug.LogError("WeaponManager: WeaponPoser not found on player hierarchy.");
+            return;
+        }
+
+        poser.EquipWeapon(selectedWeaponPrefab.gameObject);
+    }
 
     public void AddWeapon(WeaponData weapon)
     {

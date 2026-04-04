@@ -1038,11 +1038,9 @@ MonoBehaviour:
   WeaponPrefabs:
   - {fileID: 6951339176444030889, guid: 246aedb730996c9449f21f12a0067cf6, type: 3}
   - {fileID: 6951339176444030889, guid: 90fb923b69b703248aa3fea0eb5252f2, type: 3}
-  - {fileID: 6951339176444030889, guid: 69ff34ef7b6082c44a5979689f6a5fed, type: 3}
+  - {fileID: 6951339176444030889, guid: 5f43dacaa505fa14e977c2ac627d2b33, type: 3}
   - {fileID: 6951339176444030889, guid: 2e0d94b3892254941b9b839c5ca120ee, type: 3}
   data: {fileID: 11400000, guid: 79f30641b3954c04c82aa114af7a89a7, type: 2}
-  prevButton: {fileID: 1136942814}
-  nextButton: {fileID: 1966737068}
 --- !u!1 &1961153586
 GameObject:
   m_ObjectHideFlags: 0

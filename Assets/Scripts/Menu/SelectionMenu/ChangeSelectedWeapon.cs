@@ -6,8 +6,6 @@ public class ChangeSelectedWeapon : MonoBehaviour
 {
     [SerializeField] private List<Transform> WeaponPrefabs;
     [SerializeField] private GameData data;
-    [SerializeField] private Button prevButton;
-    [SerializeField] private Button nextButton;
 
     private int currentIndex = 0;
 
@@ -36,6 +34,7 @@ public class ChangeSelectedWeapon : MonoBehaviour
     public void ConfirmSelection()
     {
         data.selectedWeapon = WeaponPrefabs[currentIndex];
+
     }
 
 }

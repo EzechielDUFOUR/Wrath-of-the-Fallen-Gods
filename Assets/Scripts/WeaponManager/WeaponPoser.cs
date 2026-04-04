@@ -3,27 +3,122 @@ using UnityEngine.Animations.Rigging;
 
 public class WeaponPoser : MonoBehaviour
 {
-    public Rig fingerRig; // Ton RigLayer des doigts
-    public MultiParentConstraint[] fingerConstraints; // Liste de tes 15 contraintes
+    [Header("Rig References")]
+    public Rig fingerRig;
+    public TwoBoneIKConstraint handConstraint;
+    public MultiParentConstraint[] fingerConstraints;
 
-    public void LinkWeapon(GameObject weapon)
+    [Header("Settings")]
+    public Transform weaponSlot;
+
+    private GameObject currentWeapon;
+    private RigBuilder rigBuilder;
+
+    private void Awake()
     {
-        // On cherche le dossier "Hand_Poser_R" sur l'arme
-        Transform poserRoot = weapon.transform.Find("Hand_Poser_R");
-        
-        // On récupère toutes les targets de l'arme (dans l'ordre)
-        Transform[] targets = poserRoot.GetComponentsInChildren<Transform>();
-        // Note: targets[0] est le parent, les doigts commencent à targets[1]
+        rigBuilder = GetComponent<RigBuilder>();
+    }
 
-        for (int i = 0; i < fingerConstraints.Length; i++)
+    public void EquipWeapon(GameObject weaponPrefab)
+    {
+        if (weaponPrefab == null)
         {
-            var data = fingerConstraints[i].data.sourceObjects;
-            data.SetTransform(0, targets[i + 1]); // On lie la contrainte à la target de l'arme
-            fingerConstraints[i].data.sourceObjects = data;
+            Debug.LogWarning("WeaponPoser: weaponPrefab is null.");
+            return;
         }
 
-        // On force le Rig à se reconstruire pour valider les nouveaux liens
-        GetComponent<RigBuilder>().Build();
-        fingerRig.weight = 1f;
+        if (weaponSlot == null)
+        {
+            Debug.LogError("WeaponPoser: weaponSlot is not assigned.");
+            return;
+        }
+
+        if (currentWeapon != null)
+        {
+            Destroy(currentWeapon);
+        }
+
+        currentWeapon = Instantiate(weaponPrefab, weaponSlot);
+
+        BindHandTarget();
+        BindFingerTargets();
+
+        if (rigBuilder != null)
+        {
+            rigBuilder.Build();
+        }
+
+        if (handConstraint != null) handConstraint.weight = 1f;
+        if (fingerRig != null) fingerRig.weight = 1f;
+    }
+
+    private Transform FindDeepChildByName(Transform root, string wantedName)
+    {
+        if (root == null) return null;
+
+        Transform[] all = root.GetComponentsInChildren<Transform>(true);
+        foreach (Transform t in all)
+        {
+            if (t.name == wantedName)
+                return t;
+        }
+
+        return null;
+    }
+
+    private void BindHandTarget()
+    {
+        if (handConstraint == null || currentWeapon == null) return;
+
+        Transform grip = FindDeepChildByName(currentWeapon.transform, "ref_right_hand_grip");
+        if (grip == null)
+        {
+            Debug.LogWarning("WeaponPoser: ref_right_hand_grip not found on weapon prefab.");
+            return;
+        }
+
+        var data = handConstraint.data;
+        data.target = grip;
+        handConstraint.data = data;
+    }
+
+    private void BindFingerTargets()
+    {
+        if (currentWeapon == null || fingerConstraints == null || fingerConstraints.Length == 0) return;
+
+        Transform poserRoot = FindDeepChildByName(currentWeapon.transform, "Hand_Poser_R");
+        if (poserRoot == null)
+        {
+            Debug.LogWarning("WeaponPoser: Hand_Poser_R not found on weapon prefab.");
+            return;
+        }
+
+        foreach (var constraint in fingerConstraints)
+        {
+            if (constraint == null) continue;
+
+            string baseName = constraint.gameObject.name;
+            if (baseName.StartsWith("Constraint_"))
+                baseName = baseName.Substring("Constraint_".Length);
+
+            string targetName = baseName + "_Target";
+            Transform target = FindDeepChildByName(poserRoot, targetName);
+            if (target == null)
+            {
+                Debug.LogWarning("WeaponPoser: missing finger target " + targetName);
+                continue;
+            }
+
+            var data = constraint.data;
+            var sources = data.sourceObjects;
+
+            // Assignation dynamique complete
+            sources.Clear();
+            sources.Add(new WeightedTransform(target, 1f));
+
+            data.sourceObjects = sources;
+            constraint.data = data;
+            constraint.weight = 1f;
+        }
     }
 }
