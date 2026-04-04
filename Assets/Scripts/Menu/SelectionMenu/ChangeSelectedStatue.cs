@@ -12,6 +12,7 @@ public class RotateStatue : MonoBehaviour
     [SerializeField] private float spacing = 10f;
     public Button prevButton, nextButton;
     [SerializeField] private ChangeSelectedWeapon weaponSelector;
+    [SerializeField] private Animator _animator;
 
 
     private int currentIndex = 0;
@@ -104,5 +105,6 @@ public class RotateStatue : MonoBehaviour
     {
         var divinity = Statues[currentIndex].GetComponent<DivinitySetter>();
         data.selectedDivinity = divinity.divinity;
+        _animator.SetBool("isAnimating", true);
     }
 }

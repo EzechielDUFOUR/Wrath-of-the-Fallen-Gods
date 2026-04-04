@@ -43,10 +43,8 @@ public class WeaponPoser : MonoBehaviour
         BindHandTarget();
         BindFingerTargets();
 
-        if (rigBuilder != null)
-        {
-            rigBuilder.Build();
-        }
+        rigBuilder.Build();
+
 
         if (handConstraint != null) handConstraint.weight = 1f;
         if (fingerRig != null) fingerRig.weight = 1f;

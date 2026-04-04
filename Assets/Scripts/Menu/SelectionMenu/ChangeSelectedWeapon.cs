@@ -4,8 +4,9 @@ using UnityEngine.UI;
 
 public class ChangeSelectedWeapon : MonoBehaviour
 {
-    [SerializeField] private List<Transform> WeaponPrefabs;
+    [SerializeField] private List<GameObject> WeaponPrefabs;
     [SerializeField] private GameData data;
+    [SerializeField] private WeaponPoser weaponPoser;
 
     private int currentIndex = 0;
 
@@ -16,11 +17,12 @@ public class ChangeSelectedWeapon : MonoBehaviour
 
     public void SwitchWeapons(int sens)
     {
-        if (WeaponPrefabs == null || WeaponPrefabs.Count == 0 || sens == 0) return;
+        if (WeaponPrefabs == null || WeaponPrefabs.Count == 0 || sens == 0 || weaponPoser == null) return;
         int count = WeaponPrefabs.Count;
         int nextIndex = WrapIndex(currentIndex + sens, count);
 
         currentIndex = nextIndex;
+        weaponPoser.EquipWeapon(WeaponPrefabs[currentIndex]);
     }
 
     int WrapIndex(int i, int count)
@@ -33,8 +35,7 @@ public class ChangeSelectedWeapon : MonoBehaviour
 
     public void ConfirmSelection()
     {
-        data.selectedWeapon = WeaponPrefabs[currentIndex];
-
+        data.selectedWeapon = WeaponPrefabs[currentIndex].transform;
     }
 
 }
