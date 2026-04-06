@@ -7,6 +7,12 @@ public class SelectionButton : MonoBehaviour
     public RotateStatue rotateStatue;
     public ChangeSelectedWeapon weaponSelector;
     private int step = 0;
+    private Transform mainCamera;
+
+    void Start()
+    {
+        mainCamera = Camera.main.transform;
+    }
 
     public void OnClickSelect()
     {
@@ -33,5 +39,9 @@ public class SelectionButton : MonoBehaviour
 
         nextButton.onClick.RemoveAllListeners();
         nextButton.onClick.AddListener(() => weaponSelector.SwitchWeapons(1));
+
+        var cameraController = mainCamera.GetComponent<CameraController>();
+        cameraController.isAnimating = true;
+        
     }
 }
