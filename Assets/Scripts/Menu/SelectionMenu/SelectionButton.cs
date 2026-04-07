@@ -41,7 +41,6 @@ public class SelectionButton : MonoBehaviour
         nextButton.onClick.AddListener(() => weaponSelector.SwitchWeapons(1));
 
         var cameraController = mainCamera.GetComponent<CameraController>();
-        cameraController.isAnimating = true;
-        
+        cameraController.MoveCamera(cameraController.targetPosition);
     }
 }

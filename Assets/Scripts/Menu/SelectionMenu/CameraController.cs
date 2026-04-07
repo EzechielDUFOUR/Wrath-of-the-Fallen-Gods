@@ -6,17 +6,12 @@ public class CameraController : MonoBehaviour
 {
     public Transform targetPosition;
     [SerializeField] private float duration;
-    public bool isAnimating = false;
     [SerializeField] private Button prevButton, nextButton, selectButton;
+    private bool isAnimating;
 
     void Update()
     {
-        if (isAnimating == true)
-        {
-            SetButtonsInteractable(false);
-            transform.DOMove(targetPosition.position, duration).SetEase(Ease.InOutCubic).OnComplete(() => {SetButtonsInteractable(true);});
-            isAnimating = false;
-        }
+        
     }
 
     private void SetButtonsInteractable(bool value)
@@ -24,5 +19,13 @@ public class CameraController : MonoBehaviour
         if (prevButton != null) prevButton.interactable = value;
         if (nextButton != null) nextButton.interactable = value;
         if (selectButton != null) selectButton.interactable = value;
+    }
+
+    public void MoveCamera(Transform finalPosition)
+    {
+        if(isAnimating) return;
+        isAnimating = true;
+        SetButtonsInteractable(false);
+        transform.DOMove(finalPosition.position, duration).SetEase(Ease.InOutCubic).OnComplete(() => {SetButtonsInteractable(true); isAnimating = false;});
     }
 }

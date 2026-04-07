@@ -6,6 +6,8 @@ public class Projectile : MonoBehaviour
     public Transform target;
     public float speed, damage, attackRange, retargetRange = .3f;
 
+    [SerializeField] private float spinSpeed = 360f;
+
     private bool reserveCleared = false;
     private EnemyHealth initialTargetHealth;
     private Transform initialTarget;
@@ -31,8 +33,7 @@ public class Projectile : MonoBehaviour
 
     void Update()
     {
-        transform.rotation = Quaternion.LookRotation(dir); // crée un quaternion qui oriente l'objet pour qu'il regarde dans sa direciton
-                
+        transform.rotation = Quaternion.LookRotation(dir) * Quaternion.Euler(0, 0, spinSpeed * Time.time);
         if((startPos - transform.position).sqrMagnitude > PlayerData.Instance.coefAttackRange * PlayerData.Instance.coefAttackRange * attackRange*attackRange)
         {
             Destroy(gameObject);

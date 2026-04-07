@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+// Utile pour la StateMachine EnableButtonOnExit
 public class UIButtonBridge : MonoBehaviour
 {
     [SerializeField] private Button targetButton1, targetButton2, targetButton3;

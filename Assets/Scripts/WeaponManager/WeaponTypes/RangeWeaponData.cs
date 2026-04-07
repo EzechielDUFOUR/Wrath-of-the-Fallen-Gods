@@ -64,7 +64,9 @@ public abstract class RangeWeaponData : WeaponData
         if (target == null) return;
 
         Vector3 spawnPos = center.position;
-        GameObject projectileGO = Instantiate(projectilePrefab_, spawnPos, Quaternion.identity, projectileParent_); // On instancie le projectile à la position du joueur
+        Vector3 direction = (target.position - center.position).normalized;
+        Quaternion rotation = Quaternion.LookRotation(direction);
+        GameObject projectileGO = Instantiate(projectilePrefab_, spawnPos, rotation, projectileParent_); // On instancie le projectile à la position du joueur
        
         // On définit toutes les variables au projectileGO qu'on vient d'instancier
         Projectile projectileScript = projectileGO.GetComponent<Projectile>(); // return le script attaché au GO Projectile.

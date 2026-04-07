@@ -15,6 +15,11 @@ public class ChangeSelectedWeapon : MonoBehaviour
         if(WeaponPrefabs == null || WeaponPrefabs.Count == 0) return;
     }
 
+    void Start()
+    {
+        weaponPoser.EquipWeapon(WeaponPrefabs[0]);
+    }
+
     public void SwitchWeapons(int sens)
     {
         if (WeaponPrefabs == null || WeaponPrefabs.Count == 0 || sens == 0 || weaponPoser == null) return;
