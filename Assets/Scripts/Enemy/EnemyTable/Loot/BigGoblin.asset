@@ -23,5 +23,5 @@ MonoBehaviour:
     isGuaranteed: 1
   minDrops: 0
   maxDrops: 1
-  powerUpChance: 0.035
+  powerUpChance: 0.001
   powerUpTable: {fileID: 11400000, guid: 6634392e7b6693440bd2d68adc02c9b5, type: 2}
