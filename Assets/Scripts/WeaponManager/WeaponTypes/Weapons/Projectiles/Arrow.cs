@@ -1,10 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class Projectile : MonoBehaviour
+public class Arrow : Projectile
 {
-    public Transform target;
-    public float speed, damage, attackRange, retargetRange = .3f;
+    public float retargetRange = .3f;
 
     [SerializeField] private float spinSpeed = 360f;
 
@@ -106,7 +105,7 @@ public class Projectile : MonoBehaviour
         
     }
 
-    public void ClearInitialTarget()
+    public override void ClearInitialTarget()
     {
         reserveCleared = true;
         initialTarget = null;

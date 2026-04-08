@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfef54fbec6dafe4799563dbbb197b9a, type: 3}
+  m_Name: Shield
+  m_EditorClassIdentifier: 
+  weaponName: 
+  attackDamage: 100
+  attackSpeed: 0.75
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  attackRange: 17
+  projectileSpeed: 15
+  projectilePrefab: {fileID: 1488927089643814748, guid: 6836df43dace10e4794cd07009456d10, type: 3}

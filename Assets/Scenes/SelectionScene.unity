@@ -1091,6 +1091,7 @@ MonoBehaviour:
   - {fileID: 4260013859816019497, guid: 34063ab5477546140906b11fbdc035f9, type: 3}
   - {fileID: 4260013859816019497, guid: 2fb082fd4cd7dc243b227d9d603d0ec6, type: 3}
   - {fileID: 4260013859816019497, guid: df230792e1e8a3740a33b122eff0fb69, type: 3}
+  - {fileID: 4260013859816019497, guid: 99780301baf211f4b94ebda3501cfa71, type: 3}
   data: {fileID: 11400000, guid: 79f30641b3954c04c82aa114af7a89a7, type: 2}
   weaponPoser: {fileID: 4615167942318557332}
 --- !u!1 &1961153586

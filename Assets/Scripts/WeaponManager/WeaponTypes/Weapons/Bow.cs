@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public class Bow : RangeWeaponData
 {
     public GameObject projectilePrefab;
-    public Transform projectileParent;
+    private Transform projectileParent;
 
     public override void Attack()
     {
