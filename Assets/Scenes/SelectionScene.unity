@@ -545,7 +545,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 1
-  m_Color: {r: 0.66666657, g: 0.20335416, b: 0.24303465, a: 1}
+  m_Color: {r: 0.3584906, g: 0.043965783, b: 0.20000707, a: 1}
   m_Intensity: 3.56
   m_Range: 10
   m_SpotAngle: 30
@@ -1038,7 +1038,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   targetPosition: {fileID: 510071769}
   duration: 1
-  isAnimating: 0
   prevButton: {fileID: 1136942814}
   nextButton: {fileID: 1966737068}
   selectButton: {fileID: 807441949}
@@ -1091,6 +1090,7 @@ MonoBehaviour:
   - {fileID: 4260013859816019497, guid: 2e0d94b3892254941b9b839c5ca120ee, type: 3}
   - {fileID: 4260013859816019497, guid: 34063ab5477546140906b11fbdc035f9, type: 3}
   - {fileID: 4260013859816019497, guid: 2fb082fd4cd7dc243b227d9d603d0ec6, type: 3}
+  - {fileID: 4260013859816019497, guid: df230792e1e8a3740a33b122eff0fb69, type: 3}
   data: {fileID: 11400000, guid: 79f30641b3954c04c82aa114af7a89a7, type: 2}
   weaponPoser: {fileID: 4615167942318557332}
 --- !u!1 &1961153586
