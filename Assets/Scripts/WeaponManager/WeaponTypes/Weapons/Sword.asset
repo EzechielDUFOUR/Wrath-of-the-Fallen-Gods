@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e1e2eb91b180234183c00d7447f7d2c, type: 3}
   m_Name: Sword
   m_EditorClassIdentifier: 
-  weaponName: 
-  attackDamage: 0
-  attackSpeed: 0
+  weaponName: Sword
+  attackDamage: 80
+  attackSpeed: 5
   enemyLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   hitBufferSize: 32
   onlyTargetableEnemies: 1
-  hitboxOffset: {x: 0, y: 0.8, z: 1.2}
-  hitboxSize: {x: 1.2, y: 1, z: 1.8}
+  hitboxOffset: {x: 0, y: 1.5, z: 0.25}
+  hitboxSize: {x: 4, y: 3, z: 3}

@@ -72,8 +72,8 @@ public abstract class WeaponData : ScriptableObject
                 }
                 if (closestEnemy != null) ClosestEnemies.Add(closestEnemy);
             }
-            
         }
+        ClosestEnemies.Sort((a, b) => (a.position - center.position).sqrMagnitude.CompareTo((b.position - center.position).sqrMagnitude));
         return ClosestEnemies;
     }
 }

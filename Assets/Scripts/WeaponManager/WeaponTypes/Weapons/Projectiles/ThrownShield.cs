@@ -7,104 +7,114 @@ public class ThrownShield : Projectile
 
     private bool reserveCleared = false;
     private EnemyHealth initialTargetHealth;
+    private EnemyHealth reservedTargetHealth;
     private Transform initialTarget;
     private Vector3 startPos, dir;
-    private float retargetCooldown = .1f, retargetTimer = 0f;
+    private float retargetCooldown = .1f, retargetTimer = 0f, reboundRange;
+    [SerializeField] private float reboundsAmount = 2f;
+    private RangeWeaponData rangeWeapon;
 
-    // Si la target meurt, le projectile va chercher à se retarget très proche de lui. S'il ne peut pas il va tout droit 
-    // jusqu'à soit se retarget, soit dépasser l'attackrange et se destroy.
+    // Si la target meurt, le projectile va chercher à se retarget très proche de lui.
+    // S'il ne peut pas, il va tout droit jusqu'à se retarget ou dépasser l'attackRange.
     void Start()
     {
         startPos = transform.position;
+        reboundRange = PlayerData.Instance.coefAttackRange * attackRange;
         initialTarget = target;
-        if(target != null)
+        rangeWeapon = WeaponManager.Instance.equippedWeapon as RangeWeaponData;
+
+        if (target != null)
         {
             initialTargetHealth = target.GetComponent<EnemyHealth>();
+
+            // La reservation initiale est déjà faite dans RangeWeaponData.Shoot
+            reservedTargetHealth = initialTargetHealth;
+            reserveCleared = reservedTargetHealth == null;
+
             dir = (target.position - transform.position).normalized;
         }
         else
         {
+            reserveCleared = true;
             dir = transform.forward;
         }
     }
 
     void Update()
     {
-        if((startPos - transform.position).sqrMagnitude > PlayerData.Instance.coefAttackRange * PlayerData.Instance.coefAttackRange * attackRange*attackRange)
+        float maxSqrDistance =
+            PlayerData.Instance.coefAttackRange *
+            PlayerData.Instance.coefAttackRange *
+            attackRange * attackRange * 1.5f;
+
+        if ((startPos - transform.position).sqrMagnitude > maxSqrDistance)
         {
             Destroy(gameObject);
+            return;
         }
 
-        if(target != null)
+        if (target != null)
         {
-            dir = (target.position - transform.position).normalized; 
+            dir = (target.position - transform.position).normalized;
         }
-
         else
         {
-            // On retarget toutes les .1f
+            // Retarget toutes les 0.1s
             retargetTimer += Time.deltaTime;
-            if(retargetTimer >= retargetCooldown)
+            if (retargetTimer >= retargetCooldown)
             {
                 retargetTimer = 0f;
-                
-                // On vérifie que l'arme actuelle est une arme à distance (RangeWeaponData)
-                // Si c'est le cas, on la met dans la variable "rangeWeapon"
-                if (WeaponManager.Instance.equippedWeapon is RangeWeaponData rangeWeapon)
+
+                if (rangeWeapon != null)
                 {
-                    // On utilise "rangeWeapon" pour accéder à la méthode !
                     List<Transform> newTarget = rangeWeapon.FindClosestEnemies(retargetRange, transform, 1);
-                    
-                    if(newTarget.Count != 0)
+
+                    if (newTarget.Count > 0 && newTarget[0] != null)
                     {
                         target = newTarget[0];
-                        if (target != null) dir = (target.position - transform.position).normalized;
+                        dir = (target.position - transform.position).normalized;
+                        ReserveTarget(target);
                     }
                 }
             }
         }
+
         transform.position += dir * speed * PlayerData.Instance.coefProjectileSpeed * Time.deltaTime;
     }
 
-
-
-    private void OnTriggerEnter(Collider other)  // Fonctionne avec un collider ayant l'option isTrigger activée. Utiliser OnCollisionEnter n'aurait pas nécessité isTrigger mais bien d'avoir un rigidBody, ce qu'on va éviter par souci d'optimisation
+    private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Enemy"))
         {
-            EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>(); // On utilise la méthode TakeDamage issue de EnemyHealth pour toucher l'ennemi
-            if(enemyHealth != null)
+            EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
+            if (enemyHealth != null)
             {
                 enemyHealth.TakeDamage(damage);
+                ClearReservation();
+
+                reboundsAmount -= 1f;
+                if (reboundsAmount <= 0f)
+                {
+                    Destroy(gameObject);
+                    return;
+                }
+
+                Rebound(other.transform);
             }
-            if(!reserveCleared && initialTargetHealth != null)
-            {
-                initialTargetHealth.UnRegisterProjectile(this, damage);
-                reserveCleared = true;
-            }
-            Destroy(gameObject);
         }
-        
-        // Si le boulet heurte l'environnement on détruit le boulet
+
+        // Si le projectile heurte l'environnement, on le détruit
         if (other.gameObject.layer == LayerMask.NameToLayer("Environment") || other.gameObject.layer == LayerMask.NameToLayer("Interactable") || other.gameObject.layer == LayerMask.NameToLayer("Ground"))
         {
-            if(!reserveCleared && initialTargetHealth != null)
-            {
-                initialTargetHealth.UnRegisterProjectile(this, damage);
-                reserveCleared = true;
-            }
+            ClearReservation();
             Destroy(gameObject);
-
         }
-    }
-
-    public void DestroyProjectile(){
-        
     }
 
     public override void ClearInitialTarget()
     {
         reserveCleared = true;
+        reservedTargetHealth = null;
         initialTarget = null;
         initialTargetHealth = null;
         target = null;
@@ -112,11 +122,59 @@ public class ThrownShield : Projectile
 
     void OnDestroy()
     {
-        // Si la target est détruite, on retire les dégâts réservés.
-        if(initialTarget != null && !reserveCleared)
-        {
-            initialTargetHealth.UnRegisterProjectile(this, damage);
-        }
+        ClearReservation();
     }
 
+    private void ClearReservation()
+    {
+        if (!reserveCleared && reservedTargetHealth != null)
+        {
+            reservedTargetHealth.UnRegisterProjectile(this, damage);
+        }
+
+        reservedTargetHealth = null;
+        reserveCleared = true;
+    }
+
+    private void ReserveTarget(Transform newTarget)
+    {
+        if (newTarget == null) return;
+
+        EnemyHealth enemyHealth = newTarget.GetComponent<EnemyHealth>();
+        if (enemyHealth == null) return;
+
+        if (enemyHealth == reservedTargetHealth && !reserveCleared)
+        {
+            return;
+        }
+
+        ClearReservation();
+        enemyHealth.RegisterProjectile(this, damage);
+        reservedTargetHealth = enemyHealth;
+        reserveCleared = false;
+    }
+
+    void Rebound(Transform lastHit)
+    {
+        if (rangeWeapon == null)
+        {
+            target = null;
+            return;
+        }
+
+        List<Transform> potentialTargets = rangeWeapon.FindClosestEnemies(reboundRange, transform, 2);
+
+        foreach (var t in potentialTargets)
+        {
+            if (t == null || t == lastHit) continue;
+
+            target = t;
+            dir = (target.position - transform.position).normalized;
+            ReserveTarget(target);
+            return;
+        }
+
+        target = null;
+        Destroy(gameObject);
+    }
 }
