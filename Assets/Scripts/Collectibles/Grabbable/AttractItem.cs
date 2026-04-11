@@ -4,14 +4,18 @@ public class AttractItem : MonoBehaviour
 {
     [SerializeField] private float attractRadius = 6f;
     [SerializeField] private Transform center;
-    public LayerMask grabbableLayer;
+    public LayerMask grabbableLayer, xpLayer;
+    private LayerMask combinedMask;
     private Collider[] hits = new Collider[64];
 
-
+    void Start()
+    {
+        combinedMask = grabbableLayer | xpLayer;
+    }
     void Update()
     {
         // On compte tous les items grabbable
-        int count = Physics.OverlapSphereNonAlloc(center.position, attractRadius, hits, grabbableLayer);
+        int count = Physics.OverlapSphereNonAlloc(center.position, attractRadius, hits, combinedMask);
         for (int i = 0; i < count; i++)
         {
             GrabbableBehaviour grabbable = hits[i].GetComponent<GrabbableBehaviour>();

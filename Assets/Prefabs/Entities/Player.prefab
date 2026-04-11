@@ -2924,6 +2924,9 @@ MonoBehaviour:
   grabbableLayer:
     serializedVersion: 2
     m_Bits: 256
+  xpLayer:
+    serializedVersion: 2
+    m_Bits: 1024
 --- !u!114 &4880633488294597037
 MonoBehaviour:
   m_ObjectHideFlags: 0

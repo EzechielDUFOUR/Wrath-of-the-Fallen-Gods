@@ -3,13 +3,19 @@ using UnityEngine;
 public class PlayerLevel : MonoBehaviour
 {
     public PlayerData playerData;
+
+    private int pendingLevelUps = 0;
+    private bool waitingForUpgradeChoice = false;
+    private bool reopenLevelUpRequested = false;
+
     public void IncreaseXP(int amount)
     {
         playerData.xpAmount += amount;
     }
+
     public int GetXPRequired(int level)
     {
-        return Mathf.RoundToInt(5 *  Mathf.Pow(1.25f, level)); // fonction de définition des niveaux d'xp exponentiels
+        return Mathf.RoundToInt(5 * Mathf.Pow(1.25f, level));
     }
 
     public void LevelUp()
@@ -22,24 +28,79 @@ public class PlayerLevel : MonoBehaviour
         playerData = GetComponent<PlayerData>();
     }
 
+    private void OnEnable()
+    {
+        if (GameEvents.Instance != null)
+            GameEvents.Instance.OnStateChange += HandleStateChange;
+    }
+
+    private void OnDisable()
+    {
+        if (GameEvents.Instance != null)
+            GameEvents.Instance.OnStateChange -= HandleStateChange;
+    }
+
+    private void HandleStateChange(GameEvents.GameState newState)
+    {
+        // Un choix vient d'etre fait quand on revient en Gameplay
+        if (newState != GameEvents.GameState.Gameplay || !waitingForUpgradeChoice)
+            return;
+
+        waitingForUpgradeChoice = false;
+        pendingLevelUps = Mathf.Max(0, pendingLevelUps - 1);
+
+        if (pendingLevelUps > 0)
+            reopenLevelUpRequested = true;
+    }
+
     public void Update()
     {
-        if(playerData.xpAmount >= GetXPRequired(playerData.playerLevel))
+        // Evite une recursion d'event dans le callback de state
+        if (reopenLevelUpRequested)
         {
-            playerData.xpAmount -= GetXPRequired(playerData.playerLevel);
+            reopenLevelUpRequested = false;
+            TryOpenLevelUpMenu();
+            return;
+        }
+
+        // Tant que le menu est ouvert, on bloque les nouveaux triggers
+        if (waitingForUpgradeChoice)
+            return;
+
+        QueueAllAvailableLevelUps();
+        TryOpenLevelUpMenu();
+    }
+
+    // On gère de façon séquentielle les levelups ; on ne levelup pas plusieurs fois d'un coup.
+    private void QueueAllAvailableLevelUps()
+    {
+        while (true)
+        {
+            int xpRequired = GetXPRequired(playerData.playerLevel);
+            if (playerData.xpAmount < xpRequired)
+                break;
+
+            playerData.xpAmount -= xpRequired;
             LevelUp();
             ApplyLevelUpgradeBonus(DivinityManager.Instance.mainDivinity);
 
-            // Dès que les 2 statues sont activées on assigne une secondaryDivinity : 
-            // Si on l'assigne alors on a le bonus associé à la divinité pour chaque niveau
-            if(DivinityManager.Instance.secondaryDivinity != null)
+            if (DivinityManager.Instance.secondaryDivinity != null)
                 ApplyLevelUpgradeBonus(DivinityManager.Instance.secondaryDivinity);
 
-            GameEvents.Instance?.ChangeState(GameEvents.GameState.LevelUp); // on trigger l'event de levelup
+            pendingLevelUps++;
         }
     }
 
-    // Selon la divinité choisie, une stat spécifique s'up à chaque levelup
+    private void TryOpenLevelUpMenu()
+    {
+        if (pendingLevelUps <= 0 || waitingForUpgradeChoice)
+            return;
+
+        waitingForUpgradeChoice = true;
+        GameEvents.Instance?.ChangeState(GameEvents.GameState.LevelUp);
+    }
+
+    // Selon la divinite choisie, une stat specifique s'up a chaque levelup
     private void ApplyLevelUpgradeBonus(DivinityData divinity)
     {
         float value = divinity.levelUpgradeValue;
