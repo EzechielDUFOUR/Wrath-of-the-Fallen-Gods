@@ -19,7 +19,7 @@ public class TerrainGeneration : MonoBehaviour
     void Start()
     {
         mesh = new Mesh();
-
+        mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32; 
         GetComponent<MeshFilter>().mesh = mesh;
         meshCollider = GetComponent<MeshCollider>();
 
