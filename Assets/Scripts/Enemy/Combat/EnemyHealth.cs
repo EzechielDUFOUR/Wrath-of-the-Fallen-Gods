@@ -11,11 +11,6 @@ public class EnemyHealth : MonoBehaviour
     public Transform lootParent;
     public LayerMask groundMask;
     private List<Projectile> targettingProjectiles = new List<Projectile>();
-    void Awake()
-    {
-        currentHealth = enemyType.enemyMaxHealth;
-        maxHealth = enemyType.enemyMaxHealth;
-    }
 
     void Update()
     {

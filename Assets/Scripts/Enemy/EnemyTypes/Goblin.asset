@@ -16,5 +16,5 @@ MonoBehaviour:
   enemyPrefab: {fileID: 8024674357532484570, guid: 63d7a4dc43609644b97722edc7773ee9, type: 3}
   enemyVelocity: 3
   enemyDamage: 5
-  enemyMaxHealth: 6
+  enemyMaxHealth: 4
   dropTable: {fileID: 11400000, guid: e5db27947e435bb4ea0290a7f9cc475e, type: 2}
