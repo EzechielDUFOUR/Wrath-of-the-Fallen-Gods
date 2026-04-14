@@ -98,7 +98,6 @@ public class ThrownShield : Projectile
                     Destroy(gameObject);
                     return;
                 }
-
                 Rebound(other.transform);
             }
         }

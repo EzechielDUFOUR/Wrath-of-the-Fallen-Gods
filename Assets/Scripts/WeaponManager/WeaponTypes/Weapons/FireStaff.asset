@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9368cdee26ce0241af3f2f21a08c34a, type: 3}
   m_Name: FireStaff
   m_EditorClassIdentifier: 
-  weaponName: 
-  attackDamage: 0
-  attackSpeed: 0
+  weaponName: FireStaff
+  attackDamage: 7
+  attackSpeed: 0.75
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
-  attackRange: 0
-  projectileSpeed: 0
+  attackRange: 17
+  projectileSpeed: 15
   projectilePrefab: {fileID: 1488927089643814748, guid: fd1d655f5ef1a734fb89c8cdecc05ceb, type: 3}
