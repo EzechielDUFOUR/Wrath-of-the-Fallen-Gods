@@ -62,7 +62,7 @@ public class GetXP : MonoBehaviour
             maxAttractSpeed = 3f * PlayerData.Instance.moveSpeed * PlayerData.Instance.coefMoveSpeed;
             attractSpeed = Mathf.MoveTowards(attractSpeed, maxAttractSpeed, acceleration * Time.deltaTime);
             transform.position += attractSpeed * Time.deltaTime * dir.normalized;
-        }    
+        }
     }
 
     void OnTriggerEnter(Collider other)
@@ -163,19 +163,15 @@ public class GetXP : MonoBehaviour
 
             if (i == exactGradientRendererIndex)
             {
-                // Renderer 2: vraie couleur du gradient
                 filtered = tint;
             }
             else
             {
-                // Renderer 1: couleur dérivée du gradient avec offsets
                 float h = Mathf.Repeat(hue + otherHueOffset, 1f);
                 float s = Mathf.Clamp01(sat + otherSatOffset);
                 float v = Mathf.Clamp01(val + otherValOffset);
 
                 Color offsetColor = Color.HSVToRGB(h, s, v);
-
-                // Mets tintStrength a 1 pour un rendu fort
                 filtered = Color.Lerp(originalBase[i], offsetColor, tintStrength);
             }
 

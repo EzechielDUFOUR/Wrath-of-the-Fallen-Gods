@@ -101,10 +101,6 @@ public class Arrow : Projectile
         }
     }
 
-    public void DestroyProjectile(){
-        
-    }
-
     public override void ClearInitialTarget()
     {
         reserveCleared = true;

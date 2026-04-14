@@ -26,12 +26,6 @@ public class GrabbableBehaviour : MonoBehaviour
         speed = Mathf.MoveTowards(speed, maxSpeed, acceleration * Time.deltaTime);
         transform.position += dir.normalized * speed * Time.deltaTime;
     }
-
-    // public void ResetOrb()
-    // {
-    //     target = null;
-    //     speed = 0f;
-    // }
 }
 
 // L'item se rapproche du player quand la fonction est trigger par attractItem.cs (attachée au player)
