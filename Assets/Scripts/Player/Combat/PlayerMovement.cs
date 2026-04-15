@@ -5,14 +5,14 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField, Range(0f, 89f)] private float slideBoostMinAngle = 10f;
     [SerializeField] private float mildSlopeFriction = 0.9f;
-    [SerializeField] private float minSlopeAccelMultiplier = 0.08f;
+    // [SerializeField] private float minSlopeAccelMultiplier = 0.08f;
     [SerializeField, Range(0f, 89f)] private float autoSlideMinAngle = 45f;
     [SerializeField] private float walkAcceleration = 40f;
     [SerializeField] private float walkDeceleration = 60f;
     [SerializeField] private float airAcceleration = 15f;
 
     [SerializeField] private float slideSlopeFriction = 0.25f;
-    [SerializeField] private float slideFlatFriction = 8f;
+    // [SerializeField] private float slideFlatFriction = 8f;
     [SerializeField] private float slideSteerLerp = 8f;
     [SerializeField] private float maxSlideSpeedMultiplier = 3.5f;
     private RaycastHit slopeHit;
