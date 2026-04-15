@@ -18,6 +18,9 @@ public class PlayerShoot : MonoBehaviour
     {
         equippedWeapon = WeaponManager.Instance.equippedWeapon;
         weaponTimer = 0f;
+        if (equippedWeapon is Aura auraData) {
+            auraData.InitAura(this.transform);
+        }
     }
 
     void Update()

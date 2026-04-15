@@ -35,19 +35,61 @@ public class WeaponPoser : MonoBehaviour
 
         if (currentWeapon != null)
         {
+            ClearAuraPreviewReference(currentWeapon);
             Destroy(currentWeapon);
         }
 
-        currentWeapon = Instantiate(weaponPrefab, weaponSlot);
+        Transform gripPrefab = FindDeepChildByName(weaponPrefab.transform, "ref_right_hand_grip");
+        bool isHeldWeapon = (gripPrefab != null);
 
-        BindHandTarget();
-        BindFingerTargets();
+        if (isHeldWeapon)
+        {
+            currentWeapon = Instantiate(weaponPrefab, weaponSlot);
 
-        rigBuilder.Build();
+            BindHandTarget();
+            BindFingerTargets();
 
+            rigBuilder.Build();
 
-        if (handConstraint != null) handConstraint.weight = 1f;
-        if (fingerRig != null) fingerRig.weight = 1f;
+            if (handConstraint != null) handConstraint.weight = 1f;
+            if (fingerRig != null) fingerRig.weight = 1f;
+        }
+        else
+        {
+            // If it doesn't have a grip, it's a weapon like Aura. Connect it to the character root.
+            currentWeapon = Instantiate(weaponPrefab, transform);
+            currentWeapon.transform.localPosition = Vector3.zero;
+            currentWeapon.transform.localRotation = Quaternion.identity;
+
+            TryInitAuraPreview(currentWeapon);
+
+            rigBuilder.Build();
+
+            if (handConstraint != null) handConstraint.weight = 0f;
+            if (fingerRig != null) fingerRig.weight = 0f;
+        }
+    }
+
+    private void TryInitAuraPreview(GameObject weaponInstance)
+    {
+        if (weaponInstance == null) return;
+
+        WeaponDataContainer container = weaponInstance.GetComponent<WeaponDataContainer>();
+        if (container == null) return;
+        if (container.weaponData is not Aura auraData) return;
+
+        auraData.InitAura(weaponInstance.transform);
+    }
+
+    private void ClearAuraPreviewReference(GameObject weaponInstance)
+    {
+        if (weaponInstance == null) return;
+
+        WeaponDataContainer container = weaponInstance.GetComponent<WeaponDataContainer>();
+        if (container == null) return;
+        if (container.weaponData is not Aura auraData) return;
+
+        auraData.ClearSpawnedVfxReference();
     }
 
     private Transform FindDeepChildByName(Transform root, string wantedName)

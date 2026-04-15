@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 126d10e76b9429241adcd1e6c8e0e3e5, type: 3}
+  m_Name: Aura
+  m_EditorClassIdentifier: 
+  weaponName: Aura
+  attackDamage: 10
+  attackSpeed: 4
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  hitBufferSize: 128
+  onlyTargetableEnemies: 1
+  auraRadius: 10
+  auraVfxPrefab: {fileID: 9109003845265083888, guid: cae6079568942234b8dc6baae7522a26, type: 3}
