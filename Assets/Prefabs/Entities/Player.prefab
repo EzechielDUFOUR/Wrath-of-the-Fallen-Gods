@@ -2956,6 +2956,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3ba51246fcd71e49a67912d74667120, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  slideBoostMinAngle: 10
+  mildSlopeFriction: 0.9
+  minSlopeAccelMultiplier: 0.08
+  autoSlideMinAngle: 45
+  walkAcceleration: 40
+  walkDeceleration: 60
+  airAcceleration: 15
+  slideSlopeFriction: 0.25
+  slideFlatFriction: 8
+  slideSteerLerp: 8
+  maxSlideSpeedMultiplier: 3.5
   groundCheck: {fileID: 3388285251479908489}
   groundMask:
     serializedVersion: 2
@@ -2971,7 +2982,7 @@ MonoBehaviour:
   slopeRaycastDistance: 0.8
   cameraTransform: {fileID: 0}
   slideForce: 300
-  slideFriction: 1.5
+  slideFriction: 13
   stopSpeedThreshold: 0.5
   isGrounded: 0
   isJumping: 0

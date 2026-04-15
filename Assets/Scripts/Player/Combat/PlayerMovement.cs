@@ -3,6 +3,22 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider))]
 public class PlayerMovement : MonoBehaviour
 {
+    [SerializeField, Range(0f, 89f)] private float slideBoostMinAngle = 10f;
+    [SerializeField] private float mildSlopeFriction = 0.9f;
+    [SerializeField] private float minSlopeAccelMultiplier = 0.08f;
+    [SerializeField, Range(0f, 89f)] private float autoSlideMinAngle = 45f;
+    [SerializeField] private float walkAcceleration = 40f;
+    [SerializeField] private float walkDeceleration = 60f;
+    [SerializeField] private float airAcceleration = 15f;
+
+    [SerializeField] private float slideSlopeFriction = 0.25f;
+    [SerializeField] private float slideFlatFriction = 8f;
+    [SerializeField] private float slideSteerLerp = 8f;
+    [SerializeField] private float maxSlideSpeedMultiplier = 3.5f;
+    private RaycastHit slopeHit;
+    private bool hasSlopeHit;
+    private float slopeAngle;
+
     [Header("Detection Settings")]
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundMask;
@@ -89,8 +105,10 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        if(isStunned) return;
-        if (isSliding) SlidingMovement();
+        if (isStunned) return;
+
+        bool autoSlopeSlide = isGrounded && hasSlopeHit && slopeAngle >= autoSlideMinAngle;
+        if (isSliding || autoSlopeSlide) SlidingMovement();
         else StandardMovement();
     }
 
@@ -103,8 +121,34 @@ public class PlayerMovement : MonoBehaviour
     private void CheckGround()
     {
         Vector3 boxCenter = groundCheck.position + Vector3.up * groundCheckYOffset;
-        isGrounded = Physics.CheckBox(boxCenter, groundCheckHalfExtents, Quaternion.identity, combinedMask, QueryTriggerInteraction.Ignore);
-        if(isGrounded == false) isJumping = false;
+        isGrounded = Physics.CheckBox(
+            boxCenter,
+            groundCheckHalfExtents,
+            Quaternion.identity,
+            combinedMask,
+            QueryTriggerInteraction.Ignore
+        );
+
+        if (isGrounded)
+        {
+            LayerMask slopeMask = groundMask | environmentMask;
+            hasSlopeHit = Physics.Raycast(
+                groundCheck.position + Vector3.up * 0.1f,
+                Vector3.down,
+                out slopeHit,
+                slopeRaycastDistance + 0.2f,
+                slopeMask,
+                QueryTriggerInteraction.Ignore
+            );
+
+            slopeAngle = hasSlopeHit ? Vector3.Angle(Vector3.up, slopeHit.normal) : 0f;
+        }
+        else
+        {
+            hasSlopeHit = false;
+            slopeAngle = 0f;
+            isJumping = false;
+        }
     }
 
     private void HandleJump()
@@ -136,80 +180,72 @@ public class PlayerMovement : MonoBehaviour
     private void StandardMovement()
     {
         Vector3 moveDir = GetCameraRelativeDirection();
+        float targetSpeed = PlayerData.Instance.moveSpeed * PlayerData.Instance.coefMoveSpeed;
 
-        // Calcul de la vitesse cible
-        Vector3 targetVelocity = moveDir * PlayerData.Instance.moveSpeed * PlayerData.Instance.coefMoveSpeed;
-        targetVelocity.y = rb.linearVelocity.y;
+        Vector3 targetXZ = moveDir * targetSpeed;
+        Vector3 currentXZ = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
 
-        // Conservation d'élan : Si on va déjà plus vite que la vitesse cible, on garde notre vélocité actuelle dans la nouvelle direction
-        float currentSpeedXZ = new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).sqrMagnitude;
-        float targetSpeedXZ = new Vector2(targetVelocity.x, targetVelocity.z).sqrMagnitude;
+        float accel = isGrounded
+            ? (moveDir.sqrMagnitude > 0.001f ? walkAcceleration : walkDeceleration)
+            : airAcceleration;
 
-        if (currentSpeedXZ > targetSpeedXZ)
+        Vector3 newXZ = Vector3.MoveTowards(currentXZ, targetXZ, accel * Time.fixedDeltaTime);
+        rb.linearVelocity = new Vector3(newXZ.x, rb.linearVelocity.y, newXZ.z);
+
+        // Empêche la glisse passive sur pente "marchable" quand pas d'input
+        if (isGrounded && moveDir.sqrMagnitude < 0.001f && hasSlopeHit && slopeAngle < autoSlideMinAngle)
         {
-            float magnitude = Mathf.Sqrt(currentSpeedXZ);
-            targetVelocity.x = moveDir.x * magnitude;
-            targetVelocity.z = moveDir.z * magnitude;
+            Vector3 gravityAlongSlope = Vector3.ProjectOnPlane(Physics.gravity, slopeHit.normal);
+            rb.AddForce(-gravityAlongSlope, ForceMode.Acceleration);
         }
-
-        rb.linearVelocity = targetVelocity;
-
-
     }
 
     private void SlidingMovement()
     {
         Vector3 inputDir = GetCameraRelativeDirection();
-        float currentSpeed = new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude;
 
-        // 1. Redirection Brute (Air & Sol)
-        if (inputDir.magnitude > 0.1f && currentSpeed > 1f)
+        Vector3 xz = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+        float speed = xz.magnitude;
+
+        bool slopeGivesBoost = isGrounded && hasSlopeHit && slopeAngle >= slideBoostMinAngle;
+
+        if (inputDir.sqrMagnitude > 0.001f && speed > 0.1f)
         {
-            Vector3 newVel = inputDir * currentSpeed;
-            newVel.y = rb.linearVelocity.y;
-            rb.linearVelocity = newVel;
+            Vector3 steeredDir = Vector3.Slerp(xz.normalized, inputDir, slideSteerLerp * Time.fixedDeltaTime).normalized;
+            xz = steeredDir * speed;
         }
 
-        // 2. Physique du Slide (Pente vs Plat)
-        RaycastHit hit;
-        bool onSlope = Physics.Raycast(groundCheck.position, Vector3.down, out hit, slopeRaycastDistance, groundMask);
-
-        if (isGrounded)
+        if (slopeGivesBoost)
         {
-            if (onSlope)
-            {
-                Vector3 slopeDir = Vector3.ProjectOnPlane(cameraTransform.forward, hit.normal).normalized;
-                float angle = Vector3.Angle(Vector3.up, hit.normal);
-                bool isDescending = slopeDir.y < -0.05f;
+            Vector3 downhill = Vector3.ProjectOnPlane(Vector3.down, slopeHit.normal).normalized;
+            float slope01 = Mathf.InverseLerp(slideBoostMinAngle, 80f, slopeAngle);
 
-                if (isDescending && angle > 5f)
-                {
-                    // Accélération dynamique basée sur PlayerData
-                    rb.AddForce(slopeDir * slideForce * PlayerData.Instance.coefMoveSpeed * Time.fixedDeltaTime, ForceMode.Acceleration);
-                }
-                else
-                {
-                    ApplyFriction();
-                }
-            }
-            else
-            {
-                ApplyFriction();
-            }
+            float accel = slideForce
+                * Mathf.Lerp(0f, 1f, slope01)
+                * PlayerData.Instance.coefMoveSpeed;
+
+            xz += downhill * accel * Time.fixedDeltaTime;
+
+            float friction01 = Mathf.InverseLerp(slideBoostMinAngle, autoSlideMinAngle, slopeAngle);
+            float friction = Mathf.Lerp(mildSlopeFriction, slideSlopeFriction, friction01);
+
+            xz = Vector3.MoveTowards(xz, Vector3.zero, friction * Time.fixedDeltaTime);
         }
-        // Si en l'air (!isGrounded), la vitesse est conservée naturellement (pas de friction)
-    }
+        else
+        {
+            xz = Vector3.MoveTowards(xz, Vector3.zero, slideFriction * Time.fixedDeltaTime);
+        }
 
-    private void ApplyFriction()
-    {
-        if (!isGrounded) return;
+        float walkSpeed = PlayerData.Instance.moveSpeed * PlayerData.Instance.coefMoveSpeed;
+        float maxSlideSpeed = walkSpeed * maxSlideSpeedMultiplier;
+        if (xz.magnitude > maxSlideSpeed)
+        {
+            xz = xz.normalized * maxSlideSpeed;
+        }
 
-        Vector3 vel = rb.linearVelocity;
-        vel.x = Mathf.Lerp(vel.x, 0, Time.fixedDeltaTime * slideFriction);
-        vel.z = Mathf.Lerp(vel.z, 0, Time.fixedDeltaTime * slideFriction);
-        rb.linearVelocity = vel;
+        rb.linearVelocity = new Vector3(xz.x, rb.linearVelocity.y, xz.z);
 
-        if (new Vector2(vel.x, vel.z).magnitude < stopSpeedThreshold)
+        if (!slopeGivesBoost && xz.magnitude < stopSpeedThreshold)
         {
             isSliding = false;
         }
