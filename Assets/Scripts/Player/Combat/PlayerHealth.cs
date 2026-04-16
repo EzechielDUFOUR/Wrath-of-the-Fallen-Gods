@@ -48,11 +48,6 @@ public class PlayerHealth : MonoBehaviour
                 invincibilityTimer = 0f;
             }
         }
-        if(currentHealth <= 0)
-        {
-            currentHealth = 0;
-            Destroy(gameObject); // mort (nulle pour l'instant)
-        }
         noDamageTimer += Time.deltaTime;
     }
 
@@ -64,6 +59,12 @@ public class PlayerHealth : MonoBehaviour
         isInvincible = true;
         invincibilityTimer = 0f;
         noDamageTimer = 0f;
+
+        if(currentHealth <= 0)
+        {
+            currentHealth = 0;
+            Die();
+        }
     }
 
     public void Heal(float amount)
@@ -72,5 +73,10 @@ public class PlayerHealth : MonoBehaviour
         if(currentHealth >= maxHealth)
             currentHealth = maxHealth;
         currentHealth = Mathf.Round(currentHealth * 100f) / 100f;
+    }
+
+    private void Die()
+    {
+        Destroy(gameObject);
     }
 }

@@ -5,19 +5,17 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField, Range(0f, 89f)] private float slideBoostMinAngle = 10f;
     [SerializeField] private float mildSlopeFriction = 0.9f;
-    // [SerializeField] private float minSlopeAccelMultiplier = 0.08f;
     [SerializeField, Range(0f, 89f)] private float autoSlideMinAngle = 45f;
     [SerializeField] private float walkAcceleration = 40f;
     [SerializeField] private float walkDeceleration = 60f;
     [SerializeField] private float airAcceleration = 15f;
-
     [SerializeField] private float slideSlopeFriction = 0.25f;
-    // [SerializeField] private float slideFlatFriction = 8f;
     [SerializeField] private float slideSteerLerp = 8f;
     [SerializeField] private float maxSlideSpeedMultiplier = 3.5f;
     private RaycastHit slopeHit;
     private bool hasSlopeHit;
     private float slopeAngle;
+    private RigidbodyConstraints constraintsBeforeStun;
 
     [Header("Detection Settings")]
     [SerializeField] private Transform groundCheck;
@@ -61,11 +59,24 @@ public class PlayerMovement : MonoBehaviour
 
     public void SetStun(bool state)
     {
+        if (isStunned == state) return;
         isStunned = state;
 
         if (isStunned)
         {
-            rb.linearVelocity = Vector3.zero;
+            isSliding = false;
+            constraintsBeforeStun = rb.constraints;
+
+            Vector3 v = rb.linearVelocity;
+            rb.linearVelocity = new Vector3(0f, v.y, 0f);
+
+            rb.constraints = constraintsBeforeStun
+                | RigidbodyConstraints.FreezePositionX
+                | RigidbodyConstraints.FreezePositionZ;
+        }
+        else
+        {
+            rb.constraints = constraintsBeforeStun;
         }
     }
 
