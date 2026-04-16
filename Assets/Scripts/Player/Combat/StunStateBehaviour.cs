@@ -13,7 +13,6 @@ public class StunStateBehaviour : StateMachineBehaviour
         if (player != null)
         {
             player.SetStun(true);
-            Debug.Log("PlayerStunned");
         }
     }
 

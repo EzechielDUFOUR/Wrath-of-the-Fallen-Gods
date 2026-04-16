@@ -17,7 +17,11 @@ public class EnemyBehaviour : MonoBehaviour
     void Update()
     {
         target = player.position;
+        // L'ennemi conserve sa position en y
+        Vector3 targetPosition = new Vector3(target.x, transform.position.y, target.z);
+
         direction = (target - transform.position).normalized;
         rb.linearVelocity = new Vector3(direction.x * enemyType.enemyVelocity, rb.linearVelocity.y, direction.z * enemyType.enemyVelocity);
+        transform.LookAt(targetPosition);
     }
 }

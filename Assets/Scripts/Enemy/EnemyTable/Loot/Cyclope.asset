@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f0e8ace2934bc1c4a8e57c810b4a0134, type: 3}
-  m_Name: BigGoblin
+  m_Name: Cyclope
   m_EditorClassIdentifier: 
   entries:
   - name: XP

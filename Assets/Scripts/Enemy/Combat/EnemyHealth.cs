@@ -12,14 +12,6 @@ public class EnemyHealth : MonoBehaviour
     public LayerMask groundMask;
     private List<Projectile> targettingProjectiles = new List<Projectile>();
 
-    void Update()
-    {
-        if(currentHealth <= 0.1)
-        {
-            Die();
-        }
-    }
-
     void Die()
     {
         foreach(Projectile projectile in targettingProjectiles)
@@ -45,6 +37,7 @@ public class EnemyHealth : MonoBehaviour
     public void TakeDamage(float damage)
     {
         currentHealth = Mathf.Max(0, currentHealth-damage);
+        if(currentHealth <= 0.1) Die();
     }
 
     public bool IsTargetable()
