@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entries:
   - enemy: {fileID: 11400000, guid: 6b2d5826680a13040a90db822ca9e36e, type: 2}
-    weight: 5
+    weight: 50
   - enemy: {fileID: 11400000, guid: 156a3952e31d8e847af5238092bb068c, type: 2}
-    weight: 5
+    weight: 50
   - enemy: {fileID: 11400000, guid: cac983b214267954daf8adf31c1cf939, type: 2}
-    weight: 1
+    weight: 10
   - enemy: {fileID: 11400000, guid: 30af918375826034ea6b71fab5523b9b, type: 2}
     weight: 1

@@ -2492,8 +2492,7 @@ MonoBehaviour:
   zSize: 500
   noiseScale: 0.03
   heightMultiplier: 7
-  xOffset: 0
-  zOffset: 0
+  islandThreshold: 0.05
 --- !u!64 &1189316738
 MeshCollider:
   m_ObjectHideFlags: 0
