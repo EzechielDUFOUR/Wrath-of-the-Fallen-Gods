@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f0e8ace2934bc1c4a8e57c810b4a0134, type: 3}
-  m_Name: SkeletonLoot
+  m_Name: Cyclope_Miniboss
   m_EditorClassIdentifier: 
   entries:
   - name: XP
@@ -18,8 +18,8 @@ MonoBehaviour:
     type: 0
     itemRef: {fileID: 11400000, guid: e753c01dd0aaf174ab0bac7bacc91704, type: 2}
     weight: 0
-    minAmount: 1
-    maxAmount: 2
+    minAmount: 20
+    maxAmount: 30
     isGuaranteed: 1
   minDrops: 0
   maxDrops: 1

@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4bd2121e9c3c63b4c8d4a406d695969a, type: 3}
-  m_Name: Skeleton
+  m_Name: Cyclope_Miniboss
   m_EditorClassIdentifier: 
-  enemyName: Skeleton
-  enemyPrefab: {fileID: 8024674357532484570, guid: 2b061b87f53eaa347bff9b72350d428b, type: 3}
+  enemyName: Cyclope_Miniboss
+  enemyPrefab: {fileID: 8024674357532484570, guid: 421db8d5dee55914e89fc68fb429712f, type: 3}
   enemyVelocity: 3
-  enemyDamage: 5
-  enemyMaxHealth: 8
-  dropTable: {fileID: 11400000, guid: dba770b691f5ecc468ef99d7bd54c1c3, type: 2}
+  enemyDamage: 25
+  enemyMaxHealth: 150
+  dropTable: {fileID: 11400000, guid: a62eb80b8b1116742bf565f1f7348a3d, type: 2}
