@@ -4,8 +4,8 @@ using UnityEngine;
 public class TerrainGeneration : MonoBehaviour
 {
     [Header("Size")]
-    [SerializeField] int xSize = 400;
-    [SerializeField] int zSize = 400;
+    [SerializeField] int xSize = 250;
+    [SerializeField] int zSize = 250;
 
     [Header("Noise")]
     [SerializeField] float noiseScale = 0.03f;
@@ -26,29 +26,43 @@ public class TerrainGeneration : MonoBehaviour
         GenerateIsland();
     }
 
+    // la fonction de bruit permet d'avoir un bruit plus "sharp" que le perlin noise de base avec mathf
+    float FractalNoise(float x, float z)
+    {
+        float total = 0;
+        float frequency = 1;
+        float amplitude = 1;
+
+        for (int i = 0; i < 4; i++)
+        {
+            total += Mathf.PerlinNoise(x * noiseScale * frequency, z * noiseScale * frequency) * amplitude;
+            frequency *= 2f;
+            amplitude *= 0.5f;
+        }
+
+        return total; 
+    }
+
     void GenerateIsland()
     {
         vertCount = (xSize + 1) * (zSize + 1);
 
         Vector3[] vertices = new Vector3[vertCount * 2];
 
-        // Liste dynamique pour éviter erreurs de taille
+        // liste dynamique pour éviter erreurs de taille
         System.Collections.Generic.List<int> triangles = new System.Collections.Generic.List<int>();
 
-        // =========================
-        // VERTICES
-        // =========================
+        // vertices
         int i = 0;
         for (int z = 0; z <= zSize; z++)
         {
             for (int x = 0; x <= xSize; x++)
             {
                 float mask = GetIslandMask(x, z);
-                float noise = Mathf.PerlinNoise(x * noiseScale, z * noiseScale);
+                float noise = FractalNoise(x, z);
 
                 float bottomY = -mask * noise * heightMultiplier;
 
-                // TOP (légèrement ajusté pour éviter effet trop plat)
                 float topY = mask > islandThreshold ? 0f : 0f;
 
                 vertices[i] = new Vector3(x, topY, z);
@@ -58,9 +72,7 @@ public class TerrainGeneration : MonoBehaviour
             }
         }
 
-        // =========================
-        // TOP FACE
-        // =========================
+        // face supérieure
         for (int z = 0; z < zSize; z++)
         {
             for (int x = 0; x < xSize; x++)
@@ -85,9 +97,7 @@ public class TerrainGeneration : MonoBehaviour
             }
         }
 
-        // =========================
-        // BOTTOM FACE (inversé)
-        // =========================
+        // bas de l'île
         for (int z = 0; z < zSize; z++)
         {
             for (int x = 0; x < xSize; x++)
@@ -114,9 +124,6 @@ public class TerrainGeneration : MonoBehaviour
             }
         }
 
-        // =========================
-        // SIDES (simple version)
-        // =========================
         for (int z = 0; z < zSize; z++)
         {
             for (int x = 0; x < xSize; x++)
@@ -152,9 +159,6 @@ public class TerrainGeneration : MonoBehaviour
             }
         }
 
-        // =========================
-        // APPLY MESH
-        // =========================
         mesh.Clear();
         mesh.vertices = vertices;
         mesh.triangles = triangles.ToArray();
@@ -163,9 +167,6 @@ public class TerrainGeneration : MonoBehaviour
         GetComponent<MeshCollider>().sharedMesh = mesh;
     }
 
-    // =========================
-    // SIDE GENERATION
-    // =========================
     void AddSide(System.Collections.Generic.List<int> triangles, int topA, int topB)
     {
         int bottomA = topA + vertCount;
@@ -180,11 +181,19 @@ public class TerrainGeneration : MonoBehaviour
         triangles.Add(topA);
         triangles.Add(bottomB);
         triangles.Add(bottomA);
+
+        // je rajoute ça pour le culling 
+        // les faces ont deux côtés cette fois c'est moins optimisé mais au moins peu importe d'où on regarde on voit pas à l'intérieur de l'ilôt
+        triangles.Add(bottomB);
+        triangles.Add(topB);
+        triangles.Add(topA);
+
+        triangles.Add(bottomA);
+        triangles.Add(bottomB);
+        triangles.Add(topA);
     }
 
-    // =========================
-    // ISLAND MASK
-    // =========================
+    // masque pour donner une forme d'île plus naturelle
     float GetIslandMask(int x, int z)
     {
         float centerX = xSize / 2f;
