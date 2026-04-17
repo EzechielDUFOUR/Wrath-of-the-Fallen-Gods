@@ -13,7 +13,6 @@ public class PlayerShoot : MonoBehaviour
     private float weaponTimer;
     [SerializeField] private Transform center;
 
-
     void Start()
     {
         equippedWeapon = WeaponManager.Instance.equippedWeapon;
@@ -33,9 +32,7 @@ public class PlayerShoot : MonoBehaviour
         float interval = 1f / (equippedWeapon.attackSpeed * PlayerData.Instance.coefAttackSpeed);
 
         if(weaponTimer >= interval){
-        
-            equippedWeapon.Attack();
-            weaponTimer = 0f;
+            if (equippedWeapon.Attack()) weaponTimer = 0f;
         }
     }
 }

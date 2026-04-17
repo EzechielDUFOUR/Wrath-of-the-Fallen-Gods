@@ -271,7 +271,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7772905295b74241b9a16b6eb4a7f26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  weaponData: {fileID: 11400000, guid: 5ce63ab2ae30bed46b5cf124877c973c, type: 2}
+  weaponData: {fileID: 11400000, guid: 5bfc41deac38b2f43afa3aedb194ba24, type: 2}
 --- !u!1 &5361667304537671779
 GameObject:
   m_ObjectHideFlags: 0

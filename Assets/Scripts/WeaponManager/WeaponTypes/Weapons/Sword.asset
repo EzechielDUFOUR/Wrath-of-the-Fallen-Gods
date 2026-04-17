@@ -13,12 +13,11 @@ MonoBehaviour:
   m_Name: Sword
   m_EditorClassIdentifier: 
   weaponName: Sword
-  attackDamage: 80
-  attackSpeed: 5
+  attackDamage: 20
+  attackSpeed: 1
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
-  hitBufferSize: 32
-  onlyTargetableEnemies: 1
-  hitboxOffset: {x: 0, y: 1.5, z: 0.25}
-  hitboxSize: {x: 4, y: 3, z: 3}
+  attackRange: 10
+  projectileSpeed: 15
+  projectilePrefab: {fileID: 134114357774730876, guid: e084d42eda7923a409f7b72dce490848, type: 3}

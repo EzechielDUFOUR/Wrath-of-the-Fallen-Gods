@@ -1130,7 +1130,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8024674357532484570}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 0c91b4da8e17a444d90c7568e104b8a9, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1170,7 +1170,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 0
 --- !u!114 &2445732279322138256
@@ -1187,6 +1187,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 0}
   enemyType: {fileID: 11400000, guid: cac983b214267954daf8adf31c1cf939, type: 2}
+  obstacle:
+    serializedVersion: 2
+    m_Bits: 640
+  obstacleCheckHeight: 0.45
+  obstacleCheckDistance: 0.5
+  stuckRatio: 0.35
+  climbSpeed: 4
+  climbHoldTime: 0.2
 --- !u!114 &-4753828496661570117
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1208,6 +1216,7 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 64
+  center: {fileID: 0}
 --- !u!114 &-4994601921686529390
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1477,7 +1486,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8806574541463270508}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 0c91b4da8e17a444d90c7568e104b8a9, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

@@ -57,9 +57,9 @@ public class Aura : MeleeWeaponData
         }
     }
 
-    public override void Attack()
+    public override bool Attack()
     {
-        if (GameManager.Instance == null || GameManager.Instance.player == null) return;
+        if (GameManager.Instance == null || GameManager.Instance.player == null) return false;
 
         PlayerSetup player = GameManager.Instance.player;
 
@@ -67,6 +67,11 @@ public class Aura : MeleeWeaponData
         uniqueHits.Clear();
 
         int hitCount = CollectHitsNonAlloc(player.transform, hitBuffer, Vector3.zero);
+
+        if (hitCount == 0)
+        {
+            return false; 
+        }
 
         float finalDamage = attackDamage * PlayerData.Instance.coefDamage;
         int repeats = (int)(PlayerData.Instance.amount * PlayerData.Instance.coefAmount);
@@ -87,5 +92,6 @@ public class Aura : MeleeWeaponData
             }
         }
         UpdateVfxRadius();
+        return true;
     }
 }

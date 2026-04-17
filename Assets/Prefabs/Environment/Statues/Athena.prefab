@@ -758,6 +758,7 @@ MonoBehaviour:
   - {fileID: 6758711339317089245}
   fallbackHeight: 0.8
   divinity: 4
+  playerAnim: {fileID: 0}
 --- !u!65 &4618058703846816323
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -777,8 +778,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.2, y: 4.5, z: 2.2}
-  m_Center: {x: 0, y: 2.25, z: 0}
+  m_Size: {x: 2.2, y: 4.3595953, z: 2.2}
+  m_Center: {x: 0, y: 2.18, z: 0}
 --- !u!95 &-3196960102507469956
 Animator:
   serializedVersion: 7

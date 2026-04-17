@@ -7,7 +7,7 @@ public class Shield : RangeWeaponData
     public GameObject projectilePrefab;
     private Transform projectileParent;
 
-    public override void Attack()
+    public override bool Attack()
     {
         PlayerSetup player = GameManager.Instance.player;
         Transform center = player.centerPoint;
@@ -19,9 +19,15 @@ public class Shield : RangeWeaponData
             projectileParent = container.transform;
         }
 
+        if (targets == null || targets.Count == 0 || targets[0] == null)
+        {
+            return false; 
+        }
+
         foreach(Transform t in targets)
         {
-            Shoot(t, projectileParent, projectilePrefab);
+            Shoot(t, projectileParent, projectilePrefab, true, false);
         }
+        return true;
     }
 }

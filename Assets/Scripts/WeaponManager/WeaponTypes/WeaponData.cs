@@ -19,7 +19,7 @@ public abstract class WeaponData : ScriptableObject
     public float attackSpeed;
     public LayerMask enemyLayer;
 
-    public abstract void Attack();
+    public abstract bool Attack();
     // public float attackRange;
     // public float projectileSpeed;
 
