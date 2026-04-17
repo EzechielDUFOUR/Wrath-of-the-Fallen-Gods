@@ -13,7 +13,14 @@ public abstract class RangeWeaponData : WeaponData
         if (target == null) return;
 
         Vector3 spawnPos = center.position;
-        Vector3 direction = (target.position - center.position).normalized;
+
+        Collider col = target.GetComponent<Collider>();
+        Vector3 aimPos = (col != null) ? col.bounds.center : target.position;
+
+        if(col != null) aimPos = col.bounds.center;
+        else aimPos = target.position;
+        Vector3 direction = (aimPos - center.position).normalized; // on vise le centre du mob
+
         Quaternion rotation = Quaternion.LookRotation(direction);
         GameObject projectileGO = Instantiate(projectilePrefab_, spawnPos, rotation, projectileParent_);
 

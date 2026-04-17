@@ -162,7 +162,7 @@ MonoBehaviour:
   enemyMask:
     serializedVersion: 2
     m_Bits: 8
-  explosionRange: 20
+  explosionRange: 5
 --- !u!1 &2106576021904880939
 GameObject:
   m_ObjectHideFlags: 0

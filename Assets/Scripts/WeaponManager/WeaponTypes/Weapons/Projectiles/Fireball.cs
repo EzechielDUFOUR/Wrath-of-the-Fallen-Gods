@@ -40,7 +40,7 @@ public class Fireball : Projectile
 
         if(target != null)
         {
-            dir = (target.position - transform.position).normalized; 
+            dir = (GetAimPosition() - transform.position).normalized;
         }
 
         else
@@ -110,6 +110,14 @@ public class Fireball : Projectile
             Destroy(gameObject);
 
         }
+    }
+
+    private Vector3 GetAimPosition()
+    {
+        if (target == null) return transform.position + transform.forward;
+
+        Collider col = target.GetComponent<Collider>();
+        return (col != null) ? col.bounds.center : target.position;
     }
 
     public override void ClearInitialTarget()

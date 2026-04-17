@@ -31,7 +31,7 @@ public class ThrownShield : Projectile
             reservedTargetHealth = initialTargetHealth;
             reserveCleared = reservedTargetHealth == null;
 
-            dir = (target.position - transform.position).normalized;
+            dir = (GetAimPosition() - transform.position).normalized;
         }
         else
         {
@@ -55,7 +55,7 @@ public class ThrownShield : Projectile
 
         if (target != null)
         {
-            dir = (target.position - transform.position).normalized;
+            dir = (GetAimPosition() - transform.position).normalized;
         }
         else
         {
@@ -72,7 +72,7 @@ public class ThrownShield : Projectile
                     if (newTarget.Count > 0 && newTarget[0] != null)
                     {
                         target = newTarget[0];
-                        dir = (target.position - transform.position).normalized;
+                        dir = (GetAimPosition() - transform.position).normalized;
                         ReserveTarget(target);
                     }
                 }
@@ -168,12 +168,20 @@ public class ThrownShield : Projectile
             if (t == null || t == lastHit) continue;
 
             target = t;
-            dir = (target.position - transform.position).normalized;
+            dir = (GetAimPosition() - transform.position).normalized;
             ReserveTarget(target);
             return;
         }
 
         target = null;
         Destroy(gameObject);
+    }
+
+    private Vector3 GetAimPosition()
+    {
+        if (target == null) return transform.position + transform.forward;
+
+        Collider col = target.GetComponent<Collider>();
+        return (col != null) ? col.bounds.center : target.position;
     }
 }

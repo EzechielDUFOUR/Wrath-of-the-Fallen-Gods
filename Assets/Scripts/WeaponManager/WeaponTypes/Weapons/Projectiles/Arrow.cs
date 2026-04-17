@@ -40,7 +40,7 @@ public class Arrow : Projectile
 
         if(target != null)
         {
-            dir = (target.position - transform.position).normalized; 
+            dir = (GetAimPosition() - transform.position).normalized;
         }
 
         else
@@ -69,7 +69,13 @@ public class Arrow : Projectile
         transform.position += dir * speed * PlayerData.Instance.coefProjectileSpeed * Time.deltaTime;
     }
 
+    private Vector3 GetAimPosition()
+    {
+        if (target == null) return transform.position + transform.forward;
 
+        Collider col = target.GetComponent<Collider>();
+        return (col != null) ? col.bounds.center : target.position;
+    }
 
     private void OnTriggerEnter(Collider other)  // Fonctionne avec un collider ayant l'option isTrigger activée. Utiliser OnCollisionEnter n'aurait pas nécessité isTrigger mais bien d'avoir un rigidBody, ce qu'on va éviter par souci d'optimisation
     {

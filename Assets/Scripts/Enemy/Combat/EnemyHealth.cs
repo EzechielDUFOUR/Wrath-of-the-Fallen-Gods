@@ -10,6 +10,7 @@ public class EnemyHealth : MonoBehaviour
     public DropTable dropTable; // droptable spécifique au mob ? 
     public Transform lootParent;
     public LayerMask groundMask;
+    public Transform center;
     private List<Projectile> targettingProjectiles = new List<Projectile>();
 
     void Die()
