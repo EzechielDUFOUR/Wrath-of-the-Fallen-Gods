@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &5477993743031088507
+--- !u!1 &6323751224602307912
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,7 +8,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3106477811007452406}
+  - component: {fileID: 8413656451144322418}
+  - component: {fileID: 4969226306103013316}
+  - component: {fileID: 2421156755101675105}
   m_Layer: 0
   m_Name: Jar_0_2
   m_TagString: Untagged
@@ -16,70 +18,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3106477811007452406
+--- !u!4 &8413656451144322418
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5477993743031088507}
+  m_GameObject: {fileID: 6323751224602307912}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: 13.999546, y: 0.74689597, z: -21.000261}
-  m_LocalScale: {x: 100, y: 100, z: 100}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 8969744271360272729}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &6497975448864428525
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8969744271360272729}
-  - component: {fileID: 3245710449886765376}
-  - component: {fileID: 171391057290971830}
-  m_Layer: 0
-  m_Name: Bottom.043
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8969744271360272729
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6497975448864428525}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0, y: 0, z: -0.0074689593}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 50.000004, y: 50.000004, z: 60.00001}
+  m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 3106477811007452406}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &3245710449886765376
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
+--- !u!33 &4969226306103013316
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6497975448864428525}
-  m_Mesh: {fileID: 1841926317070660499, guid: 03c755cc9d15cd647baa0a73160de925, type: 3}
---- !u!23 &171391057290971830
+  m_GameObject: {fileID: 6323751224602307912}
+  m_Mesh: {fileID: -1553098014688410030, guid: 03c755cc9d15cd647baa0a73160de925, type: 3}
+--- !u!23 &2421156755101675105
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6497975448864428525}
+  m_GameObject: {fileID: 6323751224602307912}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -96,10 +64,10 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -6425419336563235918, guid: 03c755cc9d15cd647baa0a73160de925, type: 3}
-  - {fileID: -3302558344895628641, guid: 03c755cc9d15cd647baa0a73160de925, type: 3}
-  - {fileID: -94487293018813966, guid: 03c755cc9d15cd647baa0a73160de925, type: 3}
-  - {fileID: -7799695124961707641, guid: 03c755cc9d15cd647baa0a73160de925, type: 3}
+  - {fileID: 2100000, guid: 7269b7ca560a84e40b4ac9b4c26ce52c, type: 2}
+  - {fileID: 2100000, guid: 6bcfb4b9af145e24f82ce48d1d604108, type: 2}
+  - {fileID: 2100000, guid: 0a6ca3562b1938343a8738da598e5ee3, type: 2}
+  - {fileID: 2100000, guid: 9541b746a8d6e3b4a83f210139fa91b5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
