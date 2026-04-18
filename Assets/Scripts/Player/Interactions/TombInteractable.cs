@@ -4,12 +4,18 @@ public class TombInteractable : MonoBehaviour, IInteractable, IInteractionPrompt
 {
     // Le spawner de crate devra instancier dynamiquement crateDropTable, groundMask, lootParent
     
-    public DropTable crateDropTable;
+    public MobTable minibossTable;
     private bool isOpen = false;
     public Transform lootParent;
     public LayerMask groundMask;
-    [SerializeField] private Animator _animator;
-
+    private Animator _animator;
+    private GameObject enemyPrefab;
+    [SerializeField] private EnemySpawner enemySpawner;
+    [SerializeField] private float spawnRadius = 5f;
+    void Awake()
+    {
+        _animator = GetComponent<Animator>();
+    }
     public void Interact()
     {
         if (CanInteract())
@@ -28,12 +34,16 @@ public class TombInteractable : MonoBehaviour, IInteractable, IInteractionPrompt
     private void OpenCrate()
     {
         _animator.SetBool("isOpen", true);
-        crateDropTable.Roll();
-        LootManager.Instance.InstantiateLoot(crateDropTable, lootParent, transform);
     }
 
     public Vector3 GetPromptWorldPosition(Transform viewerCamera)
     {
         return transform.position + new Vector3(0,2.5f,0);
+    }
+
+    public void OnTombAnimationEnd()
+    {
+        enemyPrefab = minibossTable.Roll();
+        enemySpawner.SpawnEnemy(transform.position, spawnRadius, enemyPrefab, 8f);
     }
 }

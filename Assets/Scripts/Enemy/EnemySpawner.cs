@@ -1,4 +1,4 @@
-using System.Data.Common;
+
 using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
@@ -48,27 +48,35 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    void SpawnEnemy()
+    private void SpawnEnemy()
     {
         Transform player = GameManager.Instance.player.transform;
-        Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(spawnOffset, spawnRadius); // On définit des positions aléatoires et XZ
-        Vector3 spawnPos = player.position + new Vector3(randomCircle.x, 0f, randomCircle.y);// On crée un cercle de spawn autour du joueur
-        spawnPos.y = player.position.y + spawnRadius; // On place le raycast au dessus du joueur
+        enemyPrefab = mobTable.Roll();
+        SpawnEnemy(player.position, spawnRadius, enemyPrefab, spawnOffset);
+    }
+
+    public void SpawnEnemy(Vector3 center, float radius, GameObject enemyPrefab_, float spawnOffset_)
+    {
+        Transform player = GameManager.Instance.player.transform;
+        Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(spawnOffset_, radius);
+        Vector3 spawnPos = center + new Vector3(randomCircle.x, 0f, randomCircle.y);
+        spawnPos.y = center.y + radius;
 
         RaycastHit hit;
-        if (Physics.Raycast(spawnPos, Vector3.down, out hit, 2*spawnRadius, groundMask)) // On projette le raycast et on cherche une collision entre celui ci et le terrain
+        if (Physics.Raycast(spawnPos, Vector3.down, out hit, 2 * radius, groundMask))
         {
-            enemyPrefab = mobTable.Roll();
-            spawnPos.y = hit.point.y; // la hauteur de spawn de l'ennemi est le point d'intersection entre le raycast et le terrain
-            
-            GameObject enemyGO = Instantiate(enemyPrefab, spawnPos, Quaternion.identity, enemyParent); // quaternion == rotation de l'obj, .identity = pas de rotation. Il sera instancié en tant que fils du enemyparent
+            spawnPos.y = hit.point.y;
+
+            GameObject enemyGO = Instantiate(enemyPrefab_, spawnPos, Quaternion.identity, enemyParent);
             EnemyHealth enemyHealth = enemyGO.GetComponent<EnemyHealth>();
-            enemyGO.GetComponent<EnemyBehaviour>().player = player; // On assigne le player au Transform player dans le component enemybehaviour
-            enemyHealth.lootParent = lootParent; // On assigne le lootParent utilisé dans le enemy instancié
+            enemyGO.GetComponent<EnemyBehaviour>().player = player;
+            enemyHealth.lootParent = lootParent;
             enemyHealth.maxHealth = enemyHealth.enemyType.enemyMaxHealth * (1 + difficulty * 0.2f);
             enemyHealth.currentHealth = enemyHealth.maxHealth;
             EnemyData data = enemyHealth.enemyType;
-            enemyGO.GetComponentInChildren<EnemyAttack>().enemyData = data; // on assigne le enemydata dans enemyattack
+            enemyGO.GetComponentInChildren<EnemyAttack>().enemyData = data;
         }
     }
 }
+
+// plus tard, on devra gérer des waves plutôt que des ennemis seuls.
