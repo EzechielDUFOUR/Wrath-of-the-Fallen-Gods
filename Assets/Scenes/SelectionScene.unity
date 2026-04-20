@@ -2511,7 +2511,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   WeaponPrefabs:
-  - {fileID: 4260013859816019497, guid: 5f43dacaa505fa14e977c2ac627d2b33, type: 3}
   - {fileID: 4260013859816019497, guid: 2e0d94b3892254941b9b839c5ca120ee, type: 3}
   - {fileID: 4260013859816019497, guid: 34063ab5477546140906b11fbdc035f9, type: 3}
   - {fileID: 4260013859816019497, guid: 2fb082fd4cd7dc243b227d9d603d0ec6, type: 3}
