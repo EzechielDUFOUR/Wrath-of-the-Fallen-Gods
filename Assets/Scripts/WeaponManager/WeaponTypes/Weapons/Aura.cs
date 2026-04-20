@@ -5,7 +5,7 @@ using UnityEngine.VFX;
 using UnityEngine.SceneManagement;
 using System;
 
-[CreateAssetMenu(fileName = "Aura", menuName = "Scriptable Objects/Aura")]
+[CreateAssetMenu(fileName = "Aura", menuName = "Scriptable Objects/Weapons/Aura")]
 public class Aura : MeleeWeaponData
 {
     [SerializeField] private float auraRadius;

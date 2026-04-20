@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-[CreateAssetMenu(fileName = "FireStaff", menuName = "Scriptable Objects/FireStaff")]
+[CreateAssetMenu(fileName = "FireStaff", menuName = "Scriptable Objects/Weapons/FireStaff")]
 public class FireStaff : RangeWeaponData
 {
     public GameObject projectilePrefab;

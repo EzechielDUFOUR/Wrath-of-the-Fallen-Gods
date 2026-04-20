@@ -59,4 +59,5 @@ public class DivinityData : ScriptableObject
     public float malusValue;
     public Stats levelUpgrade;
     public float levelUpgradeValue;
+    public DivinityAbility ability;
 }

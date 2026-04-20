@@ -1,8 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-[CreateAssetMenu(fileName = "Gourdin", menuName = "Scriptable Objects/Gourdin")]
-public class Gourdin : RangeWeaponData
+[CreateAssetMenu(fileName = "Club", menuName = "Scriptable Objects/Weapons/Club")]
+public class Club : RangeWeaponData
 {
     public GameObject projectilePrefab;
     private Transform projectileParent;

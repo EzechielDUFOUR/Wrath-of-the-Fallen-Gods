@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-[CreateAssetMenu(fileName = "Bow", menuName = "Scriptable Objects/Bow")]
+[CreateAssetMenu(fileName = "Bow", menuName = "Scriptable Objects/Weapons/Bow")]
 public class Bow : RangeWeaponData
 {
     public GameObject projectilePrefab;

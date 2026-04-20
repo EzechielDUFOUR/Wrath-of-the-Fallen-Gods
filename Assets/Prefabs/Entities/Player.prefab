@@ -2756,6 +2756,7 @@ GameObject:
   - component: {fileID: 8377109013729736007}
   - component: {fileID: 4054425038471280907}
   - component: {fileID: 2736870777320093645}
+  - component: {fileID: -5097453626375079252}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2958,13 +2959,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slideBoostMinAngle: 10
   mildSlopeFriction: 0.9
-  minSlopeAccelMultiplier: 0.08
   autoSlideMinAngle: 45
   walkAcceleration: 40
   walkDeceleration: 60
   airAcceleration: 15
   slideSlopeFriction: 0.25
-  slideFlatFriction: 8
   slideSteerLerp: 8
   maxSlideSpeedMultiplier: 3.5
   groundCheck: {fileID: 3388285251479908489}
@@ -3027,6 +3026,18 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &-5097453626375079252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6807586950735092280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55721c401c1f7a849aa352b3298ae111, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6839229740362638072
 GameObject:
   m_ObjectHideFlags: 0

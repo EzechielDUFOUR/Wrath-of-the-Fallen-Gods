@@ -9,15 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1fb115215fd2cc946baced0261f94b11, type: 3}
-  m_Name: Gourdin
+  m_Script: {fileID: 11500000, guid: 9f512280d4caf6b4fab81dad928ff51c, type: 3}
+  m_Name: Club
   m_EditorClassIdentifier: 
-  weaponName: Gourdin
-  attackDamage: 40
-  attackSpeed: 0.5
+  weaponName: Club
+  attackDamage: 10
+  attackSpeed: 1
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
-  attackRange: 5
-  projectileSpeed: 10
+  attackRange: 10
+  projectileSpeed: 5
   projectilePrefab: {fileID: 13615541723995408, guid: 569aa5ca4f80288448f3ef6c83748379, type: 3}
