@@ -23,12 +23,14 @@ public class Fireball : Projectile
         if(target != null)
         {
             initialTargetHealth = target.GetComponent<EnemyHealth>();
-            dir = (target.position - transform.position).normalized;
+            dir = (GetAimPosition() - transform.position).normalized;
         }
         else
         {
             dir = transform.forward;
         }
+
+        transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
     }
 
     void Update()
@@ -36,6 +38,7 @@ public class Fireball : Projectile
         if((startPos - transform.position).sqrMagnitude > PlayerData.Instance.coefAttackRange * PlayerData.Instance.coefAttackRange * attackRange*attackRange)
         {
             Destroy(gameObject);
+            return;
         }
 
         if(target != null)
@@ -61,11 +64,12 @@ public class Fireball : Projectile
                     if(newTarget.Count != 0)
                     {
                         target = newTarget[0];
-                        if (target != null) dir = (target.position - transform.position).normalized;
+                        if (target != null) dir = (GetAimPosition() - transform.position).normalized;
                     }
                 }
             }
         }
+        transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
         transform.position += dir * speed * PlayerData.Instance.coefProjectileSpeed * Time.deltaTime;
     }
 
