@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92fdd1d0e461f0d409097a850f6f0a05, type: 3}
   m_Name: GameData
   m_EditorClassIdentifier: 
-  selectedDivinity: {fileID: 0}
+  selectedDivinity: {fileID: 11400000, guid: d6b19a0b7b188554da9ec34a7400f22a, type: 2}
+  selectedWeapon: {fileID: 6951339176444030889, guid: e63aa1372caa9b44389c61688b831ac9, type: 3}
