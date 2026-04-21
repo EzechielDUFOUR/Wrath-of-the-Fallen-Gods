@@ -11,6 +11,12 @@ public class EnemyHealth : MonoBehaviour
     public Transform lootParent;
     public LayerMask groundMask;
     public Transform center;
+
+    [Header("Damage Indicator")]
+    [SerializeField] private GameObject indicatorPrefab;
+    [SerializeField] private float indicatorOffsetY, indicatorOffsetX;
+    public Transform indicatorParent;
+    
     private List<Projectile> targettingProjectiles = new List<Projectile>();
 
     void Die()
@@ -35,10 +41,18 @@ public class EnemyHealth : MonoBehaviour
         Destroy(gameObject);
     }
     
-    public void TakeDamage(float damage)
+    public void TakeDamage(float damage, bool isCritical = false)
     {
         currentHealth = Mathf.Max(0, currentHealth-damage);
         if(currentHealth <= 0.1) Die();
+
+        // Gestion de l'indicateur
+        Vector3 indicatorPos = center.position + Camera.main.transform.right * indicatorOffsetX + Vector3.up * indicatorOffsetY - Camera.main.transform.forward * 0.25f;;
+        Vector3 lookDir = center.position - Camera.main.transform.position;
+        lookDir.y = 0;
+        Quaternion indicatorRot = Quaternion.LookRotation(lookDir);
+        GameObject indicatorGO = Instantiate(indicatorPrefab, indicatorPos, indicatorRot, indicatorParent);
+        indicatorGO.GetComponent<DamageIndicator>().Setup(damage, isCritical, false);
     }
 
     public bool IsTargetable()

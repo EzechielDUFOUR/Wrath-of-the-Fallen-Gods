@@ -14,6 +14,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float difficulty;
     public Transform enemyParent;
     public Transform lootParent;
+    public Transform indicatorParent;
     public LayerMask groundMask;
     public MobTable mobTable;
     
@@ -73,6 +74,7 @@ public class EnemySpawner : MonoBehaviour
             enemyHealth.lootParent = lootParent;
             enemyHealth.maxHealth = enemyHealth.enemyType.enemyMaxHealth * (1 + difficulty * 0.2f);
             enemyHealth.currentHealth = enemyHealth.maxHealth;
+            enemyHealth.indicatorParent = indicatorParent;
             EnemyData data = enemyHealth.enemyType;
             enemyGO.GetComponentInChildren<EnemyAttack>().enemyData = data;
         }

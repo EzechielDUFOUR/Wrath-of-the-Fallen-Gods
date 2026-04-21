@@ -2798,6 +2798,10 @@ MonoBehaviour:
   maxHealth: 0
   isInvincible: 0
   noDamageTimer: 0
+  indicatorPrefab: {fileID: 3627765487181060807, guid: 061bdc4922b374746b01400235ba3426, type: 3}
+  indicatorOffsetY: 0.5
+  indicatorOffsetX: 0.7
+  indicatorParent: {fileID: 0}
 --- !u!114 &4912778419375364044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2886,7 +2890,7 @@ MonoBehaviour:
   coefHealth: 1
   coefRegeneration: 0.01
   coefCritRate: 0
-  coefCritDamage: 1
+  coefCritDamage: 1.2
   coefAmount: 1
   coefArmor: 0
   coefLuck: 1

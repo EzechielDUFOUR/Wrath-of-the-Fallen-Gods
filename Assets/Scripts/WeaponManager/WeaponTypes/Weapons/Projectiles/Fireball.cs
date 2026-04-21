@@ -81,7 +81,7 @@ public class Fireball : Projectile
             for(int i = 0; i < count; i++)
             {
                 EnemyHealth enemyHealth = hits[i].GetComponent<EnemyHealth>();
-                if(enemyHealth != null) enemyHealth.TakeDamage(damage);
+                if(enemyHealth != null) enemyHealth.TakeDamage(damage, isCritical);
             }
 
             if(!reserveCleared && initialTargetHealth != null)

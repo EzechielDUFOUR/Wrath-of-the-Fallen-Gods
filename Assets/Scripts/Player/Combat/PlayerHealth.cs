@@ -11,6 +11,12 @@ public class PlayerHealth : MonoBehaviour
     private float oldCoef;
     public float noDamageTimer;
 
+    [Header("Damage Indicator")]
+    [SerializeField] private GameObject indicatorPrefab;
+    [SerializeField] private float indicatorOffsetY, indicatorOffsetX;
+    public Transform indicatorParent;
+    private Transform center;
+
     void Awake()
     {
         if(Instance != null && Instance != this)
@@ -22,6 +28,8 @@ public class PlayerHealth : MonoBehaviour
         invincibilityTimer = 0f;
         noDamageTimer = 0f;
 
+        PlayerSetup setup = GetComponent<PlayerSetup>();
+        if(setup != null && setup.centerPoint != null) center = setup.centerPoint;
     }
 
     void Start()
@@ -65,6 +73,7 @@ public class PlayerHealth : MonoBehaviour
             currentHealth = 0;
             Die();
         }
+        ShowIndicator(amount);
     }
 
     public void Heal(float amount)
@@ -78,5 +87,15 @@ public class PlayerHealth : MonoBehaviour
     private void Die()
     {
         Destroy(gameObject);
+    }
+
+    private void ShowIndicator(float damage)
+    {
+        Vector3 indicatorPos = center.position + Camera.main.transform.right * indicatorOffsetX + Vector3.up * indicatorOffsetY - Camera.main.transform.forward * 0.25f;;
+        Vector3 lookDir = center.position - Camera.main.transform.position;
+        lookDir.y = 0;
+        Quaternion indicatorRot = Quaternion.LookRotation(lookDir);
+        GameObject indicatorGO = Instantiate(indicatorPrefab, indicatorPos, indicatorRot, indicatorParent);
+        indicatorGO.GetComponent<DamageIndicator>().Setup(damage, false, true);
     }
 }

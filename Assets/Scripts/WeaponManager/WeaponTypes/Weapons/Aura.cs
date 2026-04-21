@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.VFX; 
 using UnityEngine.SceneManagement;
-using System;
 
 [CreateAssetMenu(fileName = "Aura", menuName = "Scriptable Objects/Weapons/Aura")]
 public class Aura : MeleeWeaponData
@@ -70,10 +69,12 @@ public class Aura : MeleeWeaponData
 
         if (hitCount == 0)
         {
-            return false; 
+            return false;
         }
 
-        float finalDamage = attackDamage * PlayerData.Instance.coefDamage;
+        float baseDamage = attackDamage * PlayerData.Instance.coefDamage;
+        float critChance = PlayerData.Instance.critRate * PlayerData.Instance.coefCritRate * 100f;
+        float critMultiplier = PlayerData.Instance.critDamage * PlayerData.Instance.coefCritDamage;
         int repeats = (int)(PlayerData.Instance.amount * PlayerData.Instance.coefAmount);
 
         for (int rep = 0; rep < repeats; rep++)
@@ -88,9 +89,13 @@ public class Aura : MeleeWeaponData
                 if (!uniqueHits.Add(enemy)) continue;
                 if (onlyTargetableEnemies && !enemy.IsTargetable()) continue;
 
-                enemy.TakeDamage(finalDamage);
+                bool isCritical = Random.Range(0f, 100f) <= critChance;
+                float dealtDamage = isCritical ? baseDamage * critMultiplier : baseDamage;
+
+                enemy.TakeDamage(dealtDamage, isCritical);
             }
         }
+
         UpdateVfxRadius();
         return true;
     }

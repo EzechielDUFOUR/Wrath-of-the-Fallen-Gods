@@ -70,6 +70,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyData: {fileID: 0}
   attackCooldown: 0.5
+--- !u!1 &6761801779876457912
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7669325398047356223}
+  m_Layer: 3
+  m_Name: Center
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7669325398047356223
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6761801779876457912}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 4552437513185076130}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8024674357532484570
 GameObject:
   m_ObjectHideFlags: 0
@@ -107,6 +138,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7567762630675820307}
+  - {fileID: 7669325398047356223}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7359341639973104407
@@ -207,6 +239,8 @@ MonoBehaviour:
   stuckRatio: 0.35
   climbSpeed: 4
   climbHoldTime: 0.2
+  maxClimbHeight: 1.15
+  climbSessionReleaseDelay: 0.08
 --- !u!114 &-4753828496661570117
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228,7 +262,11 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 64
-  center: {fileID: 0}
+  center: {fileID: 7669325398047356223}
+  indicatorPrefab: {fileID: 3627765487181060807, guid: 061bdc4922b374746b01400235ba3426, type: 3}
+  indicatorOffsetY: 0.5
+  indicatorOffsetX: 0.5
+  indicatorParent: {fileID: 0}
 --- !u!114 &9115686096129163519
 MonoBehaviour:
   m_ObjectHideFlags: 0

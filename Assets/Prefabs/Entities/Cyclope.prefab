@@ -1353,6 +1353,8 @@ MonoBehaviour:
   stuckRatio: 0.35
   climbSpeed: 4
   climbHoldTime: 0.2
+  maxClimbHeight: 1.15
+  climbSessionReleaseDelay: 0.08
 --- !u!114 &-4753828496661570117
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1374,7 +1376,11 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 64
-  center: {fileID: 0}
+  center: {fileID: 323142238273106644}
+  indicatorPrefab: {fileID: 3627765487181060807, guid: 061bdc4922b374746b01400235ba3426, type: 3}
+  indicatorOffsetY: 0.5
+  indicatorOffsetX: 1
+  indicatorParent: {fileID: 0}
 --- !u!114 &-4994601921686529390
 MonoBehaviour:
   m_ObjectHideFlags: 0

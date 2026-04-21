@@ -39,10 +39,10 @@ public abstract class RangeWeaponData : WeaponData
         projectileScript.damage = attackDamage * PlayerData.Instance.coefDamage;
         projectileScript.attackRange = attackRange;
 
-        if (Random.Range(0f, 100) <= PlayerData.Instance.critRate * PlayerData.Instance.coefCritRate * 100)
-        {
+        bool crit = Random.Range(0f, 100f) <= PlayerData.Instance.critRate * PlayerData.Instance.coefCritRate * 100f;
+        projectileScript.isCritical = crit;
+        if (crit) 
             projectileScript.damage *= PlayerData.Instance.critDamage * PlayerData.Instance.coefCritDamage;
-        }
 
         // On reserve le montant reel de degats (crit inclus si present)
         if (needToReserveDamages){
@@ -83,10 +83,11 @@ public abstract class RangeWeaponData : WeaponData
         projectileScript.speed = projectileSpeed;
         projectileScript.damage = attackDamage * PlayerData.Instance.coefDamage;
         projectileScript.attackRange = attackRange;
-
-        if (Random.Range(0f, 100) <= PlayerData.Instance.critRate * PlayerData.Instance.coefCritRate * 100)
-        {
+        
+        bool crit = Random.Range(0f, 100f) <= PlayerData.Instance.critRate * PlayerData.Instance.coefCritRate * 100f;
+        projectileScript.isCritical = crit;
+        if (crit)
             projectileScript.damage *= PlayerData.Instance.critDamage * PlayerData.Instance.coefCritDamage;
-        }
+        
     }
 }

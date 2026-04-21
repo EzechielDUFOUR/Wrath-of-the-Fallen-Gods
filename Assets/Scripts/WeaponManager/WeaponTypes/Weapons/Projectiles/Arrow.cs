@@ -84,7 +84,7 @@ public class Arrow : Projectile
             EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>(); // On utilise la méthode TakeDamage issue de EnemyHealth pour toucher l'ennemi
             if(enemyHealth != null)
             {
-                enemyHealth.TakeDamage(damage);
+                enemyHealth.TakeDamage(damage, isCritical);
             }
             if(!reserveCleared && initialTargetHealth != null)
             {

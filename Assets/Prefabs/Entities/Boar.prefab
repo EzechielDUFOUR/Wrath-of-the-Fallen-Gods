@@ -1572,7 +1572,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 0}
-  enemyType: {fileID: 11400000, guid: cac983b214267954daf8adf31c1cf939, type: 2}
+  enemyType: {fileID: 11400000, guid: cdf2f8e29e5e1d446be3aa8f3ac1ca52, type: 2}
   obstacle:
     serializedVersion: 2
     m_Bits: 640
@@ -1598,13 +1598,17 @@ MonoBehaviour:
   maxHealth: 3
   currentHealth: 0
   reservedDamage: 0
-  enemyType: {fileID: 11400000, guid: cac983b214267954daf8adf31c1cf939, type: 2}
-  dropTable: {fileID: 11400000, guid: a62eb80b8b1116742bf565f1f7348a3d, type: 2}
+  enemyType: {fileID: 11400000, guid: cdf2f8e29e5e1d446be3aa8f3ac1ca52, type: 2}
+  dropTable: {fileID: 11400000, guid: a077314abbee45b41a829642db4afb67, type: 2}
   lootParent: {fileID: 0}
   groundMask:
     serializedVersion: 2
     m_Bits: 64
-  center: {fileID: 0}
+  center: {fileID: 323142238273106644}
+  indicatorPrefab: {fileID: 3627765487181060807, guid: 061bdc4922b374746b01400235ba3426, type: 3}
+  indicatorOffsetY: 0.3
+  indicatorOffsetX: 0.7
+  indicatorParent: {fileID: 0}
 --- !u!114 &-4994601921686529390
 MonoBehaviour:
   m_ObjectHideFlags: 0
