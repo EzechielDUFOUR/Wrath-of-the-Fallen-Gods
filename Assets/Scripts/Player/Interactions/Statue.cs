@@ -14,9 +14,7 @@ public class Statue : MonoBehaviour, IInteractable, IInteractionPromptAnchor
         StatueManager.Instance.OnStatuesActivated += MakeUninteractable;
         PlayerSetup player = GameManager.Instance.player;
         if (player != null)
-        {
             playerAnim = player.GetComponentInChildren<PlayerAnimationController>();
-        }
     }
 
     void OnDisable()

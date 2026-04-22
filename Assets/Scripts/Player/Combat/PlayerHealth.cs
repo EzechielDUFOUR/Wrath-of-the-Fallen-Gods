@@ -57,7 +57,8 @@ public class PlayerHealth : MonoBehaviour
     public void TakeDamage(float amount, Vector3 attackerPosition)
     {
         if (Random.Range(1, 101) <= (Mathf.Min(PlayerData.Instance.dodgeProbablity * PlayerData.Instance.coefDodge, 0.9f) * 100)) return;
-        currentHealth -= amount * Mathf.Max(0f, 1-(PlayerData.Instance.armor * PlayerData.Instance.coefArmor));
+        float newAmount = amount * Mathf.Max(0f, 1-(PlayerData.Instance.armor * PlayerData.Instance.coefArmor));
+        currentHealth -= newAmount;
         noDamageTimer = 0f;
 
         if(currentHealth <= 0)
@@ -66,7 +67,7 @@ public class PlayerHealth : MonoBehaviour
             Die();
         }
         BumpFrom(attackerPosition);
-        ShowIndicator(amount, Color.red, false);
+        ShowIndicator(newAmount, Color.red, false);
     }
 
     public void Heal(float amount)
