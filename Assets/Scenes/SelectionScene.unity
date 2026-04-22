@@ -2392,7 +2392,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   center: {fileID: 1778476452}
-  sens: -1
+  sens: 1
 --- !u!222 &377422803
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -7653,7 +7653,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   center: {fileID: 1778476452}
-  sens: 1
+  sens: -1
 --- !u!222 &1213080065
 CanvasRenderer:
   m_ObjectHideFlags: 0
