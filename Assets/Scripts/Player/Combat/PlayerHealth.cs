@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
@@ -39,13 +38,18 @@ public class PlayerHealth : MonoBehaviour
         oldCoef = PlayerData.Instance.coefHealth;        
     }
 
-
     void Update()
     {
         if (oldCoef != PlayerData.Instance.coefHealth)
         {
+            float oldMaxHealth = maxHealth;
+
             maxHealth = Mathf.Round(maxHealth / oldCoef * PlayerData.Instance.coefHealth * 2f) / 2f;
             oldCoef = PlayerData.Instance.coefHealth;
+
+            float healDifferential = maxHealth - oldMaxHealth;
+            if (healDifferential > 0f)
+                Heal(healDifferential);
         }
         noDamageTimer += Time.deltaTime;
     }
@@ -62,7 +66,7 @@ public class PlayerHealth : MonoBehaviour
             Die();
         }
         BumpFrom(attackerPosition);
-        ShowIndicator(amount);
+        ShowIndicator(amount, Color.red, false);
     }
 
     public void Heal(float amount)
@@ -71,6 +75,8 @@ public class PlayerHealth : MonoBehaviour
         if(currentHealth >= maxHealth)
             currentHealth = maxHealth;
         currentHealth = Mathf.Round(currentHealth * 100f) / 100f;
+
+        ShowIndicator(amount, Color.green, false);
     }
 
     private void Die()
@@ -78,14 +84,14 @@ public class PlayerHealth : MonoBehaviour
         Destroy(gameObject);
     }
 
-    private void ShowIndicator(float damage)
+    private void ShowIndicator(float damage, Color color, bool isCritical)
     {
         Vector3 indicatorPos = center.position + Camera.main.transform.right * indicatorOffsetX + Vector3.up * indicatorOffsetY - Camera.main.transform.forward * 0.25f;;
         Vector3 lookDir = center.position - Camera.main.transform.position;
         lookDir.y = 0;
         Quaternion indicatorRot = Quaternion.LookRotation(lookDir);
         GameObject indicatorGO = Instantiate(indicatorPrefab, indicatorPos, indicatorRot, indicatorParent);
-        indicatorGO.GetComponent<DamageIndicator>().Setup(damage, false, true);
+        indicatorGO.GetComponent<DamageIndicator>().Setup(damage, color, false);
     }
 
     private void BumpFrom(Vector3 attackerPosition)

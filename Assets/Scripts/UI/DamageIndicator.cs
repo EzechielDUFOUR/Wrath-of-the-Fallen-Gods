@@ -47,15 +47,13 @@ public class DamageIndicator : MonoBehaviour
         }
     }
 
-    public void Setup(float damage, bool isCritical, bool isPlayer)
+    public void Setup(float damage, Color color, bool isCritical)
     {
         if (textMesh == null) textMesh = GetComponent<TextMeshProUGUI>();
         if (cam == null) cam = Camera.main;
 
         textMesh.text = Mathf.RoundToInt(damage).ToString();
-        if (!isCritical && !isPlayer) textMesh.color = normalColor;
-        else if (isCritical) textMesh.color = critColor;
-        else textMesh.color = playerDamageColor;
+        textMesh.color = color;
 
         float finalDuration = Mathf.Max(0.12f, duration + Random.Range(durationRandom.x, durationRandom.y));
         float finalDistance = Mathf.Max(0.2f, moveDistance + Random.Range(moveDistanceRandom.x, moveDistanceRandom.y));

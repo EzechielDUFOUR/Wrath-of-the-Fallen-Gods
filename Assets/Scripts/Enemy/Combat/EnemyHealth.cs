@@ -56,7 +56,8 @@ public class EnemyHealth : MonoBehaviour
         lookDir.y = 0;
         Quaternion indicatorRot = Quaternion.LookRotation(lookDir);
         GameObject indicatorGO = Instantiate(indicatorPrefab, indicatorPos, indicatorRot, indicatorParent);
-        indicatorGO.GetComponent<DamageIndicator>().Setup(damage, isCritical, false);
+        if(isCritical) indicatorGO.GetComponent<DamageIndicator>().Setup(damage, Color.yellow, isCritical);
+        else indicatorGO.GetComponent<DamageIndicator>().Setup(damage, Color.white, isCritical);
     }
     public bool IsTargetable()
     {
