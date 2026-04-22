@@ -11,8 +11,9 @@ public class EnemyAttack : MonoBehaviour
     {
         attackTimer += Time.deltaTime;
 
+        if(playerInRange == null) return;
         // Si un joueur est dans la zone d'attaque
-        if (playerInRange != null && !playerInRange.isInvincible && attackTimer >= attackCooldown)
+        if (attackTimer >= attackCooldown)
         {
             Attack(playerInRange);
         }
@@ -26,15 +27,22 @@ public class EnemyAttack : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            playerInRange = other.GetComponent<PlayerHealth>();
-        }
+        PlayerHealth player = other.GetComponentInParent<PlayerHealth>();
+        if (player != null) playerInRange = player;
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (playerInRange != null) return;
+
+        PlayerHealth player = other.GetComponentInParent<PlayerHealth>();
+        if (player != null) playerInRange = player;
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player"))
+        PlayerHealth player = other.GetComponentInParent<PlayerHealth>();
+        if (player != null && player == playerInRange)
         {
             playerInRange = null;
         }
