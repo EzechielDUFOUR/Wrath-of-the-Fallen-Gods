@@ -2757,7 +2757,7 @@ GameObject:
   - component: {fileID: 4054425038471280907}
   - component: {fileID: 2736870777320093645}
   - component: {fileID: -5097453626375079252}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -2796,12 +2796,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentHealth: 0
   maxHealth: 0
-  isInvincible: 0
   noDamageTimer: 0
   indicatorPrefab: {fileID: 3627765487181060807, guid: 061bdc4922b374746b01400235ba3426, type: 3}
   indicatorOffsetY: 0.5
   indicatorOffsetX: 0.7
   indicatorParent: {fileID: 0}
+  bumpStrength: 6
 --- !u!114 &4912778419375364044
 MonoBehaviour:
   m_ObjectHideFlags: 0

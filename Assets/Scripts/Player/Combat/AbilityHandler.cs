@@ -18,7 +18,7 @@ public class AbilityHandler : MonoBehaviour
     {
         timer1 += Time.deltaTime;
         timer2 += Time.deltaTime;
-        if (Input.GetKeyDown(KeyCode.Q)){
+        if (Input.GetKeyDown(KeyCode.Q)){ // touche 'A' en AZERTY
             Debug.Log("Try to use ability");
             if(ability1 != null && timer1 >= ability1.cooldown)
             {

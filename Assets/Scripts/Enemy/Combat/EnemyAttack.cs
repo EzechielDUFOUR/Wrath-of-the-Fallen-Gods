@@ -21,7 +21,7 @@ public class EnemyAttack : MonoBehaviour
 
     void Attack(PlayerHealth player)
     {
-        player.TakeDamage(enemyData.enemyDamage);
+        player.TakeDamage(enemyData.enemyDamage, transform.position);
         attackTimer = 0f;
     }
 

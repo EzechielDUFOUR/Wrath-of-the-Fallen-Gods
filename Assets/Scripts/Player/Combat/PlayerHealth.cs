@@ -1,4 +1,4 @@
-using System.Reflection;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
@@ -14,6 +14,8 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private float indicatorOffsetY, indicatorOffsetX;
     public Transform indicatorParent;
     private Transform center;
+    [SerializeField] private float bumpStrength = 3f;
+    private Rigidbody rb;
 
     void Awake()
     {
@@ -24,6 +26,7 @@ public class PlayerHealth : MonoBehaviour
         }
         Instance = this;
         noDamageTimer = 0f;
+        rb = GetComponent<Rigidbody>();
 
         PlayerSetup setup = GetComponent<PlayerSetup>();
         if(setup != null && setup.centerPoint != null) center = setup.centerPoint;
@@ -47,7 +50,7 @@ public class PlayerHealth : MonoBehaviour
         noDamageTimer += Time.deltaTime;
     }
 
-    public void TakeDamage(float amount)
+    public void TakeDamage(float amount, Vector3 attackerPosition)
     {
         if (Random.Range(1, 101) <= (Mathf.Min(PlayerData.Instance.dodgeProbablity * PlayerData.Instance.coefDodge, 0.9f) * 100)) return;
         currentHealth -= amount * Mathf.Max(0f, 1-(PlayerData.Instance.armor * PlayerData.Instance.coefArmor));
@@ -58,6 +61,7 @@ public class PlayerHealth : MonoBehaviour
             currentHealth = 0;
             Die();
         }
+        BumpFrom(attackerPosition);
         ShowIndicator(amount);
     }
 
@@ -82,5 +86,12 @@ public class PlayerHealth : MonoBehaviour
         Quaternion indicatorRot = Quaternion.LookRotation(lookDir);
         GameObject indicatorGO = Instantiate(indicatorPrefab, indicatorPos, indicatorRot, indicatorParent);
         indicatorGO.GetComponent<DamageIndicator>().Setup(damage, false, true);
+    }
+
+    private void BumpFrom(Vector3 attackerPosition)
+    {
+        Vector3 direction = (transform.position - attackerPosition).normalized;
+        if(rb != null)
+            rb.AddForce(direction*bumpStrength, ForceMode.Impulse);
     }
 }

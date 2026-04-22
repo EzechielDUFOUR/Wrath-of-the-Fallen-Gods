@@ -46,7 +46,11 @@ public class EnemyHealth : MonoBehaviour
         currentHealth = Mathf.Max(0, currentHealth-damage);
         if(currentHealth <= 0.1) Die();
 
-        // Gestion de l'indicateur
+        ShowIndicator(damage, isCritical);
+    }
+
+    private void ShowIndicator(float damage, bool isCritical)
+    {
         Vector3 indicatorPos = center.position + Camera.main.transform.right * indicatorOffsetX + Vector3.up * indicatorOffsetY - Camera.main.transform.forward * 0.25f;;
         Vector3 lookDir = center.position - Camera.main.transform.position;
         lookDir.y = 0;
@@ -54,7 +58,6 @@ public class EnemyHealth : MonoBehaviour
         GameObject indicatorGO = Instantiate(indicatorPrefab, indicatorPos, indicatorRot, indicatorParent);
         indicatorGO.GetComponent<DamageIndicator>().Setup(damage, isCritical, false);
     }
-
     public bool IsTargetable()
     {
         return (currentHealth - reservedDamage) > 0;
