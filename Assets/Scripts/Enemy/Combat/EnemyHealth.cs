@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using System.Collections;
 
 public class EnemyHealth : MonoBehaviour
 {
@@ -17,7 +18,25 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private float indicatorOffsetY, indicatorOffsetX;
     public Transform indicatorParent;
     
+    private List<Material> allMaterials = new List<Material>(); // Liste pour stocker tous les matériaux
+    [SerializeField] private float deathDissolveRate = 0.0125f;
+    [SerializeField] private float deathRefreshRate = 0.025f;
+
     private List<Projectile> targettingProjectiles = new List<Projectile>();
+
+    void Start()
+    {
+        // On récupère TOUS les matériaux de TOUS les meshs pour les animer plus tard
+        SkinnedMeshRenderer[] allMeshs = GetComponentsInChildren<SkinnedMeshRenderer>();
+
+        foreach (SkinnedMeshRenderer smr in allMeshs)
+        {
+            // .materials crée une instance unique pour cet ennemi précis
+            // (important pour ne pas dissoudre tous les ennemis en même temps)
+            allMaterials.AddRange(smr.materials);
+        }
+        Debug.Log(allMaterials[0]);
+    }
 
     void Die()
     {
@@ -38,7 +57,10 @@ public class EnemyHealth : MonoBehaviour
         // Dans KillCounter.cs on a abonné IncrementCounter qui se fait donc trigger par l'event.
         // Résultat : le compteur de kills est incrémenté
 
-        Destroy(gameObject);
+        //Destroy(gameObject);
+        var cap = GetComponent<CapsuleCollider>();
+        if (cap != null) cap.enabled = false;
+        StartCoroutine(DeathAnimation());
     }
     
     public void TakeDamage(float damage, bool isCritical = false)
@@ -76,5 +98,25 @@ public class EnemyHealth : MonoBehaviour
         reservedDamage -= damage;
     }
 
+    IEnumerator DeathAnimation()
+    {
+        if (allMaterials.Count > 0)
+        {
+            float counter = 0;
+            while (counter < 1f)
+            {
+                counter += deathDissolveRate;
+                foreach (Material mat in allMaterials)
+                {
+                    if (mat != null)
+                        mat.SetFloat("_DissolveAmount", counter);
+                    Debug.Log($"{mat.name} dissolveAmount={mat.GetFloat("_DissolveAmount")}");
+                }
+
+                yield return new WaitForSeconds(deathRefreshRate);
+            }
+        }
+        Destroy(gameObject);
+    }
 }
 

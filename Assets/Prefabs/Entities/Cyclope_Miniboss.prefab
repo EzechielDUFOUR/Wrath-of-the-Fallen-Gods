@@ -1255,6 +1255,9 @@ MonoBehaviour:
   indicatorOffsetY: 0.5
   indicatorOffsetX: 1
   indicatorParent: {fileID: 0}
+  materials: []
+  deathDissolveRate: 0.0125
+  deathRefreshRate: 0.025
 --- !u!114 &-4994601921686529390
 MonoBehaviour:
   m_ObjectHideFlags: 0
