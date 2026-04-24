@@ -54,7 +54,7 @@ public class XPBar : MonoBehaviour
 
     void Update()
     {
-        if (playerData == null && playerLevel == null) return;
+        if (playerData == null || playerLevel == null) return;
         if (xpBarFillImage == null) return;
 
         int requiredXp = playerLevel.GetXPRequired(playerData.playerLevel);
