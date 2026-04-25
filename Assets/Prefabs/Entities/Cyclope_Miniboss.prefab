@@ -620,7 +620,7 @@ Transform:
   m_GameObject: {fileID: 4320003629746218671}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.79999995, z: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1255,9 +1255,9 @@ MonoBehaviour:
   indicatorOffsetY: 0.5
   indicatorOffsetX: 1
   indicatorParent: {fileID: 0}
-  materials: []
   deathDissolveRate: 0.0125
-  deathRefreshRate: 0.025
+  deathRefreshRate: 0.003125
+  targetCollider: {fileID: 6455338879151990496}
 --- !u!114 &-4994601921686529390
 MonoBehaviour:
   m_ObjectHideFlags: 0

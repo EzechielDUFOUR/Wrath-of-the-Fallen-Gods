@@ -21,6 +21,7 @@ public class EnemyHealth : MonoBehaviour
     private List<Material> allMaterials = new List<Material>(); // Liste pour stocker tous les matériaux
     [SerializeField] private float deathDissolveRate = 0.0125f;
     [SerializeField] private float deathRefreshRate = 0.025f;
+    [SerializeField] private CapsuleCollider targetCollider;
 
     private List<Projectile> targettingProjectiles = new List<Projectile>();
 
@@ -59,7 +60,12 @@ public class EnemyHealth : MonoBehaviour
 
         //Destroy(gameObject);
         var cap = GetComponent<CapsuleCollider>();
-        if (cap != null) cap.enabled = false;
+        if (cap != null && targetCollider != null) 
+        {
+            int layerToExclude = LayerMask.NameToLayer("Player");
+            cap.excludeLayers |= (1 << layerToExclude);
+            targetCollider.excludeLayers |= (1 << layerToExclude);
+        }
         StartCoroutine(DeathAnimation());
     }
     
