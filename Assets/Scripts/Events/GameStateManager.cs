@@ -16,8 +16,7 @@ public class GameStateManager : MonoBehaviour
 
     void Start()
     {
-        // GameEvents.Instance.ChangeState(GameEvents.GameState.Lobby);
-
+        // GameEvents.Instance.ChangeState(GameEvents.GameState.Menu);
         // on commencera au menu
     }
 
@@ -53,7 +52,7 @@ public class GameStateManager : MonoBehaviour
                 Cursor.visible = true;
                 break;
                 
-            case GameEvents.GameState.Lobby:
+            case GameEvents.GameState.Menu:
                 SceneManager.LoadScene("MenuScene");
                 Time.timeScale = 0f;
                 Cursor.lockState = CursorLockMode.None;

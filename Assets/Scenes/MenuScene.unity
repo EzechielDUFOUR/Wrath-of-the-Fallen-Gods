@@ -549,10 +549,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 457555181}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c07538af7084de4fb8914e158045d54, type: 3}
+  m_Script: {fileID: 11500000, guid: 9a1fb72db2acf9448b6226d8ded9c50d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  actionType: 1
+  actions:
+  - type: 0
+    menuId: 
+    sceneName: 
+    gameState: 4
 --- !u!1 &703086953
 GameObject:
   m_ObjectHideFlags: 0
@@ -565,7 +569,7 @@ GameObject:
   - component: {fileID: 703086957}
   - component: {fileID: 703086956}
   - component: {fileID: 703086955}
-  - component: {fileID: 703086958}
+  - component: {fileID: 703086959}
   m_Layer: 5
   m_Name: Play
   m_TagString: Untagged
@@ -675,7 +679,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 703086953}
   m_CullTransparentMesh: 1
---- !u!114 &703086958
+--- !u!114 &703086959
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -684,10 +688,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 703086953}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c07538af7084de4fb8914e158045d54, type: 3}
+  m_Script: {fileID: 11500000, guid: 9a1fb72db2acf9448b6226d8ded9c50d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  actionType: 0
+  actions:
+  - type: 3
+    menuId: 
+    sceneName: 
+    gameState: 5
 --- !u!1 &1015098407
 GameObject:
   m_ObjectHideFlags: 0
@@ -730,9 +738,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1032615303}
-  - component: {fileID: 1032615304}
+  - component: {fileID: 1032615306}
+  - component: {fileID: 1032615305}
   m_Layer: 0
-  m_Name: MenuManager
+  m_Name: MenuRegistry
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -753,7 +762,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1032615304
+--- !u!114 &1032615305
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -762,9 +771,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 1032615302}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3188df47a1be364ab66193e8c7e513d, type: 3}
+  m_Script: {fileID: 11500000, guid: 0e054f0acae134745b5263f20586e73d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  menuRegistry: {fileID: 1032615306}
+--- !u!114 &1032615306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032615302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49a9ea52a00d2b7448abe3e6ca2736b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entries:
+  - id: MainMenu
+    menu: {fileID: 363292603}
 --- !u!1 &1416379607
 GameObject:
   m_ObjectHideFlags: 0
@@ -1251,10 +1276,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1946139664}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c07538af7084de4fb8914e158045d54, type: 3}
+  m_Script: {fileID: 11500000, guid: 9a1fb72db2acf9448b6226d8ded9c50d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  actionType: 2
+  actions:
+  - type: 4
+    menuId: 
+    sceneName: 
+    gameState: 4
 --- !u!1 &1953279696
 GameObject:
   m_ObjectHideFlags: 0

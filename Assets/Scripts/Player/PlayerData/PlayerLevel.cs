@@ -55,7 +55,6 @@ public class PlayerLevel : MonoBehaviour
 
     public void Update()
     {
-        // Evite une recursion d'event dans le callback de state
         if (reopenLevelUpRequested)
         {
             reopenLevelUpRequested = false;

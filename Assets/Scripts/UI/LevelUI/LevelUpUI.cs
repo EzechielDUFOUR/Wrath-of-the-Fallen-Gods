@@ -33,7 +33,6 @@ public class LevelUpUI : MonoBehaviour
     void OnEnable()
     {
         GameEvents.Instance.OnStateChange += HandleStateChange;
-        
     }
 
     void OnDisable()

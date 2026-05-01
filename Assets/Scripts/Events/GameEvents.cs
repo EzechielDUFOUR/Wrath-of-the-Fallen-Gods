@@ -15,7 +15,7 @@ public class GameEvents : MonoBehaviour
     public static GameEvents Instance {get; private set;}
     public event Action<GameState> OnStateChange;
     public event Action<MenuActionType> OnMenuButtonClicked;
-    public enum GameState{Gameplay, LevelUp, Pause, GameOver, Lobby, Selection}
+    public enum GameState{Gameplay, LevelUp, Pause, GameOver, Menu, Selection}
 
     void Awake()
     {

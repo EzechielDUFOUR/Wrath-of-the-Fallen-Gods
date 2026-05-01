@@ -7,14 +7,17 @@ public class PlayerHealth : MonoBehaviour
     public float maxHealth;
     private float oldCoef;
     public float noDamageTimer;
+    private bool isDead = false;
 
     [Header("Damage Indicator")]
     [SerializeField] private GameObject indicatorPrefab;
+    [SerializeField] private Animator _animator;
     [SerializeField] private float indicatorOffsetY, indicatorOffsetX;
     public Transform indicatorParent;
     private Transform center;
     [SerializeField] private float bumpStrength = 3f;
     private Rigidbody rb;
+    [SerializeField] private Transform playerModelRoot;
 
     void Awake()
     {
@@ -35,7 +38,8 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth = PlayerData.Instance.maxHealth * PlayerData.Instance.coefHealth;
         maxHealth = currentHealth;
-        oldCoef = PlayerData.Instance.coefHealth;        
+        oldCoef = PlayerData.Instance.coefHealth;
+        _animator = GetComponentInChildren<Animator>();    
     }
 
     void Update()
@@ -64,7 +68,7 @@ public class PlayerHealth : MonoBehaviour
         if(currentHealth <= 0)
         {
             currentHealth = 0;
-            Die();
+            if(!isDead) Die();
         }
         BumpFrom(attackerPosition);
         ShowIndicator(newAmount, Color.red, false);
@@ -72,17 +76,29 @@ public class PlayerHealth : MonoBehaviour
 
     public void Heal(float amount)
     {
-        currentHealth += amount;
-        if(currentHealth >= maxHealth)
-            currentHealth = maxHealth;
-        currentHealth = Mathf.Round(currentHealth * 100f) / 100f;
+        if (!isDead)
+        {
+            currentHealth += amount;
+            if(currentHealth >= maxHealth)
+                currentHealth = maxHealth;
+            currentHealth = Mathf.Round(currentHealth * 100f) / 100f;
 
-        ShowIndicator(amount, Color.green, false);
+            ShowIndicator(amount, Color.green, false);
+        }
     }
 
     private void Die()
     {
+        if (isDead) return;
+        isDead = true;
+        DisablePlayerScriptsExceptModel();
+        _animator.SetBool("isDying", true);
+    }
+
+    public void OnDeathAnimationFinished()
+    {
         Destroy(gameObject);
+        GameEvents.Instance.ChangeState(GameEvents.GameState.GameOver);
     }
 
     private void ShowIndicator(float damage, Color color, bool isCritical)
@@ -100,5 +116,23 @@ public class PlayerHealth : MonoBehaviour
         Vector3 direction = (transform.position - attackerPosition).normalized;
         if(rb != null)
             rb.AddForce(direction*bumpStrength, ForceMode.Impulse);
+    }
+    private void DisablePlayerScriptsExceptModel()
+    {
+        var allScripts = GetComponentsInChildren<MonoBehaviour>(true);
+        foreach (var script in allScripts)
+        {
+            if (script == this) continue;
+            if (playerModelRoot != null && script.transform.IsChildOf(playerModelRoot)) continue;
+            script.enabled = false;
+        }
+
+        var rb = GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.isKinematic = true;
+        }
     }
 }
