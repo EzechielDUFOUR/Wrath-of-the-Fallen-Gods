@@ -3446,7 +3446,7 @@ MonoBehaviour:
   spawnRate: 1
   spawnRadius: 40
   spawnOffset: 15
-  increaseSpawnRateInterval: 30
+  increaseSpawnRateInterval: 0.1
   maxSpawnRate: 5
   maxEnnemies: 150
   gameTime: 0

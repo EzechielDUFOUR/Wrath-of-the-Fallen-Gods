@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Shield
   m_EditorClassIdentifier: 
   weaponName: Shield
-  attackDamage: 5
+  attackDamage: 13
   attackSpeed: 0.75
   enemyLayer:
     serializedVersion: 2

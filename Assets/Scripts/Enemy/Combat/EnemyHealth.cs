@@ -39,7 +39,7 @@ public class EnemyHealth : MonoBehaviour
         Debug.Log(allMaterials[0]);
     }
 
-    void Die()
+    public void Die()
     {
         foreach(Projectile projectile in targettingProjectiles)
         {
@@ -67,6 +67,36 @@ public class EnemyHealth : MonoBehaviour
             targetCollider.excludeLayers |= (1 << layerToExclude);
         }
         StartCoroutine(DeathAnimation());
+    }
+
+    public void DieWithNoAnimation()
+    {
+        foreach(Projectile projectile in targettingProjectiles)
+        {
+            if(projectile != null)
+            {
+                projectile.ClearInitialTarget();
+            }
+        }
+        targettingProjectiles.Clear();
+        dropTable.Roll(); // loots
+
+        LootManager.Instance.InstantiateLoot(dropTable, lootParent, transform);
+
+        OnEnemyDied?.Invoke();
+        // On invoke l'event OnEnemyDied lors de la mort de l'ennemi.
+        // Dans KillCounter.cs on a abonné IncrementCounter qui se fait donc trigger par l'event.
+        // Résultat : le compteur de kills est incrémenté
+
+        //Destroy(gameObject);
+        var cap = GetComponent<CapsuleCollider>();
+        if (cap != null && targetCollider != null) 
+        {
+            int layerToExclude = LayerMask.NameToLayer("Player");
+            cap.excludeLayers |= (1 << layerToExclude);
+            targetCollider.excludeLayers |= (1 << layerToExclude);
+        }
+        Destroy(gameObject);
     }
     
     public void TakeDamage(float damage, bool isCritical = false)
@@ -109,7 +139,7 @@ public class EnemyHealth : MonoBehaviour
         if (allMaterials.Count > 0)
         {
             float counter = 0;
-            while (counter < 1f)
+            while (counter < 0.7f)
             {
                 counter += deathDissolveRate;
                 foreach (Material mat in allMaterials)

@@ -1,4 +1,8 @@
 using UnityEngine;
+using System;
+using System.Collections.Generic;
+using UnityEngine.VFX;
+using System.Collections;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -18,6 +22,14 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private float bumpStrength = 3f;
     private Rigidbody rb;
     [SerializeField] private Transform playerModelRoot;
+    [SerializeField] private GameObject deathPulsePrefab;
+    public static event Action OnPlayerDeath;
+
+    private List<Material> allMaterials = new List<Material>();
+    [SerializeField] private float deathDissolveRate = 0.005f;
+    [SerializeField] private float deathRefreshRate = 0.02544776f;
+    [SerializeField] private CapsuleCollider targetCollider;
+    [SerializeField] private VisualEffect DeathVFX;
 
     void Awake()
     {
@@ -39,7 +51,13 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = PlayerData.Instance.maxHealth * PlayerData.Instance.coefHealth;
         maxHealth = currentHealth;
         oldCoef = PlayerData.Instance.coefHealth;
-        _animator = GetComponentInChildren<Animator>();    
+        _animator = GetComponentInChildren<Animator>();
+
+        SkinnedMeshRenderer[] allMeshs = GetComponentsInChildren<SkinnedMeshRenderer>();
+        foreach (SkinnedMeshRenderer smr in allMeshs)
+        {
+            allMaterials.AddRange(smr.materials);
+        }  
     }
 
     void Update()
@@ -60,7 +78,8 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(float amount, Vector3 attackerPosition)
     {
-        if (Random.Range(1, 101) <= (Mathf.Min(PlayerData.Instance.dodgeProbablity * PlayerData.Instance.coefDodge, 0.9f) * 100)) return;
+        if(isDead) return;
+        if (UnityEngine.Random.Range(1, 101) <= (Mathf.Min(PlayerData.Instance.dodgeProbablity * PlayerData.Instance.coefDodge, 0.9f) * 100)) return;
         float newAmount = amount * Mathf.Max(0f, 1-(PlayerData.Instance.armor * PlayerData.Instance.coefArmor));
         currentHealth -= newAmount;
         noDamageTimer = 0f;
@@ -87,20 +106,6 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    private void Die()
-    {
-        if (isDead) return;
-        isDead = true;
-        DisablePlayerScriptsExceptModel();
-        _animator.SetBool("isDying", true);
-    }
-
-    public void OnDeathAnimationFinished()
-    {
-        Destroy(gameObject);
-        GameEvents.Instance.ChangeState(GameEvents.GameState.GameOver);
-    }
-
     private void ShowIndicator(float damage, Color color, bool isCritical)
     {
         Vector3 indicatorPos = center.position + Camera.main.transform.right * indicatorOffsetX + Vector3.up * indicatorOffsetY - Camera.main.transform.forward * 0.25f;;
@@ -117,6 +122,27 @@ public class PlayerHealth : MonoBehaviour
         if(rb != null)
             rb.AddForce(direction*bumpStrength, ForceMode.Impulse);
     }
+
+    private void Die()
+    {
+        if (isDead) return;
+        isDead = true;
+        DisablePlayerScriptsExceptModel();
+        GameObject deathPulse = Instantiate(deathPulsePrefab, transform.position, Quaternion.identity);
+
+        StartCoroutine(DeathAnimation());
+        if (DeathVFX != null) DeathVFX.Play();
+
+        _animator.SetBool("isDying", true);
+        OnPlayerDeath?.Invoke();
+    }
+
+    public void OnDeathAnimationFinished()
+    {
+        Destroy(gameObject);
+        GameEvents.Instance.ChangeState(GameEvents.GameState.GameOver);
+    }
+
     private void DisablePlayerScriptsExceptModel()
     {
         var allScripts = GetComponentsInChildren<MonoBehaviour>(true);
@@ -133,6 +159,28 @@ public class PlayerHealth : MonoBehaviour
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
             rb.isKinematic = true;
+        }
+    }
+
+    IEnumerator DeathAnimation()
+    {
+        if (DeathVFX != null) DeathVFX.Play();
+
+        if (allMaterials.Count > 0)
+        {
+            float counter = 0;
+            while (counter < .7f)
+            {
+                counter += deathDissolveRate;
+                foreach (Material mat in allMaterials)
+                {
+                    if (mat != null)
+                        mat.SetFloat("_DissolveAmount", counter);
+                    Debug.Log($"{mat.name} dissolveAmount={mat.GetFloat("_DissolveAmount")}");
+                }
+
+                yield return new WaitForSeconds(deathRefreshRate);
+            }
         }
     }
 }

@@ -2068,8 +2068,8 @@ MonoBehaviour:
   indicatorOffsetY: 0.5
   indicatorOffsetX: 0.8
   indicatorParent: {fileID: 0}
-  deathDissolveRate: 0.0125
-  deathRefreshRate: 0.003125
+  deathDissolveRate: 0.07
+  deathRefreshRate: 0.025
   targetCollider: {fileID: 1103819280872154469}
 --- !u!114 &2815810482671700140
 MonoBehaviour:

@@ -17,6 +17,7 @@ public class EnemySpawner : MonoBehaviour
     public Transform indicatorParent;
     public LayerMask groundMask;
     public MobTable mobTable;
+    public bool isPlayerDead = false;
     
     void Start()
     {
@@ -24,8 +25,24 @@ public class EnemySpawner : MonoBehaviour
         increaseSpawnRateTimer = 0f;
     }
 
+    void OnEnable()
+    {
+        PlayerHealth.OnPlayerDeath += HandlePlayerDeath;
+    }
+
+    void OnDisable()
+    {
+        PlayerHealth.OnPlayerDeath -= HandlePlayerDeath;
+    }
+
+    private void HandlePlayerDeath()
+    {
+        isPlayerDead = true;
+    }
+
     void Update()
     {
+        if(isPlayerDead == true) return;
         // On fait spawn dans un spawnradius des ennemis avec spawnrate
         gameTime += Time.deltaTime;
         spawnTimer += Time.deltaTime;

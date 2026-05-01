@@ -1,13 +1,14 @@
 using UnityEngine;
 public class DeathStateBehaviour : StateMachineBehaviour
 {
-    public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-    {
-        animator.SetBool("isDying", false);
-    }
+    private bool fired = false;
 
-    public override void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    public override void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        PlayerHealth.Instance.OnDeathAnimationFinished();
+        if (!fired && stateInfo.normalizedTime >= 1f)
+        {
+            fired = true;
+            PlayerHealth.Instance.OnDeathAnimationFinished();
+        }
     }
 }
