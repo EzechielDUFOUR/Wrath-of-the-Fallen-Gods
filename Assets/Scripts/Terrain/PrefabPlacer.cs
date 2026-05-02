@@ -12,7 +12,7 @@ public class PrefabPlacer : MonoBehaviour
         public string label = "Object";
         public GameObject prefab;
         public PlacementMode mode = PlacementMode.Count;
-        public int count = 10;
+        public int countMin = 10, countMax = 10;
         [Range(0f, 100f)] public float percentage = 10f;
 
         public bool isPriority = false;
@@ -27,8 +27,12 @@ public class PrefabPlacer : MonoBehaviour
         public bool alignToNormal = false;
         public float yOffset = 0f;
 
+        [Header("Hierarchy")]
+        public Transform parent;
+
         // Liste interne pour cet objet précis
         [HideInInspector] public List<Vector3> internalPlacedPositions = new List<Vector3>();
+
     }
 
     [SerializeField] private TerrainGeneration terrainGenerator;
@@ -55,13 +59,14 @@ public class PrefabPlacer : MonoBehaviour
         {
             if (entry.prefab == null || !entry.isPriority) continue;
 
+            int count = Random.Range(entry.countMin, entry.countMax + 1);
             // On génère avec la distance Intra (la plus grande généralement)
             List<Vector2> points = GeneratePoissonPoints(terrainGenerator.XSize, terrainGenerator.ZSize, entry.minDistIntra);
             points = FilterLandPoints(points);
             Shuffle(points);
 
             int placed = 0;
-            for (int i = 0; i < points.Count && placed < entry.count; i++)
+            for (int i = 0; i < points.Count && placed < count; i++)
             {
                 if (TryPlaceObject(entry, points[i])) placed++;
             }
@@ -77,7 +82,7 @@ public class PrefabPlacer : MonoBehaviour
             points = FilterLandPoints(points);
 
             int targetCount = entry.mode == PlacementMode.Count
-                ? entry.count
+                ? Random.Range(entry.countMin, entry.countMax + 1)
                 : Mathf.RoundToInt(points.Count * (entry.percentage / 100f));
 
             for (int i = 0; i < Mathf.Min(targetCount, points.Count); i++)
@@ -89,7 +94,6 @@ public class PrefabPlacer : MonoBehaviour
         foreach (var candidate in mixedPool)
         {
             TryPlaceObject(candidate.config, candidate.pos);
-          
         }
         yield return null;
     }
@@ -128,7 +132,15 @@ public class PrefabPlacer : MonoBehaviour
 
             spawnRot *= Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
 
-            GameObject go = Instantiate(entry.prefab, spawnPos, spawnRot, transform);
+            GameObject go = Instantiate(entry.prefab, spawnPos, spawnRot, entry.parent);
+
+            // Inject from context on the parent (or fallback to placer)
+            SpawnContext context = null;
+            if (entry.parent != null) context = entry.parent.GetComponentInParent<SpawnContext>();
+            if (context == null) context = GetComponentInParent<SpawnContext>();
+
+            SpawnContextInjector.Inject(go, context);
+            
             go.transform.localScale = new Vector3(
                 Random.Range(entry.minScale.x, entry.maxScale.x),
                 Random.Range(entry.minScale.y, entry.maxScale.y),

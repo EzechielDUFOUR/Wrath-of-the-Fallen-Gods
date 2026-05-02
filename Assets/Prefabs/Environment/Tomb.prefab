@@ -176,7 +176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de09a208bd59d8b48b0ea52dd9cefde8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minibossTable: {fileID: 0}
+  minibossTable: {fileID: 11400000, guid: 716a4ffeb92d7844b922aaf36aa8bcd6, type: 2}
   lootParent: {fileID: 0}
   groundMask:
     serializedVersion: 2

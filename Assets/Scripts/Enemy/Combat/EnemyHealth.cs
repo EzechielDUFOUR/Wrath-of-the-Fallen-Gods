@@ -27,16 +27,12 @@ public class EnemyHealth : MonoBehaviour
 
     void Start()
     {
-        // On récupère TOUS les matériaux de TOUS les meshs pour les animer plus tard
         SkinnedMeshRenderer[] allMeshs = GetComponentsInChildren<SkinnedMeshRenderer>();
 
         foreach (SkinnedMeshRenderer smr in allMeshs)
         {
-            // .materials crée une instance unique pour cet ennemi précis
-            // (important pour ne pas dissoudre tous les ennemis en même temps)
             allMaterials.AddRange(smr.materials);
         }
-        Debug.Log(allMaterials[0]);
     }
 
     public void Die()

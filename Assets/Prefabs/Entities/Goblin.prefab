@@ -237,10 +237,7 @@ MonoBehaviour:
   obstacleCheckHeight: 0.45
   obstacleCheckDistance: 0.5
   stuckRatio: 0.35
-  climbSpeed: 4
-  climbHoldTime: 0.2
-  maxClimbHeight: 1.15
-  climbSessionReleaseDelay: 0.08
+  climbSpeed: 2
 --- !u!114 &-4753828496661570117
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,6 +264,9 @@ MonoBehaviour:
   indicatorOffsetY: 0.5
   indicatorOffsetX: 0.5
   indicatorParent: {fileID: 0}
+  deathDissolveRate: 0.0125
+  deathRefreshRate: 0.025
+  targetCollider: {fileID: 0}
 --- !u!114 &9115686096129163519
 MonoBehaviour:
   m_ObjectHideFlags: 0

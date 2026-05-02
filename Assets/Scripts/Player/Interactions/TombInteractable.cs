@@ -6,11 +6,11 @@ public class TombInteractable : MonoBehaviour, IInteractable, IInteractionPrompt
     
     public MobTable minibossTable;
     private bool isOpen = false;
-    public Transform lootParent;
-    public LayerMask groundMask;
     private Animator _animator;
     private GameObject enemyPrefab;
-    [SerializeField] private EnemySpawner enemySpawner;
+    [SerializeField, FromContext] private Transform lootParent;
+    [SerializeField, FromContext] private LayerMask groundMask;
+    [SerializeField, FromContext] private EnemySpawner enemySpawner;
     [SerializeField] private float spawnRadius = 5f;
     void Awake()
     {
