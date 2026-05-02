@@ -10,7 +10,7 @@ public class PrefabPlacer : MonoBehaviour
     public class PrefabEntry
     {
         public string label = "Object";
-        public GameObject prefab;
+        public List<GameObject> Prefabs;
         public PlacementMode mode = PlacementMode.Count;
         public int countMin = 10, countMax = 10;
         [Range(0f, 100f)] public float percentage = 10f;
@@ -18,8 +18,14 @@ public class PrefabPlacer : MonoBehaviour
         public bool isPriority = false;
 
         [Header("Distances")]
-        public float minDistIntra = 10f; // Distance entre deux objets de ce type (ex: Arbre/Arbre)
-        public float minDistInter = 2f;  // Distance minimum par rapport aux autres types (ex: Arbre/Caillou)
+        public float minDistIntra = 10f; // Distance entre deux groupes ou objets isolés
+        public float minDistInter = 2f;  // Distance par rapport aux autres types d'objets
+
+        [Header("Clustering (Grouping)")]
+        public bool useClustering = false;
+        public int minPack = 3;
+        public int maxPack = 8;
+        public float clusterRadius = 4f;
 
         [Header("Random transforms")]
         public Vector3 minScale = Vector3.one;
@@ -30,15 +36,13 @@ public class PrefabPlacer : MonoBehaviour
         [Header("Hierarchy")]
         public Transform parent;
 
-        // Liste interne pour cet objet précis
         [HideInInspector] public List<Vector3> internalPlacedPositions = new List<Vector3>();
-
     }
 
     [SerializeField] private TerrainGeneration terrainGenerator;
+    public LayerMask groundMask;
     [SerializeField] private List<PrefabEntry> prefabEntries = new List<PrefabEntry>();
 
-    // Liste globale pour tous les objets de la scène
     private List<Vector3> allPlacedPositions = new List<Vector3>();
 
     void OnEnable() { if (terrainGenerator != null) terrainGenerator.OnIslandGenerated += OnIslandReady; }
@@ -50,6 +54,7 @@ public class PrefabPlacer : MonoBehaviour
     {
         yield return new WaitForEndOfFrame();
 
+        // Nettoyage
         allPlacedPositions.Clear();
         foreach (var e in prefabEntries) e.internalPlacedPositions.Clear();
         foreach (Transform child in transform) Destroy(child.gameObject);
@@ -57,35 +62,38 @@ public class PrefabPlacer : MonoBehaviour
         // --- PHASE 1 : PRIORITAIRES ---
         foreach (var entry in prefabEntries)
         {
-            if (entry.prefab == null || !entry.isPriority) continue;
-
-            int count = Random.Range(entry.countMin, entry.countMax + 1);
-            // On génère avec la distance Intra (la plus grande généralement)
-            List<Vector2> points = GeneratePoissonPoints(terrainGenerator.XSize, terrainGenerator.ZSize, entry.minDistIntra);
-            points = FilterLandPoints(points);
-            Shuffle(points);
-
-            int placed = 0;
-            for (int i = 0; i < points.Count && placed < count; i++)
-            {
-                if (TryPlaceObject(entry, points[i])) placed++;
-            }
+            if (entry.Prefabs.Count == 0 || !entry.isPriority) continue;
+            PlaceEntry(entry);
         }
 
         // --- PHASE 2 : VRAC MÉLANGÉ ---
         List<CandidatePoint> mixedPool = new List<CandidatePoint>();
         foreach (var entry in prefabEntries)
         {
-            if (entry.prefab == null || entry.isPriority) continue;
+            if (entry.Prefabs.Count == 0 || entry.isPriority) continue;
 
             List<Vector2> points = GeneratePoissonPoints(terrainGenerator.XSize, terrainGenerator.ZSize, entry.minDistIntra);
-            points = FilterLandPoints(points);
-
-            int targetCount = entry.mode == PlacementMode.Count
-                ? Random.Range(entry.countMin, entry.countMax + 1)
+            
+            // Calcul du nombre de points à utiliser
+            int desiredTotal = entry.mode == PlacementMode.Count 
+                ? Random.Range(entry.countMin, entry.countMax + 1) 
                 : Mathf.RoundToInt(points.Count * (entry.percentage / 100f));
 
-            for (int i = 0; i < Mathf.Min(targetCount, points.Count); i++)
+            int pointsToTake;
+            if (entry.useClustering)
+            {
+                float avgPack = (entry.minPack + entry.maxPack) / 2f;
+                pointsToTake = Mathf.CeilToInt(desiredTotal / avgPack);
+            }
+            else
+            {
+                pointsToTake = desiredTotal;
+            }
+
+            pointsToTake = Mathf.Min(pointsToTake, points.Count);
+            Shuffle(points);
+
+            for (int i = 0; i < pointsToTake; i++)
                 mixedPool.Add(new CandidatePoint { pos = points[i], config = entry });
         }
 
@@ -98,95 +106,155 @@ public class PrefabPlacer : MonoBehaviour
         yield return null;
     }
 
+    void PlaceEntry(PrefabEntry entry)
+    {
+        List<Vector2> points = GeneratePoissonPoints(terrainGenerator.XSize, terrainGenerator.ZSize, entry.minDistIntra);
+        Shuffle(points);
+
+        int desiredTotal = Random.Range(entry.countMin, entry.countMax + 1);
+        int placedCount = 0;
+
+        for (int i = 0; i < points.Count && placedCount < desiredTotal; i++)
+        {
+            if (TryPlaceObject(entry, points[i]))
+            {
+                placedCount += entry.useClustering ? Random.Range(entry.minPack, entry.maxPack + 1) : 1;
+            }
+        }
+    }
+
     struct CandidatePoint { public Vector2 pos; public PrefabEntry config; }
 
-    bool TryPlaceObject(PrefabEntry entry, Vector2 pt)
+    bool TryPlaceObject(PrefabEntry entry, Vector2 basePt)
     {
-        Vector3 tPos = terrainGenerator.transform.position;
-        Vector3 rayOrigin = new Vector3(tPos.x + pt.x, tPos.y + 500f, tPos.z + pt.y);
+        int spawnCount = entry.useClustering ? Random.Range(entry.minPack, entry.maxPack + 1) : 1;
+        bool atLeastOnePlaced = false;
 
-        if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, 1000f))
+        for (int i = 0; i < spawnCount; i++)
         {
-            // 1. VERIFICATION INTRA-OBJET (Est-ce que je suis trop proche d'un frère ?)
-            foreach (Vector3 pos in entry.internalPlacedPositions)
+            Vector2 finalPt = basePt;
+            if (i > 0 && entry.useClustering)
             {
-                if (Vector3.Distance(hit.point, pos) < entry.minDistIntra) return false;
+                float angle = Random.Range(0f, Mathf.PI * 2f);
+                float dist = Random.Range(0.5f, entry.clusterRadius);
+                finalPt += new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * dist;
             }
 
-            // 2. VERIFICATION INTER-OBJET (Est-ce que je suis trop proche d'un étranger ?)
-            foreach (Vector3 pos in allPlacedPositions)
+            // Vérification terre (Important pour les clusters qui pourraient déborder dans l'eau)
+            if (terrainGenerator.GetIslandMaskPublic(Mathf.RoundToInt(finalPt.x), Mathf.RoundToInt(finalPt.y)) < 0.05f)
+                continue;
+
+            Vector3 tPos = terrainGenerator.transform.position;
+            Vector3 rayOrigin = new Vector3(tPos.x + finalPt.x, tPos.y + 500f, tPos.z + finalPt.y);
+
+            if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, 1000f, groundMask))
             {
-                // On vérifie si ce point est dans la liste globale 
-                // MAIS on ignore les points qui sont dans notre propre liste interne (déjà testé au dessus)
-                if (entry.internalPlacedPositions.Contains(pos)) continue;
+                // Pour les membres d'un même pack, on tolère une distance très faible entre eux
+                float currentIntra = i > 0 ? 0.3f : entry.minDistIntra;
 
-                if (Vector3.Distance(hit.point, pos) < entry.minDistInter) return false;
+                if (IsPositionInvalid(hit.point, entry, currentIntra)) continue;
+
+                SpawnPrefab(entry, hit);
+                atLeastOnePlaced = true;
+                
+                entry.internalPlacedPositions.Add(hit.point);
+                allPlacedPositions.Add(hit.point);
             }
+        }
+        return atLeastOnePlaced;
+    }
 
-            // --- SPAWN ---
-            Vector3 spawnPos = hit.point + Vector3.up * entry.yOffset;
-            Quaternion baseRot = entry.prefab.transform.rotation;
-            Quaternion spawnRot = entry.alignToNormal
-                ? Quaternion.FromToRotation(Vector3.up, hit.normal) * baseRot
-                : baseRot;
+    bool IsPositionInvalid(Vector3 targetPos, PrefabEntry entry, float intraDist)
+    {
+        foreach (Vector3 pos in entry.internalPlacedPositions)
+            if (Vector3.Distance(targetPos, pos) < intraDist) return true;
 
-            spawnRot *= Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
-
-            GameObject go = Instantiate(entry.prefab, spawnPos, spawnRot, entry.parent);
-
-            // Inject from context on the parent (or fallback to placer)
-            SpawnContext context = null;
-            if (entry.parent != null) context = entry.parent.GetComponentInParent<SpawnContext>();
-            if (context == null) context = GetComponentInParent<SpawnContext>();
-
-            SpawnContextInjector.Inject(go, context);
-            
-            go.transform.localScale = new Vector3(
-                Random.Range(entry.minScale.x, entry.maxScale.x),
-                Random.Range(entry.minScale.y, entry.maxScale.y),
-                Random.Range(entry.minScale.z, entry.maxScale.z)
-            );
-
-            // Enregistrement
-            entry.internalPlacedPositions.Add(hit.point);
-            allPlacedPositions.Add(hit.point);
-            return true;
+        foreach (Vector3 pos in allPlacedPositions)
+        {
+            if (entry.internalPlacedPositions.Contains(pos)) continue;
+            if (Vector3.Distance(targetPos, pos) < entry.minDistInter) return true;
         }
         return false;
     }
 
-    // Algorithme Poisson 
+    void SpawnPrefab(PrefabEntry entry, RaycastHit hit)
+    {
+        GameObject prefab = entry.Prefabs[Random.Range(0, entry.Prefabs.Count)];
+        Vector3 spawnPos = hit.point + Vector3.up * entry.yOffset;
+        
+        Quaternion spawnRot = entry.alignToNormal
+            ? Quaternion.FromToRotation(Vector3.up, hit.normal) * prefab.transform.rotation
+            : prefab.transform.rotation;
+        spawnRot *= Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
+
+        GameObject go = Instantiate(prefab, spawnPos, spawnRot, entry.parent != null ? entry.parent : transform);
+        
+        go.transform.localScale = new Vector3(
+            Random.Range(entry.minScale.x, entry.maxScale.x),
+            Random.Range(entry.minScale.y, entry.maxScale.y),
+            Random.Range(entry.minScale.z, entry.maxScale.z)
+        );
+
+        // Injection du contexte si nécessaire
+        SpawnContext context = (entry.parent != null) 
+            ? entry.parent.GetComponentInParent<SpawnContext>() 
+            : GetComponentInParent<SpawnContext>();
+        
+        if (context != null) SpawnContextInjector.Inject(go, context);
+    }
+
     List<Vector2> GeneratePoissonPoints(int width, int height, float minDist)
     {
         float cellSize = minDist / Mathf.Sqrt(2f);
-        int gridW = Mathf.CeilToInt(width / cellSize) + 1;
-        int gridH = Mathf.CeilToInt(height / cellSize) + 1;
+        int gridW = Mathf.Max(1, Mathf.CeilToInt(width / cellSize));
+        int gridH = Mathf.Max(1, Mathf.CeilToInt(height / cellSize));
         int[,] grid = new int[gridW, gridH];
         for (int x = 0; x < gridW; x++) for (int y = 0; y < gridH; y++) grid[x, y] = -1;
 
         List<Vector2> points = new List<Vector2>();
         List<Vector2> active = new List<Vector2>();
-        active.Add(new Vector2(width / 2f, height / 2f));
 
-        int safety = 0;
-        while (active.Count > 0 && safety < 2000)
+        // Augmentation des points de départ pour éviter l'effet "milieu de map"
+        for (int i = 0; i < 50; i++)
         {
-            safety++;
+            Vector2 p = new Vector2(Random.Range(0f, width), Random.Range(0f, height));
+            if (terrainGenerator.GetIslandMaskPublic(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y)) >= 0.05f)
+            {
+                active.Add(p);
+                points.Add(p);
+                grid[(int)(p.x / cellSize), (int)(p.y / cellSize)] = points.Count - 1;
+            }
+        }
+
+        int globalSafety = 0;
+        while (active.Count > 0 && globalSafety < 50000)
+        {
+            globalSafety++;
             int idx = Random.Range(0, active.Count);
             Vector2 center = active[idx];
             bool found = false;
-            for (int i = 0; i < 20; i++)
+
+            for (int i = 0; i < 30; i++)
             {
                 float angle = Random.value * Mathf.PI * 2f;
-                Vector2 candidate = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * Random.Range(minDist, minDist * 2f);
+                float dist = Random.Range(minDist, minDist * 2f);
+                Vector2 candidate = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * dist;
+
                 if (candidate.x >= 0 && candidate.x < width && candidate.y >= 0 && candidate.y < height)
                 {
-                    int gx = (int)(candidate.x / cellSize); int gy = (int)(candidate.y / cellSize);
-                    bool ok = true;
-                    for (int x = Mathf.Max(0, gx - 2); x <= Mathf.Min(gx + 2, gridW - 1); x++)
-                        for (int y = Mathf.Max(0, gy - 2); y <= Mathf.Min(gy + 2, gridH - 1); y++)
-                            if (grid[x, y] != -1 && Vector2.Distance(candidate, points[grid[x, y]]) < minDist) ok = false;
-                    if (ok) { grid[gx, gy] = points.Count; points.Add(candidate); active.Add(candidate); found = true; break; }
+                    if (terrainGenerator.GetIslandMaskPublic(Mathf.RoundToInt(candidate.x), Mathf.RoundToInt(candidate.y)) < 0.05f) continue;
+
+                    int gx = (int)(candidate.x / cellSize);
+                    int gy = (int)(candidate.y / cellSize);
+                    
+                    if (IsFarEnough(candidate, grid, points, cellSize, minDist, gridW, gridH))
+                    {
+                        grid[gx, gy] = points.Count;
+                        points.Add(candidate);
+                        active.Add(candidate);
+                        found = true;
+                        break;
+                    }
                 }
             }
             if (!found) active.RemoveAt(idx);
@@ -194,15 +262,14 @@ public class PrefabPlacer : MonoBehaviour
         return points;
     }
 
-    List<Vector2> FilterLandPoints(List<Vector2> points)
+    bool IsFarEnough(Vector2 candidate, int[,] grid, List<Vector2> points, float cellSize, float minDist, int gridW, int gridH)
     {
-        List<Vector2> result = new List<Vector2>();
-        foreach (var p in points)
-        {
-            if (terrainGenerator.GetIslandMaskPublic(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y)) >= 0.05f)
-                result.Add(p);
-        }
-        return result;
+        int gx = (int)(candidate.x / cellSize);
+        int gy = (int)(candidate.y / cellSize);
+        for (int x = Mathf.Max(0, gx - 2); x <= Mathf.Min(gx + 2, gridW - 1); x++)
+            for (int y = Mathf.Max(0, gy - 2); y <= Mathf.Min(gy + 2, gridH - 1); y++)
+                if (grid[x, y] != -1 && Vector2.Distance(candidate, points[grid[x, y]]) < minDist) return false;
+        return true;
     }
 
     void Shuffle<T>(List<T> list)

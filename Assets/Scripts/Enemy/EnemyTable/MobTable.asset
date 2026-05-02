@@ -19,5 +19,3 @@ MonoBehaviour:
     weight: 10
   - enemy: {fileID: 11400000, guid: cdf2f8e29e5e1d446be3aa8f3ac1ca52, type: 2}
     weight: 10
-  - enemy: {fileID: 11400000, guid: 30af918375826034ea6b71fab5523b9b, type: 2}
-    weight: 1

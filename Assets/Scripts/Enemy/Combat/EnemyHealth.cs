@@ -8,7 +8,6 @@ public class EnemyHealth : MonoBehaviour
     public float maxHealth, currentHealth, reservedDamage; // reservedDamage prend en compte les damage qui SERONT appliqués à l'ennemi
     public static event Action OnEnemyDied;
     public EnemyData enemyType;
-    public DropTable dropTable; // droptable spécifique au mob ? 
     public Transform lootParent;
     public LayerMask groundMask;
     public Transform center;
@@ -45,9 +44,9 @@ public class EnemyHealth : MonoBehaviour
             }
         }
         targettingProjectiles.Clear();
-        dropTable.Roll(); // loots
+        enemyType.dropTable.Roll(); // loots
 
-        LootManager.Instance.InstantiateLoot(dropTable, lootParent, transform);
+        LootManager.Instance.InstantiateLoot(enemyType.dropTable, lootParent, transform);
 
         OnEnemyDied?.Invoke();
         // On invoke l'event OnEnemyDied lors de la mort de l'ennemi.
@@ -75,9 +74,9 @@ public class EnemyHealth : MonoBehaviour
             }
         }
         targettingProjectiles.Clear();
-        dropTable.Roll(); // loots
+        enemyType.dropTable.Roll(); // loots
 
-        LootManager.Instance.InstantiateLoot(dropTable, lootParent, transform);
+        LootManager.Instance.InstantiateLoot(enemyType.dropTable, lootParent, transform);
 
         OnEnemyDied?.Invoke();
         // On invoke l'event OnEnemyDied lors de la mort de l'ennemi.

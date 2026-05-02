@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5524293237506209031}
   - component: {fileID: 2159113205571298618}
   - component: {fileID: 4792556653092790264}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: RockPath_27
   m_TagString: Untagged
   m_Icon: {fileID: 0}

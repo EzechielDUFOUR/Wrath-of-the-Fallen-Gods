@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 2134185391584775755}
   - component: {fileID: 8483571319629393784}
   - component: {fileID: 4139740197387653621}
-  m_Layer: 0
+  - component: {fileID: -7129317197110920699}
+  m_Layer: 7
   m_Name: Rock_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86,3 +87,26 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!136 &-7129317197110920699
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1887347453242295007}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.0780025
+  m_Height: 3.4635522
+  m_Direction: 1
+  m_Center: {x: 0.0016078949, y: 1.3367866, z: -0.16583249}

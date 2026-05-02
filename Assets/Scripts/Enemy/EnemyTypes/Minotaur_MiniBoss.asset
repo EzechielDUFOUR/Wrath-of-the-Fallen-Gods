@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bd2121e9c3c63b4c8d4a406d695969a, type: 3}
+  m_Name: Minotaur_MiniBoss
+  m_EditorClassIdentifier: 
+  enemyName: Minotaur_MiniBoss
+  enemyPrefab: {fileID: 8024674357532484570, guid: db550c6dc73939b4bb3b61d5e446584d, type: 3}
+  enemyVelocity: 5
+  enemyDamage: 6
+  enemyMaxHealth: 50
+  dropTable: {fileID: 11400000, guid: afe2eed099fc1b04ca810b669a4e892c, type: 2}

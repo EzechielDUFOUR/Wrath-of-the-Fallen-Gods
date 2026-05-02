@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 1749203412542971062}
   - component: {fileID: 7145458396583009530}
   - component: {fileID: 476570090194633329}
-  m_Layer: 0
+  - component: {fileID: 1035305288278814930}
+  m_Layer: 7
   m_Name: Rock_Large_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86,3 +87,24 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &1035305288278814930
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5550762538512829080}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6.742605, y: 3.288507, z: 6.361429}
+  m_Center: {x: -0.12439382, y: 1.3287423, z: -0.22782469}

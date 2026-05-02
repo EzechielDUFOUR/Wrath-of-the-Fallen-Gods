@@ -1218,7 +1218,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 0}
-  enemyType: {fileID: 11400000, guid: cac983b214267954daf8adf31c1cf939, type: 2}
+  enemyType: {fileID: 11400000, guid: 30af918375826034ea6b71fab5523b9b, type: 2}
   obstacle:
     serializedVersion: 2
     m_Bits: 640
@@ -1241,8 +1241,8 @@ MonoBehaviour:
   maxHealth: 3
   currentHealth: 0
   reservedDamage: 0
-  enemyType: {fileID: 11400000, guid: cac983b214267954daf8adf31c1cf939, type: 2}
-  dropTable: {fileID: 11400000, guid: a62eb80b8b1116742bf565f1f7348a3d, type: 2}
+  enemyType: {fileID: 11400000, guid: 30af918375826034ea6b71fab5523b9b, type: 2}
+  dropTable: {fileID: 11400000, guid: 87c264cdf9ee160478974c4a734b54ab, type: 2}
   lootParent: {fileID: 0}
   groundMask:
     serializedVersion: 2
