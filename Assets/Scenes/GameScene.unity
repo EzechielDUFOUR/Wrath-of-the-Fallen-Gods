@@ -156,6 +156,7 @@ Transform:
   - {fileID: 209264520}
   - {fileID: 177240841}
   - {fileID: 85633778}
+  - {fileID: 1765930747}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &51436418
@@ -2343,55 +2344,28 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 64
+  StatuePrefabs:
+  - {fileID: 9101769340448689968, guid: c146ebcf3bcb2eb49aef128c68d2712b, type: 3}
+  - {fileID: 9101769340448689968, guid: 9d20963621188ed419b139bb0232ebcc, type: 3}
+  - {fileID: 9101769340448689968, guid: cc6a50c1e3e8622419243cec7c4f9e18, type: 3}
+  - {fileID: 9101769340448689968, guid: 6b91f4a00af801a4a857e99f9850aca4, type: 3}
+  - {fileID: 8657210189903768081, guid: 252c29e77dee8d7469f27d0df05239ef, type: 3}
+  - {fileID: 9101769340448689968, guid: cc51970f9e815454db93bc28b2b03298, type: 3}
+  - {fileID: 9101769340448689968, guid: db8d771d883c6014aa5c286a34241f05, type: 3}
+  - {fileID: 9101769340448689968, guid: cfe434d31cc3583488fc7a4827795d65, type: 3}
+  - {fileID: 9101769340448689968, guid: 10f588f949ca585468e7623010f7ac8e, type: 3}
+  - {fileID: 9101769340448689968, guid: 74f7813e0ac245243b89fa7b6b56498b, type: 3}
+  - {fileID: 9101769340448689968, guid: a9d14fc36291d584e942135658039184, type: 3}
+  - {fileID: 9101769340448689968, guid: 8aee498e1f6a006408ab18f32488c030, type: 3}
   prefabEntries:
-  - label: Hera Statue
-    Prefabs:
-    - {fileID: 9101769340448689968, guid: 10f588f949ca585468e7623010f7ac8e, type: 3}
+  - label: Statue
+    Prefabs: []
     mode: 0
     countMin: 2
     countMax: 2
     percentage: 0
     isPriority: 1
-    minDistIntra: 50
-    minDistInter: 2
-    useClustering: 0
-    minPack: 3
-    maxPack: 8
-    clusterRadius: 4
-    minScale: {x: 1, y: 1, z: 1}
-    maxScale: {x: 1, y: 1, z: 1}
-    alignToNormal: 0
-    yOffset: 0
-    parent: {fileID: 1857516822}
-    internalPlacedPositions: []
-  - label: Zeus Statue
-    Prefabs:
-    - {fileID: 9101769340448689968, guid: 8aee498e1f6a006408ab18f32488c030, type: 3}
-    mode: 0
-    countMin: 2
-    countMax: 2
-    percentage: 0
-    isPriority: 1
-    minDistIntra: 50
-    minDistInter: 2
-    useClustering: 0
-    minPack: 3
-    maxPack: 8
-    clusterRadius: 4
-    minScale: {x: 1, y: 1, z: 1}
-    maxScale: {x: 1, y: 1, z: 1}
-    alignToNormal: 0
-    yOffset: 0
-    parent: {fileID: 1857516822}
-    internalPlacedPositions: []
-  - label: Hephaistos Statue
-    Prefabs:
-    - {fileID: 9101769340448689968, guid: cfe434d31cc3583488fc7a4827795d65, type: 3}
-    mode: 0
-    countMin: 2
-    countMax: 2
-    percentage: 0
-    isPriority: 1
+    isStatue: 1
     minDistIntra: 50
     minDistInter: 2
     useClustering: 0
@@ -2412,6 +2386,7 @@ MonoBehaviour:
     countMax: 10
     percentage: 0
     isPriority: 0
+    isStatue: 0
     minDistIntra: 10
     minDistInter: 2
     useClustering: 0
@@ -2432,6 +2407,7 @@ MonoBehaviour:
     countMax: 10
     percentage: 0
     isPriority: 0
+    isStatue: 0
     minDistIntra: 7
     minDistInter: 3
     useClustering: 0
@@ -2452,6 +2428,7 @@ MonoBehaviour:
     countMax: 250
     percentage: 0
     isPriority: 0
+    isStatue: 0
     minDistIntra: 4
     minDistInter: 4
     useClustering: 0
@@ -2499,6 +2476,7 @@ MonoBehaviour:
     countMax: 1300
     percentage: 0
     isPriority: 0
+    isStatue: 0
     minDistIntra: 0.5
     minDistInter: 0.5
     useClustering: 1
@@ -2525,6 +2503,7 @@ MonoBehaviour:
     countMax: 140
     percentage: 0
     isPriority: 0
+    isStatue: 0
     minDistIntra: 3
     minDistInter: 3
     useClustering: 0
@@ -2536,6 +2515,51 @@ MonoBehaviour:
     alignToNormal: 0
     yOffset: 0
     parent: {fileID: 85633778}
+    internalPlacedPositions: []
+  - label: Campfire
+    Prefabs:
+    - {fileID: 6546772581271543559, guid: feecc27a88ab61d40bda62e7c8c80557, type: 3}
+    mode: 0
+    countMin: 3
+    countMax: 5
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 40
+    minDistInter: 3
+    useClustering: 0
+    minPack: 3
+    maxPack: 8
+    clusterRadius: 4
+    minScale: {x: 1, y: 1, z: 1}
+    maxScale: {x: 1, y: 1, z: 1}
+    alignToNormal: 1
+    yOffset: 0
+    parent: {fileID: 1765930747}
+    internalPlacedPositions: []
+  - label: Planks
+    Prefabs:
+    - {fileID: 6745382856817412789, guid: 8e20cf990c522dc489c4da9edc1d539f, type: 3}
+    - {fileID: 2713964022488624434, guid: 1127dfea86a613345a804dcc23bb9782, type: 3}
+    - {fileID: 3360676850695266574, guid: faae652888af3b5409f52470edb3c97a, type: 3}
+    - {fileID: 7692559322756465227, guid: b773c2bfe51f0a347b07ebca6df75739, type: 3}
+    mode: 0
+    countMin: 50
+    countMax: 60
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 10
+    minDistInter: 4
+    useClustering: 0
+    minPack: 3
+    maxPack: 8
+    clusterRadius: 4
+    minScale: {x: 1, y: 1, z: 1}
+    maxScale: {x: 1, y: 1, z: 1}
+    alignToNormal: 0
+    yOffset: 0
+    parent: {fileID: 1765930747}
     internalPlacedPositions: []
 --- !u!1 &1218624869
 GameObject:
@@ -3451,6 +3475,37 @@ Transform:
   - {fileID: 1218624870}
   - {fileID: 943408788}
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1765930746
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1765930747}
+  m_Layer: 0
+  m_Name: Various Props
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1765930747
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1765930746}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 20261560}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1857516821
 GameObject:

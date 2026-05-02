@@ -16,6 +16,7 @@ public class PrefabPlacer : MonoBehaviour
         [Range(0f, 100f)] public float percentage = 10f;
 
         public bool isPriority = false;
+        public bool isStatue = false;
 
         [Header("Distances")]
         public float minDistIntra = 10f; // Distance entre deux groupes ou objets isolés
@@ -41,6 +42,7 @@ public class PrefabPlacer : MonoBehaviour
 
     [SerializeField] private TerrainGeneration terrainGenerator;
     public LayerMask groundMask;
+    public List<GameObject> StatuePrefabs;
     [SerializeField] private List<PrefabEntry> prefabEntries = new List<PrefabEntry>();
 
     private List<Vector3> allPlacedPositions = new List<Vector3>();
@@ -62,8 +64,44 @@ public class PrefabPlacer : MonoBehaviour
         // --- PHASE 1 : PRIORITAIRES ---
         foreach (var entry in prefabEntries)
         {
-            if (entry.Prefabs.Count == 0 || !entry.isPriority) continue;
-            PlaceEntry(entry);
+            if (entry.Prefabs.Count == 0 && !entry.isStatue) continue;
+            if (!entry.isPriority) continue;
+
+            if (entry.isStatue)
+            {
+                // 1. Filtrer toutes les statues qui ne sont pas de la divinité principale
+                List<GameObject> validStatues = new List<GameObject>();
+                var mainDivName = DivinityManager.Instance.mainDivinity.divinityName;
+
+                foreach (GameObject sPrefab in StatuePrefabs)
+                {
+                    if (sPrefab.GetComponent<Statue>().divinity != mainDivName)
+                    {
+                        validStatues.Add(sPrefab);
+                    }
+                }
+
+                // 2. Mélanger la liste filtrée pour en prendre 3 au hasard
+                Shuffle(validStatues);
+
+                // 3. Placer les 3 premières (ou moins si on en n'a pas assez)
+                int statuesToPlace = Mathf.Min(3, validStatues.Count);
+                for (int i = 0; i < statuesToPlace; i++)
+                {
+                    // On assigne temporairement le préfab à l'entrée pour utiliser PlaceEntry
+                    entry.Prefabs = new List<GameObject> { validStatues[i] };
+                    
+                    // On force le compte à 1 pour chaque statue individuelle
+                    entry.countMin = 2;
+                    entry.countMax = 2;
+                    
+                    PlaceEntry(entry);
+                }
+            }
+            else
+            {
+                PlaceEntry(entry);
+            }
         }
 
         // --- PHASE 2 : VRAC MÉLANGÉ ---
