@@ -3458,6 +3458,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   mobTable: {fileID: 11400000, guid: a1e08c634c0821d458b12a4256691d57, type: 2}
+  isPlayerDead: 0
 --- !u!4 &1260790078
 Transform:
   m_ObjectHideFlags: 0

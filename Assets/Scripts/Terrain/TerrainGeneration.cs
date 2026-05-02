@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer), typeof(MeshCollider))]
 public class TerrainGeneration : MonoBehaviour
@@ -14,6 +15,11 @@ public class TerrainGeneration : MonoBehaviour
     [Header("Island Shape")]
     [SerializeField] float islandThreshold = 0.05f;
 
+    public Action OnIslandGenerated;
+    public int XSize => xSize;
+    public int ZSize => zSize;
+
+    public float GetIslandMaskPublic(int x, int z) => GetIslandMask(x, z);
     private Mesh mesh;
     private int vertCount;
 
@@ -165,6 +171,8 @@ public class TerrainGeneration : MonoBehaviour
         mesh.RecalculateNormals();
 
         GetComponent<MeshCollider>().sharedMesh = mesh;
+        Physics.SyncTransforms();
+        OnIslandGenerated?.Invoke();
     }
 
     void AddSide(System.Collections.Generic.List<int> triangles, int topA, int topB)
