@@ -8,13 +8,14 @@ public class CrateInteractable : MonoBehaviour, IInteractable, IInteractionPromp
     private bool isOpen = false;
     public Transform lootParent;
     public LayerMask groundMask;
+    [SerializeField] private Transform promptAnchor;
+    [SerializeField] private float fallbackHeight = 1f;
 
     public void Interact()
     {
         if (CanInteract())
         {
             OpenCrate();
-
             isOpen = true;
         }
     }
@@ -33,6 +34,9 @@ public class CrateInteractable : MonoBehaviour, IInteractable, IInteractionPromp
 
     public Vector3 GetPromptWorldPosition(Transform viewerCamera)
     {
-        return transform.position + Vector3.up;
+        if (promptAnchor != null)
+            return promptAnchor.position;
+        else
+            return transform.position + Vector3.up * fallbackHeight;
     }
 }

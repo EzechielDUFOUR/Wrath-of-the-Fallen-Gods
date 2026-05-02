@@ -2533,7 +2533,7 @@ MonoBehaviour:
     clusterRadius: 4
     minScale: {x: 1, y: 1, z: 1}
     maxScale: {x: 1, y: 1, z: 1}
-    alignToNormal: 1
+    alignToNormal: 0
     yOffset: 0
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
@@ -2557,6 +2557,66 @@ MonoBehaviour:
     clusterRadius: 4
     minScale: {x: 1, y: 1, z: 1}
     maxScale: {x: 1, y: 1, z: 1}
+    alignToNormal: 0
+    yOffset: 0
+    parent: {fileID: 1765930747}
+    internalPlacedPositions: []
+  - label: Jars
+    Prefabs:
+    - {fileID: 5338696775862824315, guid: 526a150b21af3e140b0d221daff5eaf2, type: 3}
+    - {fileID: 541546127690649530, guid: b52a7baee42a97b47ba28cbc41b610cc, type: 3}
+    - {fileID: 6323751224602307912, guid: 50f87a890e2e2b642bc86d2f4299fa3f, type: 3}
+    - {fileID: 4029194364416570569, guid: 8119df7f321e4794285c842d652f4ba0, type: 3}
+    - {fileID: 8604158533171953855, guid: 934688c794cdde448b33e25957375709, type: 3}
+    - {fileID: 4681289721958282770, guid: d5cde8eea03374f4ea986d861004945a, type: 3}
+    - {fileID: 3826093188816568067, guid: 103b188bd4d72444fbae253c5de6986e, type: 3}
+    - {fileID: 4020419993522601609, guid: bcaf99145084ab74da24d868137161d8, type: 3}
+    - {fileID: 274979113299856819, guid: 60600ccf635a62f4f9a46f38b6d00591, type: 3}
+    - {fileID: 2528274428444232614, guid: 920d40afc64b71843ae0f76f74f9ee45, type: 3}
+    - {fileID: 8477770018781575904, guid: e2d27b707eeb6b3488a5708eae361406, type: 3}
+    - {fileID: 2488797259000427837, guid: 45e56fbdeeef8904bb6f9f7ef2f9fd9d, type: 3}
+    - {fileID: 2356369439238220427, guid: 24c69f815f75a854880992666aae2bf7, type: 3}
+    - {fileID: 6280506725127067555, guid: 7dfed3764ff66f64a9e25ae22799b1a5, type: 3}
+    - {fileID: 3979273358729918218, guid: 0086e2332a6c8c147980b0e5ffc1e70d, type: 3}
+    - {fileID: 8126579573443215239, guid: 93a453e66d0331b45983550a9bf395c1, type: 3}
+    - {fileID: 4678986288460364339, guid: cdb1d5b94ec4a1144bd09217fcdb184b, type: 3}
+    - {fileID: 677691384879393279, guid: 3efc341d253f1dd4cb3210a2b75c903e, type: 3}
+    - {fileID: 6273526567240922550, guid: 338ca2788d926e948bbf89e570868b64, type: 3}
+    - {fileID: 1433519611274702958, guid: c939ab9e8c575f448b8ef431f4f36524, type: 3}
+    - {fileID: 2630774630162902273, guid: 2a4d2051b50f6844faf30eeadabbb338, type: 3}
+    - {fileID: 5744558684921313799, guid: ada2db99636606c4f9e0522badc02908, type: 3}
+    - {fileID: 7189264601681649381, guid: 42db67f9fb4a7e34c8168fa946b0fdb9, type: 3}
+    - {fileID: 8373157689759086063, guid: e3286a7393ad4ef42aafdf56c6770189, type: 3}
+    - {fileID: 4688677155201707088, guid: 4c6ae0c04055d8f4dbe6c28e14990fdb, type: 3}
+    - {fileID: 1796901660714038671, guid: fda01b1f7c7faf5468ca55416f53ce38, type: 3}
+    - {fileID: 2725917233951951856, guid: ce77583f29f36e343a1f56fa0888d03b, type: 3}
+    - {fileID: 770243149772211871, guid: 535c6329710b34943941d68eca503c8c, type: 3}
+    - {fileID: 6975136578501813752, guid: 8c92cddcd3400c24b8fab70fcab7e64f, type: 3}
+    - {fileID: 5011942095261775042, guid: bb6b71feb27582c45b0ba3f3a3e3762d, type: 3}
+    - {fileID: 1490373974366111899, guid: 50ca2c594f417e04e89e910dc8c2aace, type: 3}
+    - {fileID: 3999020783981633286, guid: 43aa8503f86b7d5478bd1495d61525bd, type: 3}
+    - {fileID: 5433069088726264473, guid: 859b4c75d0841f74da036cead187e93e, type: 3}
+    - {fileID: 1175377427202821190, guid: 308e9b8b167c9e346982aa90e97e7b76, type: 3}
+    - {fileID: 8781090376728957192, guid: 763d638b1cd9c5049b329da97f289216, type: 3}
+    - {fileID: 9183356959502444424, guid: e28c6f50abed65144b9719a9d74fd46d, type: 3}
+    - {fileID: 3321112510469686799, guid: ba5c9cc7e505fe84d81bfbbb7c3a61cf, type: 3}
+    - {fileID: 1525462994842883070, guid: 9a4c2a70fbaa45a4b843eda242dbfdb0, type: 3}
+    - {fileID: 115523754853854134, guid: e88a050cd77d5e846803f1be31c1a8bf, type: 3}
+    - {fileID: 5307527582118553071, guid: c3fea110e99b1b640b37e5fad88f477f, type: 3}
+    mode: 0
+    countMin: 50
+    countMax: 60
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 10
+    minDistInter: 4
+    useClustering: 0
+    minPack: 3
+    maxPack: 8
+    clusterRadius: 4
+    minScale: {x: 0.6, y: 0.6, z: 0.6}
+    maxScale: {x: 0.6, y: 0.6, z: 0.6}
     alignToNormal: 0
     yOffset: 0
     parent: {fileID: 1765930747}
@@ -3341,7 +3401,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1686185062}
   m_Layer: 0
-  m_Name: Crates
+  m_Name: Jars
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5781,7 +5841,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: gueoat
+  m_text: Apostle
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7b4597b169b12a342beed384e7837977, type: 2}
   m_sharedMaterial: {fileID: -2437467671013988534, guid: 7b4597b169b12a342beed384e7837977, type: 2}
@@ -6617,7 +6677,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: acca23968e92ca84b969cb89bc32a873, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 87fbd450352954448b98b74e31e758d3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
