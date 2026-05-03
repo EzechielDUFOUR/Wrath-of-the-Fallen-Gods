@@ -14,6 +14,7 @@ public class PowerUpManager : MonoBehaviour
     private Coroutine speedPowerUpCoroutine;
     private float baseMoveSpeed;
     private bool isSpeedPowerUpActive = false;
+    private bool isSubscribed = false;
     // liste weaponsequipped; liste buffs;
 
     void Awake()
@@ -29,19 +30,45 @@ public class PowerUpManager : MonoBehaviour
 
     void OnEnable()
     {
-        if (PowerupEventBus.Instance != null){
+        TrySubscribe();
+    }
+
+    void Start()
+    {
+        TrySubscribe();
+    }
+
+    void OnDisable()
+    {
+        TryUnsubscribe();
+    }
+
+    private void TrySubscribe()
+    {
+        if (isSubscribed) return;
+
+        if (PowerupEventBus.Instance == null) return;
+
         PowerupEventBus.Instance.Subscribe(PowerupType.PowerupTypes.SpeedPowerUp, BoostMoveSpeed);
         PowerupEventBus.Instance.Subscribe(PowerupType.PowerupTypes.HeartPowerUp, GainHealth);
         // magnet géré dans grabXP
-        }
+        isSubscribed = true;
     }
-    void OnDisable()
+
+    private void TryUnsubscribe()
     {
-        if (PowerupEventBus.Instance != null){
+        if (!isSubscribed) return;
+
+        if (PowerupEventBus.Instance == null)
+        {
+            isSubscribed = false;
+            return;
+        }
+
         PowerupEventBus.Instance.Unsubscribe(PowerupType.PowerupTypes.SpeedPowerUp, BoostMoveSpeed);
         PowerupEventBus.Instance.Unsubscribe(PowerupType.PowerupTypes.HeartPowerUp, GainHealth);
         // magnet géré dans grabXP
-        }
+        isSubscribed = false;
     }
 
     void GainHealth()

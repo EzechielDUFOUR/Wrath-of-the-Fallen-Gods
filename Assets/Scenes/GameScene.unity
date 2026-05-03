@@ -2382,8 +2382,8 @@ MonoBehaviour:
     Prefabs:
     - {fileID: 709577877538230961, guid: fc50d00da0625bf4cade98953523907e, type: 3}
     mode: 0
-    countMin: 10
-    countMax: 10
+    countMin: 0
+    countMax: 0
     percentage: 0
     isPriority: 0
     isStatue: 0
@@ -2619,7 +2619,7 @@ MonoBehaviour:
     maxScale: {x: 0.6, y: 0.6, z: 0.6}
     alignToNormal: 0
     yOffset: 0
-    parent: {fileID: 1765930747}
+    parent: {fileID: 1686185062}
     internalPlacedPositions: []
 --- !u!1 &1218624869
 GameObject:
@@ -3279,7 +3279,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1590245206}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 2.2201583, y: 2.67, z: 1.0957932}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3400,6 +3400,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1686185062}
+  - component: {fileID: 1686185063}
   m_Layer: 0
   m_Name: Jars
   m_TagString: Untagged
@@ -3422,6 +3423,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 20261560}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1686185063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686185061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 674fb48bfde7c554b9686609ba46566e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objects:
+  - key: lootParent
+    value: {fileID: 1590245207}
+  layerMasks:
+  - key: groundMask
+    value:
+      serializedVersion: 2
+      m_Bits: 64
 --- !u!1 &1713351258
 GameObject:
   m_ObjectHideFlags: 0

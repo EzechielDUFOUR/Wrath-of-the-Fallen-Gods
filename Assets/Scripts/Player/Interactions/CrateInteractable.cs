@@ -6,8 +6,8 @@ public class CrateInteractable : MonoBehaviour, IInteractable, IInteractionPromp
     
     public DropTable crateDropTable;
     private bool isOpen = false;
-    public Transform lootParent;
-    public LayerMask groundMask;
+    [SerializeField, FromContext] private Transform lootParent;
+    [SerializeField, FromContext] private LayerMask groundMask;
     [SerializeField] private Transform promptAnchor;
     [SerializeField] private float fallbackHeight = 1f;
 
