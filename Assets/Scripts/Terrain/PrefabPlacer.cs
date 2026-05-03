@@ -217,7 +217,8 @@ public class PrefabPlacer : MonoBehaviour
 
     void SpawnPrefab(PrefabEntry entry, RaycastHit hit)
     {
-        GameObject prefab = entry.Prefabs[Random.Range(0, entry.Prefabs.Count)];
+        GameObject prefab = GetRandomValidPrefab(entry);
+        if (prefab == null) return;
         Vector3 spawnPos = hit.point + Vector3.up * entry.yOffset;
         
         Quaternion spawnRot = entry.alignToNormal
@@ -239,6 +240,19 @@ public class PrefabPlacer : MonoBehaviour
             : GetComponentInParent<SpawnContext>();
         
         if (context != null) SpawnContextInjector.Inject(go, context);
+    }
+
+    GameObject GetRandomValidPrefab(PrefabEntry entry)
+    {
+        if (entry.Prefabs == null || entry.Prefabs.Count == 0) return null;
+
+        for (int i = entry.Prefabs.Count - 1; i >= 0; i--)
+        {
+            if (entry.Prefabs[i] == null) entry.Prefabs.RemoveAt(i);
+        }
+
+        if (entry.Prefabs.Count == 0) return null;
+        return entry.Prefabs[Random.Range(0, entry.Prefabs.Count)];
     }
 
     List<Vector2> GeneratePoissonPoints(int width, int height, float minDist)
