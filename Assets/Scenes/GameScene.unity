@@ -2301,14 +2301,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e31862a39254c324fa42c2a93925154e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerrainGeneration
-  xSize: 400
-  zSize: 400
-  edgeMargin: 30
+  xSize: 800
+  zSize: 800
+  edgeMargin: 160
   noiseScale: 0.03
   heightMultiplier: 150
   islandThreshold: 0.05
   islandCount: 1
-  islandRadius: 60
+  islandRadius: 150
   minDistanceBetweenIslands: 60
 --- !u!64 &1189316738
 MeshCollider:
