@@ -5345,6 +5345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86562241f318c3b4fac786a56e09977b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  prefabPlacer: {fileID: 1189316739}
   xpBarFillImage: {fileID: 4215347466010864181}
 --- !u!1 &3129059288053620640
 GameObject:
