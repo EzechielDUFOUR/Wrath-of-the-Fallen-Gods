@@ -26,6 +26,7 @@ public class RotateStatue : MonoBehaviour
             float posX = centerX - spacing * i;
             SetStatuePos(Statues[i], posX);
         }
+        FindObjectOfType<GestionTiroir>().ChangerVase(currentIndex);
     }
 
     public void MoveStatue(int sens)
@@ -38,6 +39,8 @@ public class RotateStatue : MonoBehaviour
         int count = Statues.Count;
         int nextIndex = WrapIndex(currentIndex + sens, count);
         float centerX = centerPoint.localPosition.x;
+
+        FindObjectOfType<GestionTiroir>().ChangerVase(nextIndex);
 
         isAnimating = true;
         SetButtonsInteractable(false);

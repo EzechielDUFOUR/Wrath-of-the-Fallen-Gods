@@ -32,6 +32,7 @@ Material:
     - _BumpFace: 0
     - _LightAngle: 6.28
     m_Colors:
-    - _FaceColor: {r: 0.1509434, g: 0.12818283, b: 0.09754361, a: 1}
+    - _FaceColor: {r: 0.6415094, g: 0.50417614, b: 0.28444284, a: 1}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
