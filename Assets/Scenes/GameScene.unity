@@ -2301,11 +2301,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e31862a39254c324fa42c2a93925154e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerrainGeneration
-  xSize: 250
-  zSize: 250
+  xSize: 400
+  zSize: 400
+  edgeMargin: 30
   noiseScale: 0.03
-  heightMultiplier: 150
+  heightMultiplier: 75
   islandThreshold: 0.05
+  islandCount: 5
+  islandRadius: 50
+  minDistanceBetweenIslands: 110
 --- !u!64 &1189316738
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2620,6 +2624,28 @@ MonoBehaviour:
     alignToNormal: 0
     yOffset: 0
     parent: {fileID: 1686185062}
+    internalPlacedPositions: []
+  - label: Pillars
+    Prefabs:
+    - {fileID: 3259797553812353952, guid: 1bcb8f5fa1c22e9478f90e8ea52b5a10, type: 3}
+    - {fileID: 4718359014101398824, guid: 74e062e646f07e24b82ec138cec0716a, type: 3}
+    mode: 0
+    countMin: 20
+    countMax: 35
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 2
+    minDistInter: 2
+    useClustering: 0
+    minPack: 3
+    maxPack: 8
+    clusterRadius: 4
+    minScale: {x: 2, y: 2, z: 2}
+    maxScale: {x: 2.5, y: 2.5, z: 2.5}
+    alignToNormal: 0
+    yOffset: 0
+    parent: {fileID: 1765930747}
     internalPlacedPositions: []
 --- !u!1 &1218624869
 GameObject:

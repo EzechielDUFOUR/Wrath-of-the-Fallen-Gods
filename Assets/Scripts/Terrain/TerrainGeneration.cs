@@ -5,21 +5,32 @@ using System;
 public class TerrainGeneration : MonoBehaviour
 {
     [Header("Size")]
-    [SerializeField] int xSize = 250;
-    [SerializeField] int zSize = 250;
+    [SerializeField] int xSize = 400;
+    [SerializeField] int zSize = 400;
+    [SerializeField] float edgeMargin = 30f;
 
     [Header("Noise")]
     [SerializeField] float noiseScale = 0.03f;
-    [SerializeField] float heightMultiplier = 100f;
+    [SerializeField] float heightMultiplier = 150f;
 
     [Header("Island Shape")]
     [SerializeField] float islandThreshold = 0.05f;
+
+    [Header("Islands")]
+    [SerializeField] int islandCount = 5;
+    [SerializeField] float islandRadius = 50f;
+
+    private Vector2[] islandCenters;
+
+    [Header("Connections and distances")]
+    [SerializeField] float minDistanceBetweenIslands = 60f;
 
     public Action OnIslandGenerated;
     public int XSize => xSize;
     public int ZSize => zSize;
 
     public float GetIslandMaskPublic(int x, int z) => GetIslandMask(x, z);
+
     private Mesh mesh;
     private int vertCount;
 
@@ -29,10 +40,39 @@ public class TerrainGeneration : MonoBehaviour
         mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
         GetComponent<MeshFilter>().mesh = mesh;
 
+        islandCenters = new Vector2[islandCount];
+
+        for (int i = 0; i < islandCount; i++)
+        {
+            Vector2 pos;
+            bool valid;
+
+            do
+            {
+                valid = true;
+
+                pos = new Vector2(
+                    UnityEngine.Random.Range(edgeMargin, xSize - edgeMargin),
+                    UnityEngine.Random.Range(edgeMargin, zSize - edgeMargin)
+                );
+
+                for (int j = 0; j < i; j++)
+                {
+                    if (Vector2.Distance(pos, islandCenters[j]) < minDistanceBetweenIslands)
+                    {
+                        valid = false;
+                        break;
+                    }
+                }
+            }
+            while (!valid);
+
+            islandCenters[i] = pos;
+        }
+
         GenerateIsland();
     }
 
-    // la fonction de bruit permet d'avoir un bruit plus "sharp" que le perlin noise de base avec mathf
     float FractalNoise(float x, float z)
     {
         float total = 0;
@@ -54,11 +94,8 @@ public class TerrainGeneration : MonoBehaviour
         vertCount = (xSize + 1) * (zSize + 1);
 
         Vector3[] vertices = new Vector3[vertCount * 2];
-
-        // liste dynamique pour éviter erreurs de taille
         System.Collections.Generic.List<int> triangles = new System.Collections.Generic.List<int>();
 
-        // vertices
         int i = 0;
         for (int z = 0; z <= zSize; z++)
         {
@@ -68,7 +105,6 @@ public class TerrainGeneration : MonoBehaviour
                 float noise = FractalNoise(x, z);
 
                 float bottomY = -mask * noise * heightMultiplier;
-
                 float topY = mask > islandThreshold ? 0f : 0f;
 
                 vertices[i] = new Vector3(x, topY, z);
@@ -145,8 +181,6 @@ public class TerrainGeneration : MonoBehaviour
 
                 if (!isLand) continue;
 
-                // check voisins pour créer des bords uniquement si nécessaire
-
                 // FRONT
                 if (z == 0 || GetIslandMask(x, z - 1) < islandThreshold)
                     AddSide(triangles, v, v + 1);
@@ -190,8 +224,7 @@ public class TerrainGeneration : MonoBehaviour
         triangles.Add(bottomB);
         triangles.Add(bottomA);
 
-        // je rajoute ça pour le culling 
-        // les faces ont deux côtés cette fois c'est moins optimisé mais au moins peu importe d'où on regarde on voit pas à l'intérieur de l'ilôt
+        // faces doubles pour le culling
         triangles.Add(bottomB);
         triangles.Add(topB);
         triangles.Add(topA);
@@ -201,19 +234,23 @@ public class TerrainGeneration : MonoBehaviour
         triangles.Add(topA);
     }
 
-    // masque pour donner une forme d'île plus naturelle
+    // masque pour donner une forme d'île plus naturelle (multi-îles)
     float GetIslandMask(int x, int z)
     {
-        float centerX = xSize / 2f;
-        float centerZ = zSize / 2f;
+        float mask = 0f;
 
-        float dx = x - centerX;
-        float dz = z - centerZ;
+        foreach (var center in islandCenters)
+        {
+            float dx = x - center.x;
+            float dz = z - center.y;
+            float distance = Mathf.Sqrt(dx * dx + dz * dz) / islandRadius;
 
-        float distance = Mathf.Sqrt(dx * dx + dz * dz) / (xSize / 2f);
+            float shapeNoise = Mathf.PerlinNoise((x + center.x) * 0.02f, (z + center.y) * 0.02f);
+            float island = Mathf.Clamp01(1 - distance * (0.8f + shapeNoise));
 
-        float shapeNoise = Mathf.PerlinNoise((x + 1000) * 0.01f, (z + 1000) * 0.01f);
+            mask = Mathf.Max(mask, island);
+        }
 
-        return Mathf.Clamp01(1 - distance * (0.7f + shapeNoise));
+        return mask;
     }
 }
