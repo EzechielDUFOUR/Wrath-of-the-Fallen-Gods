@@ -68,6 +68,9 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy()
     {
+        var gm = GameManager.Instance;
+        if (gm == null || gm.player == null) return;
+        
         Transform player = GameManager.Instance.player.transform;
         enemyPrefab = mobTable.Roll();
         SpawnEnemy(player.position, spawnRadius, enemyPrefab, spawnOffset);
@@ -75,6 +78,9 @@ public class EnemySpawner : MonoBehaviour
 
     public void SpawnEnemy(Vector3 center, float radius, GameObject enemyPrefab_, float spawnOffset_)
     {
+        var gm = GameManager.Instance;
+        if (gm == null || gm.player == null) return;
+
         Transform player = GameManager.Instance.player.transform;
         Vector2 randomCircle = Random.insideUnitCircle.normalized * Random.Range(spawnOffset_, radius);
         Vector3 spawnPos = center + new Vector3(randomCircle.x, 0f, randomCircle.y);

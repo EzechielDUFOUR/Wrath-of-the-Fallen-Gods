@@ -1,10 +1,14 @@
 using UnityEngine;
+using System.Collections;
 
 public class GroundSlash : Projectile
 {
     [SerializeField] private Vector3 visualRotationOffsetEuler = Vector3.zero;
-
+    [Header("Effets Visuels")]
+    [SerializeField] private ParticleSystem mainSlashParticles; // Glissez ici le component de la trainée/slash
+    
     private Vector3 startPos, dir;
+    private bool isStopping = false; // Pour stopper le mouvement
 
     void Start()
     {
@@ -31,29 +35,59 @@ public class GroundSlash : Projectile
 
     void Update()
     {
-        if((startPos - transform.position).sqrMagnitude > PlayerData.Instance.coefAttackRange * PlayerData.Instance.coefAttackRange * attackRange*attackRange)
+        // Si on est en train de s'arrêter, on ne calcule plus le mouvement
+        if (isStopping) return;
+
+        // Calcul de la distance max
+        float maxRange = PlayerData.Instance.coefAttackRange * attackRange;
+        if ((startPos - transform.position).sqrMagnitude > maxRange * maxRange)
         {
-            Destroy(gameObject);
+            StopProjectile();
             return;
         }
+
         transform.position += dir * speed * PlayerData.Instance.coefProjectileSpeed * Time.deltaTime;
     }
 
-    private void OnTriggerEnter(Collider other)  // Fonctionne avec un collider ayant l'option isTrigger activée. Utiliser OnCollisionEnter n'aurait pas nécessité isTrigger mais bien d'avoir un rigidBody, ce qu'on va éviter par souci d'optimisation
+    private void OnTriggerEnter(Collider other)
     {
+        if (isStopping) return; // Évite de frapper plusieurs fois pendant l'arrêt
+
         if (other.CompareTag("Enemy"))
         {
-            EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>(); // On utilise la méthode TakeDamage issue de EnemyHealth pour toucher l'ennemi
-            if(enemyHealth != null)
+            EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
+            if (enemyHealth != null)
             {
                 enemyHealth.TakeDamage(damage, isCritical);
             }
         }
-        
-        // Si le boulet heurte l'environnement on détruit le boulet
+
         if (other.gameObject.layer == LayerMask.NameToLayer("Environment") || other.gameObject.layer == LayerMask.NameToLayer("Interactable"))
         {
-            Destroy(gameObject);
+            StopProjectile();
         }
+    }
+
+    private void StopProjectile()
+    {
+        if (isStopping) return;
+        
+        isStopping = true;
+
+        // Arrête l'émission de particules spécifiques
+        if (mainSlashParticles != null)
+        {
+            var emission = mainSlashParticles.emission;
+            emission.enabled = false; 
+            // Note: On coupe l'émission pour laisser les particules déjà nées finir leur vie naturellement
+        }
+
+        StartCoroutine(Destruction());
+    }
+
+    IEnumerator Destruction()
+    {
+        yield return new WaitForSeconds(3f);
+        Destroy(gameObject);
     }
 }

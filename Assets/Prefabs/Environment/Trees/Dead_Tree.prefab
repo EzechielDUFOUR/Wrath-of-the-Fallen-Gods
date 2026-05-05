@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1540734967366676520}
   - component: {fileID: 1248526812847457215}
   - component: {fileID: 8068872619362591106}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Dead_Tree
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107,6 +107,6 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.7
-  m_Height: 9.427954
+  m_Height: 3.9300582
   m_Direction: 1
-  m_Center: {x: 0.03, y: 4.671262, z: -0.01}
+  m_Center: {x: 0.029999971, y: 1.922314, z: -0.00999999}

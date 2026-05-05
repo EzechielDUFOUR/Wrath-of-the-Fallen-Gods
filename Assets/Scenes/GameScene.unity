@@ -2149,8 +2149,8 @@ GameObject:
   - component: {fileID: 1189316732}
   - component: {fileID: 1189316736}
   - component: {fileID: 1189316739}
-  - component: {fileID: 1189316735}
   - component: {fileID: 1189316737}
+  - component: {fileID: 1189316735}
   - component: {fileID: 1189316738}
   - component: {fileID: 1189316734}
   - component: {fileID: 1189316733}
@@ -2305,11 +2305,11 @@ MonoBehaviour:
   zSize: 400
   edgeMargin: 30
   noiseScale: 0.03
-  heightMultiplier: 75
+  heightMultiplier: 150
   islandThreshold: 0.05
-  islandCount: 5
-  islandRadius: 50
-  minDistanceBetweenIslands: 110
+  islandCount: 1
+  islandRadius: 60
+  minDistanceBetweenIslands: 60
 --- !u!64 &1189316738
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2361,6 +2361,8 @@ MonoBehaviour:
   - {fileID: 9101769340448689968, guid: 74f7813e0ac245243b89fa7b6b56498b, type: 3}
   - {fileID: 9101769340448689968, guid: a9d14fc36291d584e942135658039184, type: 3}
   - {fileID: 9101769340448689968, guid: 8aee498e1f6a006408ab18f32488c030, type: 3}
+  playerPrefab: {fileID: 6807586950735092280, guid: eb4ae20e18946e24491fc295e5f2d29b, type: 3}
+  indicatorParent: {fileID: 943408788}
   prefabEntries:
   - label: Statue
     Prefabs: []
@@ -2427,6 +2429,8 @@ MonoBehaviour:
   - label: Tree
     Prefabs:
     - {fileID: 2438362247784168413, guid: 49494e64918771c4cba5c74e90a90bc8, type: 3}
+    - {fileID: 766634876452366370, guid: 1370d25c5234e7c41b044c7634d4116a, type: 3}
+    - {fileID: 825194434556910495, guid: 20ba675040a33d248b312f6653258f61, type: 3}
     mode: 0
     countMin: 200
     countMax: 250
@@ -2625,13 +2629,14 @@ MonoBehaviour:
     yOffset: 0
     parent: {fileID: 1686185062}
     internalPlacedPositions: []
-  - label: Pillars
+  - label: Pillars / Walls
     Prefabs:
     - {fileID: 3259797553812353952, guid: 1bcb8f5fa1c22e9478f90e8ea52b5a10, type: 3}
     - {fileID: 4718359014101398824, guid: 74e062e646f07e24b82ec138cec0716a, type: 3}
+    - {fileID: 7878778724211560378, guid: dc3bfded66af6444faa7fdf0f97257d7, type: 3}
     mode: 0
-    countMin: 20
-    countMax: 35
+    countMin: 35
+    countMax: 50
     percentage: 0
     isPriority: 0
     isStatue: 0
@@ -2643,6 +2648,27 @@ MonoBehaviour:
     clusterRadius: 4
     minScale: {x: 2, y: 2, z: 2}
     maxScale: {x: 2.5, y: 2.5, z: 2.5}
+    alignToNormal: 0
+    yOffset: 0
+    parent: {fileID: 1765930747}
+    internalPlacedPositions: []
+  - label: Paths
+    Prefabs:
+    - {fileID: 878933894210129022, guid: 83d32abf06dda9940b73c512ff95fbc6, type: 3}
+    mode: 0
+    countMin: 3
+    countMax: 6
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 2
+    minDistInter: 2
+    useClustering: 0
+    minPack: 3
+    maxPack: 8
+    clusterRadius: 4
+    minScale: {x: 1.5, y: 1.5, z: 1.5}
+    maxScale: {x: 2, y: 2, z: 2}
     alignToNormal: 0
     yOffset: 0
     parent: {fileID: 1765930747}
@@ -3108,6 +3134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8416352567277445a495841052e2c72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  prefabPlacer: {fileID: 1189316739}
 --- !u!1 &1420251337
 GameObject:
   m_ObjectHideFlags: 0
@@ -3152,7 +3179,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 647183893d209dd46a2c744d9049c088, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 6807586950735092280, guid: eb4ae20e18946e24491fc295e5f2d29b, type: 3}
   indicatorParent: {fileID: 943408788}
 --- !u!1 &1444200447
 GameObject:

@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
+using System;
 
 public class PrefabPlacer : MonoBehaviour
 {
@@ -43,7 +44,10 @@ public class PrefabPlacer : MonoBehaviour
     [SerializeField] private TerrainGeneration terrainGenerator;
     public LayerMask groundMask;
     public List<GameObject> StatuePrefabs;
+    [SerializeField] private GameObject playerPrefab;
+    [SerializeField] private Transform indicatorParent;
     [SerializeField] private List<PrefabEntry> prefabEntries = new List<PrefabEntry>();
+    public Action OnPlayerSpawned;
 
     private List<Vector3> allPlacedPositions = new List<Vector3>();
 
@@ -114,7 +118,7 @@ public class PrefabPlacer : MonoBehaviour
             
             // Calcul du nombre de points à utiliser
             int desiredTotal = entry.mode == PlacementMode.Count 
-                ? Random.Range(entry.countMin, entry.countMax + 1) 
+                ? UnityEngine.Random.Range(entry.countMin, entry.countMax + 1) 
                 : Mathf.RoundToInt(points.Count * (entry.percentage / 100f));
 
             int pointsToTake;
@@ -141,7 +145,41 @@ public class PrefabPlacer : MonoBehaviour
         {
             TryPlaceObject(candidate.config, candidate.pos);
         }
+        SpawnPlayerFromPoisson();
         yield return null;
+    }
+
+    void SpawnPlayerFromPoisson()
+    {
+        if (playerPrefab == null || terrainGenerator == null) return;
+
+        List<Vector2> points = GeneratePoissonPoints(terrainGenerator.XSize, terrainGenerator.ZSize, 10f);
+        Shuffle(points);
+
+        foreach (var p in points)
+        {
+            if (terrainGenerator.GetIslandMaskPublic(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y)) < 0.05f)
+                continue;
+
+            Vector3 origin = terrainGenerator.transform.position + new Vector3(p.x, 500f, p.y);
+            if (!Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 1000f, groundMask))
+                continue;
+
+            // Optionnel : eviter les objets deja places
+            bool tooClose = false;
+            foreach (var pos in allPlacedPositions)
+            {
+                if (Vector3.Distance(pos, hit.point) < 3f) { tooClose = true; break; }
+            }
+            if (tooClose) continue;
+
+            GameObject playerGO = Instantiate(playerPrefab, hit.point, Quaternion.identity);
+            playerGO.name = "Player";
+            OnPlayerSpawned?.Invoke();
+            var ph = playerGO.GetComponent<PlayerHealth>();
+            if (ph != null) ph.indicatorParent = indicatorParent;
+            break;
+        }
     }
 
     void PlaceEntry(PrefabEntry entry)
@@ -149,14 +187,14 @@ public class PrefabPlacer : MonoBehaviour
         List<Vector2> points = GeneratePoissonPoints(terrainGenerator.XSize, terrainGenerator.ZSize, entry.minDistIntra);
         Shuffle(points);
 
-        int desiredTotal = Random.Range(entry.countMin, entry.countMax + 1);
+        int desiredTotal = UnityEngine.Random.Range(entry.countMin, entry.countMax + 1);
         int placedCount = 0;
 
         for (int i = 0; i < points.Count && placedCount < desiredTotal; i++)
         {
             if (TryPlaceObject(entry, points[i]))
             {
-                placedCount += entry.useClustering ? Random.Range(entry.minPack, entry.maxPack + 1) : 1;
+                placedCount += entry.useClustering ? UnityEngine.Random.Range(entry.minPack, entry.maxPack + 1) : 1;
             }
         }
     }
@@ -165,7 +203,7 @@ public class PrefabPlacer : MonoBehaviour
 
     bool TryPlaceObject(PrefabEntry entry, Vector2 basePt)
     {
-        int spawnCount = entry.useClustering ? Random.Range(entry.minPack, entry.maxPack + 1) : 1;
+        int spawnCount = entry.useClustering ? UnityEngine.Random.Range(entry.minPack, entry.maxPack + 1) : 1;
         bool atLeastOnePlaced = false;
 
         for (int i = 0; i < spawnCount; i++)
@@ -173,8 +211,8 @@ public class PrefabPlacer : MonoBehaviour
             Vector2 finalPt = basePt;
             if (i > 0 && entry.useClustering)
             {
-                float angle = Random.Range(0f, Mathf.PI * 2f);
-                float dist = Random.Range(0.5f, entry.clusterRadius);
+                float angle = UnityEngine.Random.Range(0f, Mathf.PI * 2f);
+                float dist = UnityEngine.Random.Range(0.5f, entry.clusterRadius);
                 finalPt += new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * dist;
             }
 
@@ -224,14 +262,14 @@ public class PrefabPlacer : MonoBehaviour
         Quaternion spawnRot = entry.alignToNormal
             ? Quaternion.FromToRotation(Vector3.up, hit.normal) * prefab.transform.rotation
             : prefab.transform.rotation;
-        spawnRot *= Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
+        spawnRot *= Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
 
         GameObject go = Instantiate(prefab, spawnPos, spawnRot, entry.parent != null ? entry.parent : transform);
         
         go.transform.localScale = new Vector3(
-            Random.Range(entry.minScale.x, entry.maxScale.x),
-            Random.Range(entry.minScale.y, entry.maxScale.y),
-            Random.Range(entry.minScale.z, entry.maxScale.z)
+            UnityEngine.Random.Range(entry.minScale.x, entry.maxScale.x),
+            UnityEngine.Random.Range(entry.minScale.y, entry.maxScale.y),
+            UnityEngine.Random.Range(entry.minScale.z, entry.maxScale.z)
         );
 
         // Injection du contexte si nécessaire
@@ -252,7 +290,7 @@ public class PrefabPlacer : MonoBehaviour
         }
 
         if (entry.Prefabs.Count == 0) return null;
-        return entry.Prefabs[Random.Range(0, entry.Prefabs.Count)];
+        return entry.Prefabs[UnityEngine.Random.Range(0, entry.Prefabs.Count)];
     }
 
     List<Vector2> GeneratePoissonPoints(int width, int height, float minDist)
@@ -269,7 +307,7 @@ public class PrefabPlacer : MonoBehaviour
         // Augmentation des points de départ pour éviter l'effet "milieu de map"
         for (int i = 0; i < 50; i++)
         {
-            Vector2 p = new Vector2(Random.Range(0f, width), Random.Range(0f, height));
+            Vector2 p = new Vector2(UnityEngine.Random.Range(0f, width), UnityEngine.Random.Range(0f, height));
             if (terrainGenerator.GetIslandMaskPublic(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y)) >= 0.05f)
             {
                 active.Add(p);
@@ -282,14 +320,14 @@ public class PrefabPlacer : MonoBehaviour
         while (active.Count > 0 && globalSafety < 50000)
         {
             globalSafety++;
-            int idx = Random.Range(0, active.Count);
+            int idx = UnityEngine.Random.Range(0, active.Count);
             Vector2 center = active[idx];
             bool found = false;
 
             for (int i = 0; i < 30; i++)
             {
-                float angle = Random.value * Mathf.PI * 2f;
-                float dist = Random.Range(minDist, minDist * 2f);
+                float angle = UnityEngine.Random.value * Mathf.PI * 2f;
+                float dist = UnityEngine.Random.Range(minDist, minDist * 2f);
                 Vector2 candidate = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * dist;
 
                 if (candidate.x >= 0 && candidate.x < width && candidate.y >= 0 && candidate.y < height)
@@ -328,7 +366,7 @@ public class PrefabPlacer : MonoBehaviour
     {
         for (int i = list.Count - 1; i > 0; i--)
         {
-            int j = Random.Range(0, i + 1);
+            int j = UnityEngine.Random.Range(0, i + 1);
             T temp = list[i]; list[i] = list[j]; list[j] = temp;
         }
     }

@@ -3,7 +3,10 @@ using Unity.Cinemachine;
 
 public class CameraSetup : MonoBehaviour
 {
-    void Start()
+    [SerializeField] private PrefabPlacer prefabPlacer;
+    void OnEnable() {prefabPlacer.OnPlayerSpawned += SetupCamera; }
+    void OnDisable() {prefabPlacer.OnPlayerSpawned -= SetupCamera; }
+    void SetupCamera()
     {
         PlayerSetup player = GameManager.Instance.player;
         if (player != null)
