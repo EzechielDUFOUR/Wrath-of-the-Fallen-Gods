@@ -7,65 +7,95 @@ Shader "Custom/TerrainShader"
 
         _MinHeight ("Min Height", Float) = -150
         _MaxHeight ("Max Height", Float) = 0
-
         _BlendStrength ("Blend Strength", Float) = 10
     }
 
     SubShader
     {
-        Tags { "RenderType"="Opaque" }
+        Tags { "RenderPipeline"="UniversalRenderPipeline" }
 
         Pass
         {
-            CGPROGRAM
+            Name "ForwardLit"
+            Tags { "LightMode"="UniversalForward" }
+
+            HLSLPROGRAM
+
             #pragma vertex vert
             #pragma fragment frag
 
-            sampler2D _GrassTex;
-            sampler2D _RockTex;
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS_CASCADE
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+
+            TEXTURE2D(_GrassTex);
+            SAMPLER(sampler_GrassTex);
+
+            TEXTURE2D(_RockTex);
+            SAMPLER(sampler_RockTex);
 
             float _MinHeight;
             float _MaxHeight;
             float _BlendStrength;
 
-            struct appdata
+            struct Attributes
             {
-                float4 vertex : POSITION;
+                float4 positionOS : POSITION;
+                float3 normalOS : NORMAL;
                 float2 uv : TEXCOORD0;
             };
 
-            struct v2f
+            struct Varyings
             {
-                float2 uv : TEXCOORD0;
-                float4 vertex : SV_POSITION;
-                float height : TEXCOORD1;
+                float4 positionHCS : SV_POSITION;
+                float3 normalWS : TEXCOORD0;
+                float3 positionWS : TEXCOORD1;
+                float4 shadowCoord : TEXCOORD2;
+                float2 uv : TEXCOORD3;
             };
 
-            v2f vert (appdata v)
+            Varyings vert (Attributes v)
             {
-                v2f o;
-                o.vertex = UnityObjectToClipPos(v.vertex);
+                Varyings o;
 
-                float3 worldPos = mul(unity_ObjectToWorld, v.vertex);
-                o.height = worldPos.y;
+                o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
+                o.positionHCS = TransformWorldToHClip(o.positionWS);
+
+                o.normalWS = TransformObjectToWorldNormal(v.normalOS);
+
+                // 🔥 clé pour les ombres
+                o.shadowCoord = TransformWorldToShadowCoord(o.positionWS);
 
                 o.uv = v.uv;
+
                 return o;
             }
 
-            fixed4 frag (v2f i) : SV_Target
+            half4 frag (Varyings i) : SV_Target
             {
-                float h = saturate((i.height - _MinHeight) / (_MaxHeight - _MinHeight));
-
-                // transition douce
+                float h = saturate((i.positionWS.y - _MinHeight) / (_MaxHeight - _MinHeight));
                 float blend = smoothstep(0.5 - 0.5/_BlendStrength, 0.5 + 0.5/_BlendStrength, h);
 
-                fixed4 grass = tex2D(_GrassTex, i.uv * 10);
-                fixed4 rock = tex2D(_RockTex, i.uv * 10);
+                float2 uv = i.uv * 10;
 
-                return lerp(rock, grass, blend);
+                half4 grass = SAMPLE_TEXTURE2D(_GrassTex, sampler_GrassTex, uv);
+                half4 rock = SAMPLE_TEXTURE2D(_RockTex, sampler_RockTex, uv);
+
+                half4 col = lerp(rock, grass, blend);
+
+                Light mainLight = GetMainLight(i.shadowCoord);
+
+                float3 normal = normalize(i.normalWS);
+                float NdotL = saturate(dot(normal, mainLight.direction));
+
+                col.rgb *= mainLight.color * NdotL * mainLight.shadowAttenuation;
+
+                return col;
             }
-            ENDCG
+
+            ENDHLSL
         }
     }
 }
