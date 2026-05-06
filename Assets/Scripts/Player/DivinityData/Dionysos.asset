@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Dionysos
   m_EditorClassIdentifier: 
   divinityName: 0
+  divinityColor: {r: 0.6666667, g: 0, b: 0.90588236, a: 1}
   bonus: 0
   bonusValue: 10
   malus: 5
   malusValue: 1
   levelUpgrade: 0
   levelUpgradeValue: 0.2
+  ability: {fileID: 0}

@@ -1,32 +1,3 @@
-// using UnityEngine;
-// using UnityEngine.UI;
-
-
-// public class XPBar : MonoBehaviour
-// {
-//     private PlayerData playerData;
-//     private PlayerLevel playerLevel;
-//     public Slider slider;
-//     void Start()
-//     {
-//         PlayerSetup player = GameManager.Instance.player;
-//         if(player != null)
-//         {
-//             playerData = player.GetComponent<PlayerData>();
-//             playerLevel = player.GetComponent<PlayerLevel>();
-//         }
-
-//     }
-//     void Update()
-//     {
-//         if(playerData != null && playerLevel != null)
-//         {
-//             slider.maxValue = playerLevel.GetXPRequired(playerData.playerLevel);
-//             slider.value = playerData.xpAmount;
-//         }
-//     }
-// }
-
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -34,11 +5,30 @@ using DG.Tweening;
 
 public class XPBar : MonoBehaviour
 {
+    [SerializeField] private PrefabPlacer prefabPlacer;
     [SerializeField] private Image xpBarFillImage;
     private float lastRatio = 1f;
 
     private PlayerData playerData;
     private PlayerLevel playerLevel;
+
+    void OnEnable()
+    {
+        prefabPlacer.OnPlayerSpawned += PlayerSetup;
+    }
+
+    void OnDisable()
+    {
+        prefabPlacer.OnPlayerSpawned -= PlayerSetup;
+    }
+
+    private void PlayerSetup()
+    {
+        var player = GameManager.Instance.player;
+        if (player == null) return;
+        playerData = player.GetComponent<PlayerData>();
+        playerLevel = player.GetComponent<PlayerLevel>();
+    }
 
     void Start()
     {

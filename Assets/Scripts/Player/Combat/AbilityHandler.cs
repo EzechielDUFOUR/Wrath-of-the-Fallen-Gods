@@ -10,6 +10,7 @@ public class AbilityHandler : MonoBehaviour
         if(DivinityManager.Instance.mainDivinity.ability == null) return;
         ability1 = DivinityManager.Instance.mainDivinity.ability;
         
+        if(DivinityManager.Instance.secondaryDivinity == null) return;
         if(DivinityManager.Instance.secondaryDivinity.ability == null) return;
         ability2 = DivinityManager.Instance.secondaryDivinity.ability;
     }

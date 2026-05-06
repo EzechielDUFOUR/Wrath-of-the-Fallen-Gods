@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Aphrodite
   m_EditorClassIdentifier: 
   divinityName: 9
+  divinityColor: {r: 0.90588236, g: 0.30588236, b: 0.84313726, a: 1}
   bonus: 11
   bonusValue: 0.01
   malus: 5
   malusValue: 1
   levelUpgrade: 11
   levelUpgradeValue: 0.005
+  ability: {fileID: 0}

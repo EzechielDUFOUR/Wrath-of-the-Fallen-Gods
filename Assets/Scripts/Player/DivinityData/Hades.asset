@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Hades
   m_EditorClassIdentifier: 
   divinityName: 8
+  divinityColor: {r: 1, g: 0, b: 0.011764706, a: 1}
   bonus: 8
   bonusValue: 1
   malus: 5
   malusValue: 1
   levelUpgrade: 8
   levelUpgradeValue: 0.1
+  ability: {fileID: 0}

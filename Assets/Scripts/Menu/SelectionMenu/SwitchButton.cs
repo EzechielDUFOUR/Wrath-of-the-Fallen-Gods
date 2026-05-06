@@ -10,8 +10,8 @@ public class SwitchButton : MonoBehaviour
     void Awake()
     {
         button = GetComponent<Button>();
-        var rotateStatue = center.GetComponent<RotateStatue>();
-        if (button == null || rotateStatue == null) return;
-        button.onClick.AddListener(() => rotateStatue.MoveStatue(sens));
+        var ChangeSelectedStatue = center.GetComponent<ChangeSelectedStatue>();
+        if (button == null || ChangeSelectedStatue == null) return;
+        button.onClick.AddListener(() => ChangeSelectedStatue.MoveStatue(sens));
     }
 }

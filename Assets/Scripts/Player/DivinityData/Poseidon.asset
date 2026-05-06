@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Poseidon
   m_EditorClassIdentifier: 
   divinityName: 7
+  divinityColor: {r: 0, g: 0.90588236, b: 0.7647059, a: 1}
   bonus: 2
   bonusValue: 0.1
   malus: 5

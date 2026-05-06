@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Zeus
   m_EditorClassIdentifier: 
   divinityName: 3
+  divinityColor: {r: 0.90588236, g: 0.79607844, b: 0, a: 1}
   bonus: 3
   bonusValue: 0.2
   malus: 5
   malusValue: 1
   levelUpgrade: 3
   levelUpgradeValue: 0.1
+  ability: {fileID: 0}

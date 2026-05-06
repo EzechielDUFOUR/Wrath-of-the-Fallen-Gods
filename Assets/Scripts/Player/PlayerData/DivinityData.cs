@@ -19,7 +19,7 @@ public enum Stats
     ARMOR,
     JUMP_FORCE
 }
-
+ 
 public enum Divinity
 {
     [Description("Dionysos")]
@@ -53,6 +53,7 @@ public enum Divinity
 public class DivinityData : ScriptableObject
 {
     public Divinity divinityName;
+    public Color divinityColor;
     public Stats bonus;
     public float bonusValue;
     public Stats malus;

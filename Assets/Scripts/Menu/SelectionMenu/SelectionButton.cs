@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class SelectionButton : MonoBehaviour
 {
     public GameData data;
-    public RotateStatue rotateStatue;
+    public ChangeSelectedStatue ChangeSelectedStatue;
     public ChangeSelectedWeapon weaponSelector;
     private int step = 0;
     private Transform mainCamera;
@@ -18,7 +18,7 @@ public class SelectionButton : MonoBehaviour
     {
         if(step == 0)
         {
-            rotateStatue.ConfirmSelection();
+            ChangeSelectedStatue.ConfirmSelection();
             SwitchToWeaponMode();
             step++;
         }
@@ -31,8 +31,8 @@ public class SelectionButton : MonoBehaviour
 
     private void SwitchToWeaponMode()
     {
-        Button prevButton = rotateStatue.prevButton;
-        Button nextButton = rotateStatue.nextButton;
+        Button prevButton = ChangeSelectedStatue.prevButton;
+        Button nextButton = ChangeSelectedStatue.nextButton;
 
         prevButton.onClick.RemoveAllListeners();
         prevButton.onClick.AddListener(() => weaponSelector.SwitchWeapons(-1));
