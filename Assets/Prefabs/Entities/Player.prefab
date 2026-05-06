@@ -3154,7 +3154,7 @@ MonoBehaviour:
   _animator: {fileID: 6642072501951760548}
   maxAnimationSpeed: 7
   playerModel: {fileID: 778363434009121502}
-  timeToTargetSpeed: 0.15
+  timeToTargetSpeed: 0.1
   timeToStop: 0.005
   timeToTurn: 0.15
 --- !u!114 &4054425038471280907
