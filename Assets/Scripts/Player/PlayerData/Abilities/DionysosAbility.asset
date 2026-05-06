@@ -15,5 +15,5 @@ MonoBehaviour:
   cooldown: 5
   baseSize: 100
   prefab: {fileID: 3171462756550006810, guid: 67f71388200ab944b9bb46afb979ca53, type: 3}
-  healPerSecond: 5
+  healPerSecond: 1
   healDuration: 5
