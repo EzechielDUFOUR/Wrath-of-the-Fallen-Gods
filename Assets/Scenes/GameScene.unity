@@ -2716,6 +2716,27 @@ MonoBehaviour:
     yOffset: 0
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
+  - label: Portal
+    Prefabs:
+    - {fileID: 4438786419059469553, guid: 68138de562de712449479ff4ac37764c, type: 3}
+    mode: 0
+    countMin: 1
+    countMax: 1
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 80
+    minDistInter: 4
+    useClustering: 0
+    minPack: 3
+    maxPack: 8
+    clusterRadius: 4
+    minScale: {x: 0.5, y: 0.5, z: 0.5}
+    maxScale: {x: 0.5, y: 0.5, z: 0.5}
+    alignToNormal: 0
+    yOffset: 0
+    parent: {fileID: 1765930747}
+    internalPlacedPositions: []
 --- !u!1 &1218624869
 GameObject:
   m_ObjectHideFlags: 0
