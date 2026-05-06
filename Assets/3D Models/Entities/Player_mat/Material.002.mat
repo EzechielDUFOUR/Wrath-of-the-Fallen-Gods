@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Material.002
-  m_Shader: {fileID: -6465566751694194690, guid: 80bfb3f8f2f997c4f9f6475b66fc1275, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 7557fd4e5920e7745b0ce39a5331ee31, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -132,7 +132,9 @@ Material:
     - _UVSec: 0
     - _WorkflowMode: 1
     - _ZWrite: 1
+    - _isAresAbilityActivated: 0
     m_Colors:
+    - _AresColor: {r: 0.3867925, g: 0, b: 0.007423037, a: 0}
     - _BaseColor: {r: 0.69019616, g: 0.52941173, b: 0.3803922, a: 1}
     - _Color: {r: 0.69019616, g: 0.52941173, b: 0.38039213, a: 1}
     - _DissolveColor: {r: 23.968628, g: 7.278432, b: 0, a: 0}
