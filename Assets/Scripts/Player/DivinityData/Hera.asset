@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Hera
   m_EditorClassIdentifier: 
   divinityName: 10
+  divinityColor: {r: 0.7137255, g: 0.5647059, b: 0.90588236, a: 1}
   bonus: 1
   bonusValue: 0.01
   malus: 5
   malusValue: 1
   levelUpgrade: 1
   levelUpgradeValue: 0.01
+  ability: {fileID: 0}

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Hermes
   m_EditorClassIdentifier: 
   divinityName: 2
+  divinityColor: {r: 0.7137255, g: 0.3882353, b: 0.11764706, a: 1}
   bonus: 5
   bonusValue: 0.1
   malus: 0

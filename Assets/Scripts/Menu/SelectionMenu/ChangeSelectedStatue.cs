@@ -2,52 +2,65 @@ using UnityEngine;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine.UI;
+using UnityEngine.VFX;
 
-public class RotateStatue : MonoBehaviour
+public class ChangeSelectedStatue : MonoBehaviour
 {
     [SerializeField] private Transform centerPoint;
-    [SerializeField] private List<Transform> Statues;
+    [SerializeField] private List<Transform> statues;
     [SerializeField] private float duration = 1f;
     [SerializeField] private GameData data;
     [SerializeField] private float spacing = 10f;
-    public Button prevButton, nextButton, selectButton;
+    [SerializeField] private List<VisualEffect> vfxs;
+    [SerializeField] private List<ParticleSystem> lights;
+    [SerializeField] private GestionTiroir gestionTiroir;
 
+    public Button prevButton, nextButton, selectButton;
 
     private int currentIndex = 0;
     private bool isAnimating = false;
 
     void Awake()
     {
-        if (Statues == null || Statues.Count == 0) return;
+        if (statues == null || statues.Count == 0) return;
+
+        if (gestionTiroir == null)
+            gestionTiroir = FindObjectOfType<GestionTiroir>();
+
         float centerX = (centerPoint != null) ? centerPoint.localPosition.x : 0f;
-        for (int i = 0; i < Statues.Count; i++)
+        for (int i = 0; i < statues.Count; i++)
         {
-            if (Statues[i] == null) continue;
+            if (statues[i] == null) continue;
             float posX = centerX - spacing * i;
-            SetStatuePos(Statues[i], posX);
+            SetStatuePos(statues[i], posX);
         }
-        FindObjectOfType<GestionTiroir>().ChangerVase(currentIndex);
+
+        if (gestionTiroir != null)
+            gestionTiroir.ChangerVase(currentIndex);
     }
 
     public void MoveStatue(int sens)
     {
-        if (Statues == null || Statues.Count == 0) return;
-        if (centerPoint == null) { Debug.LogWarning("RotateStatue: centerPoint not set."); return; }
+        if (statues == null || statues.Count == 0) return;
+        if (centerPoint == null) { Debug.LogWarning("ChangeSelectedStatue: centerPoint not set."); return; }
         if (sens == 0) return;
         if (isAnimating) return;
 
-        int count = Statues.Count;
+        int count = statues.Count;
         int nextIndex = WrapIndex(currentIndex + sens, count);
         float centerX = centerPoint.localPosition.x;
 
-        FindObjectOfType<GestionTiroir>().ChangerVase(nextIndex);
+        if (gestionTiroir != null)
+            gestionTiroir.ChangerVase(nextIndex);
 
         isAnimating = true;
         SetButtonsInteractable(false);
 
+        StopVfxAndLights();
+
         var seq = DOTween.Sequence();
 
-        Transform curr = Statues[currentIndex];
+        Transform curr = statues[currentIndex];
         if (curr != null)
         {
             DOTween.Kill(curr);
@@ -55,7 +68,7 @@ public class RotateStatue : MonoBehaviour
             seq.Join(curr.DOLocalMoveX(targetXCurrent, duration).SetEase(Ease.InOutCubic));
         }
 
-        Transform next = Statues[nextIndex];
+        Transform next = statues[nextIndex];
         if (next != null)
         {
             DOTween.Kill(next);
@@ -71,6 +84,7 @@ public class RotateStatue : MonoBehaviour
                 isAnimating = false;
                 currentIndex = nextIndex;
                 SetButtonsInteractable(true);
+                ResumeVfxAndLights(next);
             });
             seq.Play();
         }
@@ -79,6 +93,61 @@ public class RotateStatue : MonoBehaviour
             isAnimating = false;
             currentIndex = nextIndex;
             SetButtonsInteractable(true);
+            ResumeVfxAndLights(next);
+        }
+    }
+
+    private void StopVfxAndLights()
+    {
+        if (vfxs != null)
+        {
+            foreach (var vfx in vfxs)
+                if (vfx != null) vfx.Stop();
+        }
+
+        if (lights != null)
+        {
+            foreach (var light in lights)
+            {
+                if (light == null) continue;
+                var l = light.lights;
+                l.enabled = false;
+            }
+        }
+    }
+
+    private void ResumeVfxAndLights(Transform next)
+    {
+        if (next == null) return;
+        var setter = next.GetComponent<DivinitySetter>();
+        if (setter == null) return;
+
+        Color targetColor = setter.divinity.divinityColor;
+
+        if (vfxs != null)
+        {
+            foreach (var vfx in vfxs)
+            {
+                if (vfx == null) continue;
+                vfx.SetVector4("Color", targetColor * 4);
+                vfx.Play();
+            }
+        }
+
+        if (lights != null)
+        {
+            foreach (var light in lights)
+            {
+                if (light == null) continue;
+                var main = light.main;
+                main.startColor = targetColor;
+
+                var l = light.lights;
+                l.enabled = true;
+
+                light.Clear();
+                light.Play();
+            }
         }
     }
 
@@ -103,9 +172,10 @@ public class RotateStatue : MonoBehaviour
         if (nextButton != null) nextButton.interactable = value;
         if (selectButton != null) selectButton.interactable = value;
     }
+
     public void ConfirmSelection()
     {
-        var divinity = Statues[currentIndex].GetComponent<DivinitySetter>();
+        var divinity = statues[currentIndex].GetComponent<DivinitySetter>();
         data.selectedDivinity = divinity.divinity;
     }
 }

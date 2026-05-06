@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Hephaistos
   m_EditorClassIdentifier: 
   divinityName: 11
+  divinityColor: {r: 0.34509805, g: 0.22352941, b: 0.22352941, a: 1}
   bonus: 7
   bonusValue: 1
   malus: 5
   malusValue: 1
   levelUpgrade: 7
   levelUpgradeValue: 0.15
+  ability: {fileID: 0}

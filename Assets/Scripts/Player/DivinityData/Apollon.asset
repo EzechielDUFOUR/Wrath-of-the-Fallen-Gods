@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Apollon
   m_EditorClassIdentifier: 
   divinityName: 1
+  divinityColor: {r: 0.90588236, g: 0.69803923, b: 0.27450982, a: 1}
   bonus: 12
   bonusValue: 0.1
   malus: 5
   malusValue: 1
   levelUpgrade: 12
   levelUpgradeValue: 0.02
+  ability: {fileID: 0}

@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: "Ath\xE9na"
   m_EditorClassIdentifier: 
   divinityName: 4
+  divinityColor: {r: 0.10980392, g: 0.61960787, b: 0.90588236, a: 1}
   bonus: 13
   bonusValue: 0.02
   malus: 5
   malusValue: 1
   levelUpgrade: 13
   levelUpgradeValue: 0.01
+  ability: {fileID: 0}

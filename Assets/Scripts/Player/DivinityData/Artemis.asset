@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Artemis
   m_EditorClassIdentifier: 
   divinityName: 6
+  divinityColor: {r: 0.4, g: 0.90588236, b: 0.22745098, a: 1}
   bonus: 6
   bonusValue: 0.1
   malus: 5
   malusValue: 1
   levelUpgrade: 6
   levelUpgradeValue: 0.01
+  ability: {fileID: 0}
