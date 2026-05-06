@@ -7,7 +7,7 @@ public enum WeaponType
     CONTACT
 }
 
-[CreateAssetMenu(fileName = "WeaponData", menuName = "Scriptable Objects/WeaponData")]
+[CreateAssetMenu(fileName = "WeaponData", menuName = "Scriptable Objects/Data/WeaponData")]
 
 public abstract class WeaponData : ScriptableObject
 {

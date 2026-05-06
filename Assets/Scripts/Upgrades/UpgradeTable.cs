@@ -10,7 +10,7 @@ public enum Rarity
     Legendary = 4
 }
 
-[CreateAssetMenu(fileName = "UpgradeTable", menuName = "Scriptable Objects/UpgradeTable")]
+[CreateAssetMenu(fileName = "UpgradeTable", menuName = "Scriptable Objects/Tables/UpgradeTable")]
 public class UpgradeTable : ScriptableObject
 {
     // Probabilités des raretés

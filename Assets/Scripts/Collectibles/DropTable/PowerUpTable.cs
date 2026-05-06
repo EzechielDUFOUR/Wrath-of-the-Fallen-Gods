@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "PowerUpTable", menuName = "Scriptable Objects/PowerUpTable")]
+[CreateAssetMenu(fileName = "PowerUpTable", menuName = "Scriptable Objects/Tables/PowerUpTable")]
 public class PowerUpTable : ScriptableObject
 {
     public List<DropEntry> PowerUps;

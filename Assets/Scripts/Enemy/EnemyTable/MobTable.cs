@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-[CreateAssetMenu(fileName = "MobTable", menuName = "Scriptable Objects/MobTable")]
+[CreateAssetMenu(fileName = "MobTable", menuName = "Scriptable Objects/Tables/MobTable")]
 public class MobTable : ScriptableObject
 {
     [System.Serializable]

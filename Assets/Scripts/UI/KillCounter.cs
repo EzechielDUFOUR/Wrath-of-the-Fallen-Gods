@@ -4,7 +4,7 @@ using TMPro;
 public class KillCounter : MonoBehaviour
 {
     private TextMeshProUGUI killCounter;
-    private int kills;
+    public int kills;
     void Start()
     {
         killCounter = GetComponent<TextMeshProUGUI>();
