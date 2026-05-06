@@ -52,7 +52,7 @@ public class DamageIndicator : MonoBehaviour
         if (textMesh == null) textMesh = GetComponent<TextMeshProUGUI>();
         if (cam == null) cam = Camera.main;
 
-        textMesh.text = Mathf.RoundToInt(damage).ToString();
+        textMesh.text = damage < 1 ? damage.ToString("F1") : Mathf.RoundToInt(damage).ToString();
         textMesh.color = color;
 
         float finalDuration = Mathf.Max(0.12f, duration + Random.Range(durationRandom.x, durationRandom.y));
