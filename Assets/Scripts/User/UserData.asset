@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb3edd1ea0fff844098f0419105762cf, type: 3}
   m_Name: UserData
   m_EditorClassIdentifier: 
+  killAmount: 23
+  bestKillAmount: 23
