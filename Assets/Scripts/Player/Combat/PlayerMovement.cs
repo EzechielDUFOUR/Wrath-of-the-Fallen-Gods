@@ -1,3 +1,4 @@
+using System.Data.Common;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider))]
@@ -12,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private LayerMask interactableMask;
     [SerializeField] private Vector3 groundCheckHalfExtents = new Vector3(0.22f, 0.05f, 0.22f);
     [SerializeField] private float groundCheckYOffset = 0.02f;
+    [SerializeField] private float voidCheckY = -20f;
 
     [Header("Movement Settings")]
     [SerializeField] private Transform cameraTransform;
@@ -70,6 +72,7 @@ public class PlayerMovement : MonoBehaviour
         HandleInputs();
         CheckGround();
         HandleJump();
+        CheckVoid();
 
         // Rotation du playerModel selon sa direction
         Vector3 moveDirection = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
@@ -124,6 +127,11 @@ public class PlayerMovement : MonoBehaviour
         {
             isJumping = false;
         }
+    }
+
+    private void CheckVoid()
+    {
+        if(transform.position.y <= voidCheckY) PlayerHealth.Instance.TakeDamage(99999f, transform.position);
     }
 
     private void HandleJump()
