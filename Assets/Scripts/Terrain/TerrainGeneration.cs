@@ -199,9 +199,28 @@ public class TerrainGeneration : MonoBehaviour
             }
         }
 
+        Vector2[] uvs = new Vector2[vertices.Length];
+
+        for (int z = 0; z <= zSize; z++)
+        {
+            for (int x = 0; x <= xSize; x++)
+            {
+                int index = z * (xSize + 1) + x;
+
+                Vector2 uv = new Vector2((float)x / xSize, (float)z / zSize);
+
+                // TOP
+                uvs[index] = uv;
+
+                // BOTTOM
+                uvs[index + vertCount] = uv;
+            }
+        }
+
         mesh.Clear();
         mesh.vertices = vertices;
         mesh.triangles = triangles.ToArray();
+        mesh.uv = uvs;
         mesh.RecalculateNormals();
 
         GetComponent<MeshCollider>().sharedMesh = mesh;
