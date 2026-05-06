@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3351776763711703274}
   - component: {fileID: 1083974678529174431}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Hitbox_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63,7 +63,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2237241272458186889}
   - component: {fileID: 4139768549475935615}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Hitbox_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -116,7 +116,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2602095113635904403}
   - component: {fileID: 3163303633929295351}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Hitbox_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -169,7 +169,7 @@ GameObject:
   m_Component:
   - component: {fileID: 555113525559453043}
   - component: {fileID: 4579587776096201406}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Hitbox_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -259,6 +259,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: d290a90cc8b395549a7abfa610eb3b27, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1679415672554539764, guid: d290a90cc8b395549a7abfa610eb3b27, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d290a90cc8b395549a7abfa610eb3b27, type: 3}
       propertyPath: m_Name

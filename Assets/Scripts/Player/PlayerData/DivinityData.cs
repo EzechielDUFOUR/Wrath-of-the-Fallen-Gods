@@ -48,7 +48,7 @@ public enum Divinity
     HEPHAISTOS,
 }
 
-[CreateAssetMenu(fileName = "Divinity", menuName = "Scriptable Objects/DivinityData")]
+[CreateAssetMenu(fileName = "Divinity", menuName = "Scriptable Objects/Data/DivinityData")]
 
 public class DivinityData : ScriptableObject
 {

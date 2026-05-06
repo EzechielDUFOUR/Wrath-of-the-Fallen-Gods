@@ -6,7 +6,7 @@ using System.Collections;
 
 public class PlayerHealth : MonoBehaviour
 {
-    public static PlayerHealth Instance{get; private set;}
+    public static PlayerHealth Instance {get; private set;}
     public float currentHealth; 
     public float maxHealth;
     private float oldCoef;

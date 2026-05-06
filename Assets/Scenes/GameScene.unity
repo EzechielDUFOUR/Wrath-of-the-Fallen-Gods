@@ -1925,37 +1925,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &809648757
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 809648758}
-  m_Layer: 0
-  m_Name: InputManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &809648758
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 809648757}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 301.85123, y: -1.0885636, z: 223.64671}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2100962592}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -2721,6 +2690,27 @@ MonoBehaviour:
     clusterRadius: 4
     minScale: {x: 4, y: 4, z: 4}
     maxScale: {x: 4, y: 4, z: 4}
+    alignToNormal: 0
+    yOffset: 0
+    parent: {fileID: 1765930747}
+    internalPlacedPositions: []
+  - label: Weapons
+    Prefabs:
+    - {fileID: 8361569321297688848, guid: 5ffd674e526a9ab43b598415861e6be4, type: 3}
+    mode: 0
+    countMin: 2
+    countMax: 3
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 80
+    minDistInter: 3
+    useClustering: 0
+    minPack: 3
+    maxPack: 8
+    clusterRadius: 4
+    minScale: {x: 1.3, y: 1.3, z: 1.3}
+    maxScale: {x: 1.3, y: 1.3, z: 1.3}
     alignToNormal: 0
     yOffset: 0
     parent: {fileID: 1765930747}
@@ -4049,7 +4039,6 @@ Transform:
   - {fileID: 462410297}
   - {fileID: 114638430}
   - {fileID: 1940188039}
-  - {fileID: 809648758}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3257462900132956

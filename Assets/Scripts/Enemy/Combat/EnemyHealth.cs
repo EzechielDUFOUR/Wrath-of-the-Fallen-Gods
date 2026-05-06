@@ -64,7 +64,7 @@ public class EnemyHealth : MonoBehaviour
         StartCoroutine(DeathAnimation());
     }
 
-    public void DieWithNoAnimation()
+    public void DieToDeathPulse()
     {
         foreach(Projectile projectile in targettingProjectiles)
         {
@@ -78,10 +78,7 @@ public class EnemyHealth : MonoBehaviour
 
         LootManager.Instance.InstantiateLoot(enemyType.dropTable, lootParent, transform);
 
-        OnEnemyDied?.Invoke();
-        // On invoke l'event OnEnemyDied lors de la mort de l'ennemi.
-        // Dans KillCounter.cs on a abonné IncrementCounter qui se fait donc trigger par l'event.
-        // Résultat : le compteur de kills est incrémenté
+        // On ne register pas la mort dans le compteur 
 
         //Destroy(gameObject);
         var cap = GetComponent<CapsuleCollider>();
@@ -91,7 +88,7 @@ public class EnemyHealth : MonoBehaviour
             cap.excludeLayers |= (1 << layerToExclude);
             targetCollider.excludeLayers |= (1 << layerToExclude);
         }
-        Destroy(gameObject);
+        StartCoroutine(DeathAnimation());
     }
     
     public void TakeDamage(float damage, bool isCritical = false)

@@ -1,20 +1,9 @@
+using System.Data.Common;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider))]
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField, Range(0f, 89f)] private float slideBoostMinAngle = 10f;
-    [SerializeField] private float mildSlopeFriction = 0.9f;
-    [SerializeField, Range(0f, 89f)] private float autoSlideMinAngle = 45f;
-    [SerializeField] private float walkAcceleration = 40f;
-    [SerializeField] private float walkDeceleration = 60f;
-    [SerializeField] private float airAcceleration = 15f;
-    [SerializeField] private float slideSlopeFriction = 0.25f;
-    [SerializeField] private float slideSteerLerp = 8f;
-    [SerializeField] private float maxSlideSpeedMultiplier = 3.5f;
-    private RaycastHit slopeHit;
-    private bool hasSlopeHit;
-    private float slopeAngle;
     private RigidbodyConstraints constraintsBeforeStun;
 
     [Header("Detection Settings")]
@@ -24,19 +13,15 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private LayerMask interactableMask;
     [SerializeField] private Vector3 groundCheckHalfExtents = new Vector3(0.22f, 0.05f, 0.22f);
     [SerializeField] private float groundCheckYOffset = 0.02f;
-    [SerializeField] private float slopeRaycastDistance = 0.8f;
+    [SerializeField] private float voidCheckY = -20f;
 
     [Header("Movement Settings")]
     [SerializeField] private Transform cameraTransform;
-    [SerializeField] private float slideForce = 300f;
-    [SerializeField] private float slideFriction = 1f;
-    [SerializeField] private float stopSpeedThreshold = 0.5f;
 
     [Header("State (Debug)")]
     [SerializeField] private bool isGrounded;
     [SerializeField] private bool isJumping;
     [SerializeField] private bool isStunned;
-    public bool isSliding;
 
     private Rigidbody rb;
     private float horizontalInput;
@@ -46,7 +31,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private float maxAnimationSpeed;
     [SerializeField] private Transform playerModel;
-
+    [SerializeField] private float timeToTargetSpeed = 0.15f;
+    [SerializeField] private float timeToStop = 0.04f;
+    [SerializeField] private float timeToTurn = 0.08f;
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -64,7 +51,6 @@ public class PlayerMovement : MonoBehaviour
 
         if (isStunned)
         {
-            isSliding = false;
             constraintsBeforeStun = rb.constraints;
 
             Vector3 v = rb.linearVelocity;
@@ -86,7 +72,7 @@ public class PlayerMovement : MonoBehaviour
         HandleInputs();
         CheckGround();
         HandleJump();
-        HandleSlideState();
+        CheckVoid();
 
         // Rotation du playerModel selon sa direction
         Vector3 moveDirection = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
@@ -107,19 +93,16 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            _animator.SetFloat("maxAnimationSpeed", maxAnimationSpeed);
+            _animator.SetFloat("AnimationSpeed", maxAnimationSpeed);
         }
         _animator.SetBool("Jumping", isJumping);
         _animator.SetBool("Grounded", isGrounded);
-        _animator.SetBool("Sliding", isSliding);
     }
 
     void FixedUpdate()
     {
         if (isStunned) return;
 
-        bool autoSlopeSlide = isGrounded && hasSlopeHit && slopeAngle >= autoSlideMinAngle;
-        if (isSliding || autoSlopeSlide) SlidingMovement();
         else StandardMovement();
     }
 
@@ -140,26 +123,15 @@ public class PlayerMovement : MonoBehaviour
             QueryTriggerInteraction.Ignore
         );
 
-        if (isGrounded)
+        if (!isGrounded)
         {
-            LayerMask slopeMask = groundMask | environmentMask;
-            hasSlopeHit = Physics.Raycast(
-                groundCheck.position + Vector3.up * 0.1f,
-                Vector3.down,
-                out slopeHit,
-                slopeRaycastDistance + 0.2f,
-                slopeMask,
-                QueryTriggerInteraction.Ignore
-            );
-
-            slopeAngle = hasSlopeHit ? Vector3.Angle(Vector3.up, slopeHit.normal) : 0f;
-        }
-        else
-        {
-            hasSlopeHit = false;
-            slopeAngle = 0f;
             isJumping = false;
         }
+    }
+
+    private void CheckVoid()
+    {
+        if(transform.position.y <= voidCheckY) PlayerHealth.Instance.TakeDamage(99999f, transform.position);
     }
 
     private void HandleJump()
@@ -172,94 +144,42 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    private void HandleSlideState()
-    {
-        // Start slide
-        if (Input.GetKey(KeyCode.LeftShift) && !isSliding && isGrounded)
-        {
-            isSliding = true;
-        }
-        
-        // Stop slide
-        if (isSliding && !Input.GetKey(KeyCode.LeftShift))
-        {
-            isSliding = false;
-        }
-    }
-
-
     private void StandardMovement()
     {
-        Vector3 moveDir = GetCameraRelativeDirection();
+        Vector3 inputDir = GetCameraRelativeDirection();
         float targetSpeed = PlayerData.Instance.moveSpeed * PlayerData.Instance.coefMoveSpeed;
 
-        Vector3 targetXZ = moveDir * targetSpeed;
         Vector3 currentXZ = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+        float currentSpeed = currentXZ.magnitude;
+        Vector3 currentDir = currentXZ.sqrMagnitude > 0.001f ? currentXZ.normalized : inputDir;
 
-        float accel = isGrounded
-            ? (moveDir.sqrMagnitude > 0.001f ? walkAcceleration : walkDeceleration)
-            : airAcceleration;
+        float timeToTarget = isGrounded
+            ? (inputDir.sqrMagnitude > 0.001f ? timeToTargetSpeed : timeToStop)
+            : (inputDir.sqrMagnitude > 0.001f ? timeToTargetSpeed * 1.4f : timeToStop * 1.4f);
 
-        Vector3 newXZ = Vector3.MoveTowards(currentXZ, targetXZ, accel * Time.fixedDeltaTime);
-        rb.linearVelocity = new Vector3(newXZ.x, rb.linearVelocity.y, newXZ.z);
+        float turnRadians = Mathf.PI / Mathf.Max(timeToTurn, 0.0001f) * Time.fixedDeltaTime;
 
-        // Empêche la glisse passive sur pente "marchable" quand pas d'input
-        if (isGrounded && moveDir.sqrMagnitude < 0.001f && hasSlopeHit && slopeAngle < autoSlideMinAngle)
+        Vector3 newDir;
+        float newSpeed;
+
+        if (inputDir.sqrMagnitude < 0.001f)
         {
-            Vector3 gravityAlongSlope = Vector3.ProjectOnPlane(Physics.gravity, slopeHit.normal);
-            rb.AddForce(-gravityAlongSlope, ForceMode.Acceleration);
-        }
-    }
-
-    private void SlidingMovement()
-    {
-        Vector3 inputDir = GetCameraRelativeDirection();
-
-        Vector3 xz = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-        float speed = xz.magnitude;
-
-        bool slopeGivesBoost = isGrounded && hasSlopeHit && slopeAngle >= slideBoostMinAngle;
-
-        if (inputDir.sqrMagnitude > 0.001f && speed > 0.1f)
-        {
-            Vector3 steeredDir = Vector3.Slerp(xz.normalized, inputDir, slideSteerLerp * Time.fixedDeltaTime).normalized;
-            xz = steeredDir * speed;
-        }
-
-        if (slopeGivesBoost)
-        {
-            Vector3 downhill = Vector3.ProjectOnPlane(Vector3.down, slopeHit.normal).normalized;
-            float slope01 = Mathf.InverseLerp(slideBoostMinAngle, 80f, slopeAngle);
-
-            float accel = slideForce
-                * Mathf.Lerp(0f, 1f, slope01)
-                * PlayerData.Instance.coefMoveSpeed;
-
-            xz += downhill * accel * Time.fixedDeltaTime;
-
-            float friction01 = Mathf.InverseLerp(slideBoostMinAngle, autoSlideMinAngle, slopeAngle);
-            float friction = Mathf.Lerp(mildSlopeFriction, slideSlopeFriction, friction01);
-
-            xz = Vector3.MoveTowards(xz, Vector3.zero, friction * Time.fixedDeltaTime);
+            // Aucun input : on freine tout droit, sans tourner
+            newDir = currentDir;
+            targetSpeed = 0f;
         }
         else
         {
-            xz = Vector3.MoveTowards(xz, Vector3.zero, slideFriction * Time.fixedDeltaTime);
+            // Input présent : interpolation de la direction
+            newDir = Vector3.RotateTowards(currentDir, inputDir, turnRadians, 0f).normalized;
         }
 
-        float walkSpeed = PlayerData.Instance.moveSpeed * PlayerData.Instance.coefMoveSpeed;
-        float maxSlideSpeed = walkSpeed * maxSlideSpeedMultiplier;
-        if (xz.magnitude > maxSlideSpeed)
-        {
-            xz = xz.normalized * maxSlideSpeed;
-        }
+        float speedDelta = targetSpeed - currentSpeed;
+        float maxDelta = (speedDelta / Mathf.Max(timeToTarget, 0.0001f)) * Time.fixedDeltaTime;
+        newSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, Mathf.Abs(maxDelta));
 
-        rb.linearVelocity = new Vector3(xz.x, rb.linearVelocity.y, xz.z);
-
-        if (!slopeGivesBoost && xz.magnitude < stopSpeedThreshold)
-        {
-            isSliding = false;
-        }
+        Vector3 newXZ = newSpeed > 0.001f ? newDir * newSpeed : Vector3.zero;
+        rb.linearVelocity = new Vector3(newXZ.x, rb.linearVelocity.y, newXZ.z);
     }
 
     private Vector3 GetCameraRelativeDirection()
@@ -278,6 +198,5 @@ public class PlayerMovement : MonoBehaviour
         Gizmos.color = Color.red;
         Vector3 boxCenter = groundCheck.position + Vector3.up * groundCheckYOffset;
         Gizmos.DrawWireCube(boxCenter, groundCheckHalfExtents * 2f);
-        Gizmos.DrawLine(groundCheck.position, groundCheck.position + Vector3.down * slopeRaycastDistance);
     }
 }

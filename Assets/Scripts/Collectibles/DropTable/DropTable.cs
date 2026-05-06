@@ -13,7 +13,7 @@ public struct DropResult
     }
 }
 
-[CreateAssetMenu(fileName = "DropTable", menuName = "Scriptable Objects/DropTable")]
+[CreateAssetMenu(fileName = "DropTable", menuName = "Scriptable Objects/Tables/DropTable")]
 
 // Gestion de drops random et garantis, à partir d'un lootpool (droptable)
 
