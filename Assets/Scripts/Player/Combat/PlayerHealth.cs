@@ -57,7 +57,7 @@ public class PlayerHealth : MonoBehaviour
         foreach (SkinnedMeshRenderer smr in allMeshs)
         {
             allMaterials.AddRange(smr.materials);
-        }  
+        }
     }
 
     void Update()

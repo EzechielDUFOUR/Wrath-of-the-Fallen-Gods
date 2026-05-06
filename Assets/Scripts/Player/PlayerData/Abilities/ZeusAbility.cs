@@ -1,0 +1,53 @@
+using UnityEngine;
+using UnityEngine.VFX;
+
+[CreateAssetMenu(fileName = "ZeusAbility", menuName = "Scriptable Objects/Abilities/ZeusAbility")]
+public class ZeusAbility : DivinityAbility
+{
+    [SerializeField] private float damageMultiplier;
+    [SerializeField] private GameObject lightningPrefab;
+    [SerializeField] private float  range;
+    public override void UseAbility()
+    {
+        PlayerSetup player = GameManager.Instance.player;
+
+        float radius = PlayerData.Instance.coefAttackRange * range;
+        Collider[] results = new Collider[128];
+
+        // Utilise le point central du joueur si disponible
+        Vector3 origin = player != null && player.centerPoint != null ? player.centerPoint.position : Vector3.zero;
+
+        // Récupère la LayerMask depuis PlayerShoot si le composant existe
+        PlayerShoot shooter = player != null ? player.GetComponent<PlayerShoot>() : null;
+        int hitCount = 0;
+        if (shooter != null)
+        {
+            hitCount = Physics.OverlapSphereNonAlloc(origin, radius, results, shooter.enemyLayer);
+        }
+        else
+        {
+            hitCount = Physics.OverlapSphereNonAlloc(origin, radius, results);
+        }
+
+        for (int i = 0; i < hitCount; i++)
+            {
+                Collider c = results[i];
+                if (c == null) continue;
+
+                EnemyHealth enemy = c.GetComponentInParent<EnemyHealth>();
+                if (enemy == null) continue;
+
+                // Instancie un VFX lightning sur la position de l'ennemi
+                if (lightningPrefab != null)
+                {
+                    GameObject vfxObj = Object.Instantiate(lightningPrefab, enemy.transform.position, Quaternion.identity);
+                    VisualEffect vfx = vfxObj.GetComponent<VisualEffect>();
+                    if (vfx != null) vfx.Play();
+                    Object.Destroy(vfxObj, 1.2f);
+                }
+
+                float dealtDamage = damageMultiplier * PlayerData.Instance.coefDamage;
+                enemy.TakeDamage(dealtDamage, false);
+            }
+    }
+}
