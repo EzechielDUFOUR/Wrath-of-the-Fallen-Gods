@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Club
   m_EditorClassIdentifier: 
   weaponName: Club
-  attackDamage: 10
+  attackDamage: 20
   attackSpeed: 1
   enemyLayer:
     serializedVersion: 2

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be611943a172b78499f992ce63dfaec4, type: 3}
+  m_Name: HephaistosAbility
+  m_EditorClassIdentifier: 
+  cooldown: 5
+  hephaistosAbility: {fileID: 6494603190431706835, guid: 2776302ec41fc094abdf47ce4dd5b9bf, type: 3}
+  WeaponPrefabs:
+  - {fileID: 6951339176444030889, guid: 2fb082fd4cd7dc243b227d9d603d0ec6, type: 3}
+  - {fileID: 6951339176444030889, guid: 78a9a36e289ed3f4bbce0e97e8126f88, type: 3}
+  - {fileID: 6951339176444030889, guid: d7bb5d4a940bca0488d64905570488e1, type: 3}
+  - {fileID: 6951339176444030889, guid: 63d86bf9d205d7a40b369a3d4f85f8d2, type: 3}
+  - {fileID: 6951339176444030889, guid: c70a71cd1e924cf469eb8541a45e6fa0, type: 3}
+  - {fileID: 6951339176444030889, guid: e63aa1372caa9b44389c61688b831ac9, type: 3}
+  abilityParent: {fileID: 0}
+  duration: 7

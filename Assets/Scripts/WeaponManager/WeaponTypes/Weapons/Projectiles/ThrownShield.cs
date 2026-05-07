@@ -21,7 +21,11 @@ public class ThrownShield : Projectile
         startPos = transform.position;
         reboundRange = PlayerData.Instance.coefAttackRange * attackRange;
         initialTarget = target;
-        rangeWeapon = WeaponManager.Instance.equippedWeapon as RangeWeaponData;
+        rangeWeapon = sourceWeapon as RangeWeaponData;
+        if (rangeWeapon == null)
+        {
+            rangeWeapon = WeaponManager.Instance.equippedWeapon as RangeWeaponData;
+        }
 
         if (target != null)
         {

@@ -7,9 +7,10 @@ public class WeaponManager : MonoBehaviour
 
     [Header("Equipped Weapon")]
     public WeaponData equippedWeapon;
+    public WeaponData temporaryEquippedWeapon;
     public GameData data;
 
-    private Transform selectedWeaponPrefab;
+    private Transform selectedWeaponPrefab_R;
 
     private void Awake()
     {
@@ -37,14 +38,14 @@ public class WeaponManager : MonoBehaviour
             return;
         }
 
-        selectedWeaponPrefab = data.selectedWeapon;
-        if (selectedWeaponPrefab == null)
+        selectedWeaponPrefab_R = data.selectedWeapon;
+        if (selectedWeaponPrefab_R == null)
         {
             Debug.LogWarning("WeaponManager: no selected weapon prefab in GameData.");
             return;
         }
 
-        WeaponDataContainer container = selectedWeaponPrefab.GetComponent<WeaponDataContainer>();
+        WeaponDataContainer container = selectedWeaponPrefab_R.GetComponent<WeaponDataContainer>();
         if (container == null || container.weaponData == null)
         {
             Debug.LogError("WeaponManager: selected prefab has no WeaponDataContainer / weaponData.");
@@ -56,10 +57,10 @@ public class WeaponManager : MonoBehaviour
 
     private void EquipSelectedWeaponVisual()
     {
-        if (selectedWeaponPrefab == null)
+        if (selectedWeaponPrefab_R == null)
         {
             ResolveSelectedWeaponData();
-            if (selectedWeaponPrefab == null) return;
+            if (selectedWeaponPrefab_R == null) return;
         }
 
         PlayerSetup player = GameManager.Instance.player;
@@ -76,7 +77,8 @@ public class WeaponManager : MonoBehaviour
             return;
         }
 
-        poser.EquipWeapon(selectedWeaponPrefab.gameObject);
+        // poser.EquipWeapon(selectedWeaponPrefab_L.gameObject, WeaponPoser.Hand.Left); -> pour la capacité d'hephaistos
+        poser.EquipWeapon(selectedWeaponPrefab_R.gameObject, WeaponPoser.Hand.Right);
     }
 
     public void AddWeapon(WeaponData weapon)

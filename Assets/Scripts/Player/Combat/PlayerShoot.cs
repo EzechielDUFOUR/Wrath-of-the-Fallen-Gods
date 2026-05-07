@@ -9,8 +9,8 @@ public class PlayerShoot : MonoBehaviour
     public Transform player;
     public Transform projectileParent;
     public LayerMask enemyLayer;
-    public WeaponData equippedWeapon;
-    private float weaponTimer;
+    public WeaponData equippedWeapon, temporaryEquippedWeapon;
+    private float weaponTimer, temporaryWeaponTimer;
     [SerializeField] private Transform center;
 
     void Start()
@@ -24,15 +24,23 @@ public class PlayerShoot : MonoBehaviour
 
     void Update()
     { 
-        if(equippedWeapon == null)
-            return;
-
+        // Arme équipée
+        if(equippedWeapon == null) return;
         weaponTimer += Time.deltaTime;
 
         float interval = 1f / (equippedWeapon.attackSpeed * PlayerData.Instance.coefAttackSpeed);
 
-        if(weaponTimer >= interval){
+        if(weaponTimer >= interval)
             if (equippedWeapon.Attack()) weaponTimer = 0f;
-        }
+
+        // Arme temporaire d'hephaistos
+        temporaryEquippedWeapon = WeaponManager.Instance.temporaryEquippedWeapon;
+        if(temporaryEquippedWeapon == null) return;
+        temporaryWeaponTimer += Time.deltaTime;
+        
+        float tempInterval = 1f / (temporaryEquippedWeapon.attackSpeed * PlayerData.Instance.coefAttackSpeed);
+        
+        if(temporaryWeaponTimer >= tempInterval)
+            if(temporaryEquippedWeapon.Attack()) temporaryWeaponTimer = 0f;
     }
 }

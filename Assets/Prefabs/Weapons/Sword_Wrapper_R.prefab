@@ -277,7 +277,7 @@ GameObject:
   - component: {fileID: 8041811766797372206}
   - component: {fileID: 5046156299690834531}
   m_Layer: 0
-  m_Name: Sword Wrapper
+  m_Name: Sword_Wrapper_R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

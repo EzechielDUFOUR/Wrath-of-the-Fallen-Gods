@@ -53,12 +53,16 @@ public class Arrow : Projectile
                 
                 // On vérifie que l'arme actuelle est une arme à distance (RangeWeaponData)
                 // Si c'est le cas, on la met dans la variable "rangeWeapon"
-                if (WeaponManager.Instance.equippedWeapon is RangeWeaponData rangeWeapon)
+                RangeWeaponData rangeWeapon = sourceWeapon as RangeWeaponData;
+                if (rangeWeapon == null)
                 {
-                    // On utilise "rangeWeapon" pour accéder à la méthode !
+                    rangeWeapon = WeaponManager.Instance.equippedWeapon as RangeWeaponData;
+                }
+
+                if (rangeWeapon != null)
+                {
                     List<Transform> newTarget = rangeWeapon.FindClosestEnemies(retargetRange, transform, 1);
-                    
-                    if(newTarget.Count != 0)
+                    if (newTarget.Count != 0)
                     {
                         target = newTarget[0];
                         if (target != null) dir = (target.position - transform.position).normalized;

@@ -4,7 +4,8 @@ using UnityEngine.UI;
 
 public class ChangeSelectedWeapon : MonoBehaviour
 {
-    [SerializeField] private List<GameObject> WeaponPrefabs;
+    [SerializeField] private List<GameObject> WeaponPrefabs_R;
+    [SerializeField] private List<GameObject> WeaponPrefabs_L;
     [SerializeField] private GameData data;
     [SerializeField] private WeaponPoser weaponPoser;
 
@@ -12,22 +13,22 @@ public class ChangeSelectedWeapon : MonoBehaviour
 
     void Awake()
     {
-        if(WeaponPrefabs == null || WeaponPrefabs.Count == 0) return;
+        if(WeaponPrefabs_R == null || WeaponPrefabs_R.Count == 0 || WeaponPrefabs_L == null || WeaponPrefabs_L.Count == 0) return;
     }
 
     void Start()
     {
-        weaponPoser.EquipWeapon(WeaponPrefabs[0]);
+        weaponPoser.EquipWeapon(WeaponPrefabs_R[0], WeaponPoser.Hand.Right);
     }
 
     public void SwitchWeapons(int sens)
     {
-        if (WeaponPrefabs == null || WeaponPrefabs.Count == 0 || sens == 0 || weaponPoser == null) return;
-        int count = WeaponPrefabs.Count;
+        if (WeaponPrefabs_R == null || WeaponPrefabs_R.Count == 0 || WeaponPrefabs_L == null || WeaponPrefabs_L.Count == 0 || sens == 0 || weaponPoser == null) return;
+        int count = WeaponPrefabs_R.Count;
         int nextIndex = WrapIndex(currentIndex + sens, count);
 
         currentIndex = nextIndex;
-        weaponPoser.EquipWeapon(WeaponPrefabs[currentIndex]);
+        weaponPoser.EquipWeapon(WeaponPrefabs_R[currentIndex], WeaponPoser.Hand.Right);
     }
 
     int WrapIndex(int i, int count)
@@ -40,7 +41,8 @@ public class ChangeSelectedWeapon : MonoBehaviour
 
     public void ConfirmSelection()
     {
-        data.selectedWeapon = WeaponPrefabs[currentIndex].transform;
+        data.selectedWeapon = WeaponPrefabs_R[currentIndex].transform;
+        // data.selectedWeapon_L = WeaponPrefabs_L[currentIndex].transform;
     }
 
 }
