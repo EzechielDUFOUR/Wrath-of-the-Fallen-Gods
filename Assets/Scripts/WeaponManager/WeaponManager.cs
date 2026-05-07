@@ -76,7 +76,8 @@ public class WeaponManager : MonoBehaviour
             return;
         }
 
-        poser.EquipWeapon(selectedWeaponPrefab.gameObject);
+        poser.EquipWeapon(selectedWeaponPrefab.gameObject, WeaponPoser.Hand.Left);
+        poser.EquipWeapon(selectedWeaponPrefab.gameObject, WeaponPoser.Hand.Right);
     }
 
     public void AddWeapon(WeaponData weapon)

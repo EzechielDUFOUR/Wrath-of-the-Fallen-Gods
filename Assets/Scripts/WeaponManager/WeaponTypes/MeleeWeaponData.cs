@@ -18,12 +18,15 @@ public abstract class MeleeWeaponData : WeaponData
     // Chaque arme define sa propre hitbox ici (box, sphere, cone, etc.)
     protected abstract int CollectHitsNonAlloc(Transform origin, Collider[] results, Vector3 direction);
 
-    protected virtual Transform ResolveAttackOrigin(PlayerSetup player)
+    protected virtual Transform ResolveAttackOrigin(PlayerSetup player, WeaponPoser.Hand hand)
     {
         WeaponPoser poser = player.GetComponentInChildren<WeaponPoser>();
-        if (poser != null && poser.weaponSlot != null) return poser.weaponSlot;
-        if (player.centerPoint != null) return player.centerPoint;
-        return player.transform;
+        if (poser == null) return player.centerPoint != null ? player.centerPoint : player.transform;
+
+        Transform slot = (hand == WeaponPoser.Hand.Right) ? poser.rightWeaponSlot : poser.leftWeaponSlot;
+        if (slot != null) return slot;
+
+        return player.centerPoint != null ? player.centerPoint : player.transform;
     }
 
     protected void EnsureBuffer()
