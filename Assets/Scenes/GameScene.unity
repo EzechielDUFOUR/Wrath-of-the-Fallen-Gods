@@ -2434,7 +2434,7 @@ MonoBehaviour:
     - {fileID: 825194434556910495, guid: 20ba675040a33d248b312f6653258f61, type: 3}
     mode: 0
     countMin: 200
-    countMax: 250
+    countMax: 300
     percentage: 0
     isPriority: 0
     isStatue: 0

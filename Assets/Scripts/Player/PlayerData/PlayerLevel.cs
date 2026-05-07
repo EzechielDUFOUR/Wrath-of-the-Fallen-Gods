@@ -127,9 +127,6 @@ public class PlayerLevel : MonoBehaviour
             case Stats.AMOUNT:
                 playerData.amount += value;
                 break;
-            case Stats.DURATION:
-                playerData.duration += value;
-                break;
             case Stats.CRIT_RATE:
                 playerData.critRate += value;
                 break;
@@ -141,6 +138,9 @@ public class PlayerLevel : MonoBehaviour
                 break;
             case Stats.ARMOR:
                 playerData.armor += value;
+                break;
+            case Stats.DURATION:
+                playerData.coefDuration += value;
                 break;
             default:
                 break;

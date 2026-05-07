@@ -168,6 +168,12 @@ public class LevelUpUI : MonoBehaviour
                 symbol = "";
                 sprite = spriteList[13];
             }
+            else if(upgrade.affectedStat == Stats.DURATION)
+            {
+                before = PlayerData.Instance.coefDuration;
+                after = before + optionBonus;
+                sprite = spriteList[4];
+            }
 
             if (symbol == "%") {before*=100; after*=100;}
 
@@ -242,9 +248,9 @@ public class LevelUpUI : MonoBehaviour
             case Stats.AMOUNT: 
                 PlayerData.Instance.coefAmount += upgrade.baseMultiplier * multiplier;
                 break;
-            // case Stats.DURATION : 
-            //     PlayerData.Instance.duration += upgrade.baseMultiplier * multiplier;
-            //     break;
+            case Stats.DURATION: 
+                PlayerData.Instance.coefDuration += upgrade.baseMultiplier * multiplier;
+                break;
             case Stats.CRIT_RATE:
                 PlayerData.Instance.coefCritRate += upgrade.baseMultiplier * multiplier;
                 break;

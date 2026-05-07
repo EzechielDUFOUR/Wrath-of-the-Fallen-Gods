@@ -1,9 +1,64 @@
 fileFormatVersion: 2
 guid: c745282a9c8f36b48bf6c6f316f2c448
 ModelImporter:
-  serializedVersion: 22200
+  serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Calacatta Quartz Stone Marble
+    second: {fileID: 2100000, guid: 3babe8c02318ba745b0878a217e2b4ed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Carpet Red Checker
+    second: {fileID: 2100000, guid: 606305dc7a7fc4248a74935279b26a3e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Coarse Plaster
+    second: {fileID: 2100000, guid: 6648a47099c77ed4ba5760af7b7dde47, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "C\xE9ramique Vase"
+    second: {fileID: 2100000, guid: ae7353e80036bfb4fa1e59bd09aea6df, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GoldenTexture.003
+    second: {fileID: 2100000, guid: e7ceb9af8e17d354795edc7e1ad51514, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Island
+    second: {fileID: 2100000, guid: d219685bcb9c8384ca4cc3566a5e413f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Marble
+    second: {fileID: 2100000, guid: 8e066f952bb8e4f49a892662e73635d4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Marbre Socle.001
+    second: {fileID: 2100000, guid: ce8bcfb6cdfc81345b40f1a31dfb746c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaque Or
+    second: {fileID: 2100000, guid: 48570190eb3a1234eadeac176394225f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rust 01
+    second: {fileID: 2100000, guid: c015a3aa7612f6443af8b42c5ff7ecf8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rust 2
+    second: {fileID: 2100000, guid: c162c818c766f6d489b922bfca8da859, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -56,6 +111,9 @@ ModelImporter:
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
     optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
