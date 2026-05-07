@@ -16,5 +16,5 @@ MonoBehaviour:
   affectedStat: 8
   description: Increases capacity duration and decreases usage cooldown
   weight: 1
-  baseMultiplier: 0.3
-  rarity: 1
+  baseMultiplier: 0.2
+  rarity: 2
