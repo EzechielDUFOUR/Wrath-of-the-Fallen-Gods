@@ -33,7 +33,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform playerModel;
     [SerializeField] private float timeToTargetSpeed = 0.15f;
     [SerializeField] private float timeToStop = 0.04f;
-    [SerializeField] private float timeToTurn = 0.08f;
+
+    [SerializeField] private float wallCheckDistance = 0.5f;
+    [SerializeField] private float wallCheckRadius = 0.3f;
+    [SerializeField] private LayerMask wallMask;
+
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -147,39 +152,44 @@ public class PlayerMovement : MonoBehaviour
     private void StandardMovement()
     {
         Vector3 inputDir = GetCameraRelativeDirection();
+
         float targetSpeed = PlayerData.Instance.moveSpeed * PlayerData.Instance.coefMoveSpeed;
 
+        Vector3 desiredVelocity = inputDir * targetSpeed;
+
+        // Accélération / décélération
         Vector3 currentXZ = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-        float currentSpeed = currentXZ.magnitude;
-        Vector3 currentDir = currentXZ.sqrMagnitude > 0.001f ? currentXZ.normalized : inputDir;
 
-        float timeToTarget = isGrounded
-            ? (inputDir.sqrMagnitude > 0.001f ? timeToTargetSpeed : timeToStop)
-            : (inputDir.sqrMagnitude > 0.001f ? timeToTargetSpeed * 1.4f : timeToStop * 1.4f);
+        float smoothTime = inputDir.sqrMagnitude > 0.001f ? timeToTargetSpeed : timeToStop;
 
-        float turnRadians = Mathf.PI / Mathf.Max(timeToTurn, 0.0001f) * Time.fixedDeltaTime;
+        Vector3 velocity = Vector3.Lerp(currentXZ, desiredVelocity, Time.fixedDeltaTime / Mathf.Max(smoothTime, 0.0001f));
 
-        Vector3 newDir;
-        float newSpeed;
+        // ANTI WALL SLIDE (rotate quand meme le perso mais il cancel sa vitesse donc is ok)
 
-        if (inputDir.sqrMagnitude < 0.001f)
+        if (inputDir.sqrMagnitude > 0.001f)
         {
-            // Aucun input : on freine tout droit, sans tourner
-            newDir = currentDir;
-            targetSpeed = 0f;
-        }
-        else
-        {
-            // Input présent : interpolation de la direction
-            newDir = Vector3.RotateTowards(currentDir, inputDir, turnRadians, 0f).normalized;
+            RaycastHit hit;
+
+            Vector3 origin = transform.position + Vector3.up * 0.5f;
+
+            bool touchingWall = Physics.SphereCast(origin, wallCheckRadius, inputDir, out hit, wallCheckDistance, wallMask, QueryTriggerInteraction.Ignore);
+
+            if (touchingWall)
+            {
+                float towardWall = Vector3.Dot(inputDir, -hit.normal);
+
+                if (towardWall > 0.5f)
+                {
+                    velocity = Vector3.zero;
+
+                    // rotate player pour qu'il continue a regarder dans la direction du mur
+                    Quaternion targetRotation = Quaternion.LookRotation(-hit.normal);
+                    playerModel.rotation = Quaternion.Slerp(playerModel.rotation, targetRotation, Time.deltaTime * 10f);
+                }
+            }
         }
 
-        float speedDelta = targetSpeed - currentSpeed;
-        float maxDelta = (speedDelta / Mathf.Max(timeToTarget, 0.0001f)) * Time.fixedDeltaTime;
-        newSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, Mathf.Abs(maxDelta));
-
-        Vector3 newXZ = newSpeed > 0.001f ? newDir * newSpeed : Vector3.zero;
-        rb.linearVelocity = new Vector3(newXZ.x, rb.linearVelocity.y, newXZ.z);
+        rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, velocity.z);
     }
 
     private Vector3 GetCameraRelativeDirection()
