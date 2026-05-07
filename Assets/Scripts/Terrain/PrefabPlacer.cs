@@ -166,12 +166,12 @@ public class PrefabPlacer : MonoBehaviour
                 continue;
 
             // Optionnel : eviter les objets deja places
-            bool tooClose = false;
-            foreach (var pos in allPlacedPositions)
-            {
-                if (Vector3.Distance(pos, hit.point) < 3f) { tooClose = true; break; }
-            }
-            if (tooClose) continue;
+            // bool tooClose = false;
+            // foreach (var pos in allPlacedPositions)
+            // {
+            //     if (Vector3.Distance(pos, hit.point) < 3f) { tooClose = true; break; }
+            // }
+            // if (tooClose) continue;
 
             GameObject playerGO = Instantiate(playerPrefab, hit.point, Quaternion.identity);
             playerGO.name = "Player";
@@ -305,7 +305,7 @@ public class PrefabPlacer : MonoBehaviour
         List<Vector2> active = new List<Vector2>();
 
         // Augmentation des points de départ pour éviter l'effet "milieu de map"
-        for (int i = 0; i < 50; i++)
+        for (int i = 0; i < 100; i++)
         {
             Vector2 p = new Vector2(UnityEngine.Random.Range(0f, width), UnityEngine.Random.Range(0f, height));
             if (terrainGenerator.GetIslandMaskPublic(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y)) >= 0.05f)
@@ -324,7 +324,7 @@ public class PrefabPlacer : MonoBehaviour
             Vector2 center = active[idx];
             bool found = false;
 
-            for (int i = 0; i < 30; i++)
+            for (int i = 0; i < 10; i++)
             {
                 float angle = UnityEngine.Random.value * Mathf.PI * 2f;
                 float dist = UnityEngine.Random.Range(minDist, minDist * 2f);
