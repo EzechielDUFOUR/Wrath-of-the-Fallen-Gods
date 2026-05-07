@@ -69,7 +69,7 @@ public class PlayerData : MonoBehaviour
                 coefAttackRange += DivinityManager.Instance.mainDivinity.bonusValue;
                 break;
             case Stats.AMOUNT:
-                coefAmount += DivinityManager.Instance.mainDivinity.bonusValue;
+                amount += DivinityManager.Instance.mainDivinity.bonusValue;
                 break;
             case Stats.DURATION:
                 duration += DivinityManager.Instance.mainDivinity.bonusValue;

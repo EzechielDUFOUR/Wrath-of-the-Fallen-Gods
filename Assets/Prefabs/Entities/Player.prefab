@@ -3147,6 +3147,7 @@ MonoBehaviour:
     m_Bits: 512
   groundCheckHalfExtents: {x: 0.22, y: 0.05, z: 0.22}
   groundCheckYOffset: 0.02
+  voidCheckY: -20
   cameraTransform: {fileID: 0}
   isGrounded: 0
   isJumping: 0
@@ -3170,6 +3171,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   centerPoint: {fileID: 8797725383104504840}
+  playerModel: {fileID: 778363434009121502}
+  headAnchor: {fileID: 0}
 --- !u!136 &2736870777320093645
 CapsuleCollider:
   m_ObjectHideFlags: 0

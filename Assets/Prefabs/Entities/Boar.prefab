@@ -1270,6 +1270,37 @@ Transform:
   - {fileID: 2376551287571528059}
   m_Father: {fileID: 6655787909999074690}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8018944148051840358
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7488582732746625310}
+  m_Layer: 0
+  m_Name: Anchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7488582732746625310
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8018944148051840358}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.001, y: 0.43, z: 0.22851431}
+  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4552437513185076130}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8024674357532484570
 GameObject:
   m_ObjectHideFlags: 0
@@ -1307,6 +1338,7 @@ Transform:
   - {fileID: 6420938239589512426}
   - {fileID: 323142238273106644}
   - {fileID: 287447139588149688}
+  - {fileID: 7488582732746625310}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &5005000397625983026
@@ -1396,7 +1428,6 @@ MonoBehaviour:
   currentHealth: 0
   reservedDamage: 0
   enemyType: {fileID: 11400000, guid: cdf2f8e29e5e1d446be3aa8f3ac1ca52, type: 2}
-  dropTable: {fileID: 11400000, guid: a077314abbee45b41a829642db4afb67, type: 2}
   lootParent: {fileID: 0}
   groundMask:
     serializedVersion: 2

@@ -7,6 +7,7 @@ public class ZeusAbility : DivinityAbility
     [SerializeField] private float damageMultiplier;
     [SerializeField] private GameObject lightningPrefab;
     [SerializeField] private float  range;
+    private Transform parent;
     public override void UseAbility()
     {
         PlayerSetup player = GameManager.Instance.player;
@@ -20,6 +21,7 @@ public class ZeusAbility : DivinityAbility
         // Récupère la LayerMask depuis PlayerShoot si le composant existe
         PlayerShoot shooter = player != null ? player.GetComponent<PlayerShoot>() : null;
         int hitCount = 0;
+        
         if (shooter != null)
         {
             hitCount = Physics.OverlapSphereNonAlloc(origin, radius, results, shooter.enemyLayer);
@@ -40,7 +42,12 @@ public class ZeusAbility : DivinityAbility
                 // Instancie un VFX lightning sur la position de l'ennemi
                 if (lightningPrefab != null)
                 {
-                    GameObject vfxObj = Object.Instantiate(lightningPrefab, enemy.transform.position, Quaternion.identity);
+                    if (parent == null)
+                    {
+                        var container = new GameObject("Abilities");
+                        parent = container.transform;
+                    }
+                    GameObject vfxObj = Object.Instantiate(lightningPrefab, enemy.transform.position, Quaternion.identity, parent);
                     VisualEffect vfx = vfxObj.GetComponent<VisualEffect>();
                     if (vfx != null) vfx.Play();
                     Object.Destroy(vfxObj, 1.2f);

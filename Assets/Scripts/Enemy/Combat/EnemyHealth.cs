@@ -138,7 +138,7 @@ public class EnemyHealth : MonoBehaviour
                 {
                     if (mat != null)
                         mat.SetFloat("_DissolveAmount", counter);
-                    Debug.Log($"{mat.name} dissolveAmount={mat.GetFloat("_DissolveAmount")}");
+                    //Debug.Log($"{mat.name} dissolveAmount={mat.GetFloat("_DissolveAmount")}");
                 }
 
                 yield return new WaitForSeconds(deathRefreshRate);

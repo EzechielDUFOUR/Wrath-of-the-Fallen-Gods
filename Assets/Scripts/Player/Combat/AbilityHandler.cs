@@ -20,7 +20,7 @@ public class AbilityHandler : MonoBehaviour
         timer1 += Time.deltaTime;
         timer2 += Time.deltaTime;
         if (Input.GetKeyDown(KeyCode.Q)){ // touche 'A' en AZERTY
-            Debug.Log("Try to use ability");
+            //Debug.Log("Try to use ability 1");
             if(ability1 != null && timer1 >= ability1.cooldown)
             {
                 ability1.UseAbility();
@@ -28,10 +28,13 @@ public class AbilityHandler : MonoBehaviour
             }
         }
 
-        if(ability2 != null && timer2 >= ability2.cooldown && Input.GetKeyDown(KeyCode.F))
-        {
-            ability2.UseAbility();
-            timer2 = 0f;
+        if (Input.GetKeyDown(KeyCode.F)){ // touche 'F' en AZERTY
+            //Debug.Log("Try to use ability 1");
+            if(ability2 != null && timer2 >= ability2.cooldown)
+            {
+                ability2.UseAbility();
+                timer2 = 0f;
+            }
         }
     }
 }

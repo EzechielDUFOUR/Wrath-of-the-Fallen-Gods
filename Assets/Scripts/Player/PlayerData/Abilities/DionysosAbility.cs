@@ -7,6 +7,7 @@ public class DionysosAbility : DivinityAbility
     [SerializeField] private GameObject prefab;
     [SerializeField] private float healPerSecond = 5f;
     [SerializeField] private float healDuration = 5f;
+    private Transform parent;
 
     public override void UseAbility()
     {
@@ -23,7 +24,12 @@ public class DionysosAbility : DivinityAbility
 
         if (prefab != null)
         {
-            GameObject go = Object.Instantiate(prefab, spawnPos, prefab.transform.rotation) as GameObject;
+            if (parent == null)
+            {
+                var container = new GameObject("Abilities");
+                parent = container.transform;
+            }
+            GameObject go = Object.Instantiate(prefab, spawnPos, prefab.transform.rotation, parent) as GameObject;
             if (go != null)
             {
                 // Scale the prefab according to baseSize and player modifiers
