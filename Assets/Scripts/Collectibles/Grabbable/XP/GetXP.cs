@@ -182,7 +182,7 @@ public class GetXP : MonoBehaviour
             
             if (mat.HasProperty(EmissionProp))
             {
-                Color emission = filtered * 0.5f; // 0.5 = force, ajuste selon ton besoin
+                Color emission = filtered * 4f; // 0.5 = force, ajuste selon ton besoin
                 emission.a = 1f;
                 mat.EnableKeyword("_EMISSION");
                 mat.SetColor(EmissionProp, emission);

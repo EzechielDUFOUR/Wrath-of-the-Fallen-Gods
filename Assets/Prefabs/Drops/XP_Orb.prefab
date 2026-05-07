@@ -139,9 +139,9 @@ MonoBehaviour:
   otherMinAlpha: 0.25
   xpGradient:
     serializedVersion: 2
-    key0: {r: 0.09803922, g: 1, b: 0, a: 1}
-    key1: {r: 1, g: 0.94363254, b: 0.06132078, a: 1}
-    key2: {r: 1, g: 0.08794952, b: 0.062745094, a: 0}
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 0.84705883, b: 0.2901961, a: 1}
+    key2: {r: 1, g: 0.6, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
     key5: {r: 0, g: 0, b: 0, a: 0}
