@@ -17,7 +17,7 @@ public class PlayerData : MonoBehaviour
     public float critDamage = 1f;
     public float amount = 1;
     public float armor = 1f; // on prend moins de dégâts
-    public float duration = 0f;
+    public float duration = 1f;
     public float luck = 1f;
     public float dodgeProbablity = 1f; // Au maximum à 90% dans playerHealth.cs
     // public List<EnchantEntry>() Enchants = new List<>();
@@ -37,6 +37,7 @@ public class PlayerData : MonoBehaviour
     public float coefAttackSpeed = 1f;
     public float coefProjectileSpeed = 1f;
     public float coefAttackRange = 1f;
+    public float coefDuration = 1f;
     
     private void Awake()
     {
@@ -72,7 +73,7 @@ public class PlayerData : MonoBehaviour
                 coefAmount += DivinityManager.Instance.mainDivinity.bonusValue;
                 break;
             case Stats.DURATION:
-                duration += DivinityManager.Instance.mainDivinity.bonusValue;
+                coefDuration += DivinityManager.Instance.mainDivinity.bonusValue;
                 break;
             case Stats.CRIT_RATE:
                 critRate += DivinityManager.Instance.mainDivinity.bonusValue;
@@ -113,7 +114,7 @@ public class PlayerData : MonoBehaviour
                 amount -= DivinityManager.Instance.mainDivinity.malusValue;
                 break;
             case Stats.DURATION:
-                duration -= DivinityManager.Instance.mainDivinity.malusValue;
+                coefDuration -= DivinityManager.Instance.mainDivinity.malusValue;
                 break;
             case Stats.CRIT_RATE:
                 critRate -= DivinityManager.Instance.mainDivinity.malusValue;
