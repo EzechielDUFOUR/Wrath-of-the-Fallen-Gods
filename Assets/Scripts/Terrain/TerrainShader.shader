@@ -65,7 +65,6 @@ Shader "Custom/TerrainShader"
 
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
 
-                // 🔥 clé pour les ombres
                 o.shadowCoord = TransformWorldToShadowCoord(o.positionWS);
 
                 o.uv = v.uv;
