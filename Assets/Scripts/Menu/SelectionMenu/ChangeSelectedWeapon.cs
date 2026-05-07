@@ -42,6 +42,7 @@ public class ChangeSelectedWeapon : MonoBehaviour
     public void ConfirmSelection()
     {
         data.selectedWeapon = WeaponPrefabs_R[currentIndex].transform;
+        // data.selectedWeapon_L = WeaponPrefabs_L[currentIndex].transform;
     }
 
 }

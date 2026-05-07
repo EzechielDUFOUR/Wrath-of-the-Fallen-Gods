@@ -6,4 +6,6 @@ public abstract class Projectile : MonoBehaviour
     public Transform target;
     public float speed, attackRange, damage;
     public bool isCritical;
+    
+    public WeaponData sourceWeapon;
 }

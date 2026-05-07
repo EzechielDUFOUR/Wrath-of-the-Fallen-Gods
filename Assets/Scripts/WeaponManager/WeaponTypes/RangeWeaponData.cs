@@ -33,6 +33,7 @@ public abstract class RangeWeaponData : WeaponData
         // On définit toutes les variables du projectile instancié
         Projectile projectileScript = projectileGO.GetComponent<Projectile>();
         if (projectileScript == null) return;
+        projectileScript.sourceWeapon = this;
 
         projectileScript.target = target;
         projectileScript.speed = projectileSpeed;
@@ -80,6 +81,7 @@ public abstract class RangeWeaponData : WeaponData
         if (projectileScript == null) return;
         
         projectileScript.target = null; // Pas de cible fixe
+        projectileScript.sourceWeapon = this;
         projectileScript.speed = projectileSpeed;
         projectileScript.damage = attackDamage * PlayerData.Instance.coefDamage;
         projectileScript.attackRange = attackRange;

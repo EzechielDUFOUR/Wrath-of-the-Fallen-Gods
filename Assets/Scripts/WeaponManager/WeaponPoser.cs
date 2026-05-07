@@ -9,6 +9,8 @@ public class WeaponPoser : MonoBehaviour
         Left
     }
 
+    public static WeaponPoser Instance {get; private set;}
+
     [Header("Rig References - Right")]
     public Rig fingerRig;
     public TwoBoneIKConstraint handConstraint;
@@ -36,6 +38,13 @@ public class WeaponPoser : MonoBehaviour
 
     private void Awake()
     {
+        if(Instance != null && Instance)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        
         rigBuilder = GetComponent<RigBuilder>();
         if (rigBuilder == null)
         {
