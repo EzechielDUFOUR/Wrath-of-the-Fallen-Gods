@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "DionysosAbility", menuName = "Scriptable Objects/Abilities/DionysosAbility")]
@@ -9,10 +10,10 @@ public class DionysosAbility : DivinityAbility
     [SerializeField] private float healDuration = 5f;
     private Transform parent;
 
-    public override void UseAbility()
+    public override IEnumerator UseAbility(MonoBehaviour runner)
     {
         PlayerSetup player = GameManager.Instance.player;
-        if (player == null) return;
+        if (player == null) yield break;
 
         Vector3 spawnPos = player.centerPoint != null ? player.centerPoint.position : player.transform.position;
 
@@ -45,5 +46,7 @@ public class DionysosAbility : DivinityAbility
             }
         }
         else Debug.LogWarning("DionysosAbility: prefab is not assigned.");
+
+        yield return new WaitForSeconds(healDuration);
     }
 }

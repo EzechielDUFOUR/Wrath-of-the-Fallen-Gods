@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.VFX;
 
@@ -8,7 +9,7 @@ public class ZeusAbility : DivinityAbility
     [SerializeField] private GameObject lightningPrefab;
     [SerializeField] private float  range;
     private Transform parent;
-    public override void UseAbility()
+    public override IEnumerator UseAbility(MonoBehaviour runner)
     {
         PlayerSetup player = GameManager.Instance.player;
 
@@ -56,5 +57,7 @@ public class ZeusAbility : DivinityAbility
                 float dealtDamage = damageMultiplier * PlayerData.Instance.coefDamage;
                 enemy.TakeDamage(dealtDamage, false);
             }
+
+            yield break;
     }
 }

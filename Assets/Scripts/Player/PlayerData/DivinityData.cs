@@ -54,6 +54,7 @@ public class DivinityData : ScriptableObject
 {
     public Divinity divinityName;
     public Color divinityColor;
+    public Sprite divinityLogo;
     public Stats bonus;
     public float bonusValue;
     public Stats malus;

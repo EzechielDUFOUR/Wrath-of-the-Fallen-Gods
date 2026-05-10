@@ -15,18 +15,17 @@ public class AresAbility : DivinityAbility
     [SerializeField] private float speedMultiplier = 1.5f;
     [SerializeField] private float attackSpeedMultiplier = 1.5f;
 
-    public override void UseAbility()
+    public override IEnumerator UseAbility(MonoBehaviour runner)
     {
         var playerComponent = GameManager.Instance.player;
 
-        if (playerComponent != null)
-        {
-            GameObject playerGO = playerComponent.gameObject;
-            playerComponent.StartCoroutine(AresRageRoutine(playerGO, playerComponent));
-        }
+        if (playerComponent == null) yield break;
+
+        GameObject playerGO = playerComponent.gameObject;
+        yield return AresRageRoutine(playerGO);
     }
 
-    private IEnumerator AresRageRoutine(GameObject player, MonoBehaviour runner)
+    private IEnumerator AresRageRoutine(GameObject player)
     {
         // 1. Initialisation des matériaux
         SkinnedMeshRenderer[] allMeshs = player.GetComponentsInChildren<SkinnedMeshRenderer>();
@@ -46,14 +45,15 @@ public class AresAbility : DivinityAbility
         PlayerData.Instance.coefAttackSpeed += attackSpeedOffset;
 
         // 3. APPARITION LENTE du Shader
-        yield return runner.StartCoroutine(FadeShader(targetMaterials, 0f, 1f, fadeDuration));
+        yield return FadeShader(targetMaterials, 0f, 1f, fadeDuration);
 
         // 4. ATTENTE
         // On attend la durée totale moins les deux phases de fade
-        yield return new WaitForSeconds(abilityDuration - (fadeDuration * 2));
+        float steadyDuration = Mathf.Max(0f, abilityDuration - (fadeDuration * 2));
+        yield return new WaitForSeconds(steadyDuration);
 
         // 5. DISPARITION LENTE du Shader
-        yield return runner.StartCoroutine(FadeShader(targetMaterials, 1f, 0f, fadeDuration));
+        yield return FadeShader(targetMaterials, 1f, 0f, fadeDuration);
 
         // 6. Rétablissement des Stats (On retire l'offset précis)
         PlayerData.Instance.coefDamage -= damageOffset;

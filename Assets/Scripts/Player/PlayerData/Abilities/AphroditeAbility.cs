@@ -10,7 +10,7 @@ public class AphroditeAbility : DivinityAbility
     [SerializeField] private GameObject heartVfxPrefab;
     [SerializeField] private float range = 25f;
 
-    public override void UseAbility()
+    public override IEnumerator UseAbility(MonoBehaviour runner)
     {
         PlayerSetup player = GameManager.Instance.player;
 
@@ -70,6 +70,8 @@ public class AphroditeAbility : DivinityAbility
             
             charmEffect.Initialize(charmDuration, heartStunVfxPrefab);
         }
+
+        yield return new WaitForSeconds(charmDuration);
     }
 }
 

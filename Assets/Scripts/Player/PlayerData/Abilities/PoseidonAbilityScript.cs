@@ -11,6 +11,12 @@ public class PoseidonAbilityScript : MonoBehaviour
     [SerializeField] private AnimationCurve growthCurve = AnimationCurve.Linear(0, 0, 1, 1);
 
     private float timer = 0f;
+
+    public void Initialize(float duration)
+    {
+        this.duration = duration;
+        timer = 0f;
+    }
     void Awake()
     {
         targetScale *= PlayerData.Instance.coefAttackRange;

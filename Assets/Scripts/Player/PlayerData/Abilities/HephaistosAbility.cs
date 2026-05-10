@@ -1,5 +1,6 @@
-using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 
 [CreateAssetMenu(fileName = "HephaistosAbility", menuName = "Scriptable Objects/Abilities/HephaistosAbility")]
 public class HephaistosAbility : DivinityAbility
@@ -11,7 +12,7 @@ public class HephaistosAbility : DivinityAbility
     [SerializeField] private float duration = 7f;
     private List<WeaponData> WeaponData_;
 
-    public override void UseAbility()
+    public override IEnumerator UseAbility(MonoBehaviour runner)
     {
         // Toujours travailler sur une copie temporaire
         List<Transform> weaponPrefabsCopy = new List<Transform>(WeaponPrefabs);
@@ -29,7 +30,7 @@ public class HephaistosAbility : DivinityAbility
         if (toRemove != null)
             weaponPrefabsCopy.Remove(toRemove);
 
-        if (weaponPrefabsCopy.Count == 0) return; // Sécurité
+        if (weaponPrefabsCopy.Count == 0) yield break; // Sécurité
 
         int pick = Random.Range(0, weaponPrefabsCopy.Count);
         var selected = weaponPrefabsCopy[pick];
@@ -43,5 +44,7 @@ public class HephaistosAbility : DivinityAbility
         var go = Instantiate(hephaistosAbility, Vector3.zero, Quaternion.identity, abilityParent).GetComponent<HephaistosAbilityScript>();
         
         go.Initialize(duration, selected);
+
+        yield return new WaitForSeconds(duration);
     }
 }

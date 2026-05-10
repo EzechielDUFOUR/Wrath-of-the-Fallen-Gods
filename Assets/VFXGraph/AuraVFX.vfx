@@ -124,7 +124,7 @@ MonoBehaviour:
     x: 139
     y: -492
     width: 2188
-    height: 1696
+    height: 1722
 --- !u!114 &114350483966674976
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -2469,7 +2469,7 @@ MonoBehaviour:
   m_Parent: {fileID: 114350483966674976}
   m_Children:
   - {fileID: 8926484042661614629}
-  m_UIPosition: {x: 1878, y: 808}
+  m_UIPosition: {x: 1878, y: 830}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -2535,9 +2535,15 @@ MonoBehaviour:
       data:
         shaderGraph: {fileID: 4333940904281232215, guid: ba2e463001217824b96e54b606e6d187, type: 3}
         materialSettings:
-          m_PropertyNames: []
-          m_PropertyValues: []
-          renderQueue: -1
+          m_PropertyNames:
+          - _AlphaClip
+          - _QueueControl
+          - _QueueOffset
+          m_PropertyValues:
+          - 1
+          - 1
+          - 0
+          renderQueue: 3000
 --- !u!114 &8926484042661614622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3194,8 +3200,10 @@ MonoBehaviour:
         materialSettings:
           m_PropertyNames:
           - _CastShadows
+          - _QueueControl
           m_PropertyValues:
           - 0
+          - 1
           renderQueue: 3000
 --- !u!114 &8926484042661614723
 MonoBehaviour:

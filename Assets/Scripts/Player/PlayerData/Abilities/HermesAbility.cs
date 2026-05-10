@@ -11,9 +11,10 @@ public class HermesAbility : DivinityAbility
     [SerializeField] private GameObject trailPrefab;
     [SerializeField] private Material mat;
     private Transform parent;
-    public override void UseAbility()
+    public override IEnumerator UseAbility(MonoBehaviour runner)
     {
         PlayerSetup player = GameManager.Instance.player;
+        if (player == null) yield break;
         var rb = player.GetComponent<Rigidbody>();
 
         var force = dashForce * PlayerData.Instance.coefMoveSpeed;
@@ -49,5 +50,7 @@ public class HermesAbility : DivinityAbility
             if (trail == null) trail = go.AddComponent<HermesAbilityScript>();
             trail.Initialize(player, duration, trailLifetime, meshRefreshRate, mat, parent);
         }
+
+        yield return new WaitForSeconds(duration);
     }
 }
