@@ -29,6 +29,6 @@ public class KillCounter : MonoBehaviour
 
     void RefreshText()
     {
-        if(killCounter != null) killCounter.text = "Kills : " + kills;
+        if(killCounter != null) killCounter.text = kills.ToString();
     }
 }

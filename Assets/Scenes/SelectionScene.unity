@@ -940,6 +940,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2898481575765082380, guid: 081d312533b37754da25118d7694a661, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2997028997103215771, guid: 081d312533b37754da25118d7694a661, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.7424175
@@ -983,6 +987,26 @@ PrefabInstance:
     - target: {fileID: 3666097799788965259, guid: 081d312533b37754da25118d7694a661, type: 3}
       propertyPath: m_Name
       value: Fires
+      objectReference: {fileID: 0}
+    - target: {fileID: 5332806283115143288, guid: 081d312533b37754da25118d7694a661, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6638801121277130401, guid: 081d312533b37754da25118d7694a661, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8181759440286872101, guid: 081d312533b37754da25118d7694a661, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8234276840975840117, guid: 081d312533b37754da25118d7694a661, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9084741393339487862, guid: 081d312533b37754da25118d7694a661, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
