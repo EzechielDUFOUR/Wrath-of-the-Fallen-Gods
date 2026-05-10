@@ -53,7 +53,7 @@ public class PrefabPlacer : MonoBehaviour
 
     void OnEnable() { if (terrainGenerator != null) terrainGenerator.OnIslandGenerated += OnIslandReady; }
     void OnDisable() { if (terrainGenerator != null) terrainGenerator.OnIslandGenerated -= OnIslandReady; }
-
+    void Awake() {GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);}
     void OnIslandReady() { StartCoroutine(PlacementRoutine()); }
 
     IEnumerator PlacementRoutine()

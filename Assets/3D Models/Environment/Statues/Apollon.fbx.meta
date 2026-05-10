@@ -3,7 +3,12 @@ guid: a07fb4fc98d3d8c4292dc532764ac1d4
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Marbre Socle
+    second: {fileID: 2100000, guid: 6c31514c2bebb05448591bf6ca638f51, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

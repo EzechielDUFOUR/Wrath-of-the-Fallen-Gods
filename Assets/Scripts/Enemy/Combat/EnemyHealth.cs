@@ -34,7 +34,7 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
-    public void Die()
+    public void DieToPlayer()
     {
         foreach(Projectile projectile in targettingProjectiles)
         {
@@ -64,7 +64,7 @@ public class EnemyHealth : MonoBehaviour
         StartCoroutine(DeathAnimation());
     }
 
-    public void DieToDeathPulse()
+    public void Die()
     {
         foreach(Projectile projectile in targettingProjectiles)
         {
@@ -74,13 +74,8 @@ public class EnemyHealth : MonoBehaviour
             }
         }
         targettingProjectiles.Clear();
-        enemyType.dropTable.Roll(); // loots
-
-        LootManager.Instance.InstantiateLoot(enemyType.dropTable, lootParent, transform);
-
         // On ne register pas la mort dans le compteur 
 
-        //Destroy(gameObject);
         var cap = GetComponent<CapsuleCollider>();
         if (cap != null && targetCollider != null) 
         {
@@ -91,6 +86,14 @@ public class EnemyHealth : MonoBehaviour
         StartCoroutine(DeathAnimation());
     }
     
+    public void TakeDamageFromPlayer(float damage, bool isCritical = false)
+    {
+        currentHealth = Mathf.Max(0, currentHealth-damage);
+        if(currentHealth <= 0.1) DieToPlayer();
+
+        ShowIndicator(damage, isCritical);
+    }
+
     public void TakeDamage(float damage, bool isCritical = false)
     {
         currentHealth = Mathf.Max(0, currentHealth-damage);

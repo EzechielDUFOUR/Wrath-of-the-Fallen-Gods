@@ -55,7 +55,7 @@ public class ZeusAbility : DivinityAbility
                 }
 
                 float dealtDamage = damageMultiplier * PlayerData.Instance.coefDamage;
-                enemy.TakeDamage(dealtDamage, false);
+                enemy.TakeDamageFromPlayer(dealtDamage, false);
             }
 
             yield break;

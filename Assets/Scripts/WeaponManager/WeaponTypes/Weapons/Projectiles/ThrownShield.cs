@@ -93,7 +93,7 @@ public class ThrownShield : Projectile
             EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
             if (enemyHealth != null)
             {
-                enemyHealth.TakeDamage(damage, isCritical);
+                enemyHealth.TakeDamageFromPlayer(damage, isCritical);
                 ClearReservation();
 
                 reboundsAmount -= 1f;

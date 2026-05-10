@@ -92,7 +92,7 @@ public class Aura : MeleeWeaponData
                 bool isCritical = Random.Range(0f, 100f) <= critChance;
                 float dealtDamage = isCritical ? baseDamage * critMultiplier : baseDamage;
 
-                enemy.TakeDamage(dealtDamage, isCritical);
+                enemy.TakeDamageFromPlayer(dealtDamage, isCritical);
             }
         }
 

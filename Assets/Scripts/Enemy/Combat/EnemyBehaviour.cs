@@ -5,9 +5,11 @@ public class EnemyBehaviour : MonoBehaviour
 {
     private Rigidbody rb;
     private Collider col;
+    private EnemyHealth enemyHealth;
 
     public Transform player;
     public EnemyData enemyType;
+    [SerializeField] private float voidCheckY = -20f;
 
     [Header("Climb Settings")]
     [SerializeField] private LayerMask obstacle;
@@ -21,10 +23,12 @@ public class EnemyBehaviour : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
         rb.freezeRotation = true;
+        enemyHealth = GetComponent<EnemyHealth>();
     }
 
     void FixedUpdate()
     {
+        CheckVoid();
         if (player == null || enemyType == null) return;
 
         Vector3 direction = (player.position - transform.position);
@@ -55,5 +59,34 @@ public class EnemyBehaviour : MonoBehaviour
         float radius = col.bounds.extents.x * 0.8f;
 
         return Physics.SphereCast(origin, radius, forward, out _, obstacleCheckDistance, obstacle);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (col == null) col = GetComponent<Collider>();
+
+        // Calcul des points de départ et d'arrivée identiques à ton IsWallAhead
+        Vector3 origin = transform.position + Vector3.up * obstacleCheckHeight;
+        float radius = col.bounds.extents.x * 0.8f;
+        Vector3 forward = transform.forward;
+        Vector3 destination = origin + forward * obstacleCheckDistance;
+
+        // On vérifie si un obstacle est touché pour changer la couleur
+        bool hit = Physics.SphereCast(origin, radius, forward, out _, obstacleCheckDistance, obstacle);
+        Gizmos.color = hit ? Color.red : Color.gray;
+
+        // Dessine la sphère au départ
+        Gizmos.DrawWireSphere(origin, radius);
+
+        // Dessine la ligne de trajet (le centre du cylindre)
+        Gizmos.DrawLine(origin, destination);
+
+        // Dessine la sphère à la distance maximale
+        Gizmos.DrawWireSphere(destination, radius);
+    }
+
+    private void CheckVoid()
+    {
+        if(transform.position.y <= voidCheckY) enemyHealth.TakeDamage(99999f, false);
     }
 }

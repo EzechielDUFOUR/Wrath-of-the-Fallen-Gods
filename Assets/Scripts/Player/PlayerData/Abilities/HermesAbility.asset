@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cooldown: 2
   dashForce: 30
-  duration: 0.5
-  trailLifetime: 0.3
-  meshRefreshRate: 0.05
+  duration: 0.3
+  trailLifetime: 0.35
+  meshRefreshRate: 0.06
   trailPrefab: {fileID: 993491110190312997, guid: 811afe17cf114914cb758aa4e70eba67, type: 3}
   mat: {fileID: 2100000, guid: 709823c49d63d664fac85241d0a08075, type: 2}

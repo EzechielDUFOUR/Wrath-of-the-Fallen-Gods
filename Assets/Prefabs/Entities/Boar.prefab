@@ -1409,7 +1409,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 640
   obstacleCheckHeight: 0.45
-  obstacleCheckDistance: 0.5
+  obstacleCheckDistance: 1.2
   stuckRatio: 0.35
   climbSpeed: 2
 --- !u!114 &-4753828496661570117

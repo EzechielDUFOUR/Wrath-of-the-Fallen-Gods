@@ -12,7 +12,6 @@ public class HealthBar : MonoBehaviour
 
     void Start()
     {
-        GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);
         if (healthBarFillImage != null) healthBarFillImage.fillAmount = 1f;
         if (healthBarTrailingFillImage != null) healthBarTrailingFillImage.fillAmount = 1f;
 

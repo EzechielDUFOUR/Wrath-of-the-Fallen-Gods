@@ -13,7 +13,7 @@ public class DeathPulse : MonoBehaviour
         {
             var enemy = h.GetComponent<EnemyHealth>();
             if (enemy != null && enemy.currentHealth > 0)
-                enemy.DieToDeathPulse();
+                enemy.Die();
         }
         Destroy(gameObject); 
     }

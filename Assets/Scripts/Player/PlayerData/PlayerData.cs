@@ -6,7 +6,7 @@ public class PlayerData : MonoBehaviour
 {
     public static PlayerData Instance {get; private set; }
     public int playerLevel = 0;
-    public int xpAmount = 0;
+    public ulong xpAmount = 0;
 
     [Header("BaseStats")]
     public float jumpForce = 5;

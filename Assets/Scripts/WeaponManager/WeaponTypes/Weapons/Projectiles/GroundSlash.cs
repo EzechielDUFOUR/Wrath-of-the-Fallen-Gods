@@ -58,7 +58,7 @@ public class GroundSlash : Projectile
             EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
             if (enemyHealth != null)
             {
-                enemyHealth.TakeDamage(damage, isCritical);
+                enemyHealth.TakeDamageFromPlayer(damage, isCritical);
             }
         }
 

@@ -10,7 +10,7 @@ public class PlayerLevel : MonoBehaviour
 
     public void IncreaseXP(int amount)
     {
-        playerData.xpAmount += amount;
+        playerData.xpAmount += (ulong)amount;
     }
 
     public int GetXPRequired(int level)
@@ -75,7 +75,7 @@ public class PlayerLevel : MonoBehaviour
     {
         while (true)
         {
-            int xpRequired = GetXPRequired(playerData.playerLevel);
+            ulong xpRequired = (ulong)GetXPRequired(playerData.playerLevel);
             if (playerData.xpAmount < xpRequired)
                 break;
 
