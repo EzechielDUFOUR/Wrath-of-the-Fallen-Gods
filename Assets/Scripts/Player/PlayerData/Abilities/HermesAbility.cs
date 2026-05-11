@@ -5,7 +5,6 @@ using System.Collections;
 public class HermesAbility : DivinityAbility
 {
     [SerializeField] private float dashForce;
-    [SerializeField] private float duration;
     [SerializeField] private float trailLifetime;
     [SerializeField] private float meshRefreshRate = .1f;
     [SerializeField] private GameObject trailPrefab;

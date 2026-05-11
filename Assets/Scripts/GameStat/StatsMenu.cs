@@ -30,7 +30,7 @@ public class StatsMenu : MonoBehaviour
 
     void UpdateStatsUI()
     {
-        healthText.text = "Santé : " + currentHealth.ToString();
-        strengthText.text = "Force : " + currentStrength.ToString();
+        if(healthText != null) healthText.text = "Santé : " + currentHealth.ToString();
+        if(strengthText != null) strengthText.text = "Force : " + currentStrength.ToString();
     }
 }

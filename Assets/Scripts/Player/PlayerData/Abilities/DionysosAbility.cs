@@ -7,7 +7,6 @@ public class DionysosAbility : DivinityAbility
     [SerializeField] private float baseSize;
     [SerializeField] private GameObject prefab;
     [SerializeField] private float healPerSecond = 5f;
-    [SerializeField] private float healDuration = 5f;
     private Transform parent;
 
     public override IEnumerator UseAbility(MonoBehaviour runner)
@@ -42,11 +41,11 @@ public class DionysosAbility : DivinityAbility
 
                 DionysosAbilityScript zone = go.GetComponent<DionysosAbilityScript>();
                 if (zone == null) zone = go.AddComponent<DionysosAbilityScript>();
-                zone.Initialize(healPerSecond, healDuration);
+                zone.Initialize(healPerSecond, duration);
             }
         }
         else Debug.LogWarning("DionysosAbility: prefab is not assigned.");
 
-        yield return new WaitForSeconds(healDuration);
+        yield return new WaitForSeconds(duration);
     }
 }

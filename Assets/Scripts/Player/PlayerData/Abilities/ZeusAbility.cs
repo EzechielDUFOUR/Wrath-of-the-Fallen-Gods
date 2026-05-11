@@ -7,7 +7,7 @@ public class ZeusAbility : DivinityAbility
 {
     [SerializeField] private float damageMultiplier;
     [SerializeField] private GameObject lightningPrefab;
-    [SerializeField] private float  range;
+    [SerializeField] private float range;
     private Transform parent;
     public override IEnumerator UseAbility(MonoBehaviour runner)
     {

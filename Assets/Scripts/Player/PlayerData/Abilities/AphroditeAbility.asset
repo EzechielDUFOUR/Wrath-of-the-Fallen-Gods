@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AphroditeAbility
   m_EditorClassIdentifier: 
   cooldown: 3
-  charmDuration: 10
+  duration: 10
   heartStunVfxPrefab: {fileID: 1848516760783204859, guid: 6f772851035a00e488b374df7171e795, type: 3}
   heartVfxPrefab: {fileID: 3822165450583058769, guid: ecf0f88581b3a774bbfef71247b11eab, type: 3}
   range: 25

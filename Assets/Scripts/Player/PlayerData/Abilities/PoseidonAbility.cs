@@ -6,7 +6,6 @@ public class PoseidonAbility : DivinityAbility
 {
     [SerializeField] private GameObject abilityPrefab;
     [SerializeField] private Transform abilityParent;
-    [SerializeField] private float abilityDuration = 5f;
 
     public override IEnumerator UseAbility(MonoBehaviour runner)
     {
@@ -19,12 +18,12 @@ public class PoseidonAbility : DivinityAbility
         PoseidonAbilityScript script = abilityGO.GetComponent<PoseidonAbilityScript>();
         if (script != null)
         {
-            script.Initialize(abilityDuration);
+            script.Initialize(duration);
         }
 
         // on lance le vfx, dans lequel on augmente petit à petit la size
-        // puis on destroy une fois qu'on dépasse abilityDuration, toujours géré dans le vfx graph
+        // puis on destroy une fois qu'on dépasse duration, toujours géré dans le vfx graph
 
-        yield return new WaitForSeconds(abilityDuration);
+        yield return new WaitForSeconds(duration);
     }
 }

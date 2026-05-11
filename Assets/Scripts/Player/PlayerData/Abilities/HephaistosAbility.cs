@@ -9,7 +9,6 @@ public class HephaistosAbility : DivinityAbility
     [SerializeField] private List<Transform> WeaponPrefabs;
     private List<Transform> WeaponPrefabs_;
     [SerializeField] private Transform abilityParent;
-    [SerializeField] private float duration = 7f;
     private List<WeaponData> WeaponData_;
 
     public override IEnumerator UseAbility(MonoBehaviour runner)

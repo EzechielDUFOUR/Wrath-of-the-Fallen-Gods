@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ZeusAbility
   m_EditorClassIdentifier: 
   cooldown: 5
+  duration: 0.5
   damageMultiplier: 50
   lightningPrefab: {fileID: 7761052661534874885, guid: f3555c5a1229ad544ad979092139922e, type: 3}
   range: 20

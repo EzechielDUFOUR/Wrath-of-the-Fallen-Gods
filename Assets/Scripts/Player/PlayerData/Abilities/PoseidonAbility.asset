@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: PoseidonAbility
   m_EditorClassIdentifier: 
   cooldown: 5
+  duration: 5
   abilityPrefab: {fileID: 4836198365471123494, guid: b322584bf84ffc54490467cdb1debdd0, type: 3}
   abilityParent: {fileID: 0}

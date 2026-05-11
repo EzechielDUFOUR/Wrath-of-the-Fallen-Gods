@@ -5,7 +5,6 @@ using UnityEngine.VFX;
 [CreateAssetMenu(fileName = "AphroditeAbility", menuName = "Scriptable Objects/Abilities/AphroditeAbility")]
 public class AphroditeAbility : DivinityAbility
 {
-    [SerializeField] private float charmDuration = 4f;
     [SerializeField] private GameObject heartStunVfxPrefab;
     [SerializeField] private GameObject heartVfxPrefab;
     [SerializeField] private float range = 25f;
@@ -31,14 +30,14 @@ public class AphroditeAbility : DivinityAbility
             VisualEffect vfx = playerHearts.GetComponent<VisualEffect>();
             if (vfx != null)
             {
-                vfx.SetFloat("Duration", charmDuration);
+                vfx.SetFloat("Duration", duration);
             }
             else 
             {
                 Debug.LogError("Le prefab n'a pas de composant VisualEffect !");
             }
 
-            Destroy(playerHearts, charmDuration);
+            Destroy(playerHearts, duration);
         }
 
         float radius = PlayerData.Instance.coefAttackRange * range;
@@ -68,10 +67,10 @@ public class AphroditeAbility : DivinityAbility
             AphroditeCharmEffect charmEffect = enemy.GetComponent<AphroditeCharmEffect>();
             if (charmEffect == null) charmEffect = enemy.gameObject.AddComponent<AphroditeCharmEffect>();
             
-            charmEffect.Initialize(charmDuration, heartStunVfxPrefab);
+            charmEffect.Initialize(duration, heartStunVfxPrefab);
         }
 
-        yield return new WaitForSeconds(charmDuration);
+        yield return new WaitForSeconds(duration);
     }
 }
 

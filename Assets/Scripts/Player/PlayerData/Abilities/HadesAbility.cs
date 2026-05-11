@@ -5,7 +5,6 @@ using UnityEngine.VFX;
 [CreateAssetMenu(fileName = "HadesAbility", menuName = "Scriptable Objects/Abilities/HadesAbility")]
 public class HadesAbility : DivinityAbility
 {
-    [SerializeField] private float duration;
     [SerializeField] private float soulLifetime;
     [SerializeField] private VisualEffect soulVFX;
     [SerializeField] private GameObject hadesHorns;

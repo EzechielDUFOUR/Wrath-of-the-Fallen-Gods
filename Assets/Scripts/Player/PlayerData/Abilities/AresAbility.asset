@@ -13,3 +13,8 @@ MonoBehaviour:
   m_Name: AresAbility
   m_EditorClassIdentifier: 
   cooldown: 5
+  duration: 10
+  fadeDuration: 1.5
+  damageMultiplier: 2
+  speedMultiplier: 1.5
+  attackSpeedMultiplier: 1.5

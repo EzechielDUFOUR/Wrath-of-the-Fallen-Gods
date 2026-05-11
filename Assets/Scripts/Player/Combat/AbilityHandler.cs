@@ -58,10 +58,12 @@ public class AbilityHandler : MonoBehaviour
         if (slot == 1)
         {
             ability1Active = true;
+            timer1 = 0f;
         }
         else
         {
             ability2Active = true;
+            timer2 = 0f;
         }
 
         yield return ability.UseAbility(this);
@@ -82,10 +84,12 @@ public class AbilityHandler : MonoBehaviour
     {
         if (slot == 1)
         {
-            return GetFillFor(ability1, timer1, ability1Active);
+            if(ability1Active) return GetFillForActivated(ability1, timer1, ability1Active);
+            else return GetFillForLoading(ability1, timer1, ability1Active);
         }
 
-        return GetFillFor(ability2, timer2, ability2Active);
+        if(ability2Active) return GetFillForActivated(ability2, timer2, ability2Active);
+        else return GetFillForLoading(ability2, timer2, ability2Active);
     }
 
     // Retourne true si l'ability fournie est actuellement active
@@ -97,12 +101,21 @@ public class AbilityHandler : MonoBehaviour
         return false;
     }
 
-    private static float GetFillFor(DivinityAbility ability, float timer, bool active)
+    private static float GetFillForLoading(DivinityAbility ability, float timer, bool active)
     {
         if (ability == null) return 0f;
         if (active) return 0f;
         if (ability.cooldown <= 0f) return 1f;
 
         return Mathf.Clamp01(timer / ability.cooldown);
+    }
+
+    private static float GetFillForActivated(DivinityAbility ability, float timer, bool active)
+    {
+        if(ability == null) return 0f;
+        if(!active) return 0f;
+        if(ability.duration <= 0f) return 0f;
+
+        return 1 - Mathf.Clamp01(timer / ability.duration);
     }
 }
