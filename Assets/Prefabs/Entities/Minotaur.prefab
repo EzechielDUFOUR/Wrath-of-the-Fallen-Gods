@@ -1036,7 +1036,7 @@ Transform:
   m_GameObject: {fileID: 3905248842553168331}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.0050000004, y: 3.389, z: 0.65}
+  m_LocalPosition: {x: -0.0050000004, y: 3.389, z: 0.4}
   m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1599,7 +1599,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: 5ab6383a437fef947b224e75aad71bf6, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
@@ -2062,8 +2062,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b37ed1c647f4cf48a2aff34821b2c31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isStunned: 0
   player: {fileID: 0}
   enemyType: {fileID: 11400000, guid: 156a3952e31d8e847af5238092bb068c, type: 2}
+  voidCheckY: -20
   obstacle:
     serializedVersion: 2
     m_Bits: 640

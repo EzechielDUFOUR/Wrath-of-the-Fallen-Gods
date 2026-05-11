@@ -22,6 +22,8 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private float deathRefreshRate = 0.025f;
     [SerializeField] private CapsuleCollider targetCollider;
 
+    private bool isDead = false;
+
     private List<Projectile> targettingProjectiles = new List<Projectile>();
 
     void Start()
@@ -36,6 +38,7 @@ public class EnemyHealth : MonoBehaviour
 
     public void DieToPlayer()
     {
+        isDead = true;
         foreach(Projectile projectile in targettingProjectiles)
         {
             if(projectile != null)
@@ -66,6 +69,7 @@ public class EnemyHealth : MonoBehaviour
 
     public void Die()
     {
+        isDead = true;
         foreach(Projectile projectile in targettingProjectiles)
         {
             if(projectile != null)
@@ -88,6 +92,7 @@ public class EnemyHealth : MonoBehaviour
     
     public void TakeDamageFromPlayer(float damage, bool isCritical = false)
     {
+        if(isDead) return;
         currentHealth = Mathf.Max(0, currentHealth-damage);
         if(currentHealth <= 0.1) DieToPlayer();
 
@@ -95,7 +100,8 @@ public class EnemyHealth : MonoBehaviour
     }
 
     public void TakeDamage(float damage, bool isCritical = false)
-    {
+    {   
+        if(isDead) return;
         currentHealth = Mathf.Max(0, currentHealth-damage);
         if(currentHealth <= 0.1) Die();
 

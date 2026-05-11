@@ -1405,6 +1405,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 0}
   enemyType: {fileID: 11400000, guid: cdf2f8e29e5e1d446be3aa8f3ac1ca52, type: 2}
+  voidCheckY: -20
   obstacle:
     serializedVersion: 2
     m_Bits: 640

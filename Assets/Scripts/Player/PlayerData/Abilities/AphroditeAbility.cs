@@ -94,17 +94,19 @@ public class AphroditeCharmEffect : MonoBehaviour
         EnemyBehaviour movement = GetComponent<EnemyBehaviour>();
         EnemyAttack attack = GetComponentInChildren<EnemyAttack>(); // Attaché à la hitbox
         Rigidbody rb = GetComponent<Rigidbody>();
+        Animator animator = GetComponentInChildren<Animator>();
 
         // 1. STUN ET PACIFICATION
-        if (movement != null) movement.enabled = false;
+        if(animator != null) animator.SetBool("isStunned", true);
+        if (movement != null) movement.SetStun(true);
         if (attack != null) attack.enabled = false;
         
         // Stopper le momentum
-        if (rb != null) 
-        {
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-        }
+        // if (rb != null) 
+        // {
+        //     rb.linearVelocity = Vector3.zero;
+        //     rb.angularVelocity = Vector3.zero;
+        // }
          
         if (heartStunVfxPrefab != null && heartsInstance == null)
         {
@@ -123,9 +125,10 @@ public class AphroditeCharmEffect : MonoBehaviour
 
         yield return new WaitForSeconds(duration);
 
+        if(animator != null) animator.SetBool("isStunned", false);
+        if (movement != null) movement.SetStun(false);
         if (enemyHealth != null && enemyHealth.currentHealth > 0)
         {
-            if (movement != null) movement.enabled = true;
             if (attack != null) attack.enabled = true;
         }
 
