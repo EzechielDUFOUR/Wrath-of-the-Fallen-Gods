@@ -80,6 +80,30 @@ public class PlayerHealth : MonoBehaviour
     {
         if(isDead) return;
         if (UnityEngine.Random.Range(1, 101) <= (Mathf.Min(PlayerData.Instance.dodgeProbablity * PlayerData.Instance.coefDodge, 0.9f) * 100)) return;
+
+        // Si Hades active et possède des souls, la plus vieille prend les dégâts à notre place
+        if (DivinityManager.Instance != null && DivinityManager.Instance.mainDivinity != null)
+        {
+            var mainAbility = DivinityManager.Instance.mainDivinity.ability;
+            if (mainAbility is HadesAbility)
+            {
+                HadesAbility hades = mainAbility as HadesAbility;
+                PlayerSetup player = GameManager.Instance != null ? GameManager.Instance.player : null;
+                if (player != null)
+                {
+                    AbilityHandler handler = player.GetComponent<AbilityHandler>();
+                    if (handler != null && handler.IsAbilityActive(hades))
+                    {
+                        bool consumed = hades.TryConsumeOldestSoul();
+                        if (consumed)
+                        {
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+
         float newAmount = amount * Mathf.Max(0f, 1-(PlayerData.Instance.armor * PlayerData.Instance.coefArmor));
         currentHealth -= newAmount;
         noDamageTimer = 0f;

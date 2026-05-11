@@ -88,6 +88,15 @@ public class AbilityHandler : MonoBehaviour
         return GetFillFor(ability2, timer2, ability2Active);
     }
 
+    // Retourne true si l'ability fournie est actuellement active
+    public bool IsAbilityActive(DivinityAbility ability)
+    {
+        if (ability == null) return false;
+        if (ability == ability1) return ability1Active;
+        if (ability == ability2) return ability2Active;
+        return false;
+    }
+
     private static float GetFillFor(DivinityAbility ability, float timer, bool active)
     {
         if (ability == null) return 0f;
