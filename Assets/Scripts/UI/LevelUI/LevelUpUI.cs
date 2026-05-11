@@ -172,7 +172,7 @@ public class LevelUpUI : MonoBehaviour
             {
                 before = PlayerData.Instance.coefDuration;
                 after = before + optionBonus;
-                sprite = spriteList[4];
+                sprite = spriteList[14];
             }
 
             if (symbol == "%") {before*=100; after*=100;}
