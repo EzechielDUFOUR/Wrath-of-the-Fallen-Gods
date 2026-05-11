@@ -9665,6 +9665,7 @@ MonoBehaviour:
   - {fileID: 417510042, guid: 2e34ef39f307e4940b029fc453d6a2c1, type: 3}
   - {fileID: -1085555761, guid: 2e34ef39f307e4940b029fc453d6a2c1, type: 3}
   - {fileID: -917316886, guid: 2e34ef39f307e4940b029fc453d6a2c1, type: 3}
+  - {fileID: -1342863495, guid: 04fdb8c1281dd06458b56884aa4dc362, type: 3}
   player: {fileID: 0}
   levelUpMenu: {fileID: 2312203881711774253}
   upgradesTable: {fileID: 11400000, guid: 829605790258e76438c8bac74f1c6626, type: 2}
