@@ -7,6 +7,8 @@ public class EnemyBehaviour : MonoBehaviour
     private Collider col;
     private EnemyHealth enemyHealth;
 
+    private RigidbodyConstraints constraintsBeforeStun;
+    [SerializeField] private bool isStunned = false;
     public Transform player;
     public EnemyData enemyType;
     [SerializeField] private float voidCheckY = -20f;
@@ -29,9 +31,9 @@ public class EnemyBehaviour : MonoBehaviour
     void FixedUpdate()
     {
         CheckVoid();
-        if (player == null || enemyType == null) return;
+        if (isStunned || player == null || enemyType == null) return;
 
-        Vector3 direction = (player.position - transform.position);
+        Vector3 direction = player.position - transform.position;
         Vector3 forward = new Vector3(direction.x, 0f, direction.z).normalized;
         if (forward.sqrMagnitude < 0.001f) return;
 
@@ -83,6 +85,28 @@ public class EnemyBehaviour : MonoBehaviour
 
         // Dessine la sphère à la distance maximale
         Gizmos.DrawWireSphere(destination, radius);
+    }
+
+    public void SetStun(bool state)
+    {
+        if (isStunned == state) return;
+        isStunned = state;
+
+        if (isStunned)
+        {
+            constraintsBeforeStun = rb.constraints;
+
+            Vector3 v = rb.linearVelocity;
+            rb.linearVelocity = new Vector3(0f, v.y, 0f);
+
+            rb.constraints = constraintsBeforeStun
+                | RigidbodyConstraints.FreezePositionX
+                | RigidbodyConstraints.FreezePositionZ;
+        }
+        else
+        {
+            rb.constraints = constraintsBeforeStun;
+        }
     }
 
     private void CheckVoid()
