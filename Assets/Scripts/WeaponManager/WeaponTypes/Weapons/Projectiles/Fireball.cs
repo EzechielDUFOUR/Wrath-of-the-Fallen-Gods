@@ -89,17 +89,6 @@ public class Fireball : Projectile
                 initialTargetHealth.UnRegisterProjectile(this, damage);
                 reserveCleared = true;
             }
-
-            // EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>(); 
-            // if(enemyHealth != null)
-            // {
-            //     enemyHealth.TakeDamage(damage);
-            // }
-            // if(!reserveCleared && initialTargetHealth != null)
-            // {
-            //     initialTargetHealth.UnRegisterProjectile(this, damage);
-            //     reserveCleared = true;
-            // }
             Destroy(gameObject);
         }
         
@@ -112,7 +101,6 @@ public class Fireball : Projectile
                 reserveCleared = true;
             }
             Destroy(gameObject);
-
         }
     }
 

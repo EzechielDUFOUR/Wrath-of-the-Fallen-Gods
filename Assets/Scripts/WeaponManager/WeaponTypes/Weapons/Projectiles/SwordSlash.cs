@@ -48,9 +48,9 @@ public class SwordSlash : Projectile
             }
         }
         
-        if (other.gameObject.layer == LayerMask.NameToLayer("Environment") || other.gameObject.layer == LayerMask.NameToLayer("Interactable"))
-        {
-            Destroy(gameObject);
-        }
+        // if (other.gameObject.layer == LayerMask.NameToLayer("Environment") || other.gameObject.layer == LayerMask.NameToLayer("Interactable"))
+        // {
+        //     Destroy(gameObject);
+        // }
     }
 }

@@ -30,7 +30,7 @@ public class HealthText : MonoBehaviour
     void Update()
     {
         if(PlayerHealth.Instance == null ) return;
-        string currentHealth = (PlayerHealth.Instance.currentHealth > 1 || PlayerHealth.Instance.currentHealth == 0) ? Mathf.RoundToInt(PlayerHealth.Instance.currentHealth).ToString() : PlayerHealth.Instance.currentHealth.ToString("F1");
+        string currentHealth = (PlayerHealth.Instance.currentHealth >= 1 || PlayerHealth.Instance.currentHealth == 0) ? Mathf.RoundToInt(PlayerHealth.Instance.currentHealth).ToString() : PlayerHealth.Instance.currentHealth.ToString("F1");
         string maxHealth = PlayerHealth.Instance.maxHealth < 1 ? PlayerHealth.Instance.maxHealth.ToString("F1") : Mathf.RoundToInt(PlayerHealth.Instance.maxHealth).ToString();
         text.text = currentHealth + " / " + maxHealth;
     }
