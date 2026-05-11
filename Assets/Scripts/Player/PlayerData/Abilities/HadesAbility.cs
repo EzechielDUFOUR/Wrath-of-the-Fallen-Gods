@@ -16,7 +16,6 @@ public class HadesAbility : DivinityAbility
         {
             Transform hornsAnchor = player.playerModel.transform.Find("Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/hornsAnchor");
             if (hornsAnchor == null) hornsAnchor = player.centerPoint != null ? player.centerPoint : player.transform;
-            else Debug.Log("J'ai la ptn d'anchor");
             Vector3 worldPos = hornsAnchor.position;
 
             
