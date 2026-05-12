@@ -1,11 +1,15 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class AbilitiesHUD : MonoBehaviour
 {
-    [SerializeField] private Image ImgToFill;
+    [SerializeField] private Image ImgToFill, GlowToFill;
     [SerializeField] private Image LogoContainer;
     [SerializeField] private bool isMainAbility;
+    [SerializeField] private List<Image> ImagesToMakeTransparent;
+
+    private Material glowMat;
     private AbilityHandler abilityHandler;
     private int slot;
     private DivinityData cachedDivinity;
@@ -14,7 +18,9 @@ public class AbilitiesHUD : MonoBehaviour
     {
         slot = isMainAbility ? 1 : 2;
         ResolveHandler();
-        RefreshDivinity(true);
+        glowMat = GlowToFill.material;
+        Color currentGlow = glowMat.GetColor("_GlowColor");
+        RefreshDivinity(true);    
     }
 
     void Update()
@@ -26,9 +32,30 @@ public class AbilitiesHUD : MonoBehaviour
 
         RefreshDivinity(false);
 
-        if (ImgToFill != null)
+        if (ImgToFill != null && GlowToFill != null)
         {
             ImgToFill.fillAmount = abilityHandler != null ? abilityHandler.GetCooldownFill(slot) : 0f;
+            // GlowToFill.fillAmount = abilityHandler != null ? abilityHandler.GetCooldownFill(slot) : 0f;
+            if(ImgToFill.fillAmount == 1)
+            {
+                GlowToFill.fillAmount = 1;
+                foreach(var i in ImagesToMakeTransparent)
+                {
+                    Color tempColor = i.color;
+                    tempColor.a = 1f;
+                    i.color = tempColor;
+                }
+            }
+            else
+            {
+                GlowToFill.fillAmount = 0;
+                foreach(var i in ImagesToMakeTransparent)
+                {
+                    Color tempColor = i.color;
+                    tempColor.a = 0.3f;
+                    i.color = tempColor;
+                }
+            }
         }
     }
 
@@ -53,9 +80,10 @@ public class AbilitiesHUD : MonoBehaviour
             LogoContainer.sprite = current.divinityLogo;
         }
 
-        if (ImgToFill != null)
+        if (ImgToFill != null && GlowToFill != null)
         {
             ImgToFill.color = current.divinityColor;
+            glowMat.SetColor("_GlowColor", current.divinityColor);
         }
     }
 }

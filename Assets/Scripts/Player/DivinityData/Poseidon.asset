@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   divinityName: 7
   divinityColor: {r: 0, g: 0.90588236, b: 0.7647059, a: 1}
-  divinityLogo: {fileID: -1711197031, guid: e5b1cf65ace319e49a0204ad5e7353f3, type: 3}
+  divinityLogo: {fileID: 992746684, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 2
   bonusValue: 0.1
   malus: 5

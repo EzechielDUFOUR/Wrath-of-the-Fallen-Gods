@@ -33,31 +33,31 @@ public class ZeusAbility : DivinityAbility
         }
 
         for (int i = 0; i < hitCount; i++)
+        {
+            Collider c = results[i];
+            if (c == null) continue;
+
+            EnemyHealth enemy = c.GetComponentInParent<EnemyHealth>();
+            if (enemy == null) continue;
+
+            // Instancie un VFX lightning sur la position de l'ennemi
+            if (lightningPrefab != null)
             {
-                Collider c = results[i];
-                if (c == null) continue;
-
-                EnemyHealth enemy = c.GetComponentInParent<EnemyHealth>();
-                if (enemy == null) continue;
-
-                // Instancie un VFX lightning sur la position de l'ennemi
-                if (lightningPrefab != null)
+                if (parent == null)
                 {
-                    if (parent == null)
-                    {
-                        var container = new GameObject("Abilities");
-                        parent = container.transform;
-                    }
-                    GameObject vfxObj = Object.Instantiate(lightningPrefab, enemy.transform.position, Quaternion.identity, parent);
-                    VisualEffect vfx = vfxObj.GetComponent<VisualEffect>();
-                    if (vfx != null) vfx.Play();
-                    Object.Destroy(vfxObj, 1.2f);
+                    var container = new GameObject("Abilities");
+                    parent = container.transform;
                 }
-
-                float dealtDamage = damageMultiplier * PlayerData.Instance.coefDamage;
-                enemy.TakeDamageFromPlayer(dealtDamage, false);
+                GameObject vfxObj = Object.Instantiate(lightningPrefab, enemy.transform.position, Quaternion.identity, parent);
+                VisualEffect vfx = vfxObj.GetComponent<VisualEffect>();
+                if (vfx != null) vfx.Play();
+                Object.Destroy(vfxObj, 1.2f);
             }
 
-            yield break;
+            float dealtDamage = damageMultiplier * PlayerData.Instance.coefDamage;
+            enemy.TakeDamageFromPlayer(dealtDamage, false);
+        }
+
+        yield return new WaitForSeconds(duration);
     }
 }
