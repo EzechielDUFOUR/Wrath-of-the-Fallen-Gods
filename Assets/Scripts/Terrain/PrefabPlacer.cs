@@ -48,7 +48,7 @@ public class PrefabPlacer : MonoBehaviour
     public LayerMask groundMask;
     public List<GameObject> StatuePrefabs;
     [SerializeField] private GameObject playerPrefab;
-    [SerializeField] private Transform indicatorParent;
+    [SerializeField] private Transform indicatorParent, projectilesParent;
     [SerializeField] private List<PrefabEntry> prefabEntries = new List<PrefabEntry>();
     public Action OnPlayerSpawned;
 
@@ -181,6 +181,8 @@ public class PrefabPlacer : MonoBehaviour
             OnPlayerSpawned?.Invoke();
             var ph = playerGO.GetComponent<PlayerHealth>();
             if (ph != null) ph.indicatorParent = indicatorParent;
+            playerGO.GetComponentInChildren<WeaponPoser>().projectileParent = projectilesParent;
+
             break;
         }
     }

@@ -6,7 +6,6 @@ using System.Collections.Generic;
 public class Sword : RangeWeaponData
 {
     public GameObject projectilePrefab;
-    private Transform projectileParent;
     private float delayBetweenSlashing = .05f;
 
     public override bool Attack()
