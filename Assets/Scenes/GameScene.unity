@@ -3875,7 +3875,7 @@ MonoBehaviour:
   - {fileID: 9101769340448689968, guid: 9d20963621188ed419b139bb0232ebcc, type: 3}
   - {fileID: 9101769340448689968, guid: cc6a50c1e3e8622419243cec7c4f9e18, type: 3}
   - {fileID: 9101769340448689968, guid: 6b91f4a00af801a4a857e99f9850aca4, type: 3}
-  - {fileID: 8657210189903768081, guid: 252c29e77dee8d7469f27d0df05239ef, type: 3}
+  - {fileID: 1628359839887644901, guid: 252c29e77dee8d7469f27d0df05239ef, type: 3}
   - {fileID: 9101769340448689968, guid: cc51970f9e815454db93bc28b2b03298, type: 3}
   - {fileID: 9101769340448689968, guid: db8d771d883c6014aa5c286a34241f05, type: 3}
   - {fileID: 9101769340448689968, guid: cfe434d31cc3583488fc7a4827795d65, type: 3}
@@ -3887,7 +3887,19 @@ MonoBehaviour:
   indicatorParent: {fileID: 943408788}
   prefabEntries:
   - label: Statue
-    Prefabs: []
+    Prefabs:
+    - {fileID: 9101769340448689968, guid: c146ebcf3bcb2eb49aef128c68d2712b, type: 3}
+    - {fileID: 9101769340448689968, guid: 9d20963621188ed419b139bb0232ebcc, type: 3}
+    - {fileID: 9101769340448689968, guid: cc6a50c1e3e8622419243cec7c4f9e18, type: 3}
+    - {fileID: 9101769340448689968, guid: 6b91f4a00af801a4a857e99f9850aca4, type: 3}
+    - {fileID: 1628359839887644901, guid: 252c29e77dee8d7469f27d0df05239ef, type: 3}
+    - {fileID: 9101769340448689968, guid: cc51970f9e815454db93bc28b2b03298, type: 3}
+    - {fileID: 9101769340448689968, guid: db8d771d883c6014aa5c286a34241f05, type: 3}
+    - {fileID: 9101769340448689968, guid: cfe434d31cc3583488fc7a4827795d65, type: 3}
+    - {fileID: 9101769340448689968, guid: 10f588f949ca585468e7623010f7ac8e, type: 3}
+    - {fileID: 9101769340448689968, guid: 74f7813e0ac245243b89fa7b6b56498b, type: 3}
+    - {fileID: 9101769340448689968, guid: a9d14fc36291d584e942135658039184, type: 3}
+    - {fileID: 9101769340448689968, guid: 8aee498e1f6a006408ab18f32488c030, type: 3}
     mode: 0
     countMin: 2
     countMax: 2
