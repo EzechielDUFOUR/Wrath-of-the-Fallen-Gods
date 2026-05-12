@@ -23,6 +23,9 @@ public class PrefabPlacer : MonoBehaviour
         public float minDistIntra = 10f; // Distance entre deux groupes ou objets isolés
         public float minDistInter = 2f;  // Distance par rapport aux autres types d'objets
 
+        [Header("Border Avoidance")]
+        public float minDistanceFromBorder = 5f;
+
         [Header("Clustering (Grouping)")]
         public bool useClustering = false;
         public int minPack = 3;
@@ -216,9 +219,11 @@ public class PrefabPlacer : MonoBehaviour
                 finalPt += new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * dist;
             }
 
-            // Vérification terre (Important pour les clusters qui pourraient déborder dans l'eau)
-            if (terrainGenerator.GetIslandMaskPublic(Mathf.RoundToInt(finalPt.x), Mathf.RoundToInt(finalPt.y)) < 0.05f)
-                continue;
+            // Vérification terre
+            if (terrainGenerator.GetIslandMaskPublic(Mathf.RoundToInt(finalPt.x), Mathf.RoundToInt(finalPt.y)) < 0.05f) continue;
+
+            // Vérification distance du bord
+            if (IsTooCloseToBorder(finalPt, entry.minDistanceFromBorder)) continue;
 
             Vector3 tPos = terrainGenerator.transform.position;
             Vector3 rayOrigin = new Vector3(tPos.x + finalPt.x, tPos.y + 500f, tPos.z + finalPt.y);
@@ -250,6 +255,37 @@ public class PrefabPlacer : MonoBehaviour
             if (entry.internalPlacedPositions.Contains(pos)) continue;
             if (Vector3.Distance(targetPos, pos) < entry.minDistInter) return true;
         }
+        return false;
+    }
+
+    bool IsTooCloseToBorder(Vector2 point, float borderDistance)
+    {
+        // nb de directions checkées par l'algo
+        int checks = 16;
+
+        for (int i = 0; i < checks; i++)
+        {
+            float angle = (Mathf.PI * 2f / checks) * i;
+
+            // direction circulaire
+            Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+
+            // Point testé autour du point central
+            Vector2 checkPoint = point + dir * borderDistance;
+
+            // Hors map = considéré comme dans le vide 
+            if (checkPoint.x < 0 || checkPoint.x >= terrainGenerator.XSize || checkPoint.y < 0 || checkPoint.y >= terrainGenerator.ZSize)
+            {
+                return true;
+            }
+
+            // Si le mask est faible alors ça veut dire qu'on est proche du bord
+            if (terrainGenerator.GetIslandMaskPublic(Mathf.RoundToInt(checkPoint.x), Mathf.RoundToInt(checkPoint.y)) < 0.05f)
+            {
+                return true;
+            }
+        }
+
         return false;
     }
 
