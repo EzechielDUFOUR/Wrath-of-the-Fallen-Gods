@@ -3908,6 +3908,7 @@ MonoBehaviour:
     isStatue: 1
     minDistIntra: 50
     minDistInter: 2
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -3929,6 +3930,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 10
     minDistInter: 2
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -3950,6 +3952,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 7
     minDistInter: 3
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -3973,6 +3976,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 4
     minDistInter: 4
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4021,6 +4025,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 0.5
     minDistInter: 0.5
+    minDistanceFromBorder: 5
     useClustering: 1
     minPack: 2
     maxPack: 15
@@ -4048,6 +4053,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 3
     minDistInter: 3
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4069,6 +4075,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 40
     minDistInter: 3
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4093,6 +4100,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 10
     minDistInter: 4
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4153,6 +4161,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 10
     minDistInter: 4
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4176,6 +4185,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 2
     minDistInter: 2
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4197,6 +4207,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 2
     minDistInter: 2
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4218,6 +4229,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 50
     minDistInter: 2
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4239,6 +4251,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 80
     minDistInter: 3
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4260,6 +4273,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 80
     minDistInter: 4
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4427,6 +4441,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ImgToFill: {fileID: 496964444}
   GlowToFill: {fileID: 1170958965}
+  lockImg: {fileID: 21300000, guid: e7470a85818df8148ba12481e5810513, type: 3}
   LogoContainer: {fileID: 1101693503}
   isMainAbility: 1
   ImagesToMakeTransparent:
@@ -6184,6 +6199,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ImgToFill: {fileID: 1661757373}
   GlowToFill: {fileID: 2070116704}
+  lockImg: {fileID: 21300000, guid: e7470a85818df8148ba12481e5810513, type: 3}
   LogoContainer: {fileID: 599799139}
   isMainAbility: 0
   ImagesToMakeTransparent:
@@ -6324,7 +6340,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: af04732ab8aa2d7428e24c4c5ecf62c9, type: 2}
   - {fileID: 11400000, guid: f9f3d9f70d082a6479d132228ea032d1, type: 2}
   mainDivinity: {fileID: 11400000, guid: 8dc3e2d0992cafb4da7716307566c9c4, type: 2}
-  secondaryDivinity: {fileID: 11400000, guid: 1f3032e5dcffd1344ad3f71d32dd7532, type: 2}
+  secondaryDivinity: {fileID: 0}
   data: {fileID: 11400000, guid: 79f30641b3954c04c82aa114af7a89a7, type: 2}
 --- !u!1 &1940188038
 GameObject:

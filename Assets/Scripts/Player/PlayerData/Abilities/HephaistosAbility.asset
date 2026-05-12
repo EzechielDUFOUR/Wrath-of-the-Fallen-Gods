@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: HephaistosAbility
   m_EditorClassIdentifier: 
   cooldown: 8
+  duration: 7
   hephaistosAbility: {fileID: 6494603190431706835, guid: 2776302ec41fc094abdf47ce4dd5b9bf, type: 3}
   WeaponPrefabs:
   - {fileID: 6951339176444030889, guid: 2fb082fd4cd7dc243b227d9d603d0ec6, type: 3}
@@ -20,6 +21,4 @@ MonoBehaviour:
   - {fileID: 6951339176444030889, guid: d7bb5d4a940bca0488d64905570488e1, type: 3}
   - {fileID: 6951339176444030889, guid: 63d86bf9d205d7a40b369a3d4f85f8d2, type: 3}
   - {fileID: 6951339176444030889, guid: c70a71cd1e924cf469eb8541a45e6fa0, type: 3}
-  - {fileID: 6951339176444030889, guid: e63aa1372caa9b44389c61688b831ac9, type: 3}
   abilityParent: {fileID: 0}
-  duration: 7

@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dfef54fbec6dafe4799563dbbb197b9a, type: 3}
-  m_Name: Shield
+  m_Name: Shield_L
   m_EditorClassIdentifier: 
-  weaponName: Shield
+  weaponName: Shield_L
   attackDamage: 13
   attackSpeed: 0.75
   enemyLayer:
@@ -20,4 +20,4 @@ MonoBehaviour:
     m_Bits: 8
   attackRange: 17
   projectileSpeed: 15
-  projectilePrefab: {fileID: 1488927089643814748, guid: 6836df43dace10e4794cd07009456d10, type: 3}
+  projectilePrefab: {fileID: 1488927089643814748, guid: c97d43c666231544fb358cd5ea1046f0, type: 3}

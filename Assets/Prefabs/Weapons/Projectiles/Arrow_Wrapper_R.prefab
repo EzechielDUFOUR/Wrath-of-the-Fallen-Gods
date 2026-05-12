@@ -47,7 +47,7 @@ GameObject:
   - component: {fileID: -6164075223229349222}
   - component: {fileID: 67207393541794255}
   m_Layer: 0
-  m_Name: Arrow Wrapper
+  m_Name: Arrow_Wrapper_R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

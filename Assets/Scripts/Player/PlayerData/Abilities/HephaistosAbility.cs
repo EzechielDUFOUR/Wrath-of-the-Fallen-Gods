@@ -35,11 +35,6 @@ public class HephaistosAbility : DivinityAbility
         var selected = weaponPrefabsCopy[pick];
 
         WeaponManager.Instance.temporaryEquippedWeapon = selected.GetComponent<WeaponDataContainer>().weaponData;
-        if(WeaponManager.Instance.temporaryEquippedWeapon is Aura auraData)
-        {
-            PlayerSetup player = GameManager.Instance.player;
-            auraData.InitAura(player.transform);
-        }
         var go = Instantiate(hephaistosAbility, Vector3.zero, Quaternion.identity, abilityParent).GetComponent<HephaistosAbilityScript>();
         
         go.Initialize(duration, selected);

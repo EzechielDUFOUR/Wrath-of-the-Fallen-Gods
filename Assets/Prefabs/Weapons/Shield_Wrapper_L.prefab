@@ -274,7 +274,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b682b793d91b979459dba2196fc9df32, type: 2}
+  - {fileID: 2100000, guid: d05968dca94390b489914c7ffc00b192, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -356,7 +356,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7772905295b74241b9a16b6eb4a7f26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  weaponData: {fileID: 11400000, guid: 2bc7a6db4c8da844cb62dadfd198a929, type: 2}
+  weaponData: {fileID: 11400000, guid: 46b59f3a434e1fc4d9d193ffce37cad0, type: 2}
 --- !u!1 &4529664676086099446
 GameObject:
   m_ObjectHideFlags: 0
@@ -522,7 +522,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b682b793d91b979459dba2196fc9df32, type: 2}
+  - {fileID: 2100000, guid: d05968dca94390b489914c7ffc00b192, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
