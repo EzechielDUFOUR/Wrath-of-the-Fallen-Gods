@@ -21,4 +21,4 @@ MonoBehaviour:
   malusValue: 1
   levelUpgrade: 6
   levelUpgradeValue: 0.01
-  ability: {fileID: 0}
+  ability: {fileID: 11400000, guid: 70cb09291c69e1c468377315c580e695, type: 2}

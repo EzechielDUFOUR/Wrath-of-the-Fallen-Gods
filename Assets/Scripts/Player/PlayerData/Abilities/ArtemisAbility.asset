@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd120822ef8f6ac49bed37ea4b3a224a, type: 3}
+  m_Name: ArtemisAbility
+  m_EditorClassIdentifier: 
+  cooldown: 10
+  duration: 15
+  baseSize: 3
+  prefab: {fileID: 6025548916058106978, guid: 403f3011d92c3e04585bd6bc6122475d, type: 3}
