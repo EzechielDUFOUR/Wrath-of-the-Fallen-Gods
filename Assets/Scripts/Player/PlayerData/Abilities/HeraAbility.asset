@@ -12,12 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26eebe8d4f527cc4f98b2f03085d596a, type: 3}
   m_Name: HeraAbility
   m_EditorClassIdentifier: 
-  cooldown: 15
+  cooldown: 5
   duration: 5
   range: 10
   damagePerSecond: 10
-  healPerSecondPerEnemy: 2
-  tickRate: 0.5
-  lineMaterial: {fileID: 0}
+  tickRate: 1
+  lineMaterial: {fileID: -876546973899608171, guid: 6a046815f2200464bacf132ff559a878, type: 3}
   lineWidth: 0.1
   lineColor: {r: 1, g: 0, b: 1, a: 1}
