@@ -5,7 +5,6 @@ using System.Collections.Generic;
 public class Shield : RangeWeaponData
 {
     public GameObject projectilePrefab;
-    private Transform projectileParent;
 
     public override bool Attack()
     {

@@ -5,7 +5,6 @@ using System.Collections.Generic;
 public class Club : RangeWeaponData
 {
     public GameObject projectilePrefab;
-    private Transform projectileParent;
 
     public override bool Attack()
     {

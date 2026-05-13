@@ -5,10 +5,12 @@ using System.Collections.Generic;
 public class AbilitiesHUD : MonoBehaviour
 {
     [SerializeField] private Image ImgToFill, GlowToFill;
+    [SerializeField] private Sprite lockImg;
     [SerializeField] private Image LogoContainer;
     [SerializeField] private bool isMainAbility;
     [SerializeField] private List<Image> ImagesToMakeTransparent;
 
+    private DivinityData current;
     private Material glowMat;
     private AbilityHandler abilityHandler;
     private int slot;
@@ -68,8 +70,16 @@ public class AbilitiesHUD : MonoBehaviour
     private void RefreshDivinity(bool force)
     {
         if (DivinityManager.Instance == null) return;
-
-        DivinityData current = isMainAbility ? DivinityManager.Instance.mainDivinity : DivinityManager.Instance.secondaryDivinity;
+       
+        if (isMainAbility)
+        {
+            current = DivinityManager.Instance.mainDivinity;
+        }
+        else
+        {
+            current = DivinityManager.Instance.secondaryDivinity;
+            if(DivinityManager.Instance.secondaryDivinity == null) LogoContainer.sprite = lockImg;
+        }
         if (current == null) return;
         if (!force && current == cachedDivinity) return;
 

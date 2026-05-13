@@ -3885,6 +3885,7 @@ MonoBehaviour:
   - {fileID: 9101769340448689968, guid: 8aee498e1f6a006408ab18f32488c030, type: 3}
   playerPrefab: {fileID: 6807586950735092280, guid: eb4ae20e18946e24491fc295e5f2d29b, type: 3}
   indicatorParent: {fileID: 943408788}
+  projectilesParent: {fileID: 1233228892}
   prefabEntries:
   - label: Statue
     Prefabs:
@@ -3908,6 +3909,7 @@ MonoBehaviour:
     isStatue: 1
     minDistIntra: 50
     minDistInter: 2
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -3916,6 +3918,9 @@ MonoBehaviour:
     maxScale: {x: 1, y: 1, z: 1}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1857516822}
     internalPlacedPositions: []
   - label: Crate
@@ -3929,6 +3934,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 10
     minDistInter: 2
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -3937,6 +3943,9 @@ MonoBehaviour:
     maxScale: {x: 0.8, y: 0.8, z: 0.8}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1686185062}
     internalPlacedPositions: []
   - label: Tomb
@@ -3950,6 +3959,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 7
     minDistInter: 3
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -3958,6 +3968,9 @@ MonoBehaviour:
     maxScale: {x: 1, y: 1, z: 1}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 21300000, guid: dde1e9f09abae564bae98709664afccb, type: 3}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 0.5
     parent: {fileID: 209264520}
     internalPlacedPositions: []
   - label: Tree
@@ -3973,6 +3986,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 4
     minDistInter: 4
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -3981,6 +3995,9 @@ MonoBehaviour:
     maxScale: {x: 1, y: 1, z: 1}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 177240841}
     internalPlacedPositions: []
   - label: Little_Rocks
@@ -4021,6 +4038,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 0.5
     minDistInter: 0.5
+    minDistanceFromBorder: 5
     useClustering: 1
     minPack: 2
     maxPack: 15
@@ -4029,6 +4047,9 @@ MonoBehaviour:
     maxScale: {x: 1, y: 1, z: 1}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 85633778}
     internalPlacedPositions: []
   - label: Big_Rocks
@@ -4048,6 +4069,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 3
     minDistInter: 3
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4056,6 +4078,9 @@ MonoBehaviour:
     maxScale: {x: 1, y: 1, z: 1}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 85633778}
     internalPlacedPositions: []
   - label: Campfire
@@ -4069,6 +4094,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 40
     minDistInter: 3
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4077,6 +4103,9 @@ MonoBehaviour:
     maxScale: {x: 1, y: 1, z: 1}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
   - label: Planks
@@ -4093,6 +4122,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 10
     minDistInter: 4
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4101,6 +4131,9 @@ MonoBehaviour:
     maxScale: {x: 1, y: 1, z: 1}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
   - label: Jars
@@ -4153,6 +4186,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 10
     minDistInter: 4
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4161,6 +4195,9 @@ MonoBehaviour:
     maxScale: {x: 0.6, y: 0.6, z: 0.6}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 21300000, guid: 17f563a7fb963254abf0bdecac44209a, type: 3}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 1
     parent: {fileID: 1686185062}
     internalPlacedPositions: []
   - label: Pillars / Walls
@@ -4176,6 +4213,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 2
     minDistInter: 2
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4184,6 +4222,9 @@ MonoBehaviour:
     maxScale: {x: 2.5, y: 2.5, z: 2.5}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
   - label: Paths
@@ -4197,6 +4238,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 2
     minDistInter: 2
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4205,6 +4247,9 @@ MonoBehaviour:
     maxScale: {x: 2, y: 2, z: 2}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
   - label: Door
@@ -4218,6 +4263,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 50
     minDistInter: 2
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4226,6 +4272,9 @@ MonoBehaviour:
     maxScale: {x: 4, y: 4, z: 4}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
   - label: Weapons
@@ -4239,6 +4288,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 80
     minDistInter: 3
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4247,6 +4297,9 @@ MonoBehaviour:
     maxScale: {x: 1.3, y: 1.3, z: 1.3}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
   - label: Portal
@@ -4260,6 +4313,7 @@ MonoBehaviour:
     isStatue: 0
     minDistIntra: 80
     minDistInter: 4
+    minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -4268,6 +4322,9 @@ MonoBehaviour:
     maxScale: {x: 0.5, y: 0.5, z: 0.5}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 21300000, guid: 0bcfcbd5c8563fb4ea7d1ec06a61a1f0, type: 3}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 2
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
 --- !u!1 &1218624869
@@ -4410,7 +4467,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -200, y: 400}
+  m_AnchoredPosition: {x: -125, y: 325}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1229147898
@@ -4427,12 +4484,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ImgToFill: {fileID: 496964444}
   GlowToFill: {fileID: 1170958965}
+  lockImg: {fileID: 21300000, guid: e7470a85818df8148ba12481e5810513, type: 3}
   LogoContainer: {fileID: 1101693503}
   isMainAbility: 1
   ImagesToMakeTransparent:
   - {fileID: 496964444}
   - {fileID: 305125263}
   - {fileID: 325228654}
+--- !u!1 &1233228891
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1233228892}
+  m_Layer: 0
+  m_Name: ProjectilesContainer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1233228892
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1233228891}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.8591188, y: 1.3218561, z: 1.3229278}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1242495838
 GameObject:
   m_ObjectHideFlags: 0
@@ -6167,7 +6256,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -200, y: 250}
+  m_AnchoredPosition: {x: -125, y: 175}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1892320538
@@ -6184,6 +6273,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ImgToFill: {fileID: 1661757373}
   GlowToFill: {fileID: 2070116704}
+  lockImg: {fileID: 21300000, guid: e7470a85818df8148ba12481e5810513, type: 3}
   LogoContainer: {fileID: 599799139}
   isMainAbility: 0
   ImagesToMakeTransparent:
@@ -6324,7 +6414,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: af04732ab8aa2d7428e24c4c5ecf62c9, type: 2}
   - {fileID: 11400000, guid: f9f3d9f70d082a6479d132228ea032d1, type: 2}
   mainDivinity: {fileID: 11400000, guid: 8dc3e2d0992cafb4da7716307566c9c4, type: 2}
-  secondaryDivinity: {fileID: 11400000, guid: 1f3032e5dcffd1344ad3f71d32dd7532, type: 2}
+  secondaryDivinity: {fileID: 0}
   data: {fileID: 11400000, guid: 79f30641b3954c04c82aa114af7a89a7, type: 2}
 --- !u!1 &1940188038
 GameObject:
@@ -10168,5 +10258,6 @@ SceneRoots:
   - {fileID: 2100962592}
   - {fileID: 1738154369}
   - {fileID: 1590245207}
+  - {fileID: 1233228892}
   - {fileID: 1713351261}
   - {fileID: 991600989}

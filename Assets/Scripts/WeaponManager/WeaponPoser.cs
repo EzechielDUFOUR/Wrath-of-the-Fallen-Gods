@@ -24,6 +24,7 @@ public class WeaponPoser : MonoBehaviour
     [Header("Weapon Slots")]
     public Transform rightWeaponSlot;
     public Transform leftWeaponSlot;
+    public Transform projectileParent;
 
     private const string RightGripName = "ref_right_hand_grip";
     private const string LeftGripName = "ref_left_hand_grip";
@@ -91,7 +92,11 @@ public class WeaponPoser : MonoBehaviour
         if (hasGrip)
         {
             GameObject weaponInstance = Instantiate(weaponPrefab, slot);
-
+            var container = weaponInstance.GetComponent<WeaponDataContainer>();
+            if (container != null && container.weaponData != null)
+            {
+                container.weaponData.projectileParent = projectileParent;
+            }
             bool handOk = BindHandTarget(handIk, weaponInstance, gripName, sideLabel);
             bool fingersOk = BindFingerTargets(fingerIk, weaponInstance, poserName, sideLabel);
 

@@ -38,6 +38,11 @@ public class PrefabPlacer : MonoBehaviour
         public bool alignToNormal = false;
         public float yOffset = 0f;
 
+        [Header("Minimap")]
+public Sprite minimapIcon;
+public Color iconColor = Color.white;
+public float iconScale = 5f;
+
         [Header("Hierarchy")]
         public Transform parent;
 
@@ -48,7 +53,7 @@ public class PrefabPlacer : MonoBehaviour
     public LayerMask groundMask;
     public List<GameObject> StatuePrefabs;
     [SerializeField] private GameObject playerPrefab;
-    [SerializeField] private Transform indicatorParent;
+    [SerializeField] private Transform indicatorParent, projectilesParent;
     [SerializeField] private List<PrefabEntry> prefabEntries = new List<PrefabEntry>();
     public Action OnPlayerSpawned;
 
@@ -181,6 +186,8 @@ public class PrefabPlacer : MonoBehaviour
             OnPlayerSpawned?.Invoke();
             var ph = playerGO.GetComponent<PlayerHealth>();
             if (ph != null) ph.indicatorParent = indicatorParent;
+            playerGO.GetComponentInChildren<WeaponPoser>().projectileParent = projectilesParent;
+
             break;
         }
     }
@@ -301,7 +308,19 @@ public class PrefabPlacer : MonoBehaviour
         spawnRot *= Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
 
         GameObject go = Instantiate(prefab, spawnPos, spawnRot, entry.parent != null ? entry.parent : transform);
-        
+        if (entry.minimapIcon != null)
+        {
+        GameObject iconObj = new GameObject("MinimapIcon");
+        iconObj.transform.SetParent(go.transform);
+        iconObj.transform.localPosition = new Vector3(0, 20, 0); // Positionné au dessus de l'objet
+        iconObj.transform.rotation = Quaternion.Euler(90, 0, 0); // À plat pour la caméra du dessus
+        iconObj.transform.localScale = Vector3.one * entry.iconScale;
+        SpriteRenderer sr = iconObj.AddComponent<SpriteRenderer>();
+        sr.sprite = entry.minimapIcon;
+        sr.color = entry.iconColor;
+        // Assigne le layer pour qu'il ne soit vu QUE par la minimap
+        iconObj.layer = LayerMask.NameToLayer("MiniMapONLY");
+    }
         go.transform.localScale = new Vector3(
             UnityEngine.Random.Range(entry.minScale.x, entry.maxScale.x),
             UnityEngine.Random.Range(entry.minScale.y, entry.maxScale.y),
