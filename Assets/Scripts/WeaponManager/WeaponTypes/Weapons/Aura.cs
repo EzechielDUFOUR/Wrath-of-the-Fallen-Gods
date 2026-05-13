@@ -8,6 +8,7 @@ using UnityEngine.SceneManagement;
 public class Aura : MeleeWeaponData
 {
     [SerializeField] private float auraRadius;
+    public float AuraRadius => auraRadius;
     [SerializeField] private GameObject auraVfxPrefab;
     
     // CHANGEMENT ICI : On utilise le type VisualEffect au lieu de GameObject
