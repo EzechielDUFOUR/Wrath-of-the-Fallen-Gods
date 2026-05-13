@@ -24,6 +24,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private Transform playerModelRoot;
     [SerializeField] private GameObject deathPulsePrefab;
     public static event Action OnPlayerDeath;
+    public static event Action<Transform> OnPlayerDamaged;
 
     private List<Material> allMaterials = new List<Material>();
     [SerializeField] private float deathDissolveRate = 0.005f;
@@ -76,7 +77,7 @@ public class PlayerHealth : MonoBehaviour
         noDamageTimer += Time.deltaTime;
     }
 
-    public void TakeDamage(float amount, Vector3 attackerPosition)
+    public void TakeDamage(float amount, Transform attacker)
     {
         if(isDead) return;
         if (UnityEngine.Random.Range(1, 101) <= (Mathf.Min(PlayerData.Instance.dodgeProbablity * PlayerData.Instance.coefDodge, 0.9f) * 100)) return;
@@ -113,8 +114,11 @@ public class PlayerHealth : MonoBehaviour
             currentHealth = 0;
             if(!isDead) Die();
         }
+        Vector3 attackerPosition = attacker != null ? attacker.position : transform.position;
         BumpFrom(attackerPosition);
         ShowIndicator(newAmount, Color.red, false);
+
+        OnPlayerDamaged?.Invoke(attacker);
     }
 
     public void Heal(float amount)

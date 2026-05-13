@@ -136,7 +136,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void CheckVoid()
     {
-        if(transform.position.y <= voidCheckY) PlayerHealth.Instance.TakeDamage(99999f, transform.position);
+        if(transform.position.y <= voidCheckY) PlayerHealth.Instance.TakeDamage(99999f, transform);
     }
 
     private void HandleJump()
