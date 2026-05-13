@@ -3918,6 +3918,9 @@ MonoBehaviour:
     maxScale: {x: 1, y: 1, z: 1}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1857516822}
     internalPlacedPositions: []
   - label: Crate
@@ -3940,6 +3943,9 @@ MonoBehaviour:
     maxScale: {x: 0.8, y: 0.8, z: 0.8}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1686185062}
     internalPlacedPositions: []
   - label: Tomb
@@ -3962,6 +3968,9 @@ MonoBehaviour:
     maxScale: {x: 1, y: 1, z: 1}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 21300000, guid: dde1e9f09abae564bae98709664afccb, type: 3}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 0.5
     parent: {fileID: 209264520}
     internalPlacedPositions: []
   - label: Tree
@@ -3986,6 +3995,9 @@ MonoBehaviour:
     maxScale: {x: 1, y: 1, z: 1}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 177240841}
     internalPlacedPositions: []
   - label: Little_Rocks
@@ -4035,6 +4047,9 @@ MonoBehaviour:
     maxScale: {x: 1, y: 1, z: 1}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 85633778}
     internalPlacedPositions: []
   - label: Big_Rocks
@@ -4063,6 +4078,9 @@ MonoBehaviour:
     maxScale: {x: 1, y: 1, z: 1}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 85633778}
     internalPlacedPositions: []
   - label: Campfire
@@ -4085,6 +4103,9 @@ MonoBehaviour:
     maxScale: {x: 1, y: 1, z: 1}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
   - label: Planks
@@ -4110,6 +4131,9 @@ MonoBehaviour:
     maxScale: {x: 1, y: 1, z: 1}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
   - label: Jars
@@ -4171,6 +4195,9 @@ MonoBehaviour:
     maxScale: {x: 0.6, y: 0.6, z: 0.6}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 21300000, guid: 17f563a7fb963254abf0bdecac44209a, type: 3}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 1
     parent: {fileID: 1686185062}
     internalPlacedPositions: []
   - label: Pillars / Walls
@@ -4195,6 +4222,9 @@ MonoBehaviour:
     maxScale: {x: 2.5, y: 2.5, z: 2.5}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
   - label: Paths
@@ -4217,6 +4247,9 @@ MonoBehaviour:
     maxScale: {x: 2, y: 2, z: 2}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
   - label: Door
@@ -4239,6 +4272,9 @@ MonoBehaviour:
     maxScale: {x: 4, y: 4, z: 4}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
   - label: Weapons
@@ -4261,6 +4297,9 @@ MonoBehaviour:
     maxScale: {x: 1.3, y: 1.3, z: 1.3}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
   - label: Portal
@@ -4283,6 +4322,9 @@ MonoBehaviour:
     maxScale: {x: 0.5, y: 0.5, z: 0.5}
     alignToNormal: 0
     yOffset: 0
+    minimapIcon: {fileID: 21300000, guid: 0bcfcbd5c8563fb4ea7d1ec06a61a1f0, type: 3}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 2
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
 --- !u!1 &1218624869
