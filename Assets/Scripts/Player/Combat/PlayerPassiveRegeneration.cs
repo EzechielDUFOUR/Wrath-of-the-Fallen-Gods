@@ -4,7 +4,7 @@ public class PlayerPassiveRegeneration : MonoBehaviour
 {
     private PlayerHealth playerHealth;
     private float timer;
-    [SerializeField] private float regenerationRate;
+    public float regenerationRate;
 
     void Awake()
     {
