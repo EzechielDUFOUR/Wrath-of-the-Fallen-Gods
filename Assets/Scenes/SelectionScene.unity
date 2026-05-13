@@ -14445,6 +14445,7 @@ MonoBehaviour:
   - {fileID: 144776648}
   rightWeaponSlot: {fileID: 383153828}
   leftWeaponSlot: {fileID: 343641517}
+  projectileParent: {fileID: 0}
 --- !u!4 &1815624260
 Transform:
   m_ObjectHideFlags: 0
