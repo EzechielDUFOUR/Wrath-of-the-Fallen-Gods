@@ -14,15 +14,30 @@ public class MinimapFollow : MonoBehaviour
     [SerializeField] private Color iconColor = Color.white;
     [SerializeField] private float iconScale = 5f;
 
+    [Header("Zoom")]
+    [SerializeField] private float normalSize = 50f;
+    [SerializeField] private float tabSize = 200f;
+
     private Transform playerTransform;
     private Transform playerIconTransform;
-    private Transform mainCameraTransform; // Pour copier la rotation du regard
+    private Transform mainCameraTransform;
+    
+    private Camera minimapCam;
 
     void Awake()
     {
-        // On récupère la caméra principale (celle du joueur)
+        
+        minimapCam = GetComponent<Camera>();
+
         if (Camera.main != null) 
             mainCameraTransform = Camera.main.transform;
+    }
+
+    public void SetTabZoom(bool isTabPressed)
+    {
+        if (minimapCam == null) minimapCam = GetComponent<Camera>();
+       
+        minimapCam.orthographicSize = isTabPressed ? tabSize : normalSize;
     }
 
     void OnEnable() { if (prefabPlacer != null) prefabPlacer.OnPlayerSpawned += StartFollowing; }
@@ -60,26 +75,18 @@ public class MinimapFollow : MonoBehaviour
     {
         if (playerTransform == null) return;
 
-        // 1. POSITION : La caméra de la minimap suit le joueur
         transform.position = new Vector3(playerTransform.position.x, height, playerTransform.position.z);
 
-        // 2. ROTATION : On récupère l'angle Y de la caméra principale (le regard)
         float rotationY = 0f;
         if (mainCameraTransform != null)
         {
             rotationY = mainCameraTransform.eulerAngles.y;
         }
 
-        // Appliquer la rotation à la caméra de la Minimap (Effet boussole)
         transform.rotation = Quaternion.Euler(90f, rotationY, 0f);
 
-        // 3. FIXATION DE L'ICÔNE : 
-        // Comme l'icône est enfant du joueur (qui ne tourne pas), 
-        // et que la caméra de la minimap tourne déjà, l'icône doit rester "droite" 
-        // par rapport à la caméra pour toujours pointer vers le "haut" de la minimap.
         if (playerIconTransform != null)
         {
-            // On force l'icône à pointer vers le haut de l'écran de la minimap
             playerIconTransform.rotation = Quaternion.Euler(90f, rotationY, 0f);
         }
     }

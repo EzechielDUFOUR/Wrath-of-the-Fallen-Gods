@@ -21,12 +21,18 @@ public class StatsMenu : MonoBehaviour
     [SerializeField] private TextMeshProUGUI critDamageText;
     [SerializeField] private TextMeshProUGUI dodgeText;
 
+    [Header("Référence Minimap")]
+    [SerializeField] private MinimapFollow MiniMapScript;
+    
     private PlayerSetup player;
 
     void Awake()
     {
         player = GameManager.Instance.player;
     }
+    
+
+
 
     void Update()
     {
@@ -34,14 +40,24 @@ public class StatsMenu : MonoBehaviour
         {
             statsPanel.SetActive(true);
             UpdateStatsUI();
+            if (MiniMapScript != null) 
+            {
+                MiniMapScript.SetTabZoom(true);
+            }
         }
         else if (Input.GetKeyUp(KeyCode.Tab))
         {
             statsPanel.SetActive(false);
+            if (MiniMapScript != null) 
+            {
+                MiniMapScript.SetTabZoom(false);
+            }
         }
 
         if(player == null) player = GameManager.Instance.player; 
     }
+
+    void UpdateCamra(){}
 
     void UpdateStatsUI()
     {
