@@ -144,7 +144,9 @@ PlayerSettings:
   tvOSBundleVersion: 1.0
   bundleVersion: 0.1.0
   preloadedAssets:
-  - {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  - {fileID: 0}
+  - {fileID: 11400000, guid: 708fd4451df382b4dac70e416508d921, type: 2}
+  - {fileID: -944628639613478452, guid: 5a947655dfc2aa24a9ab929597ec75ae, type: 3}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
