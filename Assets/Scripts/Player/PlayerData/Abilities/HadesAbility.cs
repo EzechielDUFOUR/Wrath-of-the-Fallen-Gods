@@ -11,6 +11,8 @@ public class HadesAbility : DivinityAbility
     private Transform parent;
     public override IEnumerator UseAbility(MonoBehaviour runner)
     {
+        ClearSouls();
+
         PlayerSetup player = GameManager.Instance.player;
         if (hadesHorns != null && player != null)
         {
@@ -27,10 +29,25 @@ public class HadesAbility : DivinityAbility
         }
 
         yield return new WaitForSeconds(duration);
+
+        ClearSouls();
     }
 
     private class SoulRecord { public GameObject go; public float spawnTime; }
     private readonly System.Collections.Generic.List<SoulRecord> souls = new System.Collections.Generic.List<SoulRecord>();
+
+    private void ClearSouls()
+    {
+        for (int i = 0; i < souls.Count; i++)
+        {
+            if (souls[i].go != null)
+            {
+                Destroy(souls[i].go);
+            }
+        }
+
+        souls.Clear();
+    }
 
     public void SpawnSoulAt(Vector3 worldPos)
     {
