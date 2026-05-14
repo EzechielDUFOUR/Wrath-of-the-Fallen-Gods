@@ -97,7 +97,7 @@ GameObject:
   - component: {fileID: 209931695101148370}
   - component: {fileID: 3838764901993968503}
   - component: {fileID: 1342916148014254013}
-  m_Layer: 0
+  m_Layer: 16
   m_Name: Dionysos_Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -802,3 +802,6 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+  excludedLayers:
+    serializedVersion: 2
+    m_Bits: 65536

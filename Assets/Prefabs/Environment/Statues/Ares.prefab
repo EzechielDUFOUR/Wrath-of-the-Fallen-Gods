@@ -164,7 +164,7 @@ GameObject:
   - component: {fileID: 2431168222852605875}
   - component: {fileID: 1590585455673862166}
   - component: {fileID: 3600085029025684700}
-  m_Layer: 0
+  m_Layer: 16
   m_Name: Ares_Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -802,3 +802,6 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+  excludedLayers:
+    serializedVersion: 2
+    m_Bits: 65536

@@ -250,7 +250,7 @@ GameObject:
   - component: {fileID: 1697566437228717737}
   - component: {fileID: 2315180317501794572}
   - component: {fileID: 560095013862333894}
-  m_Layer: 0
+  m_Layer: 16
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -802,3 +802,6 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+  excludedLayers:
+    serializedVersion: 2
+    m_Bits: 65536
