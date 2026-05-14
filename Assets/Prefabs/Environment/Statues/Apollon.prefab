@@ -520,7 +520,7 @@ GameObject:
   - component: {fileID: 1341083067623551310}
   - component: {fileID: 2682500269514775185}
   - component: {fileID: 3162619687778763178}
-  m_Layer: 0
+  m_Layer: 16
   m_Name: Cube.023
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -802,3 +802,6 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+  excludedLayers:
+    serializedVersion: 2
+    m_Bits: 65536

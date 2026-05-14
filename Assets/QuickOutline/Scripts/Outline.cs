@@ -74,6 +74,10 @@ public class Outline : MonoBehaviour {
   [SerializeField, HideInInspector]
   private List<ListVector3> bakeValues = new List<ListVector3>();
 
+  [Header("Exclude (optional)")]
+  [SerializeField, Tooltip("Layers to exclude from the outline.")]
+  private LayerMask excludedLayers = 0;
+
   private Renderer[] renderers;
   private Material outlineMaskMaterial;
   private Material outlineFillMaterial;
@@ -84,7 +88,9 @@ public class Outline : MonoBehaviour {
 
     // Cache renderers
     renderers = GetComponentsInChildren<Renderer>()
+      .Where(r => r != null)
       .Where(r => !(r is ParticleSystemRenderer))
+      .Where(r => (excludedLayers.value & (1 << r.gameObject.layer)) == 0)
       .ToArray();
 
     // Instantiate outline materials
@@ -94,8 +100,8 @@ public class Outline : MonoBehaviour {
     outlineMaskMaterial.name = "OutlineMask (Instance)";
     outlineFillMaterial.name = "OutlineFill (Instance)";
 
-    outlineMaskMaterial.renderQueue = 2500;
-    outlineFillMaterial.renderQueue = 2500;
+    outlineMaskMaterial.renderQueue = 4000;
+    outlineFillMaterial.renderQueue = 4000;
 
     // Retrieve or generate smooth normals
     LoadSmoothNormals();

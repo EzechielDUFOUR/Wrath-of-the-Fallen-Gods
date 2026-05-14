@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6078963476771442807}
   - component: {fileID: 2055424861826943894}
   - component: {fileID: 4455475354166665823}
-  m_Layer: 0
+  m_Layer: 16
   m_Name: Cylindre.008
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -802,3 +802,6 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+  excludedLayers:
+    serializedVersion: 2
+    m_Bits: 65536

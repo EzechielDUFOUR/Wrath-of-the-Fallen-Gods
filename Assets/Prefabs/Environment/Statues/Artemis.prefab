@@ -489,7 +489,7 @@ GameObject:
   - component: {fileID: 5953400412835294719}
   - component: {fileID: 7291716711550100058}
   - component: {fileID: 4815921396903958160}
-  m_Layer: 0
+  m_Layer: 16
   m_Name: Artemis_Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -802,3 +802,6 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+  excludedLayers:
+    serializedVersion: 2
+    m_Bits: 65536
