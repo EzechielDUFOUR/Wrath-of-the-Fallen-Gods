@@ -25,10 +25,10 @@ public class HadesAbility : DivinityAbility
             
             horns.transform.localRotation = Quaternion.identity;
 
-            Destroy(horns, duration);
+            Destroy(horns, duration * PlayerData.Instance.coefDuration);
         }
 
-        yield return new WaitForSeconds(duration);
+        yield return new WaitForSeconds(duration * PlayerData.Instance.coefDuration);
 
         ClearSouls();
     }

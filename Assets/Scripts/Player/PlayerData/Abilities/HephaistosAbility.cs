@@ -37,8 +37,8 @@ public class HephaistosAbility : DivinityAbility
         WeaponManager.Instance.temporaryEquippedWeapon = selected.GetComponent<WeaponDataContainer>().weaponData;
         var go = Instantiate(hephaistosAbility, Vector3.zero, Quaternion.identity, abilityParent).GetComponent<HephaistosAbilityScript>();
         
-        go.Initialize(duration, selected);
+        go.Initialize(duration * PlayerData.Instance.coefDuration, selected);
 
-        yield return new WaitForSeconds(duration);
+        yield return new WaitForSeconds(duration * PlayerData.Instance.coefDuration);
     }
 }

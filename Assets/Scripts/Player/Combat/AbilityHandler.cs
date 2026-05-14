@@ -23,7 +23,7 @@ public class AbilityHandler : MonoBehaviour
         timer2 += Time.deltaTime;
         if (Input.GetKeyDown(KeyCode.Q)){ // touche 'A' en AZERTY
             //Debug.Log("Try to use ability 1");
-            if(ability1 != null && !ability1Active && timer1 >= ability1.cooldown)
+            if(ability1 != null && !ability1Active && timer1 >= ability1.cooldown / PlayerData.Instance.coefDuration)
             {
                 StartCoroutine(RunAbility(ability1, 1));
             }
@@ -31,7 +31,7 @@ public class AbilityHandler : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.F)){ // touche 'F' en AZERTY
             //Debug.Log("Try to use ability 1");
-            if(ability2 != null && !ability2Active && timer2 >= ability2.cooldown)
+            if(ability2 != null && !ability2Active && timer2 >= ability2.cooldown / PlayerData.Instance.coefDuration)
             {
                 StartCoroutine(RunAbility(ability2, 2));
             }
@@ -82,13 +82,16 @@ public class AbilityHandler : MonoBehaviour
 
     public float GetCooldownFill(int slot)
     {
+        var divinity = slot == 1
+        ? DivinityManager.Instance.mainDivinity
+        : DivinityManager.Instance.secondaryDivinity;
         if (slot == 1)
         {
-            if(ability1Active) return GetFillForActivated(ability1, timer1, ability1Active);
+            if(ability1Active) return GetFillForActivated(ability1, timer1, ability1Active, divinity);
             else return GetFillForLoading(ability1, timer1, ability1Active);
         }
 
-        if(ability2Active) return GetFillForActivated(ability2, timer2, ability2Active);
+        if(ability2Active) return GetFillForActivated(ability2, timer2, ability2Active, divinity);
         else return GetFillForLoading(ability2, timer2, ability2Active);
     }
 
@@ -105,17 +108,29 @@ public class AbilityHandler : MonoBehaviour
     {
         if (ability == null) return 0f;
         if (active) return 0f;
-        if (ability.cooldown <= 0f) return 1f;
+        if (ability.cooldown / PlayerData.Instance.coefDuration <= 0f) return 1f;
 
-        return Mathf.Clamp01(timer / ability.cooldown);
+        
+        return Mathf.Clamp01(timer / ability.cooldown * PlayerData.Instance.coefDuration);
     }
 
-    private static float GetFillForActivated(DivinityAbility ability, float timer, bool active)
+    private static float GetFillForActivated(DivinityAbility ability, float timer, bool active, DivinityData divinity)
     {
-        if(ability == null) return 0f;
-        if(!active) return 0f;
-        if(ability.duration <= 0f) return 0f;
+        if(ability == null || !active) return 0f;
+        if(ability.duration / PlayerData.Instance.coefDuration <= 0f) return 0f;
 
-        return 1 - Mathf.Clamp01(timer / ability.duration);
+        switch (divinity.divinityName)
+        {
+            case Divinity.ZEUS:
+                return Mathf.Clamp01(1f - (timer / ability.duration));
+            case Divinity.ARTEMIS:
+                return Mathf.Clamp01(1f - (timer / ability.duration * PlayerData.Instance.coefDuration));
+            case Divinity.HERMES:
+                return Mathf.Clamp01(1f - (timer / ability.duration * PlayerData.Instance.coefDuration));
+            case Divinity.APOLLON:
+                return Mathf.Clamp01(1f - (timer / ability.duration * PlayerData.Instance.coefDuration));
+            default: 
+                return Mathf.Clamp01(1f - (timer / (ability.duration * PlayerData.Instance.coefDuration)));
+        }
     }
 }

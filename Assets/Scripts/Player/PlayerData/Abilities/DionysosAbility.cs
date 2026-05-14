@@ -46,6 +46,6 @@ public class DionysosAbility : DivinityAbility
         }
         else Debug.LogWarning("DionysosAbility: prefab is not assigned.");
 
-        yield return new WaitForSeconds(duration);
+        yield return new WaitForSeconds(duration * PlayerData.Instance.coefDuration);
     }
 }

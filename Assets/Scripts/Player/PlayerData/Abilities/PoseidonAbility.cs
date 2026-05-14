@@ -18,12 +18,12 @@ public class PoseidonAbility : DivinityAbility
         PoseidonAbilityScript script = abilityGO.GetComponent<PoseidonAbilityScript>();
         if (script != null)
         {
-            script.Initialize(duration);
+            script.Initialize(duration * PlayerData.Instance.coefDuration);
         }
 
         // on lance le vfx, dans lequel on augmente petit à petit la size
         // puis on destroy une fois qu'on dépasse duration, toujours géré dans le vfx graph
 
-        yield return new WaitForSeconds(duration);
+        yield return new WaitForSeconds(duration * PlayerData.Instance.coefDuration);
     }
 }

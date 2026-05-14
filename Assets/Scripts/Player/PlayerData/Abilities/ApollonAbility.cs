@@ -70,7 +70,7 @@ public class ApollonAbility : DivinityAbility
                 if (apScript == null) apScript = go.AddComponent<ApollonAbilityScript>();
 
                 
-                yield return new WaitForSeconds(duration);
+                yield return new WaitForSeconds(duration / PlayerData.Instance.coefDuration);
                 apScript.ApplyLuckMultiplier(); 
             }
         }

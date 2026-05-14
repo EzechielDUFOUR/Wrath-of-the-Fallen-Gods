@@ -26,7 +26,7 @@ public class AthenaAbility : DivinityAbility
 
         float timer = 0f;
         // Wait until duration elapses OR all three spears have been used (destroyed)
-        while (timer < duration)
+        while (timer < duration * PlayerData.Instance.coefDuration)
         {
             bool allUsed = true;
             for (int i = 0; i < 3; i++)

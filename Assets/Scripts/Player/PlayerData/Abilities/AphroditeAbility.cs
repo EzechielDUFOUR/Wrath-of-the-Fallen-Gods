@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.VFX;
 
@@ -12,17 +13,20 @@ public class AphroditeAbility : DivinityAbility
     public override IEnumerator UseAbility(MonoBehaviour runner)
     {
         PlayerSetup player = GameManager.Instance.player;
+        float effectiveDuration = duration * PlayerData.Instance.coefDuration;
+
+        GameObject playerHearts = null;
 
         // Spawn du prefab au pied du joueur (GroundCheck si présent)
-      if (heartVfxPrefab != null && player != null)
+        if (heartVfxPrefab != null && player != null)
         {
             Transform footAnchor = player.transform.Find("GroundCheck");
             if (footAnchor == null) footAnchor = player.centerPoint != null ? player.centerPoint : player.transform;
             Vector3 worldPos = footAnchor.position;
 
             // 1. On instancie le GameObject
-            GameObject playerHearts = Instantiate(heartVfxPrefab, player.playerModel.transform);
-            
+            playerHearts = Instantiate(heartVfxPrefab, player.playerModel.transform);
+
             playerHearts.transform.localPosition = player.transform.InverseTransformPoint(worldPos);
             playerHearts.transform.localRotation = Quaternion.identity;
 
@@ -30,14 +34,14 @@ public class AphroditeAbility : DivinityAbility
             VisualEffect vfx = playerHearts.GetComponent<VisualEffect>();
             if (vfx != null)
             {
-                vfx.SetFloat("Duration", duration);
+                vfx.SetFloat("Duration", effectiveDuration);
             }
-            else 
+            else
             {
                 Debug.LogError("Le prefab n'a pas de composant VisualEffect !");
             }
 
-            Destroy(playerHearts, duration);
+            Destroy(playerHearts, effectiveDuration);
         }
 
         float radius = PlayerData.Instance.coefAttackRange * range;
@@ -56,6 +60,8 @@ public class AphroditeAbility : DivinityAbility
             hitCount = Physics.OverlapSphereNonAlloc(origin, radius, results);
         }
 
+        List<EnemyHealth> affected = new List<EnemyHealth>();
+
         for (int i = 0; i < hitCount; i++)
         {
             Collider c = results[i];
@@ -66,11 +72,41 @@ public class AphroditeAbility : DivinityAbility
 
             AphroditeCharmEffect charmEffect = enemy.GetComponent<AphroditeCharmEffect>();
             if (charmEffect == null) charmEffect = enemy.gameObject.AddComponent<AphroditeCharmEffect>();
-            
-            charmEffect.Initialize(duration, heartStunVfxPrefab);
+
+            charmEffect.Initialize(effectiveDuration, heartStunVfxPrefab);
+            affected.Add(enemy);
         }
 
-        yield return new WaitForSeconds(duration);
+        if (affected.Count == 0)
+        {
+            if (playerHearts != null) Destroy(playerHearts);
+            yield break;
+        }
+
+        float elapsed = 0f;
+        while (elapsed < effectiveDuration)
+        {
+            bool anyAlive = false;
+            for (int i = 0; i < affected.Count; i++)
+            {
+                var enemy = affected[i];
+                if (enemy != null && enemy.currentHealth > 0)
+                {
+                    anyAlive = true;
+                    break;
+                }
+            }
+
+            if (!anyAlive) break;
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        if (playerHearts != null && elapsed < effectiveDuration)
+        {
+            Destroy(playerHearts);
+        }
     }
 }
 
@@ -96,21 +132,21 @@ public class AphroditeCharmEffect : MonoBehaviour
         Animator animator = GetComponentInChildren<Animator>();
 
         // 1. STUN ET PACIFICATION
-        if(animator != null) animator.SetBool("isStunned", true);
+        if (animator != null) animator.SetBool("isStunned", true);
         if (movement != null) movement.SetStun(true);
         if (attack != null) attack.enabled = false;
-        
+
         // Stopper le momentum
-        // if (rb != null) 
+        // if (rb != null)
         // {
         //     rb.linearVelocity = Vector3.zero;
         //     rb.angularVelocity = Vector3.zero;
         // }
-         
+
         if (heartStunVfxPrefab != null && heartsInstance == null)
         {
             Transform anchor = transform.Find("Anchor");
-            
+
             if (anchor != null)
             {
                 heartsInstance = Instantiate(heartStunVfxPrefab, anchor, false);
@@ -124,7 +160,7 @@ public class AphroditeCharmEffect : MonoBehaviour
 
         yield return new WaitForSeconds(duration);
 
-        if(animator != null) animator.SetBool("isStunned", false);
+        if (animator != null) animator.SetBool("isStunned", false);
         if (movement != null) movement.SetStun(false);
         if (enemyHealth != null && enemyHealth.currentHealth > 0)
         {

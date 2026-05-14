@@ -27,7 +27,7 @@ public class DionysosAbilityScript : MonoBehaviour
     void Update()
     {
         lifeTimer += Time.deltaTime;
-        if (lifeTimer >= duration)
+        if (lifeTimer >= duration * PlayerData.Instance.coefDuration)
         {
             Destroy(gameObject);
             return;
@@ -41,7 +41,7 @@ public class DionysosAbilityScript : MonoBehaviour
             float effectiveTick = tickTimer; 
             tickTimer = 0f;
 
-            float healPerTick = (healPerSecond * PlayerData.Instance.maxHealth * effectiveTick) / (duration/2);
+            float healPerTick = (healPerSecond * PlayerData.Instance.maxHealth * PlayerData.Instance.coefHealth * effectiveTick) / (duration/2);
 
             if (PlayerHealth.Instance != null)
             {

@@ -51,7 +51,7 @@ public class ArtemisAbility : DivinityAbility
 
                 ArtemisAbilityScript zone = go.GetComponent<ArtemisAbilityScript>();
                 if (zone == null) zone = go.AddComponent<ArtemisAbilityScript>();
-                zone.Initialize(duration);
+                zone.Initialize(duration / PlayerData.Instance.coefDuration);
 
                 while (zone != null && !zone.completed)
                     yield return null;

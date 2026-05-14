@@ -48,7 +48,7 @@ public class AresAbility : DivinityAbility
 
         // 4. ATTENTE
         // On attend la durée totale moins les deux phases de fade
-        float steadyDuration = Mathf.Max(0f, duration - (fadeDuration * 2));
+        float steadyDuration = Mathf.Max(0f, duration * PlayerData.Instance.coefDuration - (fadeDuration * 2));
         yield return new WaitForSeconds(steadyDuration);
 
         // 5. DISPARITION LENTE du Shader

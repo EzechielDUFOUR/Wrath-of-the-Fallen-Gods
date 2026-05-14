@@ -81,7 +81,7 @@ public class HeraAbility : DivinityAbility
         float tickTimer = 0f;
 
         // 3. Boucle principale de la capacité sur la durée (duration)
-        while (elapsed < duration)
+        while (elapsed < duration * PlayerData.Instance.coefDuration)
         {
             elapsed += Time.deltaTime;
             tickTimer += Time.deltaTime;
