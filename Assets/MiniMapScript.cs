@@ -38,6 +38,7 @@ public class MinimapFollow : MonoBehaviour
         if (minimapCam == null) minimapCam = GetComponent<Camera>();
        
         minimapCam.orthographicSize = isTabPressed ? tabSize : normalSize;
+       
     }
 
     void OnEnable() { if (prefabPlacer != null) prefabPlacer.OnPlayerSpawned += StartFollowing; }
@@ -58,7 +59,7 @@ public class MinimapFollow : MonoBehaviour
 
         GameObject iconObj = new GameObject("Minimap_PlayerIcon");
         iconObj.transform.SetParent(playerTransform);
-        iconObj.transform.localPosition = new Vector3(0, 5f, 0); 
+        iconObj.transform.localPosition = new Vector3(0, 30f, 0); 
         iconObj.transform.localScale = Vector3.one * iconScale;
 
         SpriteRenderer sr = iconObj.AddComponent<SpriteRenderer>();

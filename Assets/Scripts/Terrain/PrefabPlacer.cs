@@ -297,43 +297,59 @@ public float iconScale = 5f;
     }
 
     void SpawnPrefab(PrefabEntry entry, RaycastHit hit)
-    {
-        GameObject prefab = GetRandomValidPrefab(entry);
-        if (prefab == null) return;
-        Vector3 spawnPos = hit.point + Vector3.up * entry.yOffset;
-        
-        Quaternion spawnRot = entry.alignToNormal
-            ? Quaternion.FromToRotation(Vector3.up, hit.normal) * prefab.transform.rotation
-            : prefab.transform.rotation;
-        spawnRot *= Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
+{
+    GameObject prefab = GetRandomValidPrefab(entry);
+    if (prefab == null) return;
+    
+    Vector3 spawnPos = hit.point + Vector3.up * entry.yOffset;
+    
+    Quaternion spawnRot = entry.alignToNormal
+        ? Quaternion.FromToRotation(Vector3.up, hit.normal) * prefab.transform.rotation
+        : prefab.transform.rotation;
+    spawnRot *= Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
 
-        GameObject go = Instantiate(prefab, spawnPos, spawnRot, entry.parent != null ? entry.parent : transform);
-        if (entry.minimapIcon != null)
+    GameObject go = Instantiate(prefab, spawnPos, spawnRot, entry.parent != null ? entry.parent : transform);
+
+    
+    Sprite iconToUse = entry.minimapIcon; 
+
+    // Si c'est une statue, on va chercher le logo spécifique à sa divinité
+    Statue statueComponent = go.GetComponent<Statue>();
+    if (statueComponent != null)
+    {
+        var data = DivinityManager.Instance.GetDivinityData(statueComponent.divinity);
+        if (data != null && data.divinityLogo != null)
         {
+            iconToUse = data.divinityLogo;
+        }
+    }
+    if (iconToUse != null)
+    {
         GameObject iconObj = new GameObject("MinimapIcon");
         iconObj.transform.SetParent(go.transform);
-        iconObj.transform.localPosition = new Vector3(0, 20, 0); // Positionné au dessus de l'objet
-        iconObj.transform.rotation = Quaternion.Euler(90, 0, 0); // À plat pour la caméra du dessus
+        iconObj.transform.localPosition = new Vector3(0, 20, 0); 
+        iconObj.transform.rotation = Quaternion.Euler(90, 0, 0); 
         iconObj.transform.localScale = Vector3.one * entry.iconScale;
+
         SpriteRenderer sr = iconObj.AddComponent<SpriteRenderer>();
-        sr.sprite = entry.minimapIcon;
+        sr.sprite = iconToUse;
         sr.color = entry.iconColor;
-        // Assigne le layer pour qu'il ne soit vu QUE par la minimap
+        
         iconObj.layer = LayerMask.NameToLayer("MiniMapONLY");
     }
-        go.transform.localScale = new Vector3(
-            UnityEngine.Random.Range(entry.minScale.x, entry.maxScale.x),
-            UnityEngine.Random.Range(entry.minScale.y, entry.maxScale.y),
-            UnityEngine.Random.Range(entry.minScale.z, entry.maxScale.z)
-        );
 
-        // Injection du contexte si nécessaire
-        SpawnContext context = (entry.parent != null) 
-            ? entry.parent.GetComponentInParent<SpawnContext>() 
-            : GetComponentInParent<SpawnContext>();
-        
-        if (context != null) SpawnContextInjector.Inject(go, context);
-    }
+    go.transform.localScale = new Vector3(
+        UnityEngine.Random.Range(entry.minScale.x, entry.maxScale.x),
+        UnityEngine.Random.Range(entry.minScale.y, entry.maxScale.y),
+        UnityEngine.Random.Range(entry.minScale.z, entry.maxScale.z)
+    );
+
+    SpawnContext context = (entry.parent != null) 
+        ? entry.parent.GetComponentInParent<SpawnContext>() 
+        : GetComponentInParent<SpawnContext>();
+    
+    if (context != null) SpawnContextInjector.Inject(go, context);
+}
 
     GameObject GetRandomValidPrefab(PrefabEntry entry)
     {
