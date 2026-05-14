@@ -17,8 +17,8 @@ MonoBehaviour:
   divinityLogo: {fileID: 1290144133, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 7
   bonusValue: 1
-  malus: 5
-  malusValue: 1
+  malus: 4
+  malusValue: 0.4
   levelUpgrade: 7
   levelUpgradeValue: 0.15
   ability: {fileID: 11400000, guid: 96fbfbfce37f1984082154ce739dde3d, type: 2}

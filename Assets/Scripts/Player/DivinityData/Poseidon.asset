@@ -16,9 +16,9 @@ MonoBehaviour:
   divinityColor: {r: 0, g: 0.90588236, b: 0.7647059, a: 1}
   divinityLogo: {fileID: 992746684, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 2
-  bonusValue: 0.1
-  malus: 5
-  malusValue: 1
+  bonusValue: 0.25
+  malus: 4
+  malusValue: 0.2
   levelUpgrade: 2
   levelUpgradeValue: 0.05
   ability: {fileID: 11400000, guid: 2d53a18aa1601e84da8ba118a0b348cf, type: 2}
