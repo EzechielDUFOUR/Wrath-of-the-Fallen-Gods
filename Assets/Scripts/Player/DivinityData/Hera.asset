@@ -18,7 +18,7 @@ MonoBehaviour:
   bonus: 1
   bonusValue: 0.4
   malus: 6
-  malusValue: 0.5
+  malusValue: 3
   levelUpgrade: 1
   levelUpgradeValue: 0.01
   ability: {fileID: 11400000, guid: 6d41e5dc204e6e444ab1f203e36b6a89, type: 2}
