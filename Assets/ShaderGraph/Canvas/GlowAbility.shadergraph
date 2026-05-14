@@ -95,13 +95,13 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
-                    "m_Id": "40756869bb354482a3fb2882dd27e013"
+                    "m_Id": "1e2948bf3b944bee94a5ac93ac3881cb"
                 },
                 "m_SlotId": 2
             },
             "m_InputSlot": {
                 "m_Node": {
-                    "m_Id": "25cef4e743fd4602ac0a2a9dfe004c8c"
+                    "m_Id": "6ffca4edfd5d48619f2ecaa5312c585f"
                 },
                 "m_SlotId": 0
             }
@@ -115,7 +115,7 @@
             },
             "m_InputSlot": {
                 "m_Node": {
-                    "m_Id": "6ffca4edfd5d48619f2ecaa5312c585f"
+                    "m_Id": "25cef4e743fd4602ac0a2a9dfe004c8c"
                 },
                 "m_SlotId": 0
             }
@@ -1261,13 +1261,13 @@
     "hlslDeclarationOverride": 0,
     "m_Hidden": false,
     "m_Value": {
-        "r": 0.9528301954269409,
-        "g": 0.0,
-        "b": 0.4828549921512604,
+        "r": 0.0,
+        "g": 0.9137254953384399,
+        "b": 0.772549033164978,
         "a": 0.0
     },
     "isMainColor": false,
-    "m_ColorMode": 0
+    "m_ColorMode": 1
 }
 
 {
@@ -1383,8 +1383,8 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -652.9739990234375,
-            "y": 392.9219055175781,
+            "x": -651.5000610351563,
+            "y": 393.0000305175781,
             "width": 131.0,
             "height": 34.0
         }

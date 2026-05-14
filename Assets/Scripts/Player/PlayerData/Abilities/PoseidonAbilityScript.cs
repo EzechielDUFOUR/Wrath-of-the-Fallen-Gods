@@ -15,6 +15,7 @@ public class PoseidonAbilityScript : MonoBehaviour
     public void Initialize(float duration)
     {
         this.duration = duration;
+        vfx.SetFloat("Duration", duration);
         timer = 0f;
     }
     void Awake()
