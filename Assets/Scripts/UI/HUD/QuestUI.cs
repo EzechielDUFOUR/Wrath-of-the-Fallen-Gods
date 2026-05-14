@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class QuestUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI questText;
+
 
     private void Start()
     {

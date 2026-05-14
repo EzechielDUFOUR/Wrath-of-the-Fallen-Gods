@@ -75,3 +75,6 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
 .vscode/
+Assets/ShaderGraph/Canvas/GlowAbility_2.mat
+BetterMegabonk1.slnx
+Wrath-of-the-Fallen-Gods.slnx
