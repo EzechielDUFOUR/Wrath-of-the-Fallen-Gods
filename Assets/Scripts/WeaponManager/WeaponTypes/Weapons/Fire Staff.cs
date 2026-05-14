@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public class FireStaff : RangeWeaponData
 {
     public GameObject projectilePrefab;
+    public float explosionRangeBonus;
 
     public override bool Attack()
     {

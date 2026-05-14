@@ -18,6 +18,10 @@ public class ThrownShield : Projectile
     // S'il ne peut pas, il va tout droit jusqu'à se retarget ou dépasser l'attackRange.
     void Start()
     {
+        if (sourceWeapon is Shield shield)
+        {
+            reboundsAmount += shield.reboundsBonus;
+        }
         startPos = transform.position;
         reboundRange = PlayerData.Instance.coefAttackRange * attackRange;
         initialTarget = target;
@@ -188,4 +192,6 @@ public class ThrownShield : Projectile
         Collider col = target.GetComponent<Collider>();
         return (col != null) ? col.bounds.center : target.position;
     }
+
+    public float GetReboundsAmount() => reboundsAmount;
 }

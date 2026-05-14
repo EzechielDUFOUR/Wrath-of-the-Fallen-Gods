@@ -3,9 +3,14 @@ using UnityEngine;
 public class SwordSlash : Projectile
 {
     private Vector3 startPos, dir;
+    [SerializeField] private float bleedingPercentage = .05f;
 
     void Start()
     {
+        if (sourceWeapon is Sword sword)
+        {
+            bleedingPercentage += sword.bleedingBonus;
+        }
         startPos = transform.position;
 
         if (target != null)
@@ -45,12 +50,15 @@ public class SwordSlash : Projectile
             if(enemyHealth != null)
             {
                 enemyHealth.TakeDamageFromPlayer(damage, isCritical);
+                enemyHealth.StartBleeding(damage*bleedingPercentage);
             }
         }
         
-        // if (other.gameObject.layer == LayerMask.NameToLayer("Environment") || other.gameObject.layer == LayerMask.NameToLayer("Interactable"))
-        // {
-        //     Destroy(gameObject);
-        // }
+        if (other.gameObject.layer == LayerMask.NameToLayer("Environment") || other.gameObject.layer == LayerMask.NameToLayer("Interactable"))
+        {
+            Destroy(gameObject);
+        }
     }
+
+    public float GetBleedingPercentage() => bleedingPercentage;
 }

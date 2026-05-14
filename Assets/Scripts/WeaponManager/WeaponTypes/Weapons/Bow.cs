@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public class Bow : RangeWeaponData
 {
     public GameObject projectilePrefab;
+    public int piercedBonus = 0;
 
     public override bool Attack()
     {

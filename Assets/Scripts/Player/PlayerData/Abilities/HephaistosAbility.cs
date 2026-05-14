@@ -34,7 +34,7 @@ public class HephaistosAbility : DivinityAbility
         int pick = Random.Range(0, weaponPrefabsCopy.Count);
         var selected = weaponPrefabsCopy[pick];
 
-        WeaponManager.Instance.temporaryEquippedWeapon = selected.GetComponent<WeaponDataContainer>().weaponData;
+        WeaponManager.Instance.temporaryEquippedWeapon = Instantiate(selected.GetComponent<WeaponDataContainer>().weaponData);
         var go = Instantiate(hephaistosAbility, Vector3.zero, Quaternion.identity, abilityParent).GetComponent<HephaistosAbilityScript>();
         
         go.Initialize(duration * PlayerData.Instance.coefDuration, selected);

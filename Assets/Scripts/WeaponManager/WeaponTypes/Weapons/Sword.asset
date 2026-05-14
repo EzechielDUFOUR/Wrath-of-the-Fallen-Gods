@@ -18,6 +18,8 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
+  projectileParent: {fileID: 0}
   attackRange: 10
   projectileSpeed: 15
   projectilePrefab: {fileID: 134114357774730876, guid: e084d42eda7923a409f7b72dce490848, type: 3}
+  bleedingBonus: 0

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class EnemyBehaviour : MonoBehaviour
@@ -19,6 +20,8 @@ public class EnemyBehaviour : MonoBehaviour
     [SerializeField] private float obstacleCheckDistance = 0.5f;
     [SerializeField] private float stuckRatio = 0.35f; 
     [SerializeField] private float climbSpeed = 4f;
+    private float enemySpeed;
+    private Coroutine slowingRoutine;
 
     void Start()
     {
@@ -26,6 +29,7 @@ public class EnemyBehaviour : MonoBehaviour
         col = GetComponent<Collider>();
         rb.freezeRotation = true;
         enemyHealth = GetComponent<EnemyHealth>();
+        enemySpeed = enemyType.enemyVelocity;
     }
 
     void FixedUpdate()
@@ -37,10 +41,10 @@ public class EnemyBehaviour : MonoBehaviour
         Vector3 forward = new Vector3(direction.x, 0f, direction.z).normalized;
         if (forward.sqrMagnitude < 0.001f) return;
 
-        Vector3 velocity = forward * enemyType.enemyVelocity;
+        Vector3 velocity = forward * enemySpeed;
         
         float currentForwardSpeed = Vector3.Dot(rb.linearVelocity, forward);
-        bool isStuck = currentForwardSpeed < (enemyType.enemyVelocity * stuckRatio);
+        bool isStuck = currentForwardSpeed < (enemySpeed * stuckRatio);
 
         if (isStuck && IsWallAhead(forward))
         {
@@ -112,5 +116,18 @@ public class EnemyBehaviour : MonoBehaviour
     private void CheckVoid()
     {
         if(transform.position.y <= voidCheckY) enemyHealth.TakeDamage(99999f, false);
+    }
+
+    public void StartSlowing(float percentage)
+    {
+        if (slowingRoutine != null) StopCoroutine(slowingRoutine);
+        slowingRoutine = StartCoroutine(Slowing(percentage));
+    }
+
+    IEnumerator Slowing(float percentage)
+    {
+        enemySpeed = enemyType.enemyVelocity * (1-percentage);
+        yield return new WaitForSeconds(3);
+        enemySpeed = enemyType.enemyVelocity;
     }
 }

@@ -6,17 +6,25 @@ public class Arrow : Projectile
     public float retargetRange = .3f;
 
     [SerializeField] private float spinSpeed = 360f;
+    [SerializeField] private int piercedEnemiesAmount = 0;
 
     private bool reserveCleared = false;
     private EnemyHealth initialTargetHealth;
     private Transform initialTarget;
     private Vector3 startPos, dir;
     private float retargetCooldown = .1f, retargetTimer = 0f;
+    private int remainingHits;
+    private readonly HashSet<EnemyHealth> hitEnemies = new HashSet<EnemyHealth>();
+
 
     // Si la target meurt, le projectile va chercher à se retarget très proche de lui. S'il ne peut pas il va tout droit 
     // jusqu'à soit se retarget, soit dépasser l'attackrange et se destroy.
     void Start()
     {
+        if (sourceWeapon is Bow bow)
+        {
+            piercedEnemiesAmount += bow.piercedBonus;
+        }
         startPos = transform.position;
         initialTarget = target;
         if(target != null)
@@ -81,34 +89,27 @@ public class Arrow : Projectile
         return (col != null) ? col.bounds.center : target.position;
     }
 
-    private void OnTriggerEnter(Collider other)  // Fonctionne avec un collider ayant l'option isTrigger activée. Utiliser OnCollisionEnter n'aurait pas nécessité isTrigger mais bien d'avoir un rigidBody, ce qu'on va éviter par souci d'optimisation
+    private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Enemy"))
-        {
-            EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>(); // On utilise la méthode TakeDamage issue de EnemyHealth pour toucher l'ennemi
-            if(enemyHealth != null)
-            {
-                enemyHealth.TakeDamageFromPlayer(damage, isCritical);
-            }
-            if(!reserveCleared && initialTargetHealth != null)
-            {
-                initialTargetHealth.UnRegisterProjectile(this, damage);
-                reserveCleared = true;
-            }
-            Destroy(gameObject);
-        }
-        
-        // Si le boulet heurte l'environnement on détruit le boulet
-        if (other.gameObject.layer == LayerMask.NameToLayer("Environment") || other.gameObject.layer == LayerMask.NameToLayer("Interactable") || other.gameObject.layer == LayerMask.NameToLayer("Ground"))
-        {
-            if(!reserveCleared && initialTargetHealth != null)
-            {
-                initialTargetHealth.UnRegisterProjectile(this, damage);
-                reserveCleared = true;
-            }
-            Destroy(gameObject);
+        if (!other.CompareTag("Enemy")) { /* environnement -> destroy */ return; }
 
+        EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
+        if (enemyHealth == null || hitEnemies.Contains(enemyHealth)) return;
+
+        hitEnemies.Add(enemyHealth);
+        enemyHealth.TakeDamageFromPlayer(damage, isCritical);
+
+        if (!reserveCleared && initialTargetHealth != null)
+        {
+            initialTargetHealth.UnRegisterProjectile(this, damage);
+            reserveCleared = true;
         }
+
+        remainingHits--;
+        if (remainingHits <= 0)
+            Destroy(gameObject);
+        else
+            Physics.IgnoreCollision(other, GetComponent<Collider>()); // évite multi‑hit même ennemi
     }
 
     public override void ClearInitialTarget()
@@ -127,5 +128,6 @@ public class Arrow : Projectile
             initialTargetHealth.UnRegisterProjectile(this, damage);
         }
     }
+    public float GetPiercedEnemies() => piercedEnemiesAmount;
 
 }

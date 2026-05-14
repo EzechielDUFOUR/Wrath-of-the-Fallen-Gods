@@ -24,6 +24,9 @@ public class EnemyHealth : MonoBehaviour
 
     private bool isDead = false;
 
+    private Coroutine bleedingRoutine;
+    private float bleedingTimer = 0f;
+
     private List<Projectile> targettingProjectiles = new List<Projectile>();
 
     void Start()
@@ -154,6 +157,22 @@ public class EnemyHealth : MonoBehaviour
             }
         }
         Destroy(gameObject);
+    }
+
+    IEnumerator Bleeding(float damage)
+    {
+        while (bleedingTimer < 3)
+        {
+            yield return new WaitForSeconds(1);
+            bleedingTimer += 1;
+            TakeDamageFromPlayer(damage);
+        }
+    }
+
+    public void StartBleeding(float damage)
+    {
+        if (bleedingRoutine != null) bleedingTimer = 0;
+        else bleedingRoutine = StartCoroutine(Bleeding(damage));
     }
 }
 

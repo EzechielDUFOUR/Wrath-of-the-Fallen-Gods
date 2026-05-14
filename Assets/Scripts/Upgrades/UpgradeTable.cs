@@ -7,7 +7,8 @@ public enum Rarity
     Uncommon = 1,
     Rare = 2,
     Epic = 3,
-    Legendary = 4
+    Legendary = 4,
+    Weapon = 5
 }
 
 [CreateAssetMenu(fileName = "UpgradeTable", menuName = "Scriptable Objects/Tables/UpgradeTable")]
@@ -25,7 +26,10 @@ public class UpgradeTable : ScriptableObject
         for(int i = 0; i < count; i++)
         {
             int idx = Random.Range(0, pool.Count);
-            pool[idx].rarity = RollRarityWeighted();
+            if (pool[idx].affectedStat != Stats.SPECIFIC_UPGRADE){
+                pool[idx].rarity = RollRarityWeighted();
+            }
+            else pool[idx].rarity = Rarity.Weapon;
             results.Add(pool[idx]);
             pool.RemoveAt(idx);
         }

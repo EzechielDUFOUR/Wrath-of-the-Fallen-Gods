@@ -6,12 +6,18 @@ public class GroundSlash : Projectile
     [SerializeField] private Vector3 visualRotationOffsetEuler = Vector3.zero;
     [Header("Effets Visuels")]
     [SerializeField] private ParticleSystem mainSlashParticles; // Glissez ici le component de la trainée/slash
+    [SerializeField] private float slowingPercentage;
     
     private Vector3 startPos, dir;
     private bool isStopping = false; // Pour stopper le mouvement
 
     void Start()
     {
+        if (sourceWeapon is Club club)
+        {
+            slowingPercentage += club.slowingBonus;
+        }
+        
         startPos = transform.position;
 
         if (target != null)
@@ -60,6 +66,11 @@ public class GroundSlash : Projectile
             {
                 enemyHealth.TakeDamageFromPlayer(damage, isCritical);
             }
+            EnemyBehaviour movement = other.GetComponent<EnemyBehaviour>();
+            if (movement != null)
+            {
+                movement.StartSlowing(slowingPercentage);
+            }
         }
 
         if (other.gameObject.layer == LayerMask.NameToLayer("Environment") || other.gameObject.layer == LayerMask.NameToLayer("Interactable"))
@@ -90,4 +101,6 @@ public class GroundSlash : Projectile
         yield return new WaitForSeconds(3f);
         Destroy(gameObject);
     }
+
+    public float GetSlowingPercentage() => slowingPercentage;
 }

@@ -7,6 +7,7 @@ public class Sword : RangeWeaponData
 {
     public GameObject projectilePrefab;
     private float delayBetweenSlashing = .05f;
+    public float bleedingBonus = 0f;
 
     public override bool Attack()
     {

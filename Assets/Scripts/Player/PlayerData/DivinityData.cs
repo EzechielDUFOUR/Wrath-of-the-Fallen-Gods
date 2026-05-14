@@ -17,7 +17,8 @@ public enum Stats
     DODGE_PROBABILITY,
     LUCK,
     ARMOR,
-    JUMP_FORCE
+    JUMP_FORCE,
+    SPECIFIC_UPGRADE
 }
  
 public enum Divinity

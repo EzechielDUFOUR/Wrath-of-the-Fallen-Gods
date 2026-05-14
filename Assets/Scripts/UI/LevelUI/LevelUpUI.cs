@@ -7,16 +7,18 @@ using UnityEngine.UI;
 public class LevelUpUI : MonoBehaviour
 {
     // Multiplicateurs de bonus selon la rareté
-    private static float[] rarityMultipliers = {1f, 1.2f, 1.5f, 2f, 3f};
+    private static float[] rarityMultipliers = {1f, 1.2f, 1.5f, 2f, 3f, 1f};
     private static readonly Color32[] rarityColors = {
         new Color32(0xD7, 0xD7, 0xD7, 0xFF), // gray
         new Color32(0x3F, 0xFF, 0x00, 0xFF), // green
         new Color32(0x00, 0x87, 0xFF, 0xFF), // blue
         new Color32(0xBC, 0x00, 0xFF, 0xFF), // purple
-        new Color32(0xFF, 0xC4, 0x00, 0xFF)  // yellow
+        new Color32(0xFF, 0xC4, 0x00, 0xFF),  // yellow
+        new Color32(0xFF, 0x00, 0x00, 0xFF) // red
     };
 
     public List<Sprite> spriteList;
+    public List<Sprite> specificSpriteList;
 
     [SerializeField] private Transform player;
     [SerializeField] private GameObject levelUpMenu;
@@ -172,7 +174,84 @@ public class LevelUpUI : MonoBehaviour
             {
                 before = PlayerData.Instance.coefDuration;
                 after = before + optionBonus;
+                symbol = "";
                 sprite = spriteList[14];
+            }
+            else if(upgrade.affectedStat == Stats.SPECIFIC_UPGRADE)
+            {
+                var weapon = WeaponManager.Instance.equippedWeapon;
+                switch (weapon)
+                {
+                    case Shield shield :
+                    {
+                        upgrade.entryName = "Shield Rebounds";
+                        upgrade.description = "Increases the maximum number of shield rebounds";
+    
+                        var thrownShield = shield.projectilePrefab.GetComponent<ThrownShield>();
+                        float baseReboundsAmount = thrownShield != null ? thrownShield.GetReboundsAmount() : 0f;
+
+                        before = baseReboundsAmount + shield.reboundsBonus;
+                        after = before + 1f;
+                        symbol = "x";
+                        sprite = specificSpriteList[0];
+                        break;
+                    }
+                    case Bow bow :
+                    {
+                        upgrade.entryName = "Arrow Piercing"; 
+                        upgrade.description = "Increases the number of enemies an arrow can pierce";
+                        
+                        var arrow = bow.projectilePrefab.GetComponent<Arrow>();
+                        float basePiercedEnemies = arrow != null ? arrow.GetPiercedEnemies() : 0f;
+
+                        before = basePiercedEnemies + bow.piercedBonus;
+                        after = before + 1f;
+                        symbol = "x";
+                        sprite = specificSpriteList[1];
+                        break;
+                    }
+                    case FireStaff staff :
+                    {
+                        upgrade.entryName = "Explosion Range";
+                        upgrade.description = "Increases the fireball's explosion range";
+
+                        var fireball = staff.projectilePrefab.GetComponent<Fireball>();
+                        float baseRange = fireball != null ? fireball.GetExplosionRange() : 0f;
+
+                        before = baseRange + staff.explosionRangeBonus;
+                        after = before + 0.5f;
+                        symbol = "";
+                        sprite = specificSpriteList[2];
+                        break;
+                    }
+                    case Sword sword :
+                    {
+                        upgrade.entryName = "Sword Bleeding";
+                        upgrade.description = "Increases damage dealt by the bleed effect";
+
+                        var swordSlash = sword.projectilePrefab.GetComponent<SwordSlash>();
+                        float baseBleeding = swordSlash != null ? swordSlash.GetBleedingPercentage() : 0f;
+
+                        before = baseBleeding + sword.bleedingBonus;
+                        after = before + 0.05f;
+                        symbol = "%";
+                        sprite = specificSpriteList[3];
+                        break;
+                    }
+                    case Club club :
+                    {
+                        upgrade.entryName = "Club Slowing";
+                        upgrade.description = "Increases the slowing effect on hit";
+                        var groundSlash = club.projectilePrefab.GetComponent<GroundSlash>();
+                        float baseSlowing = groundSlash != null ? groundSlash.GetSlowingPercentage() : 0f;
+
+                        before = baseSlowing + club.slowingBonus;
+                        after = before + 0.05f;
+                        symbol = "%";
+                        sprite = specificSpriteList[4];
+                        break;
+                    }
+                }
             }
 
             if (symbol == "%") {before*=100; after*=100;}
@@ -269,7 +348,29 @@ public class LevelUpUI : MonoBehaviour
             case Stats.JUMP_FORCE:
                 PlayerData.Instance.jumpForce += upgrade.baseMultiplier * multiplier;
                 break;
-
+            case Stats.SPECIFIC_UPGRADE:
+                var weapon = WeaponManager.Instance.equippedWeapon;
+                switch (weapon)
+                {
+                    case Shield shield:
+                        shield.reboundsBonus += 1;
+                        break;
+                    case Bow bow:
+                        bow.piercedBonus += 1;
+                        break;
+                    case FireStaff staff:
+                        staff.explosionRangeBonus += 0.5f;
+                        break;
+                    case Sword sword:
+                        sword.bleedingBonus += 0.05f;
+                        break;
+                    case Club club:
+                        club.slowingBonus += 0.05f;
+                        break;
+                    default:
+                        break;
+                }
+                break;
             default:
                 break;
         }

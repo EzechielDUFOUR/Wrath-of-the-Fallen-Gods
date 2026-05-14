@@ -18,6 +18,10 @@ public class Fireball : Projectile
     // jusqu'à soit se retarget, soit dépasser l'attackrange et se destroy.
     void Start()
     {
+        if (sourceWeapon is FireStaff staff)
+        {
+            explosionRange += staff.explosionRangeBonus;
+        }
         startPos = transform.position;
         initialTarget = target;
         if(target != null)
@@ -134,4 +138,5 @@ public class Fireball : Projectile
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, explosionRange);
     }
+    public float GetExplosionRange() => explosionRange;
 }

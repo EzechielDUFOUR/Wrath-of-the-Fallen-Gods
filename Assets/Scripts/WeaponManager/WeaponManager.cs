@@ -52,7 +52,7 @@ public class WeaponManager : MonoBehaviour
             return;
         }
 
-        equippedWeapon = container.weaponData;
+        equippedWeapon = Instantiate(container.weaponData);
     }
 
     private void EquipSelectedWeaponVisual()
