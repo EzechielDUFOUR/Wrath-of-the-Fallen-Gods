@@ -12,7 +12,11 @@ Shader "Custom/TerrainShader"
 
     SubShader
     {
-        Tags { "RenderPipeline"="UniversalRenderPipeline" }
+        Tags
+        {
+            "RenderType"="Opaque"
+            "RenderPipeline"="UniversalPipeline"
+        }
 
         Pass
         {
@@ -24,8 +28,12 @@ Shader "Custom/TerrainShader"
             #pragma vertex vert
             #pragma fragment frag
 
+            #pragma prefer_hlslcc gles
+            #pragma exclude_renderers d3d11_9x
+
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -36,9 +44,11 @@ Shader "Custom/TerrainShader"
             TEXTURE2D(_RockTex);
             SAMPLER(sampler_RockTex);
 
-            float _MinHeight;
-            float _MaxHeight;
-            float _BlendStrength;
+            CBUFFER_START(UnityPerMaterial)
+                float _MinHeight;
+                float _MaxHeight;
+                float _BlendStrength;
+            CBUFFER_END
 
             struct Attributes
             {
@@ -62,11 +72,8 @@ Shader "Custom/TerrainShader"
 
                 o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
                 o.positionHCS = TransformWorldToHClip(o.positionWS);
-
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
-
                 o.shadowCoord = TransformWorldToShadowCoord(o.positionWS);
-
                 o.uv = v.uv;
 
                 return o;
@@ -74,8 +81,16 @@ Shader "Custom/TerrainShader"
 
             half4 frag (Varyings i) : SV_Target
             {
-                float h = saturate((i.positionWS.y - _MinHeight) / (_MaxHeight - _MinHeight));
-                float blend = smoothstep(0.5 - 0.5/_BlendStrength, 0.5 + 0.5/_BlendStrength, h);
+                float h = saturate(
+                    (i.positionWS.y - _MinHeight) /
+                    (_MaxHeight - _MinHeight)
+                );
+
+                float blend = smoothstep(
+                    0.5 - 0.5 / _BlendStrength,
+                    0.5 + 0.5 / _BlendStrength,
+                    h
+                );
 
                 float2 uv = i.uv * 10;
 
@@ -87,9 +102,12 @@ Shader "Custom/TerrainShader"
                 Light mainLight = GetMainLight(i.shadowCoord);
 
                 float3 normal = normalize(i.normalWS);
+
                 float NdotL = saturate(dot(normal, mainLight.direction));
 
-                col.rgb *= mainLight.color * NdotL * mainLight.shadowAttenuation;
+                col.rgb *= mainLight.color *
+                           NdotL *
+                           mainLight.shadowAttenuation;
 
                 return col;
             }
@@ -97,4 +115,6 @@ Shader "Custom/TerrainShader"
             ENDHLSL
         }
     }
+
+    FallBack "Hidden/Universal Render Pipeline/FallbackError"
 }
