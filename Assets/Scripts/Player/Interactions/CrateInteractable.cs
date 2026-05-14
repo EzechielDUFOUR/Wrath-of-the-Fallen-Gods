@@ -15,6 +15,7 @@ public class CrateInteractable : MonoBehaviour, IInteractable, IInteractionPromp
     {
         if (CanInteract())
         {
+            if (QuestManager.Instance != null) QuestManager.Instance.OnJarInteracted();
             OpenCrate();
             isOpen = true;
         }

@@ -26,6 +26,7 @@ public class Statue : MonoBehaviour, IInteractable, IInteractionPromptAnchor
     {
         if (CanInteract())
         {
+            if (QuestManager.Instance != null) QuestManager.Instance.OnStatueInteracted();
             ActivateStatue(divinity);
             isActivated = true;
         }

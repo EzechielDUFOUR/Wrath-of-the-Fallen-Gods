@@ -10,6 +10,7 @@ public class PortalInteractable : MonoBehaviour, IInteractable, IInteractionProm
     {
         if (CanInteract())
         {
+            if (QuestManager.Instance != null) QuestManager.Instance.OnBossPortalInteracted();
             TriggerPortal();
             isTriggered = true;
         }

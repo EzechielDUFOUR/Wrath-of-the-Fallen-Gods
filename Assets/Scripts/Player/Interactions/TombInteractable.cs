@@ -20,6 +20,7 @@ public class TombInteractable : MonoBehaviour, IInteractable, IInteractionPrompt
     {
         if (CanInteract())
         {
+            if (QuestManager.Instance != null) QuestManager.Instance.OnTombInteracted();
             OpenCrate();
 
             isOpen = true;
