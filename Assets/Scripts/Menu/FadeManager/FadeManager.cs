@@ -1,15 +1,15 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement; // OBLIGATOIRE pour changer de scène !
+using UnityEngine.SceneManagement; // OBLIGATOIRE pour changer de scï¿½ne !
 using System.Collections;
 
 public class FadeManager : MonoBehaviour
 {
     public Image imageNoire;
     public float dureeFondu = 5f;
-    public string nomDeLaSceneSuivante; // Tu taperas le nom de ta scène ici dans l'Inspector
+    public string nomDeLaSceneSuivante; // Tu taperas le nom de ta scï¿½ne ici dans l'Inspector
 
-    // C'est ça qu'il faut lier à ton bouton Play
+    // C'est ï¿½a qu'il faut lier ï¿½ ton bouton Play
     public void LancerLeFondu()
     {
         StartCoroutine(FaireApparaitreFondu());
@@ -20,7 +20,7 @@ public class FadeManager : MonoBehaviour
         float tempsEcoule = 0f;
         Color couleur = imageNoire.color;
 
-        // 1. L'écran devient noir
+        // 1. L'ï¿½cran devient noir
         while (tempsEcoule < dureeFondu)
         {
             tempsEcoule += Time.deltaTime;
