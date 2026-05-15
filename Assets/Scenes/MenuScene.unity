@@ -10513,6 +10513,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   leftChevron: {fileID: 1792094941}
   rightChevron: {fileID: 1426246632}
+  text: {fileID: 1416379609}
+  hoverScale: 1.1
+  tweenDuration: 0.15
+  normalColor: {r: 0.6784314, g: 0.6784314, b: 0.6784314, a: 1}
+  hoverColor: {r: 1, g: 1, b: 1, a: 1}
+  normalGlow: 0.5
+  hoverGlow: 1
 --- !u!1 &624309404
 GameObject:
   m_ObjectHideFlags: 0
@@ -10869,6 +10876,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   leftChevron: {fileID: 1381456096}
   rightChevron: {fileID: 624309404}
+  text: {fileID: 1697061620}
+  hoverScale: 1.1
+  tweenDuration: 0.15
+  normalColor: {r: 0.6792453, g: 0.6792453, b: 0.6792453, a: 1}
+  hoverColor: {r: 1, g: 1, b: 1, a: 1}
+  normalGlow: 0.5
+  hoverGlow: 1
 --- !u!1 &801248439
 GameObject:
   m_ObjectHideFlags: 0
@@ -26918,6 +26932,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   leftChevron: {fileID: 1768148660}
   rightChevron: {fileID: 1077011256}
+  text: {fileID: 1962884970}
+  hoverScale: 1.1
+  tweenDuration: 0.15
+  normalColor: {r: 0.6784314, g: 0.6784314, b: 0.6784314, a: 1}
+  hoverColor: {r: 1, g: 1, b: 1, a: 1}
+  normalGlow: 0.5
+  hoverGlow: 1
 --- !u!1 &1962884968
 GameObject:
   m_ObjectHideFlags: 0

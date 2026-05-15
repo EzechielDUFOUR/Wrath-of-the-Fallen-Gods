@@ -11,8 +11,7 @@ Material:
   m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
   m_Parent: {fileID: -2437467671013988534, guid: 7b4597b169b12a342beed384e7837977, type: 2}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - BEVEL_ON
+  m_ValidKeywords: []
   m_InvalidKeywords:
   - _ALPHATEST_ON
   - _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
@@ -28,11 +27,20 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
+    - _Ambient: 1
     - _BevelWidth: 0.5
     - _BumpFace: 0
-    - _LightAngle: 6.28
+    - _Diffuse: 0.227
+    - _GlowInner: 0
+    - _GlowOffset: 1
+    - _GlowOuter: 1
+    - _GlowPower: 1
+    - _LightAngle: 1.67
+    - _ScaleRatioB: 0.3482143
     m_Colors:
     - _FaceColor: {r: 0.745283, g: 0.5874498, b: 0.41834283, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
     - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

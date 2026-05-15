@@ -1,27 +1,80 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using TMPro;
+using DG.Tweening;
 
 public class ButtonHoverChevron : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private GameObject leftChevron;
     [SerializeField] private GameObject rightChevron;
 
+    [Header("UI")]
+    public TextMeshProUGUI text;
+
+    [Header("Scale")]
+    public float hoverScale = 1.1f;
+    public float tweenDuration = 0.15f;
+
+    [Header("Colors")]
+    public Color normalColor = Color.gray;
+    public Color hoverColor = Color.white;
+
+    [Header("Glow")]
+    public float normalGlow = 0.5f;
+    public float hoverGlow = 1f;
+
+    private Vector3 originalScale;
+    private Material mat;
+
     private void Start()
     {
         leftChevron.SetActive(false);
         rightChevron.SetActive(false);
+
+        originalScale = text.transform.localScale;
+        mat = text.fontMaterial;
+
+        text.color = normalColor;
+        SetGlow(normalGlow);
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
         leftChevron.SetActive(true);
         rightChevron.SetActive(true);
+
+        // Scale
+        text.transform.DOScale(originalScale * hoverScale, tweenDuration).SetEase(Ease.OutBack);
+
+        // Color
+        text.DOColor(hoverColor, tweenDuration);
+
+        // Glow
+        DOTween.To(() => GetGlow(), x => SetGlow(x), hoverGlow, tweenDuration); // la documentation est trop dure à comprendre pour juste un glow
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         leftChevron.SetActive(false);
         rightChevron.SetActive(false);
+
+        // Scale back
+        text.transform.DOScale(originalScale, tweenDuration).SetEase(Ease.OutBack);
+
+        // Color back
+        text.DOColor(normalColor, tweenDuration);
+
+        // Glow back
+        DOTween.To(() => GetGlow(), x => SetGlow(x), normalGlow, tweenDuration);
+    }
+
+    float GetGlow()
+    {
+        return mat.GetFloat(ShaderUtilities.ID_GlowPower);
+    }
+
+    void SetGlow(float value)
+    {
+        mat.SetFloat(ShaderUtilities.ID_GlowPower, value);
     }
 }
