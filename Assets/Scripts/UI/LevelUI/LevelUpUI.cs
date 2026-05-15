@@ -20,6 +20,20 @@ public class LevelUpUI : MonoBehaviour
     public List<Sprite> spriteList;
     public List<Sprite> specificSpriteList;
 
+    [Header("Reroll & Ban UI")]
+    [SerializeField] private int maxRerolls = 3;
+    [SerializeField] private int maxBans = 3;
+    [SerializeField] private Button rerollButton;
+    [SerializeField] private TextMeshProUGUI rerollText;
+    [SerializeField] private Button[] banButtons; // 3 buttons, 1 for each card
+
+    [SerializeField] private List<Stats> bannedStats = new List<Stats>();
+
+    private int currentRerolls;
+    private int currentBans;
+    private bool hasBannedThisTurn = false;
+
+    [Header("Level Up Menu")]
     [SerializeField] private Transform player;
     [SerializeField] private GameObject levelUpMenu;
     [SerializeField] private UpgradeTable upgradesTable;
@@ -29,6 +43,9 @@ public class LevelUpUI : MonoBehaviour
 
     void Start()
     {
+        currentRerolls = maxRerolls;
+        currentBans = maxBans;
+        bannedStats.Clear();
         levelUpMenu.SetActive(false);
     }
 
@@ -46,6 +63,7 @@ public class LevelUpUI : MonoBehaviour
     {
         if(newState == GameEvents.GameState.LevelUp)
         {
+            hasBannedThisTurn = false;
             // On affiche le menu
             RollUpgrades();
             levelUpMenu.SetActive(true);
@@ -53,6 +71,7 @@ public class LevelUpUI : MonoBehaviour
             card1.PlayEntrance();
             card2.PlayEntrance();
             card3.PlayEntrance();
+            UpdateRerollBanUI();
         }
         else
         {
@@ -62,7 +81,7 @@ public class LevelUpUI : MonoBehaviour
 
     void RollUpgrades()
     {
-        currentOptions = upgradesTable.RollUniqueOptions(3);
+        currentOptions = upgradesTable.RollUniqueOptions(3, bannedStats);
     }
 
     void ShowUpgrades()
@@ -377,6 +396,66 @@ public class LevelUpUI : MonoBehaviour
 
         // Une fois qu'on a choisi notre carte à upgrade, on retourne en jeu
         GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);
+    }
+
+    public void OnRerollClicked()
+    {
+        if (currentRerolls > 0)
+        {
+            currentRerolls--;
+            hasBannedThisTurn = false;
+            
+            RollUpgrades();
+            ShowUpgrades();
+            
+            card1.PlayEntrance();
+            card2.PlayEntrance();
+            card3.PlayEntrance();
+
+            UpdateRerollBanUI();
+        }
+    }
+
+    public void OnBanClicked(int cardIndex)
+    {
+        if (currentBans > 0 && !hasBannedThisTurn && cardIndex < currentOptions.Count)
+        {
+            hasBannedThisTurn = true;
+            currentBans--;
+
+            // On ajoute la stats à la liste des bannies
+            bannedStats.Add(currentOptions[cardIndex].affectedStat);
+
+            // On retourne la carte pour qu'elle devienne incliquable
+            if (cardIndex == 0) card1.FlipCard();
+            else if (cardIndex == 1) card2.FlipCard();
+            else if (cardIndex == 2) card3.FlipCard();
+
+            UpdateRerollBanUI();
+        }
+    }
+
+    private void UpdateRerollBanUI()
+    {
+        if (rerollText != null) rerollText.text = $"Reroll : {currentRerolls}";
+        if (rerollButton != null) rerollButton.interactable = (currentRerolls > 0);
+
+        if (banButtons != null)
+        {
+            foreach (var btn in banButtons)
+            {
+                if (btn != null)
+                {
+                    btn.interactable = (currentBans > 0 && !hasBannedThisTurn);
+                    
+                    TextMeshProUGUI btnText = btn.GetComponentInChildren<TextMeshProUGUI>();
+                    if (btnText != null)
+                    {
+                        btnText.text = $"Ban : {currentBans}";
+                    }
+                }
+            }
+        }
     }
 }
 

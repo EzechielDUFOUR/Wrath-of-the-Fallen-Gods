@@ -22,6 +22,7 @@ public class UpgradeCard : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
     private Tween rotationTween;
     private Tween alphaTween;
     private Tween scaleTween;
+    private Tween delayedFlipTween;
 
     private void Awake()
     {
@@ -46,7 +47,11 @@ public class UpgradeCard : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
     }
 
     private void OnEnable()
-    {
+    {   bringCard?.Kill();
+        rotationTween?.Kill();
+        alphaTween?.Kill();
+        scaleTween?.Kill();
+        delayedFlipTween?.Kill();
         transform.localRotation = Quaternion.Euler(0, 180f, 0);
         flipped = false;
         rt.localScale = new Vector3(baseScale, baseScale, baseScale);
@@ -68,11 +73,18 @@ public class UpgradeCard : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
     public void PlayEntrance()
     {
         bringCard?.Kill();
+        delayedFlipTween?.Kill();
+        rotationTween?.Kill();
+        
+        // Reset l'état de la carte avant l'animation
+        transform.localRotation = Quaternion.Euler(0, 180f, 0);
+        flipped = false;
+
         Vector2 target = new Vector2(rt.anchoredPosition.x, 0f);   
         Vector2 start = new Vector2(target.x, target.y - 350f);          
         rt.anchoredPosition = start;
         bringCard = rt.DOAnchorPos(target, 0.25f).SetUpdate(true);
-        DOVirtual.DelayedCall(0.25f, FlipCard).SetUpdate(true);
+        delayedFlipTween = DOVirtual.DelayedCall(0.25f, FlipCard).SetUpdate(true);
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -153,5 +165,14 @@ public class UpgradeCard : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
     public void ChangeIcon(Sprite newSprite)
     {
         icon.sprite = newSprite;
+    }
+
+    private void OnDestroy()
+    {
+        bringCard?.Kill();
+        rotationTween?.Kill();
+        alphaTween?.Kill();
+        scaleTween?.Kill();
+        delayedFlipTween?.Kill();
     }
 }

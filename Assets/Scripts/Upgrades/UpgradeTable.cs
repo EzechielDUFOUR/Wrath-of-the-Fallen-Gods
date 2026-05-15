@@ -19,12 +19,23 @@ public class UpgradeTable : ScriptableObject
 
     public List<UpgradeEntry> entries;
 
-    public List<UpgradeEntry> RollUniqueOptions(int count)
+    public List<UpgradeEntry> RollUniqueOptions(int count, List<Stats> bannedStats = null)
     {
         var results = new List<UpgradeEntry>();
-        var pool = new List<UpgradeEntry>(entries);
+        var pool = new List<UpgradeEntry>();
+
+        foreach (var entry in entries)
+        {
+            if (bannedStats == null || !bannedStats.Contains(entry.affectedStat))
+            {
+                pool.Add(entry);
+            }
+        }
+
         for(int i = 0; i < count; i++)
         {
+            if (pool.Count == 0) break;
+
             int idx = Random.Range(0, pool.Count);
             if (pool[idx].affectedStat != Stats.SPECIFIC_UPGRADE){
                 pool[idx].rarity = RollRarityWeighted();
