@@ -1628,7 +1628,6 @@ GameObject:
   - component: {fileID: 5005000397625983026}
   - component: {fileID: 2445732279322138256}
   - component: {fileID: -4753828496661570117}
-  - component: {fileID: 2815810482671700140}
   - component: {fileID: -8020057227242622523}
   m_Layer: 3
   m_Name: Minotaur_MiniBoss
@@ -1730,18 +1729,6 @@ MonoBehaviour:
   deathDissolveRate: 0.07
   deathRefreshRate: 0.025
   targetCollider: {fileID: 1103819280872154469}
---- !u!114 &2815810482671700140
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8024674357532484570}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e413d2a3ac6acfb4585340512d31f397, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!54 &-8020057227242622523
 Rigidbody:
   m_ObjectHideFlags: 0

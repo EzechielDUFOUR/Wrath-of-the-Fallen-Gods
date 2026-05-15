@@ -194,6 +194,9 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+  excludedLayers:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!65 &-4503415986312811390
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -269,5 +272,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ade6341480df12b47bbe2b728293edaf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemyParent: {fileID: 0}
+  bossData: {fileID: 11400000, guid: 30142502aabc88a4ab83ee5bde76a078, type: 2}
   fallbackHeight: 1
   promptAnchor: {fileID: 6876660167643355940}

@@ -23,9 +23,9 @@ public class ChangeSelectedStatue : MonoBehaviour
     void Awake()
     {
         if (statues == null || statues.Count == 0) return;
-
+        
         if (gestionTiroir == null)
-            gestionTiroir = FindObjectOfType<GestionTiroir>();
+            gestionTiroir = FindAnyObjectByType<GestionTiroir>();
 
         float centerX = (centerPoint != null) ? centerPoint.localPosition.x : 0f;
         for (int i = 0; i < statues.Count; i++)

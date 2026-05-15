@@ -12,8 +12,9 @@ public class DeathPulse : MonoBehaviour
         foreach (var h in hits)
         {
             var enemy = h.GetComponent<EnemyHealth>();
-            if (enemy != null && enemy.currentHealth > 0)
-                enemy.Die();
+            var boss = h.GetComponent<BossHealth>();
+            if (enemy != null && enemy.currentHealth > 0) enemy.Die();
+            else if(boss != null && boss.currentHealth > 0) boss.Die(); 
         }
         Destroy(gameObject); 
     }

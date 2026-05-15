@@ -1314,7 +1314,6 @@ GameObject:
   - component: {fileID: -5210907958219434610}
   - component: {fileID: 2445732279322138256}
   - component: {fileID: -4753828496661570117}
-  - component: {fileID: -4994601921686529390}
   m_Layer: 3
   m_Name: Boar_MiniBoss
   m_TagString: Enemy
@@ -1403,8 +1402,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b37ed1c647f4cf48a2aff34821b2c31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isStunned: 0
   player: {fileID: 0}
   enemyType: {fileID: 11400000, guid: c9245f331f79dc746811fde573c671ad, type: 2}
+  voidCheckY: -20
   obstacle:
     serializedVersion: 2
     m_Bits: 640
@@ -1440,18 +1441,6 @@ MonoBehaviour:
   deathDissolveRate: 0.07
   deathRefreshRate: 0.025
   targetCollider: {fileID: 6455338879151990496}
---- !u!114 &-4994601921686529390
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8024674357532484570}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e413d2a3ac6acfb4585340512d31f397, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &8085130054411247624
 GameObject:
   m_ObjectHideFlags: 0

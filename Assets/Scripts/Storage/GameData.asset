@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: GameData
   m_EditorClassIdentifier: 
   selectedDivinity: {fileID: 11400000, guid: f9f3d9f70d082a6479d132228ea032d1, type: 2}
-  selectedWeapon: {fileID: 6951339176444030889, guid: e63aa1372caa9b44389c61688b831ac9, type: 3}
+  selectedWeapon: {fileID: 6951339176444030889, guid: 2e0d94b3892254941b9b839c5ca120ee, type: 3}

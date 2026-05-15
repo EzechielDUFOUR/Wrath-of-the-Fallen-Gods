@@ -61,11 +61,23 @@ public abstract class WeaponData : ScriptableObject
                 foreach(Collider c in hits)
                 {
                     EnemyHealth enemyHealthScript = c.GetComponent<EnemyHealth>();
+                    BossHealth bossHealthScript = c.GetComponent<BossHealth>();
                     
                     if(enemyHealthScript != null)
                     {
                         float distSqr = (c.transform.position - center.position).sqrMagnitude; // On utilise les distances au carré pour éviter les racines et optimiser le code
                         if(distSqr < closestDist && enemyHealthScript.IsTargetable()) 
+                        {
+                            if (!ClosestEnemies.Contains(c.transform)){
+                                closestDist = distSqr;
+                                closestEnemy = c.transform;
+                            }
+                        }
+                    }
+                    if(bossHealthScript != null)
+                    {
+                        float distSqr = (c.transform.position - center.position).sqrMagnitude;
+                        if(distSqr < closestDist && bossHealthScript.IsTargetable()) 
                         {
                             if (!ClosestEnemies.Contains(c.transform)){
                                 closestDist = distSqr;

@@ -1,0 +1,176 @@
+using UnityEngine;
+using System;
+using System.Collections.Generic;
+using System.Collections;
+using System.Linq.Expressions;
+
+public class BossHealth : MonoBehaviour
+{
+    public float maxHealth, currentHealth, reservedDamage; // reservedDamage prend en compte les damage qui SERONT appliqués à l'ennemi
+    public static event Action OnEnemyDied;
+    public LayerMask groundMask;
+    public Transform center;
+    
+
+    [Header("Damage Indicator")]
+    [SerializeField] private GameObject indicatorPrefab;
+    [SerializeField] private float indicatorOffsetY, indicatorOffsetX;
+    public Transform indicatorParent;
+
+    [SerializeField] private Transform bossBarPrefab;
+    public Transform bossBarParent;
+    
+    private List<Material> allMaterials = new List<Material>(); // Liste pour stocker tous les matériaux
+    [SerializeField] private float deathDissolveRate = 0.0125f;
+    [SerializeField] private float deathRefreshRate = 0.025f;
+    [SerializeField] private CapsuleCollider targetCollider;
+
+    private BossData bossData;
+    private bool isDead = false;
+    private Coroutine bleedingRoutine;
+    private float bleedingTimer = 0f;
+
+    private List<Projectile> targettingProjectiles = new List<Projectile>();
+
+    void Awake()
+    {
+        bossData = GetComponent<BossBehaviour>().bossData;
+        if(bossBarPrefab == null) return;
+        var bossHealthBar = Instantiate(bossBarPrefab, transform.position, Quaternion.identity, bossBarParent);
+    }
+    void Start()
+    {
+        SkinnedMeshRenderer[] allMeshs = GetComponentsInChildren<SkinnedMeshRenderer>();
+
+        foreach (SkinnedMeshRenderer smr in allMeshs)
+        {
+            allMaterials.AddRange(smr.materials);
+        }
+        maxHealth = bossData.maxHealth;
+        currentHealth = maxHealth;
+    }
+
+    public void DieToPlayer()
+    {
+        isDead = true;
+        foreach(Projectile projectile in targettingProjectiles)
+        {
+            if(projectile != null)
+            {
+                projectile.ClearInitialTarget();
+            }
+        }
+        targettingProjectiles.Clear();
+
+        OnEnemyDied?.Invoke();
+
+        //Destroy(gameObject);
+        var cap = GetComponent<CapsuleCollider>();
+        if (cap != null && targetCollider != null) 
+        {
+            int layerToExclude = LayerMask.NameToLayer("Player");
+            cap.excludeLayers |= (1 << layerToExclude);
+            targetCollider.excludeLayers |= (1 << layerToExclude);
+        }
+        StartCoroutine(DeathAnimation());
+
+        // ajouter un event de mort du mob et donc de victoire du joueur ?
+    }
+
+    public void Die()
+    {
+        isDead = true;
+        foreach(Projectile projectile in targettingProjectiles)
+        {
+            if(projectile != null)
+            {
+                projectile.ClearInitialTarget();
+            }
+        }
+        targettingProjectiles.Clear();
+        // On ne register pas la mort dans le compteur 
+
+        var cap = GetComponent<CapsuleCollider>();
+        if (cap != null && targetCollider != null) 
+        {
+            int layerToExclude = LayerMask.NameToLayer("Player");
+            cap.excludeLayers |= (1 << layerToExclude);
+            targetCollider.excludeLayers |= (1 << layerToExclude);
+        }
+        StartCoroutine(DeathAnimation());
+    }
+    
+    public void TakeDamageFromPlayer(float damage, bool isCritical = false)
+    {
+        if(isDead) return;
+        currentHealth = Mathf.Max(0, currentHealth-damage);
+        if(currentHealth <= 0.1) DieToPlayer();
+
+        ShowIndicator(damage, isCritical);
+    }
+
+    private void ShowIndicator(float damage, bool isCritical)
+    {
+        Vector3 indicatorPos = center.position + Camera.main.transform.right * indicatorOffsetX + Vector3.up * indicatorOffsetY - Camera.main.transform.forward * 0.25f;;
+        Vector3 lookDir = center.position - Camera.main.transform.position;
+        lookDir.y = 0;
+        Quaternion indicatorRot = Quaternion.LookRotation(lookDir);
+        GameObject indicatorGO = Instantiate(indicatorPrefab, indicatorPos, indicatorRot, indicatorParent);
+        if(isCritical) indicatorGO.GetComponent<DamageIndicator>().Setup(damage, Color.yellow, isCritical);
+        else indicatorGO.GetComponent<DamageIndicator>().Setup(damage, Color.white, isCritical);
+    }
+    public bool IsTargetable()
+    {
+        return (currentHealth - reservedDamage) > 0;
+    }
+    
+    public void RegisterProjectile(Projectile projectile, float damage)
+    {
+        targettingProjectiles.Add(projectile);
+        reservedDamage += damage;
+    }
+
+    public void UnRegisterProjectile(Projectile projectile, float damage)
+    {
+        targettingProjectiles.Remove(projectile);
+        reservedDamage -= damage;
+    }
+
+    IEnumerator DeathAnimation()
+    {
+        if (allMaterials.Count > 0)
+        {
+            float counter = 0;
+            while (counter < 0.7f)
+            {
+                counter += deathDissolveRate;
+                foreach (Material mat in allMaterials)
+                {
+                    if (mat != null)
+                        mat.SetFloat("_DissolveAmount", counter);
+                    //Debug.Log($"{mat.name} dissolveAmount={mat.GetFloat("_DissolveAmount")}");
+                }
+
+                yield return new WaitForSeconds(deathRefreshRate);
+            }
+        }
+        Destroy(gameObject);
+    }
+
+    IEnumerator Bleeding(float damage)
+    {
+        while (bleedingTimer < 3)
+        {
+            yield return new WaitForSeconds(1);
+            bleedingTimer += 1;
+            TakeDamageFromPlayer(damage);
+        }
+    }
+
+    public void StartBleeding(float damage)
+    {
+        if (bleedingRoutine != null) bleedingTimer = 0;
+        else bleedingRoutine = StartCoroutine(Bleeding(damage));
+    }
+}
+

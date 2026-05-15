@@ -47,11 +47,18 @@ public class SwordSlash : Projectile
         if (other.CompareTag("Enemy"))
         {
             EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>(); // On utilise la méthode TakeDamage issue de EnemyHealth pour toucher l'ennemi
+            BossHealth bossHealth = other.GetComponent<BossHealth>();
             if(enemyHealth != null)
             {
                 enemyHealth.TakeDamageFromPlayer(damage, isCritical);
                 enemyHealth.StartBleeding(damage*bleedingPercentage);
             }
+            else if(bossHealth != null)
+            {
+                bossHealth.TakeDamageFromPlayer(damage, isCritical);
+                bossHealth.StartBleeding(damage*bleedingPercentage);
+            }
+
         }
         
         if (other.gameObject.layer == LayerMask.NameToLayer("Environment") || other.gameObject.layer == LayerMask.NameToLayer("Interactable"))

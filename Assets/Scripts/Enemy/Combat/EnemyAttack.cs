@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyAttack : MonoBehaviour
 {
     public EnemyData enemyData;
+    public BossData bossData;
     private float attackTimer = 0f;
     [SerializeField] private float attackCooldown = 0.5f;
     private PlayerHealth playerInRange = null;
@@ -21,7 +22,8 @@ public class EnemyAttack : MonoBehaviour
 
     void Attack(PlayerHealth player)
     {
-        player.TakeDamage(enemyData.enemyDamage, transform);
+        if(enemyData != null) player.TakeDamage(enemyData.enemyDamage, transform);
+        else if(bossData != null) player.TakeDamage(bossData.enemyDamage, transform);
         attackTimer = 0f;
     }
 
