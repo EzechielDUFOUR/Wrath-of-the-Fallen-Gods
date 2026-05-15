@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.VFX;
 
 public class Fireball : Projectile
 {
@@ -13,6 +14,7 @@ public class Fireball : Projectile
     private float retargetCooldown = .1f, retargetTimer = 0f;
     [SerializeField] private LayerMask enemyMask;
     [SerializeField] private float explosionRange = 2f;
+    [SerializeField] private VisualEffect explosionVFX;
 
     // Si la target meurt, le projectile va chercher à se retarget très proche de lui. S'il ne peut pas il va tout droit 
     // jusqu'à soit se retarget, soit dépasser l'attackrange et se destroy.
@@ -82,6 +84,7 @@ public class Fireball : Projectile
         if (other.CompareTag("Enemy"))
         {
             int count = Physics.OverlapSphereNonAlloc(transform.position, explosionRange, hits, enemyMask);
+            SpawnExplosionVfx(other);
             for(int i = 0; i < count; i++)
             {
                 EnemyHealth enemyHealth = hits[i].GetComponent<EnemyHealth>();
@@ -139,4 +142,12 @@ public class Fireball : Projectile
         Gizmos.DrawWireSphere(transform.position, explosionRange);
     }
     public float GetExplosionRange() => explosionRange;
+
+    private void SpawnExplosionVfx(Collider other)
+    {
+        Vector3 hitPoint = other.ClosestPoint(transform.position);
+        var vfx = Instantiate(explosionVFX, hitPoint, Quaternion.identity, sourceWeapon.projectileParent);
+        vfx.SetFloat("Range", explosionRange);
+        Destroy(vfx.gameObject, .25f); 
+    }
 }

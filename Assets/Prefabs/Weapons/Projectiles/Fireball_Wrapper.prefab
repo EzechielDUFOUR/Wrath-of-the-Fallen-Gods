@@ -165,7 +165,8 @@ MonoBehaviour:
   enemyMask:
     serializedVersion: 2
     m_Bits: 8
-  explosionRange: 5
+  explosionRange: 2
+  explosionVFX: {fileID: 4528611978456799919, guid: 4cb38aa32c9b3e3469016e5191464656, type: 3}
 --- !u!54 &3460579727681643851
 Rigidbody:
   m_ObjectHideFlags: 0
