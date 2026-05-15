@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 26061011}
   - component: {fileID: 26061013}
   - component: {fileID: 26061012}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: FlyingAshes (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5356,7 +5356,7 @@ GameObject:
   - component: {fileID: 354035274}
   - component: {fileID: 354035276}
   - component: {fileID: 354035275}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: FlyingAshes (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10272,7 +10272,6 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 894590677}
   - {fileID: 298423498}
   - {fileID: 801248440}
   - {fileID: 26061011}
@@ -10281,6 +10280,7 @@ RectTransform:
   - {fileID: 1467044643}
   - {fileID: 344285428}
   - {fileID: 1624626556}
+  - {fileID: 894590677}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -10894,7 +10894,7 @@ GameObject:
   - component: {fileID: 801248440}
   - component: {fileID: 801248442}
   - component: {fileID: 801248441}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: FlyingAshes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15779,8 +15779,8 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 894590674}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -683}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15788,8 +15788,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.00012207031}
-  m_SizeDelta: {x: 0.00012207, y: 0}
+  m_AnchoredPosition: {x: 0.00048828125, y: -0.00012207031}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1015098407
 GameObject:
@@ -16032,7 +16032,7 @@ GameObject:
   - component: {fileID: 1379910191}
   - component: {fileID: 1379910193}
   - component: {fileID: 1379910192}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: FlyingAshes (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21294,7 +21294,7 @@ GameObject:
   - component: {fileID: 1467044643}
   - component: {fileID: 1467044645}
   - component: {fileID: 1467044644}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: FlyingAshes (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
