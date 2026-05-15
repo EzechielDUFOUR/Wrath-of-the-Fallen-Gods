@@ -14869,8 +14869,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spriteList:
-  - {fileID: 152841846, guid: 2e34ef39f307e4940b029fc453d6a2c1, type: 3}
-  - {fileID: 559486407, guid: 2e34ef39f307e4940b029fc453d6a2c1, type: 3}
+  - {fileID: 2082186741, guid: 96ffec22bef32b545a56274ceb29e127, type: 3}
+  - {fileID: -1079987051, guid: 0926f09b51c1f6c43993213460ae41ec, type: 3}
   - {fileID: -1273117552, guid: 2e34ef39f307e4940b029fc453d6a2c1, type: 3}
   - {fileID: 1083173797, guid: 2e34ef39f307e4940b029fc453d6a2c1, type: 3}
   - {fileID: 1498668608, guid: 2e34ef39f307e4940b029fc453d6a2c1, type: 3}
@@ -14885,11 +14885,11 @@ MonoBehaviour:
   - {fileID: -917316886, guid: 2e34ef39f307e4940b029fc453d6a2c1, type: 3}
   - {fileID: -1342863495, guid: 04fdb8c1281dd06458b56884aa4dc362, type: 3}
   specificSpriteList:
-  - {fileID: 152841846, guid: 2e34ef39f307e4940b029fc453d6a2c1, type: 3}
-  - {fileID: 152841846, guid: 2e34ef39f307e4940b029fc453d6a2c1, type: 3}
-  - {fileID: 152841846, guid: 2e34ef39f307e4940b029fc453d6a2c1, type: 3}
-  - {fileID: 152841846, guid: 2e34ef39f307e4940b029fc453d6a2c1, type: 3}
-  - {fileID: 152841846, guid: 2e34ef39f307e4940b029fc453d6a2c1, type: 3}
+  - {fileID: 1616999768, guid: e18024ef359ff85489c77a1abb60342d, type: 3}
+  - {fileID: -1349626579, guid: 01fcd6b023a11284caaa5ea70648cb1d, type: 3}
+  - {fileID: -1015013571, guid: 4068d3e8085cbe341ab34076b8584838, type: 3}
+  - {fileID: -703731601, guid: 109e1651eb6eec34e9fbad4fae85ef61, type: 3}
+  - {fileID: 1433593908, guid: 6131cb9375418d242bbd297754a4f5cd, type: 3}
   maxRerolls: 3
   maxBans: 3
   rerollButton: {fileID: 876257283}
