@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 993443904874668518}
   - component: {fileID: 7279189364695611205}
   - component: {fileID: 7664308302988671574}
+  - component: {fileID: 481984089123780193}
   m_Layer: 7
   m_Name: Rock_1
   m_TagString: Untagged
@@ -107,6 +108,27 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 1.4725624
-  m_Height: 3.608784
+  m_Height: 3.5049205
   m_Direction: 1
-  m_Center: {x: 0.2609501, y: 1.4367172, z: -0.095698476}
+  m_Center: {x: 0.2609501, y: 1.3847854, z: -0.095698476}
+--- !u!65 &481984089123780193
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7449328260974980589}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.8347089, y: 0.5984473, z: 1.6390815}
+  m_Center: {x: 0.19416678, y: 2.8083508, z: 0.028490901}

@@ -3075,7 +3075,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 419979559, guid: eb965c03f1fcb7d45a4c99a4c03b8f0e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b6f53de5fe9436145926df5e41688034, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -6617,7 +6617,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DFLGJDHFGKJFDHfgkgjdhgd dfkgjh 3
+  m_text: Quests Menu (1/1)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4f8b09ac1afa94348b9ee09e7fff5eb2, type: 2}
   m_sharedMaterial: {fileID: -1689716557611769229, guid: 4f8b09ac1afa94348b9ee09e7fff5eb2, type: 2}
@@ -6738,7 +6738,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 436.17
+  m_PreferredWidth: 246.65
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -9066,7 +9066,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 419979559, guid: eb965c03f1fcb7d45a4c99a4c03b8f0e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d364e2dfc07197240a145d0a626fc031, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -12195,7 +12195,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!223 &4320350996272697348
 Canvas:
   m_ObjectHideFlags: 0
