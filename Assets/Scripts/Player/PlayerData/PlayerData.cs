@@ -58,22 +58,22 @@ public class PlayerData : MonoBehaviour
                 regenerationAmount += DivinityManager.Instance.mainDivinity.bonusValue;
                 break;
             case Stats.ATTACK_DAMAGE:
-                coefDamage += DivinityManager.Instance.mainDivinity.bonusValue;
+                WeaponManager.Instance.equippedWeapon.attackDamage += DivinityManager.Instance.mainDivinity.bonusValue;
                 break;
             case Stats.ATTACK_SPEED:
-                coefAttackSpeed += DivinityManager.Instance.mainDivinity.bonusValue;
+                WeaponManager.Instance.equippedWeapon.attackSpeed += DivinityManager.Instance.mainDivinity.bonusValue;
                 break;
             case Stats.MOVE_SPEED:
                 moveSpeed += DivinityManager.Instance.mainDivinity.bonusValue;
                 break;
             case Stats.ATTACK_RANGE:
-                coefAttackRange += DivinityManager.Instance.mainDivinity.bonusValue;
+                WeaponManager.Instance.equippedWeapon.attackRange += DivinityManager.Instance.mainDivinity.bonusValue;
                 break;
             case Stats.AMOUNT:
                 amount += DivinityManager.Instance.mainDivinity.bonusValue;
                 break;
             case Stats.DURATION:
-                coefDuration += DivinityManager.Instance.mainDivinity.bonusValue;
+                duration += DivinityManager.Instance.mainDivinity.bonusValue;
                 break;
             case Stats.CRIT_RATE:
                 critRate += DivinityManager.Instance.mainDivinity.bonusValue;
@@ -99,22 +99,22 @@ public class PlayerData : MonoBehaviour
                 regenerationAmount -= DivinityManager.Instance.mainDivinity.malusValue;
                 break;
             case Stats.ATTACK_DAMAGE:
-                coefDamage -= DivinityManager.Instance.mainDivinity.malusValue;
+                WeaponManager.Instance.equippedWeapon.attackDamage -= DivinityManager.Instance.mainDivinity.malusValue;
                 break;
             case Stats.ATTACK_SPEED:
-                coefAttackSpeed -= DivinityManager.Instance.mainDivinity.malusValue;
+                WeaponManager.Instance.equippedWeapon.attackSpeed -= DivinityManager.Instance.mainDivinity.malusValue;
                 break;
             case Stats.MOVE_SPEED:
                 moveSpeed -= DivinityManager.Instance.mainDivinity.malusValue;
                 break;
             case Stats.ATTACK_RANGE:
-                coefAttackRange -= DivinityManager.Instance.mainDivinity.malusValue;
+                WeaponManager.Instance.equippedWeapon.attackRange -= DivinityManager.Instance.mainDivinity.malusValue;
                 break;
             case Stats.AMOUNT:
                 amount -= DivinityManager.Instance.mainDivinity.malusValue;
                 break;
             case Stats.DURATION:
-                coefDuration -= DivinityManager.Instance.mainDivinity.malusValue;
+                duration -= DivinityManager.Instance.mainDivinity.malusValue;
                 break;
             case Stats.CRIT_RATE:
                 critRate -= DivinityManager.Instance.mainDivinity.malusValue;

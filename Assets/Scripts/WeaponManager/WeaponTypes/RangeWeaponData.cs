@@ -4,7 +4,6 @@ using UnityEngine.VFX;
 
 public abstract class RangeWeaponData : WeaponData
 {
-    public float attackRange;
     public float projectileSpeed;
 
     public void Shoot(Transform target, Transform projectileParent_, GameObject projectilePrefab_, bool needToReserveDamages, bool groundSpawn)

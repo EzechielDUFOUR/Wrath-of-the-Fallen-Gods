@@ -17,6 +17,8 @@ public abstract class WeaponData : ScriptableObject
     [Header("Combat")]
     public float attackDamage;
     public float attackSpeed;
+    public float attackRange;
+
     public LayerMask enemyLayer;
 
     public Transform projectileParent;
