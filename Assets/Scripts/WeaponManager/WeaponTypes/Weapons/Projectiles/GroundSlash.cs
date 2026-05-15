@@ -61,15 +61,25 @@ public class GroundSlash : Projectile
 
         if (other.CompareTag("Enemy"))
         {
-            EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
-            if (enemyHealth != null)
+            if (other.GetComponent<EnemyHealth>())
             {
+                EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
                 enemyHealth.TakeDamageFromPlayer(damage, isCritical);
+                if(other.GetComponent<EnemyBehaviour>() != null)
+                {
+                    EnemyBehaviour movement = other.GetComponent<EnemyBehaviour>();
+                    movement.StartSlowing(slowingPercentage);
+                }
             }
-            EnemyBehaviour movement = other.GetComponent<EnemyBehaviour>();
-            if (movement != null)
+            if (other.GetComponent<BossHealth>())
             {
-                movement.StartSlowing(slowingPercentage);
+                BossHealth bossHealth = other.GetComponent<BossHealth>();
+                bossHealth.TakeDamageFromPlayer(damage, isCritical);
+                if(other.GetComponent<BossBehaviour>() != null)
+                {
+                    BossBehaviour movement = other.GetComponent<BossBehaviour>();
+                    movement.StartSlowing(slowingPercentage);
+                }
             }
         }
 
@@ -98,7 +108,7 @@ public class GroundSlash : Projectile
 
     IEnumerator Destruction()
     {
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(1.5f);
         Destroy(gameObject);
     }
 

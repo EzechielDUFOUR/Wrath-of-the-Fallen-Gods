@@ -61,10 +61,9 @@ public class Arrow : Projectile
     {
         if (target == null) return transform.position + transform.forward;
 
-        var playerCenter = GameManager.Instance.player.centerPoint;
         Collider col = target.GetComponent<Collider>();
-        if(col.bounds.center.y <= playerCenter.position.y) return col.bounds.center;
-        else return new Vector3(col.bounds.center.x, playerCenter.position.y, col.bounds.center.z);
+        if(col.bounds.center.y <= transform.position.y) return col.bounds.center;
+        else return new Vector3(col.bounds.center.x, transform.position.y, col.bounds.center.z);
     }
 
     private void OnTriggerEnter(Collider other)

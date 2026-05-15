@@ -7,7 +7,9 @@ public class ThrownShield : Projectile
 
     private bool reserveCleared = false;
     private EnemyHealth initialTargetHealth;
+    private BossHealth bossTargetHealth;
     private EnemyHealth reservedTargetHealth;
+    private BossHealth bossReservedTargetHealth;
     private Transform initialTarget;
     private Vector3 startPos, dir;
     private float retargetCooldown = .1f, retargetTimer = 0f, reboundRange;
@@ -33,11 +35,19 @@ public class ThrownShield : Projectile
 
         if (target != null)
         {
-            initialTargetHealth = target.GetComponent<EnemyHealth>();
-
-            // La reservation initiale est déjà faite dans RangeWeaponData.Shoot
-            reservedTargetHealth = initialTargetHealth;
-            reserveCleared = reservedTargetHealth == null;
+            if(target.GetComponent<EnemyHealth>() != null)
+            {
+                initialTargetHealth = target.GetComponent<EnemyHealth>();
+                // La reservation initiale est déjà faite dans RangeWeaponData.Shoot
+                reservedTargetHealth = initialTargetHealth;
+                reserveCleared = reservedTargetHealth == null;
+            }
+            else if(target.GetComponent<BossHealth>() != null)
+            {
+                bossTargetHealth = target.GetComponent<BossHealth>();
+                bossReservedTargetHealth = bossTargetHealth;
+                reserveCleared = bossTargetHealth == null;
+            }
 
             dir = (GetAimPosition() - transform.position).normalized;
         }
@@ -94,10 +104,25 @@ public class ThrownShield : Projectile
     {
         if (other.CompareTag("Enemy"))
         {
-            EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
-            if (enemyHealth != null)
+            if(other.GetComponent<EnemyHealth>() != null)
             {
+                EnemyHealth enemyHealth = other.GetComponent<EnemyHealth>();
                 enemyHealth.TakeDamageFromPlayer(damage, isCritical);
+                ClearReservation();
+
+                reboundsAmount -= 1f;
+                if (reboundsAmount <= 0f)
+                {
+                    Destroy(gameObject);
+                    return;
+                }
+                Rebound(other.transform);
+            }
+
+            else if(other.GetComponent<BossHealth>() != null)
+            {
+                BossHealth bossHealth = other.GetComponent<BossHealth>();
+                bossHealth.TakeDamageFromPlayer(damage, isCritical);
                 ClearReservation();
 
                 reboundsAmount -= 1f;
@@ -122,8 +147,10 @@ public class ThrownShield : Projectile
     {
         reserveCleared = true;
         reservedTargetHealth = null;
+        bossReservedTargetHealth = null;
         initialTarget = null;
         initialTargetHealth = null;
+        bossTargetHealth = null;
         target = null;
     }
 
@@ -138,8 +165,13 @@ public class ThrownShield : Projectile
         {
             reservedTargetHealth.UnRegisterProjectile(this, damage);
         }
+        else if (!reserveCleared && bossReservedTargetHealth != null)
+        {
+            bossReservedTargetHealth.UnRegisterProjectile(this, damage);
+        }
 
         reservedTargetHealth = null;
+        bossReservedTargetHealth = null;
         reserveCleared = true;
     }
 
@@ -147,18 +179,28 @@ public class ThrownShield : Projectile
     {
         if (newTarget == null) return;
 
-        EnemyHealth enemyHealth = newTarget.GetComponent<EnemyHealth>();
-        if (enemyHealth == null) return;
-
-        if (enemyHealth == reservedTargetHealth && !reserveCleared)
+        if(newTarget.GetComponent<EnemyHealth>() != null)
         {
-            return;
+            EnemyHealth enemyHealth = newTarget.GetComponent<EnemyHealth>();
+            if (enemyHealth == reservedTargetHealth && !reserveCleared)
+            {
+                return;
+            }
+            ClearReservation();
+            enemyHealth.RegisterProjectile(this, damage);
+            reservedTargetHealth = enemyHealth;
+            reserveCleared = false;
         }
 
-        ClearReservation();
-        enemyHealth.RegisterProjectile(this, damage);
-        reservedTargetHealth = enemyHealth;
-        reserveCleared = false;
+        else if(newTarget.GetComponent<BossHealth>()!= null)
+        {
+            BossHealth bossHealth = newTarget.GetComponent<BossHealth>();
+            if(bossHealth == bossReservedTargetHealth && !reserveCleared) return;
+            ClearReservation();
+            bossHealth.RegisterProjectile(this, damage);
+            bossReservedTargetHealth = bossHealth;
+            reserveCleared = false;
+        }
     }
 
     void Rebound(Transform lastHit)

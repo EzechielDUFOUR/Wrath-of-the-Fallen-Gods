@@ -8,6 +8,7 @@ public class Fireball : Projectile
 
     private bool reserveCleared = false;
     private EnemyHealth initialTargetHealth;
+    private BossHealth bossTargetHealth;
     private Transform initialTarget;
     private Vector3 startPos, dir;
     private Collider[] hits = new Collider[64];
@@ -29,6 +30,7 @@ public class Fireball : Projectile
         if(target != null)
         {
             initialTargetHealth = target.GetComponent<EnemyHealth>();
+            bossTargetHealth = target.GetComponent<BossHealth>();
             dir = (GetAimPosition() - transform.position).normalized;
         }
         else
@@ -81,34 +83,49 @@ public class Fireball : Projectile
 
     private void OnTriggerEnter(Collider other)  // Fonctionne avec un collider ayant l'option isTrigger activée. Utiliser OnCollisionEnter n'aurait pas nécessité isTrigger mais bien d'avoir un rigidBody, ce qu'on va éviter par souci d'optimisation
     {
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag("Enemy") || other.gameObject.layer == LayerMask.NameToLayer("Environment") || other.gameObject.layer == LayerMask.NameToLayer("Interactable") || other.gameObject.layer == LayerMask.NameToLayer("Ground"))
         {
             int count = Physics.OverlapSphereNonAlloc(transform.position, explosionRange, hits, enemyMask);
             SpawnExplosionVfx(other);
             for(int i = 0; i < count; i++)
             {
-                EnemyHealth enemyHealth = hits[i].GetComponent<EnemyHealth>();
-                if(enemyHealth != null) enemyHealth.TakeDamageFromPlayer(damage, isCritical);
+                if(hits[i] == null) continue;
+                if(hits[i].GetComponent<EnemyHealth>() != null) 
+                {
+                    EnemyHealth enemyHealth = hits[i].GetComponent<EnemyHealth>();
+                    enemyHealth.TakeDamageFromPlayer(damage, isCritical);
+                }
+                else if(hits[i].GetComponent<BossHealth>() != null)
+                {
+                    BossHealth bossHealth = hits[i].GetComponent<BossHealth>();
+                    bossHealth.TakeDamageFromPlayer(damage, isCritical);
+                }
             }
 
-            if(!reserveCleared && initialTargetHealth != null)
+            if (!reserveCleared && initialTargetHealth != null)
             {
                 initialTargetHealth.UnRegisterProjectile(this, damage);
+                reserveCleared = true;
+            }
+            else if (!reserveCleared && bossTargetHealth != null)
+            {
+                bossTargetHealth.UnRegisterProjectile(this, damage);
                 reserveCleared = true;
             }
             Destroy(gameObject);
         }
         
         // Si le boulet heurte l'environnement on détruit le boulet
-        if (other.gameObject.layer == LayerMask.NameToLayer("Environment") || other.gameObject.layer == LayerMask.NameToLayer("Interactable") || other.gameObject.layer == LayerMask.NameToLayer("Ground"))
-        {
-            if(!reserveCleared && initialTargetHealth != null)
-            {
-                initialTargetHealth.UnRegisterProjectile(this, damage);
-                reserveCleared = true;
-            }
-            Destroy(gameObject);
-        }
+        // if (other.gameObject.layer == LayerMask.NameToLayer("Environment") || other.gameObject.layer == LayerMask.NameToLayer("Interactable") || other.gameObject.layer == LayerMask.NameToLayer("Ground"))
+        // {
+        //     if(!reserveCleared && initialTargetHealth != null)
+        //     {
+        //         if(initialTargetHealth != null) initialTargetHealth.UnRegisterProjectile(this, damage);
+        //         else if(bossTargetHealth != null) bossTargetHealth.UnRegisterProjectile(this, damage);
+        //         reserveCleared = true;
+        //     }
+        //     Destroy(gameObject);
+        // }
     }
 
     private Vector3 GetAimPosition()
@@ -124,6 +141,7 @@ public class Fireball : Projectile
         reserveCleared = true;
         initialTarget = null;
         initialTargetHealth = null;
+        bossTargetHealth = null;
         target = null;
     }
 
@@ -132,7 +150,8 @@ public class Fireball : Projectile
         // Si la target est détruite, on retire les dégâts réservés.
         if(initialTarget != null && !reserveCleared)
         {
-            initialTargetHealth.UnRegisterProjectile(this, damage);
+            if(initialTargetHealth != null) initialTargetHealth.UnRegisterProjectile(this, damage);
+            else if(bossTargetHealth != null) bossTargetHealth.UnRegisterProjectile(this, damage);
         }
     }
 

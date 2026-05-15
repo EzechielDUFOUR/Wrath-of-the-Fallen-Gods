@@ -12,21 +12,15 @@ public class SwordSlash : Projectile
             bleedingPercentage += sword.bleedingBonus;
         }
         startPos = transform.position;
+        
+        dir = transform.forward;
 
-        if (target != null)
-        {
-            dir = target.position - transform.position;
-        }
-        else
-        {
-            dir = transform.forward;
-        }
-
-        dir.y = 0f;
         if (dir.sqrMagnitude < 0.0001f)
         {
             dir = Vector3.forward;
         }
+
+        if (dir.y > 0) dir.y = 0;
 
         dir.Normalize();
         transform.rotation = Quaternion.LookRotation(dir, Vector3.up);

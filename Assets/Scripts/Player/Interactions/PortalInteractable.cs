@@ -32,7 +32,6 @@ public class PortalInteractable : MonoBehaviour, IInteractable, IInteractionProm
         // position de spawn à changer
         var go = Instantiate(bossData.bossPrefab, new Vector3(transform.position.x + 3f, 0, transform.position.z + 3f), Quaternion.identity, enemyParent);
         go.GetComponent<BossHealth>().indicatorParent = indicatorParent;
-        Debug.Log("Portal Activated");
     }
 
     public Vector3 GetPromptWorldPosition(Transform viewerCamera)

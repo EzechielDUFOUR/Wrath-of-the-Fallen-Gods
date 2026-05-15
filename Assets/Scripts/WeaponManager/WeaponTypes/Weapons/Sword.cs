@@ -21,7 +21,7 @@ public class Sword : RangeWeaponData
         
         if (targets != null && targets.Count > 0 && targets[0] != null)
         {
-            Vector3 shootDir = (targets[0].position - center.position).normalized;
+            Vector3 shootDir = (targets[0].GetComponent<Collider>().bounds.center - center.position).normalized;
             int slashAmount = Mathf.Max(1, (int)(PlayerData.Instance.amount * PlayerData.Instance.coefAmount));
 
             // On demande au joueur (qui est un MonoBehaviour) de lancer la séquence
