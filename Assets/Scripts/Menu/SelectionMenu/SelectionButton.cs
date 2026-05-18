@@ -6,12 +6,14 @@ public class SelectionButton : MonoBehaviour
     public GameData data;
     public ChangeSelectedStatue ChangeSelectedStatue;
     public ChangeSelectedWeapon weaponSelector;
+    [SerializeField] private FadeManager fadeManager;
     private int step = 0;
     private Transform mainCamera;
 
     void Start()
     {
         mainCamera = Camera.main.transform;
+        if (fadeManager == null) fadeManager = FindAnyObjectByType<FadeManager>();
     }
 
     public void OnClickSelect()
@@ -25,7 +27,16 @@ public class SelectionButton : MonoBehaviour
         else if(step == 1)
         {
             weaponSelector.ConfirmSelection();
-            UnityEngine.SceneManagement.SceneManager.LoadScene("GameScene");
+
+            if (fadeManager != null)
+            {
+                fadeManager.nomDeLaSceneSuivante = "GameScene";
+                fadeManager.LancerLeFondu();
+            }
+            else
+            {
+                UnityEngine.SceneManagement.SceneManager.LoadScene("GameScene");
+            }
         }
     }
 
