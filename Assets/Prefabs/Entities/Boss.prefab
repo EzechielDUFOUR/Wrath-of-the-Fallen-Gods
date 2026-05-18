@@ -1574,7 +1574,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4916526552090589189}
-  - component: {fileID: 4316741737866246153}
   m_Layer: 3
   m_Name: Boss Model
   m_TagString: Untagged
@@ -1609,28 +1608,6 @@ Transform:
   - {fileID: 441149590094220234}
   m_Father: {fileID: 4552437513185076130}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &4316741737866246153
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5724306527155839679}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: d2ee8461bd8807e4490fc22a2ec9f6fe, type: 3}
-  m_Controller: {fileID: 9100000, guid: 25a91fd2c044ae548b4ae43ef450b303, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &5847021293222537219
 GameObject:
   m_ObjectHideFlags: 0
@@ -2094,6 +2071,7 @@ GameObject:
   - component: {fileID: 7219937748448487577}
   - component: {fileID: 7297291637472824496}
   - component: {fileID: 1829006835000621124}
+  - component: {fileID: 2979595906217786394}
   m_Layer: 3
   m_Name: Boss
   m_TagString: Enemy
@@ -2212,7 +2190,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isStunned: 0
   bossData: {fileID: 11400000, guid: 30142502aabc88a4ab83ee5bde76a078, type: 2}
-  _animator: {fileID: 4316741737866246153}
+  _animator: {fileID: 2979595906217786394}
   obstacle:
     serializedVersion: 2
     m_Bits: 640
@@ -2236,6 +2214,28 @@ MonoBehaviour:
   enemyData: {fileID: 0}
   bossData: {fileID: 11400000, guid: 30142502aabc88a4ab83ee5bde76a078, type: 2}
   attackCooldown: 0.5
+--- !u!95 &2979595906217786394
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8024674357532484570}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: d2ee8461bd8807e4490fc22a2ec9f6fe, type: 3}
+  m_Controller: {fileID: 9100000, guid: 25a91fd2c044ae548b4ae43ef450b303, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8169772650454597497
 GameObject:
   m_ObjectHideFlags: 0

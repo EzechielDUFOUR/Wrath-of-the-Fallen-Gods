@@ -34,6 +34,6 @@ public class BloodSpear : BossAttack
 
             //while (spear);
         }
-        yield return new WaitForSeconds(.5f);
+        yield return new WaitForSeconds(5f);
     }
 }

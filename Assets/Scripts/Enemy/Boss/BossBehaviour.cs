@@ -24,6 +24,7 @@ public class BossBehaviour : MonoBehaviour
     [SerializeField] BossAttack bloodSpearAttack;
     private Coroutine slowingRoutine;
     private PlayerSetup player;
+    private bool isAttacking = false;
 
     void Awake()
     {
@@ -47,12 +48,28 @@ public class BossBehaviour : MonoBehaviour
     {
         _animator.SetFloat("HorizontalSpeed", new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude);
         attackTimer += Time.deltaTime;
-        if(attackTimer >= attackCooldown && (player.transform.position - transform.position).sqrMagnitude <= bloodSpearAttack.range * bloodSpearAttack.range)
+        if(!isAttacking && attackTimer >= attackCooldown && (player.transform.position - transform.position).sqrMagnitude <= bloodSpearAttack.range * bloodSpearAttack.range)
         {
-            StartCoroutine(bloodSpearAttack.UseAttack(this));
-            attackTimer = 0f;
-            attackCooldown = Random.Range(minAttackCooldown, maxAttackCooldown + 1);
+            _animator.SetTrigger("Attacking_0");
+            isAttacking = true;
+            // InstantiateAttack();
         }
+    }
+
+    public void InstantiateAttack()
+    {
+        Debug.Log("InstantiateAttack");
+        SetStun(true);
+        StartCoroutine(bloodSpearAttack.UseAttack(this));
+    }
+
+    public void ResetAttack()
+    {
+        Debug.Log("ResetAttack");
+        SetStun(false);
+        isAttacking = false;
+        attackTimer = 0f;
+        attackCooldown = Random.Range(minAttackCooldown, maxAttackCooldown + 1);
     }
 
     void FixedUpdate()
