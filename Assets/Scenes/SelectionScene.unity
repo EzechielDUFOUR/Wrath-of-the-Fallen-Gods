@@ -14048,9 +14048,7 @@ MonoBehaviour:
   - {fileID: 332073948}
   - {fileID: 386632418}
   gestionTiroir: {fileID: 0}
-  nameText: {fileID: 0}
-  applicationText: {fileID: 0}
-  descriptionText: {fileID: 0}
+  infoText: {fileID: 123817536}
   prevButton: {fileID: 1213080061}
   nextButton: {fileID: 377422799}
   selectButton: {fileID: 1254170369}
