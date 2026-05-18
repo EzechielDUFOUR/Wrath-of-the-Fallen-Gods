@@ -38,9 +38,14 @@ public class ApollonAbilityScript : MonoBehaviour
         if (other == null) return;
 
         var enemy = other.GetComponentInParent<EnemyHealth>();
+        var boss = other.GetComponentInParent<BossHealth>();
         if (enemy != null)
         {
             touchedEnemies.Add(enemy.GetInstanceID()); // ID moins lourd à stocker
+        }
+        if(boss != null)
+        {
+            touchedEnemies.Add(boss.GetInstanceID());
         }
     }
 

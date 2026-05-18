@@ -31,6 +31,7 @@ public class BossHealth : MonoBehaviour
     private float bleedingTimer = 0f;
 
     private List<Projectile> targettingProjectiles = new List<Projectile>();
+    private Transform bossHealthBar;
 
     void Awake()
     {
@@ -38,10 +39,12 @@ public class BossHealth : MonoBehaviour
     }
     void Start()
     {
+        maxHealth = bossData.maxHealth;
+        currentHealth = maxHealth;
         if(bossBarPrefab != null && bossBarParent != null)
         {
-            var bossHealthBar = Instantiate(bossBarPrefab, bossBarParent);
-            bossHealthBar.GetComponent<BossHealthBar>().maxHealth = maxHealth;
+            bossHealthBar = Instantiate(bossBarPrefab, bossBarParent);
+            bossHealthBar.GetComponent<BossHealthBar>().SetMaxHealth(maxHealth);
         }
         SkinnedMeshRenderer[] allMeshs = GetComponentsInChildren<SkinnedMeshRenderer>();
 
@@ -49,8 +52,6 @@ public class BossHealth : MonoBehaviour
         {
             allMaterials.AddRange(smr.materials);
         }
-        maxHealth = bossData.maxHealth;
-        currentHealth = maxHealth;
     }
 
     public void DieToPlayer()
@@ -108,6 +109,7 @@ public class BossHealth : MonoBehaviour
         if(isDead) return;
         currentHealth = Mathf.Max(0, currentHealth-damage);
         if(currentHealth <= 0.1) DieToPlayer();
+        bossHealthBar.GetComponent<BossHealthBar>().SetHealth(currentHealth);
 
         ShowIndicator(damage, isCritical);
     }

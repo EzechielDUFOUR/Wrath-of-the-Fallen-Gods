@@ -40,23 +40,25 @@ public class HeraAbility : DivinityAbility
         }
 
         List<EnemyHealth> linkedEnemies = new List<EnemyHealth>();
+        List<BossHealth> linkedBosses = new List<BossHealth>();
         for (int i = 0; i < hitCount; i++)
         {
             Collider c = results[i];
             if (c == null) continue;
 
             EnemyHealth enemy = c.GetComponentInParent<EnemyHealth>();
-            if (enemy != null && !linkedEnemies.Contains(enemy))
-            {
-                linkedEnemies.Add(enemy);
-            }
+            BossHealth boss = c.GetComponentInParent<BossHealth>();
+
+            if (enemy != null && !linkedEnemies.Contains(enemy)) linkedEnemies.Add(enemy);
+            if (boss != null && !linkedBosses.Contains(boss)) linkedBosses.Add(boss);
         }
 
         // Si aucun ennemi proche, on arrête
-        if (linkedEnemies.Count == 0) yield break;
+        if (linkedEnemies.Count == 0 && linkedBosses.Count == 0) yield break;
 
         // 2. Initialisation des visuels (Rayons de lumière)
-        List<LineRenderer> lines = new List<LineRenderer>();
+        List<LineRenderer> enemyLines = new List<LineRenderer>();
+        List<LineRenderer> bossLines = new List<LineRenderer>();
         GameObject container = new GameObject("HeraLinks_Container");
         
         foreach(var enemy in linkedEnemies)
@@ -74,7 +76,19 @@ public class HeraAbility : DivinityAbility
             // Pour avoir une texture qui se répète ou de la couleur unie
             lr.positionCount = 2;
             lr.useWorldSpace = true;
-            lines.Add(lr);
+            enemyLines.Add(lr);
+        }
+
+        foreach (var boss in linkedBosses)
+        {
+            GameObject lineObj = new GameObject($"Link_Boss_{boss.name}");
+            lineObj.transform.SetParent(container.transform);
+            LineRenderer lr = lineObj.AddComponent<LineRenderer>();
+            lr.startWidth = lineWidth; lr.endWidth = lineWidth;
+            if (lineMaterial != null) lr.material = lineMaterial;
+            lr.startColor = lineColor; lr.endColor = lineColor;
+            lr.positionCount = 2; lr.useWorldSpace = true;
+            bossLines.Add(lr);
         }
 
         float elapsed = 0f;
@@ -92,14 +106,14 @@ public class HeraAbility : DivinityAbility
             for (int i = linkedEnemies.Count - 1; i >= 0; i--)
             {
                 EnemyHealth enemy = linkedEnemies[i];
-                LineRenderer lr = lines[i];
+                LineRenderer lr = enemyLines[i];
 
                 // Si l'ennemi est mort ou détruit entre temps
                 if (enemy == null || enemy.currentHealth <= 0)
                 {
                     linkedEnemies.RemoveAt(i);
                     Object.Destroy(lr.gameObject);
-                    lines.RemoveAt(i);
+                    enemyLines.RemoveAt(i);
                     continue; // On passe au suivant
                 }
 
@@ -121,6 +135,32 @@ public class HeraAbility : DivinityAbility
                         float healAmount = dealtDamage * 0.5f; 
                         PlayerHealth.Instance.Heal(healAmount);
                     }
+                }
+            }
+
+            for (int i = linkedBosses.Count - 1; i >= 0; i--)
+            {
+                BossHealth boss = linkedBosses[i];
+                LineRenderer lr = bossLines[i];
+
+                if (boss == null || boss.currentHealth <= 0)
+                {
+                    linkedBosses.RemoveAt(i);
+                    Object.Destroy(lr.gameObject);
+                    bossLines.RemoveAt(i);
+                    continue;
+                }
+
+                Vector3 playerPos = player.centerPoint != null ? player.centerPoint.position : player.transform.position;
+                Vector3 bossPos = boss.center != null ? boss.center.position : boss.transform.position;
+                lr.SetPosition(0, playerPos);
+                lr.SetPosition(1, bossPos);
+
+                if (doTick)
+                {
+                    float dealtDamage = damagePerSecond * tickRate * PlayerData.Instance.coefDamage;
+                    boss.TakeDamageFromPlayer(dealtDamage, false);
+                    if (PlayerHealth.Instance != null) PlayerHealth.Instance.Heal(dealtDamage * 0.5f);
                 }
             }
 

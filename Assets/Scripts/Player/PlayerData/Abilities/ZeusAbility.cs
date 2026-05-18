@@ -38,7 +38,10 @@ public class ZeusAbility : DivinityAbility
             if (c == null) continue;
 
             EnemyHealth enemy = c.GetComponentInParent<EnemyHealth>();
-            if (enemy == null) continue;
+            BossHealth boss = c.GetComponentInParent<BossHealth>();
+
+            Transform target = enemy != null ? enemy.transform : boss.transform;
+            Vector3 spawnPos = target != null ? target.position : c.transform.position;
 
             // Instancie un VFX lightning sur la position de l'ennemi
             if (lightningPrefab != null)
@@ -48,14 +51,15 @@ public class ZeusAbility : DivinityAbility
                     var container = new GameObject("Abilities");
                     parent = container.transform;
                 }
-                GameObject vfxObj = Object.Instantiate(lightningPrefab, enemy.transform.position, Quaternion.identity, parent);
-                VisualEffect vfx = vfxObj.GetComponent<VisualEffect>();
+                GameObject vfxObj = Object.Instantiate(lightningPrefab, spawnPos, Quaternion.identity, parent);
+                var vfx = vfxObj != null ? vfxObj.GetComponent<VisualEffect>() : null;
                 if (vfx != null) vfx.Play();
                 Object.Destroy(vfxObj, 1.2f);
             }
 
             float dealtDamage = damageMultiplier * PlayerData.Instance.coefDamage;
-            enemy.TakeDamageFromPlayer(dealtDamage, false);
+            if(enemy != null) enemy.TakeDamageFromPlayer(dealtDamage, false);
+            if(boss != null) boss.TakeDamageFromPlayer(dealtDamage, false);
         }
 
         yield return new WaitForSeconds(duration);

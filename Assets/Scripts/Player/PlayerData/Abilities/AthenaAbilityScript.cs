@@ -129,6 +129,12 @@ public class AthenaAbilityScript : MonoBehaviour
                 float damage = eh.maxHealth * Mathf.Max(PlayerData.Instance.armor * PlayerData.Instance.coefArmor, 0.1f);
                 eh.TakeDamageFromPlayer(damage, false);
             }
+            BossHealth bh = other.GetComponentInParent<BossHealth>();
+            if(bh)
+            {
+                float damage = bh.maxHealth * Mathf.Max(PlayerData.Instance.armor * PlayerData.Instance.coefArmor, 0.1f);
+                bh.TakeDamageFromPlayer(damage, false);
+            }
             Destroy(gameObject);
         }
     }
