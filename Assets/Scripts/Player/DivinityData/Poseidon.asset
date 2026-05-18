@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Poseidon
   m_EditorClassIdentifier: 
   divinityName: 7
+  divinityApplication: Master of the oceans
   divinityColor: {r: 0, g: 0.90588236, b: 0.7647059, a: 1}
   divinityLogo: {fileID: 992746684, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 2
@@ -21,4 +22,22 @@ MonoBehaviour:
   malusValue: 0.2
   levelUpgrade: 2
   levelUpgradeValue: 0.05
+  divinityDescription: 'He unleashes the raw and destructive power of waves and earthquakes,
+    granting a colossal impact force that <color=green>raises your Attack Damage
+    by {bonusValue}</color>.
+
+
+    However, the aquatic element is dense and heavy,
+    and the water pressure slows the trajectory of your shots, <color=red>decreasing
+    your Projectile Speed by {malusValue}</color>.
+
+
+    <color=yellow>With each
+    level, your Attack Damage increases by {levelUpgradeValue}</color>.
+
+
+    Poseidon''s
+    divine power invokes the strength of the oceans to build an impenetrable protective
+    shield around you <color=#0022ff>for {duration} seconds</color>, creating a safe
+    zone that no enemy can enter. <color=#00FFFF>It recharges over {cooldown} seconds</color>.'
   ability: {fileID: 11400000, guid: 2d53a18aa1601e84da8ba118a0b348cf, type: 2}

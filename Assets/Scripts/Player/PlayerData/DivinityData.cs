@@ -54,6 +54,7 @@ public enum Divinity
 public class DivinityData : ScriptableObject
 {
     public Divinity divinityName;
+    public string divinityApplication;
     public Color divinityColor;
     public Sprite divinityLogo;
     public Stats bonus;
@@ -62,5 +63,7 @@ public class DivinityData : ScriptableObject
     public float malusValue;
     public Stats levelUpgrade;
     public float levelUpgradeValue;
+    [TextArea(5, 15)]
+    public string divinityDescription;
     public DivinityAbility ability;
 }

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Zeus
   m_EditorClassIdentifier: 
   divinityName: 3
+  divinityApplication: King of Mount Olympus
   divinityColor: {r: 0.90588236, g: 0.79607844, b: 0, a: 1}
   divinityLogo: {fileID: 1491164493, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 3
@@ -21,4 +22,21 @@ MonoBehaviour:
   malusValue: 0.3
   levelUpgrade: 3
   levelUpgradeValue: 0.1
+  divinityDescription: 'Master of lightning, he allows you to unleash attacks with
+    the speed of a thunderbolt, <color=green>increasing your Attack Speed by {bonusValue}</color>.
+
+
+    However,
+    the King of the Gods is far too proud and imposing to stoop to dodging the attacks
+    of mortals, preferring to take hits head-on and <color=red>reducing your Dodge
+    Probability by {malusValue}</color>.
+
+
+    <color=yellow>With each level, your
+    Attack Speed increases by {levelUpgradeValue}</color>.
+
+
+    His mighty divine
+    power calls down a devastating lightning bolt on every monster within a certain
+    radius, dealing heavy damage. <color=#00FFFF>It takes {cooldown} seconds to recharge</color>.'
   ability: {fileID: 11400000, guid: 83c34d9e79b921e449af883fae797027, type: 2}

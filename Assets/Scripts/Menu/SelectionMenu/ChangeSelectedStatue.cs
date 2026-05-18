@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine.UI;
 using UnityEngine.VFX;
+using TMPro;
 
 public class ChangeSelectedStatue : MonoBehaviour
 {
@@ -14,6 +15,9 @@ public class ChangeSelectedStatue : MonoBehaviour
     [SerializeField] private List<VisualEffect> vfxs;
     [SerializeField] private List<ParticleSystem> lights;
     [SerializeField] private GestionTiroir gestionTiroir;
+
+    [Header("UI Information")]
+    [SerializeField] private TMP_Text infoText;
 
     public Button prevButton, nextButton, selectButton;
 
@@ -37,6 +41,8 @@ public class ChangeSelectedStatue : MonoBehaviour
 
         if (gestionTiroir != null)
             gestionTiroir.ChangerVase(currentIndex);
+
+        UpdateInfoText(statues[currentIndex]);
     }
 
     public void MoveStatue(int sens)
@@ -52,6 +58,8 @@ public class ChangeSelectedStatue : MonoBehaviour
 
         if (gestionTiroir != null)
             gestionTiroir.ChangerVase(nextIndex);
+
+        UpdateInfoText(statues[nextIndex]);
 
         isAnimating = true;
         SetButtonsInteractable(false);
@@ -177,5 +185,47 @@ public class ChangeSelectedStatue : MonoBehaviour
     {
         var divinity = statues[currentIndex].GetComponent<DivinitySetter>();
         data.selectedDivinity = divinity.divinity;
+    }
+
+    private void UpdateInfoText(Transform statueTransform)
+    {
+        if (infoText == null || statueTransform == null) return;
+        var setter = statueTransform.GetComponent<DivinitySetter>();
+        if (setter != null && setter.divinity != null)
+        {
+            var d = setter.divinity;
+            string hexColor = ColorUtility.ToHtmlStringRGB(d.divinityColor);
+            
+            string formattedText = $"<color=#{hexColor}><size=120%>{d.divinityName}</size></color>\n";
+
+            if (!string.IsNullOrEmpty(d.divinityApplication))
+            {
+                formattedText += $"<color=#{hexColor}><size=90%><i>{d.divinityApplication}</i></size></color>\n\n";
+            }
+            else
+            {
+                formattedText += "\n";
+            }
+
+            string desc = d.divinityDescription;
+            if (!string.IsNullOrEmpty(desc))
+            {
+                // Remplacement des mots-clés par les valeurs du ScriptableObject sans forcer la couleur ici
+                desc = desc.Replace("{bonusValue}", d.bonusValue.ToString());
+                desc = desc.Replace("{malusValue}", d.malusValue.ToString());
+                desc = desc.Replace("{levelUpgradeValue}", d.levelUpgradeValue.ToString());
+
+                // Remplacement des temps via l'ability si elle est associée
+                if (d.ability != null)
+                {
+                    desc = desc.Replace("{cooldown}", d.ability.cooldown.ToString());
+                    desc = desc.Replace("{duration}", d.ability.duration.ToString());
+                }
+            }
+
+            formattedText += $"<size=80%>{desc}</size>";
+            
+            infoText.text = formattedText;
+        }
     }
 }

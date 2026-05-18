@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Hermes
   m_EditorClassIdentifier: 
   divinityName: 2
+  divinityApplication: Messenger of the Gods
   divinityColor: {r: 0.7137255, g: 0.3882353, b: 0.11764706, a: 1}
   divinityLogo: {fileID: 1434809919, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 5
@@ -21,4 +22,20 @@ MonoBehaviour:
   malusValue: 3
   levelUpgrade: 5
   levelUpgradeValue: 0.01
+  divinityDescription: 'Equipped with his winged sandals, he offers unmatched celerity
+    to glide over the battlefield, <color=green>increasing your Move Speed by {bonusValue}</color>.
+
+
+    But
+    this speed relies on lightness, prioritizing cadence over brute force and <color=red>reducing
+    your Attack Damage by {malusValue}</color>.
+
+
+    <color=yellow>With each level,
+    your Move Speed increases by {levelUpgradeValue}</color>.
+
+
+    Activating his
+    divine power allows you to perform a swift forward dash to reposition rapidly,
+    <color=#00FFFF>with a cooldown of {cooldown} seconds</color>.'
   ability: {fileID: 11400000, guid: d435e98f41bea594daaf7b4a0da77bad, type: 2}

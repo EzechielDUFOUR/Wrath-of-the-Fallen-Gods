@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Hera
   m_EditorClassIdentifier: 
   divinityName: 10
+  divinityApplication: Mother Queen of Olympus
   divinityColor: {r: 0.7137255, g: 0.5647059, b: 0.90588236, a: 1}
   divinityLogo: {fileID: -1346307572, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 1
@@ -21,4 +22,23 @@ MonoBehaviour:
   malusValue: 3
   levelUpgrade: 1
   levelUpgradeValue: 0.01
+  divinityDescription: 'Goddess of marriage and family, she symbolizes the preservation
+    of life and resilience, offering constant healing that <color=green>boosts your
+    Regeneration by {bonusValue}</color>.
+
+
+    But she is highly selective and exclusive
+    with her favors, demanding direct and personal confrontation, <color=red>which
+    reduces your Attack Range by {malusValue}</color>.
+
+
+    <color=yellow>With each
+    level, your Regeneration increases by {levelUpgradeValue}</color>.
+
+
+    Hera''s
+    divine power tethers your soul to all nearby enemies <color=#0022ff>for {duration}
+    seconds</color>, continuously siphoning their essence to heal yourself while
+    inflicting steady damage on them. <color=#00FFFF>It has an {cooldown} second
+    cooldown</color>.'
   ability: {fileID: 11400000, guid: 6d41e5dc204e6e444ab1f203e36b6a89, type: 2}

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Aphrodite
   m_EditorClassIdentifier: 
   divinityName: 9
+  divinityApplication: Goddess of Love
   divinityColor: {r: 0.90588236, g: 0.30588236, b: 0.84313726, a: 1}
   divinityLogo: {fileID: 1259982533, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 11
@@ -21,4 +22,23 @@ MonoBehaviour:
   malusValue: 0.4
   levelUpgrade: 11
   levelUpgradeValue: 0.005
+  divinityDescription: 'Through her captivating beauty and charm, she destabilizes
+    and enchants enemies, who hesitate when striking and often miss, <color=green>giving
+    you {bonusValue} more Dodge Probability</color>.
+
+
+    Nevertheless, her deeply
+    peaceful nature prevents you from landing lethally violent blows when hitting
+    a weak point, <color=red>decreasing your Crit Damage by {malusValue}</color>.
+
+
+    <color=yellow>With
+    each level, your Dodge Probability increases by {levelUpgradeValue}</color>.
+
+    
+
+    Her
+    enchanting divine power dazzles enemies with breathtaking beauty, leaving them
+    stunned, unable to move or deal damage <color=#0022ff>for {duration} seconds</color>.
+    <color=#00FFFF>It takes {cooldown} seconds to recharge</color>.'
   ability: {fileID: 11400000, guid: 07e59efa1c1f51845914b9b3be7c42df, type: 2}

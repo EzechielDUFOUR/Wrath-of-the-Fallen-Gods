@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Athena
   m_EditorClassIdentifier: 
   divinityName: 4
+  divinityApplication: Goddess of Strategic Warfare
   divinityColor: {r: 0.10980392, g: 0.61960787, b: 0.90588236, a: 1}
   divinityLogo: {fileID: 1910501914, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 13
@@ -21,4 +22,23 @@ MonoBehaviour:
   malusValue: 0.5
   levelUpgrade: 13
   levelUpgradeValue: 0.01
+  divinityDescription: 'Armed with her shield, the Aegis, she offers absolute tactical
+    protection and an impenetrable defense, <color=green>boosting your Armor by {bonusValue}</color>.
+
+
+    Her
+    combat philosophy relies on restraint, discipline, and defensive war, leaving
+    little room for wild or unpredictable ferocious strikes, <color=red>which lowers
+    your Crit Rate by {malusValue}</color>.
+
+
+    <color=yellow>With each level,
+    your Armor increases by {levelUpgradeValue}</color>.
+
+
+    Athena''s divine power
+    equips you with 3 ethereal spears on your back; each time you take damage, a
+    spear launches into the sky and violently crashes down on your attacker to deal
+    heavy damage <color=#0022ff>for {duration} seconds</color>. <color=#00FFFF>It
+    has a cooldown of {cooldown} seconds</color>.'
   ability: {fileID: 11400000, guid: 757c41d323e0c5943aca5d850875ec5c, type: 2}

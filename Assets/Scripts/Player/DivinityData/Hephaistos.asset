@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Hephaistos
   m_EditorClassIdentifier: 
   divinityName: 11
+  divinityApplication: God of the Forge
   divinityColor: {r: 0.43529412, g: 0.43529412, b: 0.43529412, a: 1}
   divinityLogo: {fileID: 1290144133, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 7
@@ -21,4 +22,21 @@ MonoBehaviour:
   malusValue: 0.4
   levelUpgrade: 7
   levelUpgradeValue: 0.15
+  divinityDescription: 'In his divine forge, he mass-produces weapons and multiplies
+    the quantity of generated objects, <color=green>increasing your Amount by {bonusValue}</color>.
+
+
+    However,
+    his creations are made of heavy and massive metals, making their flight through
+    the air much slower, <color=red>reducing your Projectile Speed by {malusValue}</color>.
+
+
+    <color=yellow>With
+    each level, your Amount increases by {levelUpgradeValue}</color>.
+
+
+    The forge''s
+    divine power actively constructs a second weapon that you can wield simultaneously
+    with your first, granting unconstrained dual-wielding destruction <color=#0022ff>for
+    {duration} seconds</color>. <color=#00FFFF>It recharges in {cooldown} seconds</color>.'
   ability: {fileID: 11400000, guid: 96fbfbfce37f1984082154ce739dde3d, type: 2}

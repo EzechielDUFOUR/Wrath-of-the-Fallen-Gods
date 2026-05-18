@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Ares
   m_EditorClassIdentifier: 
   divinityName: 5
+  divinityApplication: God of War
   divinityColor: {r: 0.38039216, g: 0.043137256, b: 0.09803922, a: 1}
   divinityLogo: {fileID: 1560706230, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 9
@@ -21,4 +22,22 @@ MonoBehaviour:
   malusValue: 0.5
   levelUpgrade: 9
   levelUpgradeValue: 0.01
+  divinityDescription: 'He instills a bloodthirsty rage that drives you to seek vital
+    points for devastating wounds, <color=green>increasing your Crit Rate by {bonusValue}</color>.
+
+
+    But
+    this blind fury makes you ignore your own wounds, refusing to dress them in battle
+    and blocking your natural healing, <color=red>thereby reducing your Regeneration
+    by {malusValue}</color>.
+
+
+    <color=yellow>With each level, your Crit Rate
+    increases by {levelUpgradeValue}</color>.
+
+
+    His divine power throws you into
+    a deep, bloodthirsty rage <color=#0022ff>for {duration} seconds</color>, granting
+    massive buffs to your Move Speed, Attack Damage, and Attack Speed to fight even
+    more ferociously. <color=#00FFFF>It takes {cooldown} seconds to recharge</color>.'
   ability: {fileID: 11400000, guid: 297864bd7e2db684b9e2324ddfa1fe8d, type: 2}

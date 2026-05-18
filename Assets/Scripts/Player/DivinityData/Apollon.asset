@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Apollon
   m_EditorClassIdentifier: 
   divinityName: 1
+  divinityApplication: God of Prophecy and Light
   divinityColor: {r: 0.90588236, g: 0.69803923, b: 0.27450982, a: 1}
   divinityLogo: {fileID: 273226455, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 12
@@ -21,4 +22,21 @@ MonoBehaviour:
   malusValue: 0.2
   levelUpgrade: 12
   levelUpgradeValue: 0.02
+  divinityDescription: 'He naturally attracts good fortune and charm on the battlefield,
+    <color=green>increasing your Luck by {bonusValue}</color>.
+
+
+    But his legendary
+    vanity and his refusal to wear heavy armor to preserve his beauty make you particularly
+    vulnerable to direct hits, <color=red>reducing your Armor by {malusValue}</color>.
+
+
+    <color=yellow>With
+    each level, your Luck increases by {levelUpgradeValue}</color>.
+
+
+    His divine
+    power fires a flurry of musical notes in a chosen direction, each enemy struck
+    grants a massive multiplier to your Luck for your next card draw. <color=#00FFFF>It
+    has a cooldown of {cooldown} seconds</color>.'
   ability: {fileID: 11400000, guid: 2383783d989dc64419d60ddd7e2ced4b, type: 2}

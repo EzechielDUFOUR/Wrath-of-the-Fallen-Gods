@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Artemis
   m_EditorClassIdentifier: 
   divinityName: 6
+  divinityApplication: Goddess of the Hunt
   divinityColor: {r: 0.4, g: 0.90588236, b: 0.22745098, a: 1}
   divinityLogo: {fileID: -1212707866, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 6
@@ -21,4 +22,22 @@ MonoBehaviour:
   malusValue: 2
   levelUpgrade: 6
   levelUpgradeValue: 0.01
+  divinityDescription: 'As a master archer, she allows you to reach targets at phenomenal
+    distances, <color=green>expanding your Attack Range by {bonusValue}</color>.
+
+
+    To
+    adjust such a distant and precise shot, you must keep your feet firmly planted
+    on the ground, <color=red>drastically reducing your Jump Force by {malusValue}</color>.
+
+
+    <color=yellow>With
+    each level, your Attack Range increases by {levelUpgradeValue}</color>.
+
+
+    The
+    huntress''s divine power summons a blooming floral zone beneath you <color=#0022ff>for
+    {duration} seconds</color>; successfully remaining inside it for the entire duration
+    instantly grants you a full level up. <color=#00FFFF>It has a cooldown of {cooldown}
+    seconds</color>.'
   ability: {fileID: 11400000, guid: 70cb09291c69e1c468377315c580e695, type: 2}

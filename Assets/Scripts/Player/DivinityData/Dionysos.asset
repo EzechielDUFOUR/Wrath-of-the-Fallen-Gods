@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Dionysos
   m_EditorClassIdentifier: 
   divinityName: 0
+  divinityApplication: God of Wine and Excess
   divinityColor: {r: 0.6666667, g: 0, b: 0.90588236, a: 1}
   divinityLogo: {fileID: -1628607909, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 0
@@ -21,4 +22,13 @@ MonoBehaviour:
   malusValue: 1
   levelUpgrade: 0
   levelUpgradeValue: 0.2
+  divinityDescription: "His endless banquets grant you phenomenal endurance and overflowing
+    vitality, <color=green>increasing your Health by {bonusValue}</color>.\n\nHowever,
+    a stumbling and drunk hero has an unsteady balance, <color=red>making your movements
+    much heavier and reducing your Move Speed by {malusValue}</color>. \n\n<color=yellow>With
+    each level, your Health increases by {levelUpgradeValue}</color>.\n\nWhen activating
+    his divine power, you conjure a puddle of wine on the ground <color=#0022ff>for
+    {duration} seconds</color>; successfully remaining inside it for its full duration
+    will completely restore your health. <color=#00FFFF>It has a cooldown of {cooldown}
+    seconds</color>."
   ability: {fileID: 11400000, guid: e76271ebe5b3b594f80f5ec7267c6467, type: 2}

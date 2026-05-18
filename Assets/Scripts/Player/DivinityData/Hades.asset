@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Hades
   m_EditorClassIdentifier: 
   divinityName: 8
+  divinityApplication: Sovereign of the Underworld
   divinityColor: {r: 1, g: 0, b: 0.011764706, a: 1}
   divinityLogo: {fileID: -29614780, guid: 06e0d78db5e053b4d8e8fdf2ce2c4db0, type: 3}
   bonus: 8
@@ -21,4 +22,23 @@ MonoBehaviour:
   malusValue: 0.4
   levelUpgrade: 8
   levelUpgradeValue: 0.1
+  divinityDescription: 'The realm of the dead is eternal, and he places permanence
+    on effects and state alterations over time, <color=green>increasing your Duration
+    by {bonusValue}</color>.
+
+
+    In return, the Lord of the Styx drags the funereal
+    aura and fatality of the Underworld with him, dissipating any trace of good fortune
+    and <color=red>lowering your Luck by {malusValue}</color>.
+
+
+    <color=yellow>With
+    each level, your Duration increases by {levelUpgradeValue}</color>.
+
+
+    His
+    divine power allows the souls of slain enemies to orbit you. Each soul completely
+    absorbs one incoming enemy attack, with no limit to the number of souls you can
+    hold <color=#0022ff>for {duration} seconds</color>. <color=#00FFFF>It has a cooldown
+    of {cooldown} seconds</color>.'
   ability: {fileID: 11400000, guid: ff3e769441718144d8200d95eaaa7414, type: 2}
