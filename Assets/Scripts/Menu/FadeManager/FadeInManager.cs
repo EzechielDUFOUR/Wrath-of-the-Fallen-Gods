@@ -1,15 +1,16 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using System.Collections;
 
 public class FadeInManager : MonoBehaviour
 {
     public Image imageNoire;
-    public float dureeFondu = 3f; // 3 secondes pour apparaître c'est pas mal
+    public float dureeFondu = 2f; 
 
     void Start()
     {
-        // Start() s'exécute tout seul dès que la scène charge !
+        imageNoire.gameObject.SetActive(true); // vu que j'ai dÃ©sac l'image dans la scÃ¨ne du menu
         StartCoroutine(FaireDisparaitreFondu());
     }
 
@@ -18,17 +19,16 @@ public class FadeInManager : MonoBehaviour
         float tempsEcoule = 0f;
         Color couleur = imageNoire.color;
 
-        // On part de tout noir vers transparent
         while (tempsEcoule < dureeFondu)
         {
-            tempsEcoule += Time.deltaTime;
-            // 1f - ... permet d'inverser le fondu !
-            couleur.a = 1f - Mathf.Clamp01(tempsEcoule / dureeFondu);
+            tempsEcoule += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(tempsEcoule / dureeFondu);
+            couleur.a = Mathf.SmoothStep(1f, 0f, t);
             imageNoire.color = couleur;
             yield return null;
         }
 
-        // A la fin, on désactive l'image pour qu'elle ne bloque pas tes clics en jeu
-        imageNoire.gameObject.SetActive(false);
+        couleur.a = 0f;
+        imageNoire.color = couleur;
     }
 }
