@@ -18,5 +18,5 @@ MonoBehaviour:
   maxHealth: 1000
   moveSpeed: 3
   enemyDamage: 2
-  minAttackCooldown: 7
-  maxAttackCooldown: 9
+  minAttackCooldown: 5
+  maxAttackCooldown: 8
