@@ -20,13 +20,18 @@ public class BossBehaviour : MonoBehaviour
     [SerializeField] private float obstacleCheckDistance = 0.5f;
     [SerializeField] private float stuckRatio = 0.35f; 
     [SerializeField] private float climbSpeed = 4f;
-    private float bossSpeed;
+    private float bossSpeed, attackTimer, attackCooldown, maxAttackCooldown, minAttackCooldown;
+    [SerializeField] BossAttack bloodSpearAttack;
     private Coroutine slowingRoutine;
     private PlayerSetup player;
 
     void Awake()
     {
         player = GameManager.Instance.player;
+        attackTimer = 0f;
+        minAttackCooldown = bossData.minAttackCooldown;
+        maxAttackCooldown = bossData.maxAttackCooldown;
+        attackCooldown = Random.Range(minAttackCooldown, maxAttackCooldown + 1);
     }
 
     void Start()
@@ -41,7 +46,13 @@ public class BossBehaviour : MonoBehaviour
     void Update()
     {
         _animator.SetFloat("HorizontalSpeed", new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude);
-        // _animator.SetFloat("VerticalSpeed", rb.linearVelocity.y);
+        attackTimer += Time.deltaTime;
+        if(attackTimer >= attackCooldown && (player.transform.position - transform.position).sqrMagnitude <= bloodSpearAttack.range * bloodSpearAttack.range)
+        {
+            StartCoroutine(bloodSpearAttack.UseAttack(this));
+            attackTimer = 0f;
+            attackCooldown = Random.Range(minAttackCooldown, maxAttackCooldown + 1);
+        }
     }
 
     void FixedUpdate()

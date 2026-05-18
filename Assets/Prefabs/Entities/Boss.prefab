@@ -2193,6 +2193,8 @@ MonoBehaviour:
   indicatorOffsetY: 1
   indicatorOffsetX: 1.5
   indicatorParent: {fileID: 0}
+  bossBarPrefab: {fileID: 0}
+  bossBarParent: {fileID: 0}
   deathDissolveRate: 0.0125
   deathRefreshRate: 0.025
   targetCollider: {fileID: 6455338879151990496}
@@ -2218,6 +2220,7 @@ MonoBehaviour:
   obstacleCheckDistance: 0.5
   stuckRatio: 0.35
   climbSpeed: 4
+  bloodSpearAttack: {fileID: 11400000, guid: 1a111ed6464662d4abff8347004be3fc, type: 2}
 --- !u!114 &1829006835000621124
 MonoBehaviour:
   m_ObjectHideFlags: 0

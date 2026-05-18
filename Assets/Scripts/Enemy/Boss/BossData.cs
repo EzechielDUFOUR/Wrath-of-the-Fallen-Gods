@@ -12,4 +12,8 @@ public class BossData : ScriptableObject
     public float maxHealth;
     public float moveSpeed;
     public float enemyDamage;
+
+    [Header("Cooldowns")]
+
+    public float minAttackCooldown, maxAttackCooldown;
 }

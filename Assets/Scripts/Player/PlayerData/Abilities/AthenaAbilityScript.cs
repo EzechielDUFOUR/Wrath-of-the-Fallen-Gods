@@ -38,7 +38,6 @@ public class AthenaAbilityScript : MonoBehaviour
         foreach (var c in spearColliders) { c.enabled = false; c.isTrigger = true; }
     }
 
-    // CETTE FONCTION NE S'EXÉCUTE QU'UNE FOIS PAR HIT POUR TOUT LE MONDE
     private static void GlobalHandleImpact(Transform attacker)
     {
         if (attacker == null) return;
