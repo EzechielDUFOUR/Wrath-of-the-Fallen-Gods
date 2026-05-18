@@ -158,6 +158,7 @@ Transform:
   - {fileID: 85633778}
   - {fileID: 1765930747}
   - {fileID: 1856354380}
+  - {fileID: 548906729}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &21921236
@@ -2625,6 +2626,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 522059545}
   m_CullTransparentMesh: 1
+--- !u!1 &548906728
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 548906729}
+  m_Layer: 0
+  m_Name: Weapons
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &548906729
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 548906728}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 20261560}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &553729140
 GameObject:
   m_ObjectHideFlags: 0
@@ -6121,7 +6153,7 @@ MonoBehaviour:
     iconScale: 5
     parent: {fileID: 1765930747}
     internalPlacedPositions: []
-  - label: Weapons
+  - label: Weapon Stand
     Prefabs:
     - {fileID: 8361569321297688848, guid: 5ffd674e526a9ab43b598415861e6be4, type: 3}
     mode: 0
@@ -6170,6 +6202,43 @@ MonoBehaviour:
     iconColor: {r: 1, g: 1, b: 1, a: 1}
     iconScale: 2
     parent: {fileID: 1765930747}
+    internalPlacedPositions: []
+  - label: Floor Weapons
+    Prefabs:
+    - {fileID: 2547213769728408621, guid: 0b63a905d15b4c04dac4dcbc3ba1ab4c, type: 3}
+    - {fileID: 8851471043365915209, guid: 0f7554819c46c81419542d55cd7e726b, type: 3}
+    - {fileID: 19171685413181138, guid: 38f5451b06045d141901a804bb1e4690, type: 3}
+    - {fileID: 3723534013027949317, guid: a4c557dd59ce79846bf92e1cb4bbd71f, type: 3}
+    - {fileID: 6726771800670111052, guid: 879467dc9cf5ab648be311094b6ccb79, type: 3}
+    - {fileID: 6378329896901429920, guid: 71cbccdc1e2bc924c911709d1389a88a, type: 3}
+    - {fileID: 6693226782437889898, guid: a9605d77fb676bb47bbf38da1e164773, type: 3}
+    - {fileID: 5587471301495215804, guid: f8c3678f8b2281a439428f44d405f9ff, type: 3}
+    - {fileID: 6349367741108272403, guid: a86bc5b12f084d849a78aa206eeb91f6, type: 3}
+    - {fileID: 5694570392870082218, guid: c296753ef03beca4e895b21ddaa08e95, type: 3}
+    - {fileID: 3589306413783508808, guid: 9b0a1f298b421f846b202f78b61037fc, type: 3}
+    - {fileID: 8603839161346895434, guid: 80baf701f61318b46bb57a26eb8245bd, type: 3}
+    - {fileID: 2179171658146978449, guid: 59cb03f2163ced94ba7c2418e826754c, type: 3}
+    mode: 0
+    countMin: 70
+    countMax: 80
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 10
+    minDistInter: 3
+    minDistanceFromBorder: 4
+    useClustering: 0
+    minPack: 3
+    maxPack: 8
+    clusterRadius: 4
+    minScale: {x: 0.9, y: 0.9, z: 0.9}
+    maxScale: {x: 1.2, y: 1.2, z: 1.2}
+    alignToNormal: 0
+    yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 2
+    parent: {fileID: 548906729}
     internalPlacedPositions: []
 --- !u!1 &1216525876
 GameObject:
@@ -12268,7 +12337,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6604098624771144765}
   m_Layer: 0
-  m_Name: HealthBar
+  m_Name: Health
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

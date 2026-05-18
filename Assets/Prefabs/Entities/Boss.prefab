@@ -2193,6 +2193,8 @@ MonoBehaviour:
   indicatorOffsetY: 1
   indicatorOffsetX: 1.5
   indicatorParent: {fileID: 0}
+  bossBarPrefab: {fileID: 4923423883509360010, guid: f3c2bbfcc57890f4da736424a850df5e, type: 3}
+  bossBarParent: {fileID: 0}
   deathDissolveRate: 0.0125
   deathRefreshRate: 0.025
   targetCollider: {fileID: 6455338879151990496}
