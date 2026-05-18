@@ -43,6 +43,10 @@ public class ButtonHoverChevron : MonoBehaviour, IPointerEnterHandler, IPointerE
         leftChevron.SetActive(true);
         rightChevron.SetActive(true);
 
+        // Kill previous tweens to avoid stacking / safeMode warnings
+        text.transform.DOKill();
+        text.DOKill();
+
         // Scale
         text.transform.DOScale(originalScale * hoverScale, tweenDuration).SetEase(Ease.OutBack);
 
@@ -57,6 +61,9 @@ public class ButtonHoverChevron : MonoBehaviour, IPointerEnterHandler, IPointerE
     {
         leftChevron.SetActive(false);
         rightChevron.SetActive(false);
+
+        text.transform.DOKill();
+        text.DOKill();
 
         // Scale back
         text.transform.DOScale(originalScale, tweenDuration).SetEase(Ease.OutBack);
