@@ -32,6 +32,7 @@ public class BossHealth : MonoBehaviour
 
     private List<Projectile> targettingProjectiles = new List<Projectile>();
     private Transform bossHealthBar;
+    private int phaseIterator = 0;
 
     void Awake()
     {
@@ -109,8 +110,18 @@ public class BossHealth : MonoBehaviour
         if(isDead) return;
         currentHealth = Mathf.Max(0, currentHealth-damage);
         if(currentHealth <= 0.1) DieToPlayer();
-        bossHealthBar.GetComponent<BossHealthBar>().SetHealth(currentHealth);
-
+        if(bossHealthBar != null) bossHealthBar.GetComponent<BossHealthBar>().SetHealth(currentHealth);
+        
+        if(bossData != null && bossData.phases != null && bossData.phases.Count > 0)
+        {
+            float currentPercent = (maxHealth > 0f) ? (currentHealth / maxHealth) * 100f : 0f;
+            while (phaseIterator + 1 < bossData.phases.Count && bossData.phases[phaseIterator + 1] != null && currentPercent <= bossData.phases[phaseIterator + 1].healthPercent)
+            {
+                phaseIterator++;
+                var nextAttack = bossData.phases[phaseIterator].newAttack;
+                if (nextAttack != null) GetComponent<BossBehaviour>()?.AddAttack(nextAttack);
+            }
+        }
         ShowIndicator(damage, isCritical);
     }
 

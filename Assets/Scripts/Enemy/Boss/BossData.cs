@@ -1,12 +1,19 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+[System.Serializable]
+public class BossPhase
+{
+    public float healthPercent;
+    public BossAttack newAttack;
+}
+
 [CreateAssetMenu(fileName = "BossData", menuName = "Scriptable Objects/Boss/BossData")]
+
 public class BossData : ScriptableObject
 {
     public string bossName;
     public GameObject bossPrefab;
-    public List<BossAttack> bossAttacks;
 
     [Header("Stats")]
     public float maxHealth;
@@ -14,6 +21,9 @@ public class BossData : ScriptableObject
     public float enemyDamage;
 
     [Header("Cooldowns")]
-
     public float minAttackCooldown, maxAttackCooldown;
+
+    [Header("Phases")]
+    // IMPERATIVEMENT PAR ORDRE CROISSANT
+    public List<BossPhase> phases;
 }

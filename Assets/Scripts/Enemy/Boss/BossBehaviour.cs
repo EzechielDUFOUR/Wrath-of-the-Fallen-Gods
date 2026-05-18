@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class BossBehaviour : MonoBehaviour
@@ -25,14 +26,24 @@ public class BossBehaviour : MonoBehaviour
     private Coroutine slowingRoutine;
     private PlayerSetup player;
     private bool isAttacking = false;
+    private List<BossAttack> bossAttacks;
 
     void Awake()
     {
         player = GameManager.Instance.player;
         attackTimer = 0f;
-        minAttackCooldown = bossData.minAttackCooldown;
-        maxAttackCooldown = bossData.maxAttackCooldown;
-        attackCooldown = Random.Range(minAttackCooldown, maxAttackCooldown + 1);
+        if(bossData != null)
+        {
+            minAttackCooldown = bossData.minAttackCooldown;
+            maxAttackCooldown = bossData.maxAttackCooldown;
+            attackCooldown = Random.Range(minAttackCooldown, maxAttackCooldown + 1);
+        }
+        if (bossAttacks == null) bossAttacks = new List<BossAttack>();
+        
+        if (bossData != null && bossData.phases != null && bossData.phases.Count > 0 && bossData.phases[0] != null && bossData.phases[0].newAttack != null)
+        {
+            AddAttack(bossData.phases[0].newAttack);
+        }
     }
 
     void Start()
@@ -54,6 +65,15 @@ public class BossBehaviour : MonoBehaviour
             isAttacking = true;
             // InstantiateAttack();
         }
+    }
+
+    public void AddAttack(BossAttack attack)
+    {
+        if(bossAttacks == null) bossAttacks = new List<BossAttack>();
+        // if (bossAttacks.Contains(attack)) return;
+
+        bossAttacks.Add(attack);
+        Debug.Log("Added attack");
     }
 
     public void InstantiateAttack()
