@@ -962,7 +962,13 @@ PlayerSettings:
   XboxOneOverrideIdentityName: 
   XboxOneOverrideIdentityPublisher: 
   vrEditorSettings: {}
-  cloudServicesEnabled: {}
+  cloudServicesEnabled:
+    Build: 0
+    Game Performance: 0
+    Legacy Analytics: 0
+    Purchasing: 0
+    UDP: 0
+    Unity Ads: 0
   luminIcon:
     m_Name: 
     m_ModelFolderPath: 
@@ -984,11 +990,11 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 2
   windowsGamepadBackendHint: 0
-  cloudProjectId: 912038bb-10c8-4c58-8045-0e317956ecdb
+  cloudProjectId: 054f6382-0776-4c0b-a602-1bd541c697af
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: 3D Test
-  organizationId: notkaaki
+  projectName: Wrath of the Fallen Gods
+  organizationId: unity_c4aab9fa6f100dc02dac
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
