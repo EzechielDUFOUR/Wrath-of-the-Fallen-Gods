@@ -9720,6 +9720,7 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: 79f30641b3954c04c82aa114af7a89a7, type: 2}
   ChangeSelectedStatue: {fileID: 1778476453}
   weaponSelector: {fileID: 400979305}
+  fadeManager: {fileID: 0}
 --- !u!114 &1254170369
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12204,6 +12205,7 @@ GameObject:
   - component: {fileID: 1586234368}
   - component: {fileID: 1586234367}
   - component: {fileID: 1586234370}
+  - component: {fileID: 1586234371}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -12339,6 +12341,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageNoire: {fileID: 548888675}
   dureeFondu: 3
+--- !u!114 &1586234371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1586234363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 699e097036d377f4faa31d047a703934, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  imageNoire: {fileID: 548888675}
+  dureeFondu: 2
+  nomDeLaSceneSuivante: GameScene
 --- !u!1 &1593543099
 GameObject:
   m_ObjectHideFlags: 0
