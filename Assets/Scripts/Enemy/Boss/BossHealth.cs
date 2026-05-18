@@ -35,11 +35,14 @@ public class BossHealth : MonoBehaviour
     void Awake()
     {
         bossData = GetComponent<BossBehaviour>().bossData;
-        if(bossBarPrefab == null) return;
-        var bossHealthBar = Instantiate(bossBarPrefab, transform.position, Quaternion.identity, bossBarParent);
     }
     void Start()
     {
+        if(bossBarPrefab != null && bossBarParent != null)
+        {
+            var bossHealthBar = Instantiate(bossBarPrefab, bossBarParent);
+            bossHealthBar.GetComponent<BossHealthBar>().maxHealth = maxHealth;
+        }
         SkinnedMeshRenderer[] allMeshs = GetComponentsInChildren<SkinnedMeshRenderer>();
 
         foreach (SkinnedMeshRenderer smr in allMeshs)

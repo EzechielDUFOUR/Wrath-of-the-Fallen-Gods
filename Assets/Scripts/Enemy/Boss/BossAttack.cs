@@ -7,5 +7,7 @@ public class BossAttack : ScriptableObject
     public float range;
     public float radius;
 
+    public Transform prefab;
+
     // champ pour vfx ?
 }

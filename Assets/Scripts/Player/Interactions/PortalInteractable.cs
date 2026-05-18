@@ -10,6 +10,7 @@ public class PortalInteractable : MonoBehaviour, IInteractable, IInteractionProm
     [SerializeField] BossData bossData;
     [SerializeField] private float fallbackHeight = 1f;
     [SerializeField] private Transform promptAnchor;
+    [SerializeField, FromContext("bossBarParent")] private Transform bossBarParent;
     
 
     public void Interact()
@@ -32,6 +33,7 @@ public class PortalInteractable : MonoBehaviour, IInteractable, IInteractionProm
         // position de spawn à changer
         var go = Instantiate(bossData.bossPrefab, new Vector3(transform.position.x + 3f, 0, transform.position.z + 3f), Quaternion.identity, enemyParent);
         go.GetComponent<BossHealth>().indicatorParent = indicatorParent;
+        go.GetComponent<BossHealth>().bossBarParent = bossBarParent;
     }
 
     public Vector3 GetPromptWorldPosition(Transform viewerCamera)
