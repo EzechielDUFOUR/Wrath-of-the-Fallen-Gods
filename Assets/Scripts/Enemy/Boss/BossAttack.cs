@@ -9,8 +9,5 @@ public abstract class BossAttack : ScriptableObject
     public string animationTriggerName;
 
     public float weight;
-    public Transform prefab;
-
-    // champ pour vfx ?
     public abstract IEnumerator UseAttack(MonoBehaviour runner);
 }

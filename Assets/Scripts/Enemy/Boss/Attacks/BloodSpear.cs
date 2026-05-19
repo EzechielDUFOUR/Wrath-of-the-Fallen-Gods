@@ -30,7 +30,7 @@ public class BloodSpear : BossAttack
             float currentProgression = .6f;
             
             GameObject rangeGo = null;
-            Vector3 rangeTargetScale = new Vector3(radius * 2f, 0.05f, radius * 2f);
+            Vector3 rangeTargetScale = new Vector3(radius, 0.05f, radius);
             if (rangeAbility != null)
             {
                 rangeGo = Object.Instantiate(rangeAbility, player.transform.position, Quaternion.identity, player.playerModel);
@@ -74,7 +74,7 @@ public class BloodSpear : BossAttack
             if (spear == null) spear = go.AddComponent<BloodSpearScript>();
 
             Vector3 targetPos = rangeGo.transform.position;
-            spear.Launch(targetPos, 150f, damage, radius, runner.transform, rangeGo);
+            spear.Launch(targetPos, 150f, damage, radius, rangeGo.transform, rangeGo);
         }
         yield return null;
     }

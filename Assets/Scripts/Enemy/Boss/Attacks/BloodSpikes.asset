@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee758bf8f66bb334ba0720d43a757e0b, type: 3}
+  m_Name: BloodSpikes
+  m_EditorClassIdentifier: 
+  damage: 20
+  range: 1000
+  radius: 2
+  animationTriggerName: Attacking_1
+  weight: 1
+  bloodSpikes: {fileID: 9122059526029746021, guid: e80c96619b14bc24fba9bd6911330757, type: 3}
+  rangeAbility: {fileID: 6931452876212783618, guid: 2e5b6f9d8bb900248a131f2d1ede981a, type: 3}
