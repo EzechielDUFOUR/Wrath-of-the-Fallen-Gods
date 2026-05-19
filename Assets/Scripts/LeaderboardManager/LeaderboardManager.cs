@@ -11,6 +11,7 @@ public class LeaderboardManager : MonoBehaviour
 
     // L'ID que vous avez choisi sur le site de Unity
     private const string LeaderboardId = "HighScores"; 
+    private bool isBossKilled;
 
     private void Awake()
     {
@@ -22,6 +23,9 @@ public class LeaderboardManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
     }
+
+    void OnEnable()  => BossHealth.OnBossDied += HandleBossDeath;
+    void OnDisable() => BossHealth.OnBossDied -= HandleBossDeath;
 
     async void Start()
     {
@@ -57,32 +61,60 @@ public class LeaderboardManager : MonoBehaviour
         }
     }
 
+    private void HandleBossDeath()
+    {
+        isBossKilled = true;
+        Chrono chrono = FindFirstObjectByType<Chrono>();
+        if (chrono != null)
+        {
+            // On envoie le temps (en secondes) comme score
+            EnvoyerTemps(chrono.timer);
+        }
+        else
+        {
+            Debug.LogWarning("Impossible de trouver le Chrono pour envoyer le score.");
+        }
+    }
+
     private void HandleStateChange(GameEvents.GameState state)
     {
-        if (state == GameEvents.GameState.GameOver)
+        if (state == GameEvents.GameState.GameOver && !isBossKilled)
         {
-            // Récupérer le chronomètre
-            Chrono chrono = FindFirstObjectByType<Chrono>();
-            if (chrono != null)
+            // Récupérer le compteur de kills
+            KillCounter killCounter = FindFirstObjectByType<KillCounter>();
+            if(killCounter != null)
             {
-                // On envoie le temps (en secondes) comme score
-                EnvoyerScore(chrono.timer);
+                EnvoyerKills(killCounter.kills);
             }
             else
             {
-                Debug.LogWarning("Impossible de trouver le Chrono pour envoyer le score.");
+                Debug.LogWarning("Impossible de trouver le Score pour envoyer le score.");
             }
         }
     }
 
     // 3. Fonction à appeler quand la partie se termine
-    public async void EnvoyerScore(double score)
+    public async void EnvoyerTemps(double score)
     {
         try
         {
             // On envoie le score au leaderboard Unity
             var playerEntry = await LeaderboardsService.Instance.AddPlayerScoreAsync(LeaderboardId, score);
             Debug.Log($"Score envoyé avec succès ! Temps : {score}s. Position actuelle : {playerEntry.Rank + 1}");
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"Échec de l'envoi du score : {e.Message}");
+        }
+    }
+
+    public async void EnvoyerKills(double score)
+    {
+        try
+        {
+            // On envoie le score au leaderboard Unity
+            var playerEntry = await LeaderboardsService.Instance.AddPlayerScoreAsync(LeaderboardId, score);
+            Debug.Log($"Score envoyé avec succès ! Kills : {score}. Position actuelle : {playerEntry.Rank + 1}");
         }
         catch (Exception e)
         {

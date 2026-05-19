@@ -34,8 +34,18 @@ public class BossHealth : MonoBehaviour
     private Transform bossHealthBar;
     private int phaseIterator = 0;
 
+    public static event Action OnBossDied;
+    public static BossHealth Instance {get; private set;} 
+
     void Awake()
     {
+        if(Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
         bossData = GetComponent<BossBehaviour>().bossData;
     }
     void Start()
@@ -77,6 +87,7 @@ public class BossHealth : MonoBehaviour
             cap.excludeLayers |= (1 << layerToExclude);
             targetCollider.excludeLayers |= (1 << layerToExclude);
         }
+        OnBossDied?.Invoke();
         StartCoroutine(DeathAnimation());
 
         // ajouter un event de mort du mob et donc de victoire du joueur ?
