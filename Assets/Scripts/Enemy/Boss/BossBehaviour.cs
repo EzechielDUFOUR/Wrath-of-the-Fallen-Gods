@@ -27,6 +27,7 @@ public class BossBehaviour : MonoBehaviour
     private PlayerSetup player;
     private bool isAttacking = false;
     private List<BossAttack> bossAttacks;
+    private BossAttack currentAttack;
 
     void Awake()
     {
@@ -61,8 +62,13 @@ public class BossBehaviour : MonoBehaviour
         attackTimer += Time.deltaTime;
         if(!isAttacking && attackTimer >= attackCooldown && (player.transform.position - transform.position).sqrMagnitude <= bloodSpearAttack.range * bloodSpearAttack.range)
         {
-            _animator.SetTrigger("Attacking_0");
-            isAttacking = true;
+            currentAttack = RollAttacks();
+            if(currentAttack != null)
+            {
+                _animator.SetTrigger(currentAttack.animationTriggerName);
+                isAttacking = true;
+            }
+
             // InstantiateAttack();
         }
     }
@@ -80,7 +86,7 @@ public class BossBehaviour : MonoBehaviour
     {
         Debug.Log("InstantiateAttack");
         SetStun(true);
-        StartCoroutine(bloodSpearAttack.UseAttack(this));
+        StartCoroutine(currentAttack.UseAttack(this));
     }
 
     public void ResetAttack()
@@ -90,6 +96,38 @@ public class BossBehaviour : MonoBehaviour
         isAttacking = false;
         attackTimer = 0f;
         attackCooldown = Random.Range(minAttackCooldown, maxAttackCooldown + 1);
+    }
+
+    private BossAttack RollAttacks()
+    {
+        float totalWeight = GetTotalWeight();
+        float pick = 0f;
+        float weightIndex = 0f;
+        BossAttack attack = null;
+
+
+        pick = Random.Range(0f, totalWeight);
+        for(int j = 0; j < bossAttacks.Count; j++)
+        {
+            weightIndex += bossAttacks[j].weight;
+            if(weightIndex >= pick)
+            {
+                attack = bossAttacks[j];
+                break;
+            }
+        }
+        if(attack == null) attack = bossAttacks[bossAttacks.Count - 1];
+        return attack;
+    }
+
+    private float GetTotalWeight()
+    {
+        float total = 0f;
+        for (int i = 0; i < bossAttacks.Count; i++)
+        {
+            total += bossAttacks[i].weight;
+        }
+        return total;
     }
 
     void FixedUpdate()

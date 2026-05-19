@@ -15,6 +15,7 @@ MonoBehaviour:
   damage: 5
   range: 10000
   radius: 2.5
+  animationTriggerName: Attacking_0
   weight: 1
   prefab: {fileID: 0}
   bloodSpear: {fileID: 1235930792920618646, guid: cb8385c8b082cfe41b36dd4dac515914, type: 3}
