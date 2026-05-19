@@ -45,7 +45,6 @@ public class BossHealth : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
         bossData = GetComponent<BossBehaviour>().bossData;
     }
     void Start()

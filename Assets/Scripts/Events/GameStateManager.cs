@@ -54,7 +54,7 @@ public class GameStateManager : MonoBehaviour
                 
             case GameEvents.GameState.Menu:
                 SceneManager.LoadScene("MenuScene");
-                Time.timeScale = 0f;
+                Time.timeScale = 1f;
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
                 break;
