@@ -19,7 +19,7 @@ public class BloodSpear : BossAttack
                 parent = container.transform;
             }
 
-            Transform bloodSpearAnchor = runner.transform.Find("Boss Model/BloodSpearAnchor");
+            Transform bloodSpearAnchor = runner.transform.Find("BloodSpearAnchor");
             if (bloodSpearAnchor == null) bloodSpearAnchor = runner.transform;
 
             // instantiate the spear as a child of the boss anchor so it follows boss rotations while charging
@@ -37,40 +37,44 @@ public class BloodSpear : BossAttack
                 rangeGo.transform.localScale = Vector3.one * 0.01f;
             }
 
-            while (currentProgression < 1f)
+            float totalChargeTime = 1.6f;
+            float chargeTimer = 0f;
+
+            while (chargeTimer < totalChargeTime)
             {
-                float t = (currentProgression - 0.6f) / (1f - 0.6f);
+                chargeTimer += Time.deltaTime;
+                float t = Mathf.Clamp01(chargeTimer / totalChargeTime);
+                
+                // Calcule la progression de 0.6 à 1.0 sur la durée totale
+                currentProgression = Mathf.Lerp(0.6f, 1.0f, t);
                 mat.SetFloat("_Progression", currentProgression);
 
                 Vector3 dir = player.transform.position - runner.transform.position;
+                Vector3 dirSpear = player.transform.position - go.transform.position;
                 if (dir.sqrMagnitude > 0.001f)
                 {
                     Quaternion targetRot = Quaternion.LookRotation(dir);
                     runner.transform.rotation = targetRot;
+                    go.transform.rotation = Quaternion.LookRotation(dirSpear);
                 }
 
                 if (rangeGo != null)
                 {
-                    rangeGo.transform.localScale = Vector3.Lerp(Vector3.one * 0.01f, rangeTargetScale, Mathf.Clamp01(t));
+                    rangeGo.transform.localScale = Vector3.Lerp(Vector3.one * 0.01f, rangeTargetScale, t);
                     rangeGo.transform.position = player.transform.position;
                 }
 
-                currentProgression += .01f;
-                yield return new WaitForSeconds(.05f);
+                yield return null; 
             }
 
-            if (rangeGo != null)
-            {
-                rangeGo.transform.localScale = rangeTargetScale;
-                rangeGo.transform.position = player.transform.position;
-                rangeGo.transform.SetParent(null);
-            }
+            if (rangeGo != null) rangeGo.transform.SetParent(null);
+            yield return new WaitForSeconds(.5f);
 
             var spear = go.GetComponent<BloodSpearScript>();
             if (spear == null) spear = go.AddComponent<BloodSpearScript>();
 
-            Vector3 targetPos = player.transform.position;
-            spear.Launch(targetPos, 75f, damage, radius, runner.transform, rangeGo);
+            Vector3 targetPos = rangeGo.transform.position;
+            spear.Launch(targetPos, 150f, damage, radius, runner.transform, rangeGo);
         }
         yield return null;
     }

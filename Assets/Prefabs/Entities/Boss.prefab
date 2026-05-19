@@ -1594,7 +1594,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5184300360824812744}
   - {fileID: 8771363428620006855}
   - {fileID: 3175840079592083906}
   - {fileID: 6701577294088020656}
@@ -1797,7 +1796,7 @@ Transform:
   m_LocalScale: {x: 0.5000001, y: 0.5000001, z: 0.5000001}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4916526552090589189}
+  m_Father: {fileID: 4552437513185076130}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7217391111817780707
 GameObject:
@@ -2124,6 +2123,7 @@ Transform:
   m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 1
   m_Children:
+  - {fileID: 5184300360824812744}
   - {fileID: 4916526552090589189}
   - {fileID: 287447139588149688}
   - {fileID: 323142238273106644}

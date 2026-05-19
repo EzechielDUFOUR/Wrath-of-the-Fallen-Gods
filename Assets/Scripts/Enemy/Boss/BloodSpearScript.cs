@@ -19,6 +19,15 @@ public class BloodSpearScript : MonoBehaviour
         attacker = attackerTransform;
         rangeIndicator = rangeGo;
 
+        // Detach from parent immediately so boss rotations won't affect spear during flight
+        if (transform.parent != null)
+            transform.SetParent(null);
+
+        // Ensure spear faces target when launched
+        Vector3 lookDir = (targetPosition - transform.position);
+        if (lookDir.sqrMagnitude > 0.001f)
+            transform.rotation = Quaternion.LookRotation(lookDir.normalized);
+
         StartCoroutine(MoveToTarget());
     }
 
@@ -36,7 +45,6 @@ public class BloodSpearScript : MonoBehaviour
         }
 
         transform.position = targetPosition;
-        transform.SetParent(null);
 
         var player = GameManager.Instance.player;
         if (player != null)
