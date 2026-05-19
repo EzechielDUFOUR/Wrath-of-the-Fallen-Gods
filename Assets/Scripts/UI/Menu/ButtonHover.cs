@@ -48,13 +48,13 @@ public class ButtonHoverChevron : MonoBehaviour, IPointerEnterHandler, IPointerE
         text.DOKill();
 
         // Scale
-        text.transform.DOScale(originalScale * hoverScale, tweenDuration).SetEase(Ease.OutBack);
+        text.transform.DOScale(originalScale * hoverScale, tweenDuration).SetEase(Ease.OutBack).SetUpdate(true);
 
         // Color
-        text.DOColor(hoverColor, tweenDuration);
+        text.DOColor(hoverColor, tweenDuration).SetUpdate(true);
 
         // Glow
-        DOTween.To(() => GetGlow(), x => SetGlow(x), hoverGlow, tweenDuration); // la documentation est trop dure à comprendre pour juste un glow
+        DOTween.To(() => GetGlow(), x => SetGlow(x), hoverGlow, tweenDuration).SetUpdate(true); // la documentation est trop dure à comprendre pour juste un glow
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -66,13 +66,13 @@ public class ButtonHoverChevron : MonoBehaviour, IPointerEnterHandler, IPointerE
         text.DOKill();
 
         // Scale back
-        text.transform.DOScale(originalScale, tweenDuration).SetEase(Ease.OutBack);
+        text.transform.DOScale(originalScale, tweenDuration).SetEase(Ease.OutBack).SetUpdate(true);
 
         // Color back
-        text.DOColor(normalColor, tweenDuration);
+        text.DOColor(normalColor, tweenDuration).SetUpdate(true);
 
         // Glow back
-        DOTween.To(() => GetGlow(), x => SetGlow(x), normalGlow, tweenDuration);
+        DOTween.To(() => GetGlow(), x => SetGlow(x), normalGlow, tweenDuration).SetUpdate(true);
     }
 
     float GetGlow()
