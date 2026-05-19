@@ -27,17 +27,21 @@ public class StatsMenu : MonoBehaviour
     [SerializeField] private MinimapFollow MiniMapScript;
     
     private PlayerSetup player;
+    private GameEvents.GameState currentState = GameEvents.GameState.Gameplay;
+
+    void OnEnable() {if (GameEvents.Instance != null) GameEvents.Instance.OnStateChange += OnStateChange; }
+    void OnDisable() {if (GameEvents.Instance != null) GameEvents.Instance.OnStateChange -= OnStateChange; }
+
+    private void OnStateChange(GameEvents.GameState state) => currentState = state;
 
     void Awake()
     {
         player = GameManager.Instance.player;
     }
-    
-
-
 
     void Update()
     {
+        if(currentState != GameEvents.GameState.Gameplay) return;
         if (Input.GetKeyDown(KeyCode.Tab))
         {
             statsPanel.SetActive(true);
