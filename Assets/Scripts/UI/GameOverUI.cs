@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 [RequireComponent(typeof(Image))]
 public class GameOverUI : MonoBehaviour
@@ -15,6 +16,13 @@ public class GameOverUI : MonoBehaviour
     private Image fadeImage;
     private Coroutine fadeRoutine;
     private CanvasGroup[] resolvedButtonCanvasGroups;
+    
+    [Header("UI")]
+    public TMP_Text deathText;
+
+    [Header("Sentences")]
+    [TextArea]
+    public string[] deathMessages;
 
     void Awake()
     {
@@ -41,6 +49,8 @@ public class GameOverUI : MonoBehaviour
         }
 
         fadeRoutine = StartCoroutine(FadeToBlack());
+
+        ShowRandomMessage();
     }
 
     void OnDisable()
@@ -90,6 +100,7 @@ public class GameOverUI : MonoBehaviour
         SetButtonsAlpha(1f);
     }
 
+    // la fonction en-dessous récupère auto les boutons et les met dans un CanvasGroup sur lequel on peut appliquer le fade des boutons 
     private void ResolveButtonCanvasGroups()
     {
         if (buttonsCanvasGroup != null)
@@ -137,6 +148,14 @@ public class GameOverUI : MonoBehaviour
                 canvasGroup.alpha = alpha;
             }
         }
+    }
+
+    public void ShowRandomMessage()
+    {
+        if (deathMessages.Length == 0) return;
+
+        int randomIndex = Random.Range(0, deathMessages.Length);
+        deathText.text = deathMessages[randomIndex];
     }
 
     private void ConfigureFullScreenOverlay()
