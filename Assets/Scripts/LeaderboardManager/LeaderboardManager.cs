@@ -9,8 +9,8 @@ public class LeaderboardManager : MonoBehaviour
 {
     public static LeaderboardManager Instance { get; private set; }
 
-    // L'ID que vous avez choisi sur le site de Unity
-    private const string LeaderboardId = "HighScores"; 
+    private const string LeaderboardTimeId = "HighScoresTime"; 
+    private const string LeaderboardKillsId = "HighScoresKills"; 
     private bool isBossKilled;
 
     private void Awake()
@@ -29,18 +29,15 @@ public class LeaderboardManager : MonoBehaviour
 
     async void Start()
     {
-        // On s'abonne à l'événement de changement d'état du jeu pour détecter la fin de partie
         if (GameEvents.Instance != null)
         {
             GameEvents.Instance.OnStateChange += HandleStateChange;
         }
 
-        // 1. Initialiser les services Unity au lancement
         try
         {
             await UnityServices.InitializeAsync();
             
-            // 2. Connecter le joueur anonymement (nécessaire pour envoyer un score)
             if (!AuthenticationService.Instance.IsSignedIn)
             {
                 await AuthenticationService.Instance.SignInAnonymouslyAsync();
@@ -61,64 +58,99 @@ public class LeaderboardManager : MonoBehaviour
         }
     }
 
-    private void HandleBossDeath()
+    private async Task GenerateNewAnonymousPlayerAsync()
+    {
+        try
+        {
+            if (AuthenticationService.Instance.IsSignedIn)
+            {
+                AuthenticationService.Instance.SignOut();
+            }
+            // Clears the cached session token to force a brand new anonymous player
+            AuthenticationService.Instance.ClearSessionToken();
+            
+            await AuthenticationService.Instance.SignInAnonymouslyAsync();
+            Debug.Log($"New anonymous player generated for scores. ID: {AuthenticationService.Instance.PlayerId}");
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"Error generating new player: {e.Message}");
+        }
+    }
+
+    private async void HandleBossDeath()
     {
         isBossKilled = true;
+        
+        await GenerateNewAnonymousPlayerAsync();
+
         Chrono chrono = FindFirstObjectByType<Chrono>();
         if (chrono != null)
         {
-            // On envoie le temps (en secondes) comme score
-            EnvoyerTemps(chrono.timer);
+            SubmitTimeScore(chrono.timer);
         }
         else
         {
-            Debug.LogWarning("Impossible de trouver le Chrono pour envoyer le score.");
+            Debug.LogWarning("Chrono not found to submit time score.");
+        }
+
+        KillCounter killCounter = FindFirstObjectByType<KillCounter>();
+        if (killCounter != null)
+        {
+            SubmitKillsScore(killCounter.kills);
+        }
+        else
+        {
+            Debug.LogWarning("KillCounter not found to submit kills score.");
         }
     }
 
-    private void HandleStateChange(GameEvents.GameState state)
+    private async void HandleStateChange(GameEvents.GameState state)
     {
+        if (state == GameEvents.GameState.Gameplay)
+        {
+            isBossKilled = false; // Reset for the new run
+        }
+
         if (state == GameEvents.GameState.GameOver && !isBossKilled)
         {
-            // Récupérer le compteur de kills
+            await GenerateNewAnonymousPlayerAsync();
+
             KillCounter killCounter = FindFirstObjectByType<KillCounter>();
             if(killCounter != null)
             {
-                EnvoyerKills(killCounter.kills);
+                SubmitKillsScore(killCounter.kills);
             }
             else
             {
-                Debug.LogWarning("Impossible de trouver le Score pour envoyer le score.");
+                Debug.LogWarning("KillCounter not found to submit kills score.");
             }
         }
     }
 
-    // 3. Fonction à appeler quand la partie se termine
-    public async void EnvoyerTemps(double score)
+    public async void SubmitTimeScore(double timeScore)
     {
         try
         {
-            // On envoie le score au leaderboard Unity
-            var playerEntry = await LeaderboardsService.Instance.AddPlayerScoreAsync(LeaderboardId, score);
-            Debug.Log($"Score envoyé avec succès ! Temps : {score}s. Position actuelle : {playerEntry.Rank + 1}");
+            var playerEntry = await LeaderboardsService.Instance.AddPlayerScoreAsync(LeaderboardTimeId, timeScore);
+            Debug.Log($"Time score submitted successfully! Time: {timeScore}s. Current Rank: {playerEntry.Rank + 1}");
         }
         catch (Exception e)
         {
-            Debug.LogError($"Échec de l'envoi du score : {e.Message}");
+            Debug.LogError($"Failed to submit time score: {e.Message}");
         }
     }
 
-    public async void EnvoyerKills(double score)
+    public async void SubmitKillsScore(double killsScore)
     {
         try
         {
-            // On envoie le score au leaderboard Unity
-            var playerEntry = await LeaderboardsService.Instance.AddPlayerScoreAsync(LeaderboardId, score);
-            Debug.Log($"Score envoyé avec succès ! Kills : {score}. Position actuelle : {playerEntry.Rank + 1}");
+            var playerEntry = await LeaderboardsService.Instance.AddPlayerScoreAsync(LeaderboardKillsId, killsScore);
+            Debug.Log($"Kills score submitted successfully! Kills: {killsScore}. Current Rank: {playerEntry.Rank + 1}");
         }
         catch (Exception e)
         {
-            Debug.LogError($"Échec de l'envoi du score : {e.Message}");
+            Debug.LogError($"Failed to submit kills score: {e.Message}");
         }
     }
 }
