@@ -51,6 +51,11 @@ public abstract class RangeWeaponData : WeaponData
             {
                 enemyHealthScript.RegisterProjectile(projectileScript, projectileScript.damage);
             }
+            BossHealth bossHealthScript = target.GetComponent<BossHealth>();
+            if(bossHealthScript != null)
+            {
+                bossHealthScript.RegisterProjectile(projectileScript, projectileScript.damage);
+            }
         }
     }
 

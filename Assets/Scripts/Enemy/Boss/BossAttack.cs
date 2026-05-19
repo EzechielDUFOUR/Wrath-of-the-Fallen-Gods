@@ -6,6 +6,7 @@ public abstract class BossAttack : ScriptableObject
     public float damage;
     public float range;
     public float radius;
+    public string animationTriggerName;
 
     public float weight;
     public Transform prefab;
