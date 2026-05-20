@@ -12,4 +12,7 @@ public class UserData : ScriptableObject
     [Header("Records")]
     public float bestKillAmount;
     // public float bestTime;
+
+    [Header("Username")]
+    public string username;
 }

@@ -13,6 +13,8 @@ public class LeaderboardManager : MonoBehaviour
     private const string LeaderboardKillsId = "HighScoresKills"; 
     private bool isBossKilled;
 
+    [SerializeField] private UserData userData;
+
     private void Awake()
     {
         if(Instance != null && Instance != this)
@@ -21,7 +23,7 @@ public class LeaderboardManager : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+        // DontDestroyOnLoad(gameObject);
     }
 
     void OnEnable()  => BossHealth.OnBossDied += HandleBossDeath;
@@ -36,13 +38,22 @@ public class LeaderboardManager : MonoBehaviour
 
         try
         {
-            await UnityServices.InitializeAsync();
+            if (UnityServices.State == ServicesInitializationState.Uninitialized) {await UnityServices.InitializeAsync(); }
+            string currentUsername = userData.username;
             
-            if (!AuthenticationService.Instance.IsSignedIn)
+            if (AuthenticationService.Instance.IsSignedIn && AuthenticationService.Instance.Profile == currentUsername)
             {
-                await AuthenticationService.Instance.SignInAnonymouslyAsync();
-                Debug.Log($"Joueur connecté anonymement avec l'ID : {AuthenticationService.Instance.PlayerId}");
+                Debug.Log($"Le joueur {currentUsername} est déjà connecté");
+                return;
             }
+
+            if(AuthenticationService.Instance.IsSignedIn) {AuthenticationService.Instance.SignOut(); }
+            AuthenticationService.Instance.SwitchProfile(currentUsername);
+
+            await AuthenticationService.Instance.SignInAnonymouslyAsync();
+            await AuthenticationService.Instance.UpdatePlayerNameAsync(currentUsername);
+
+            Debug.Log($"Nouvelle session initialisée pour : {currentUsername} (ID: {AuthenticationService.Instance.PlayerId})");
         }
         catch (Exception e)
         {
@@ -81,28 +92,20 @@ public class LeaderboardManager : MonoBehaviour
     private async void HandleBossDeath()
     {
         isBossKilled = true;
-        
-        await GenerateNewAnonymousPlayerAsync();
 
         Chrono chrono = FindFirstObjectByType<Chrono>();
-        if (chrono != null)
-        {
-            SubmitTimeScore(chrono.timer);
-        }
-        else
-        {
-            Debug.LogWarning("Chrono not found to submit time score.");
-        }
-
         KillCounter killCounter = FindFirstObjectByType<KillCounter>();
-        if (killCounter != null)
-        {
-            SubmitKillsScore(killCounter.kills);
-        }
-        else
-        {
-            Debug.LogWarning("KillCounter not found to submit kills score.");
-        }
+
+        Task timeTask = Task.CompletedTask;
+        Task killsTask = Task.CompletedTask;
+
+        if (chrono != null) timeTask = SubmitTimeScore(chrono.timer);
+        else Debug.LogWarning("Chrono not found to submit time score.");
+
+        if (killCounter != null) killsTask = SubmitKillsScore(killCounter.kills);
+        else Debug.LogWarning("KillCounter not found to submit kills score.");
+
+        await Task.WhenAll(timeTask, killsTask);
     }
 
     private async void HandleStateChange(GameEvents.GameState state)
@@ -114,43 +117,30 @@ public class LeaderboardManager : MonoBehaviour
 
         if (state == GameEvents.GameState.GameOver && !isBossKilled)
         {
-            await GenerateNewAnonymousPlayerAsync();
-
             KillCounter killCounter = FindFirstObjectByType<KillCounter>();
-            if(killCounter != null)
-            {
-                SubmitKillsScore(killCounter.kills);
-            }
-            else
-            {
-                Debug.LogWarning("KillCounter not found to submit kills score.");
-            }
+
+            if(killCounter != null) await SubmitKillsScore(killCounter.kills);
+            else Debug.LogWarning("KillCounter not found to submit kills score.");
         }
     }
 
-    public async void SubmitTimeScore(double timeScore)
+    public async Task SubmitTimeScore(double timeScore)
     {
         try
         {
             var playerEntry = await LeaderboardsService.Instance.AddPlayerScoreAsync(LeaderboardTimeId, timeScore);
             Debug.Log($"Time score submitted successfully! Time: {timeScore}s. Current Rank: {playerEntry.Rank + 1}");
         }
-        catch (Exception e)
-        {
-            Debug.LogError($"Failed to submit time score: {e.Message}");
-        }
+        catch (Exception e) {Debug.LogError($"Failed to submit time score: {e.Message}"); }
     }
 
-    public async void SubmitKillsScore(double killsScore)
+    public async Task SubmitKillsScore(double killsScore)
     {
         try
         {
             var playerEntry = await LeaderboardsService.Instance.AddPlayerScoreAsync(LeaderboardKillsId, killsScore);
             Debug.Log($"Kills score submitted successfully! Kills: {killsScore}. Current Rank: {playerEntry.Rank + 1}");
         }
-        catch (Exception e)
-        {
-            Debug.LogError($"Failed to submit kills score: {e.Message}");
-        }
+        catch (Exception e) {Debug.LogError($"Failed to submit kills score: {e.Message}"); }
     }
 }
