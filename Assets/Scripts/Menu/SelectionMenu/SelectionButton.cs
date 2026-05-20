@@ -56,7 +56,7 @@ public class SelectionButton : MonoBehaviour
         usernameGroup.gameObject.SetActive(true);
         usernameGroup.alpha = 0f;              // <- important
         usernameGroup.blocksRaycasts = false;
-        usernameGroup.DOFade(1f, usernameFadeDuration).SetEase(Ease.InOutCubic)
+        usernameGroup.DOFade(1f, usernameFadeDuration).SetDelay(0.5f).SetEase(Ease.InOutCubic)
                     .OnComplete(() => usernameGroup.blocksRaycasts = true);
     }
 

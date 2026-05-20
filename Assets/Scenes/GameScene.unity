@@ -5257,7 +5257,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &700689903
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6608,7 +6608,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &925400240
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10101,7 +10101,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Quests Menu (1/1)
+  m_text: Quests Menu (1/1)..
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4f8b09ac1afa94348b9ee09e7fff5eb2, type: 2}
   m_sharedMaterial: {fileID: -1689716557611769229, guid: 4f8b09ac1afa94348b9ee09e7fff5eb2, type: 2}
@@ -10222,7 +10222,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 246.65
+  m_PreferredWidth: 257.65002
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
