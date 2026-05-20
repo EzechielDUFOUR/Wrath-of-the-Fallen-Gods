@@ -20,5 +20,10 @@ public class GameStateMenuBinder : MonoBehaviour
             menuRegistry.Show("GameOver");
         else
             menuRegistry.Hide("GameOver");
+            
+        if (state == GameEvents.GameState.Win)
+            menuRegistry.Show("Win");
+        else
+            menuRegistry.Hide("Win");
     }
 }

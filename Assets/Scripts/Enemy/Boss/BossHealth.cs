@@ -19,6 +19,7 @@ public class BossHealth : MonoBehaviour
 
     [SerializeField] private Transform bossBarPrefab;
     public Transform bossBarParent;
+    public BossDefeatFade bossDefeatFade;
     
     private List<Material> allMaterials = new List<Material>(); // Liste pour stocker tous les matériaux
     [SerializeField] private float deathDissolveRate = 0.0125f;
@@ -113,6 +114,8 @@ public class BossHealth : MonoBehaviour
             targetCollider.excludeLayers |= (1 << layerToExclude);
         }
         StartCoroutine(DeathAnimation());
+
+        bossDefeatFade?.TriggerFade();
     }
     
     public void TakeDamageFromPlayer(float damage, bool isCritical = false)
@@ -181,6 +184,7 @@ public class BossHealth : MonoBehaviour
             }
         }
         Destroy(gameObject);
+        GameEvents.Instance.ChangeState(GameEvents.GameState.Win);
     }
 
     IEnumerator Bleeding(float damage)
