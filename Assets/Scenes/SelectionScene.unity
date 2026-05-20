@@ -10402,7 +10402,7 @@ MonoBehaviour:
   selectionGroup: {fileID: 1239375747}
   usernameGroup: {fileID: 850072961}
   uiFadeDuration: 0.25
-  usernameFadeDuration: 10
+  usernameFadeDuration: 0.5
 --- !u!114 &1254170369
 MonoBehaviour:
   m_ObjectHideFlags: 0
