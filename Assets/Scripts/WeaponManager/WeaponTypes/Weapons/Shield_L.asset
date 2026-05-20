@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: Shield_L
   m_EditorClassIdentifier: 
   weaponName: Shield_L
+  weaponDescription: 
   attackDamage: 13
   attackSpeed: 0.75
+  attackRange: 17
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
-  attackRange: 17
+  projectileParent: {fileID: 0}
   projectileSpeed: 15
   projectilePrefab: {fileID: 1488927089643814748, guid: c97d43c666231544fb358cd5ea1046f0, type: 3}
+  reboundsBonus: 0

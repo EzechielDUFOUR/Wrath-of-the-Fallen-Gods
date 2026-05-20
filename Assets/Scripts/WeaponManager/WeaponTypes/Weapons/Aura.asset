@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: Aura
   m_EditorClassIdentifier: 
   weaponName: Aura
+  weaponDescription: 
   attackDamage: 10
   attackSpeed: 4
+  attackRange: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
+  projectileParent: {fileID: 0}
   hitBufferSize: 128
   onlyTargetableEnemies: 1
   auraRadius: 10

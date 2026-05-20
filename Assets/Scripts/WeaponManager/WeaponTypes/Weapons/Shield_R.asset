@@ -13,11 +13,22 @@ MonoBehaviour:
   m_Name: Shield_R
   m_EditorClassIdentifier: 
   weaponName: Shield_R
+  weaponDescription: 'Balanced between defense and offense, the shield deals <color=red>{attackDamage}</color>
+    damage when thrown and <color=green>reaches {attackRange}</color>. You can throw
+    it at a rate of <color=#0022ff>{attackSpeed}</color> per second.
+
+    
+
+    When
+    thrown, the shield ricochets between enemies, granting up to <color=green>{reboundsBonus}</color>
+    extra bounces.'
   attackDamage: 13
   attackSpeed: 0.75
+  attackRange: 17
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
-  attackRange: 17
+  projectileParent: {fileID: 0}
   projectileSpeed: 15
   projectilePrefab: {fileID: 1488927089643814748, guid: 6836df43dace10e4794cd07009456d10, type: 3}
+  reboundsBonus: 0

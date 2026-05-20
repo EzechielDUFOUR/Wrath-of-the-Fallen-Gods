@@ -13,13 +13,21 @@ MonoBehaviour:
   m_Name: FireStaff
   m_EditorClassIdentifier: 
   weaponName: FireStaff
+  weaponDescription: 'Channels volatile fire into exploding bolts, <color=red>the
+    staff deals {attackDamage} damage</color>, <color=#0022ff>fires projectiles at
+    {projectileSpeed}</color>, and <color=green>reaches {attackRange}</color>.
+
+    
+
+    Explosive
+    impacts <color=yellow>expand the burn area by {explosionRangeBonus}</color>.'
   attackDamage: 15
   attackSpeed: 0.75
+  attackRange: 17
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
   projectileParent: {fileID: 0}
-  attackRange: 17
   projectileSpeed: 15
   projectilePrefab: {fileID: 1488927089643814748, guid: fd1d655f5ef1a734fb89c8cdecc05ceb, type: 3}
   explosionRangeBonus: 0

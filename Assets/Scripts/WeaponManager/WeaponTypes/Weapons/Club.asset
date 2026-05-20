@@ -13,11 +13,21 @@ MonoBehaviour:
   m_Name: Club
   m_EditorClassIdentifier: 
   weaponName: Club
+  weaponDescription: 'A heavy bludgeon for crushing blows, <color=red>it deals {attackDamage}
+    damage</color> with <color=#0022ff>a measured {attackSpeed}</color> and <color=green>hits
+    within {attackRange}</color>.
+
+    
+
+    Powerful impacts stagger and slow
+    enemies, <color=yellow>reducing their movement by {slowingBonus}</color>.'
   attackDamage: 20
   attackSpeed: 1
+  attackRange: 10
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
-  attackRange: 10
+  projectileParent: {fileID: 0}
   projectileSpeed: 5
   projectilePrefab: {fileID: 13615541723995408, guid: 569aa5ca4f80288448f3ef6c83748379, type: 3}
+  slowingBonus: 0

@@ -13,13 +13,22 @@ MonoBehaviour:
   m_Name: Sword
   m_EditorClassIdentifier: 
   weaponName: Sword
+  weaponDescription: 'Forged for swift, precise strikes, <color=red>it deals {attackDamage}
+    base damage</color> <color=#0022ff>with a quick {attackSpeed} cadence</color>
+    and a <color=green>reach of {attackRange}</color>.
+
+    
+
+    Each slash rends
+    flesh, leaving a lingering wound that <color=yellow>deals additional damage over
+    time equal to {bleedingBonus}</color>.'
   attackDamage: 20
   attackSpeed: 1
+  attackRange: 10
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
   projectileParent: {fileID: 0}
-  attackRange: 10
   projectileSpeed: 15
   projectilePrefab: {fileID: 134114357774730876, guid: e084d42eda7923a409f7b72dce490848, type: 3}
   bleedingBonus: 0

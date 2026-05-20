@@ -44,5 +44,6 @@ public class SelectionButton : MonoBehaviour
 
         var cameraController = mainCamera.GetComponent<CameraController>();
         cameraController.MoveCamera(cameraController.targetPosition);
+        weaponSelector.UpdateCurrentInfo();
     }
 }

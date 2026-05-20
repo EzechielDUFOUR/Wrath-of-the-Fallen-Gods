@@ -3609,6 +3609,7 @@ MonoBehaviour:
   - {fileID: 4260013859816019497, guid: c70a71cd1e924cf469eb8541a45e6fa0, type: 3}
   data: {fileID: 11400000, guid: 79f30641b3954c04c82aa114af7a89a7, type: 2}
   weaponPoser: {fileID: 1815624259}
+  infoText: {fileID: 123817536}
 --- !u!4 &400979306
 Transform:
   m_ObjectHideFlags: 0

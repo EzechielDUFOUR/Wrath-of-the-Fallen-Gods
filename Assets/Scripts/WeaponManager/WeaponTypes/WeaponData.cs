@@ -12,6 +12,9 @@ public enum WeaponType
 public abstract class WeaponData : ScriptableObject
 {
     public string weaponName;
+    [Header("Description")]
+    [TextArea(5, 15)]
+    public string weaponDescription;
     //public WeaponType weaponType;
 
     [Header("Combat")]

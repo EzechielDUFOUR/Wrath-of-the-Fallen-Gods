@@ -13,6 +13,15 @@ MonoBehaviour:
   m_Name: Bow
   m_EditorClassIdentifier: 
   weaponName: Bow
+  weaponDescription: 'A precision ranged weapon that fires fast arrows, <color=red>each
+    shot deals {attackDamage} damage</color>. <color=#0022ff>Projectiles travel at
+    {projectileSpeed}</color> and <color=green>reach {attackRange}</color>.
+
+    
+
+    Arrows
+    can pierce through multiple targets, <color=yellow>passing through up to {piercedBonus}
+    enemies</color>.'
   attackDamage: 15
   attackSpeed: 0.75
   attackRange: 17
