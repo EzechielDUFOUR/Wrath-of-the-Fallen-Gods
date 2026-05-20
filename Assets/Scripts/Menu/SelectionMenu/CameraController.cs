@@ -4,15 +4,10 @@ using UnityEngine.UI;
 
 public class CameraController : MonoBehaviour
 {
-    public Transform targetPosition;
+    public Transform targetPosition, targetUsername;
     [SerializeField] private float duration;
     [SerializeField] private Button prevButton, nextButton, selectButton;
     private bool isAnimating;
-
-    void Update()
-    {
-        
-    }
 
     private void SetButtonsInteractable(bool value)
     {
@@ -27,5 +22,21 @@ public class CameraController : MonoBehaviour
         isAnimating = true;
         SetButtonsInteractable(false);
         transform.DOMove(finalPosition.position, duration).SetEase(Ease.InOutCubic).OnComplete(() => {SetButtonsInteractable(true); isAnimating = false;});
+    }
+
+    public void MoveCameraForUsernameInput(Transform finalPosition)
+    {
+        if(isAnimating) return;
+        isAnimating = true;
+        SetButtonsInteractable(false);
+        
+        Sequence seq = DOTween.Sequence();
+        seq.Append(transform.DOMove(finalPosition.position, duration).SetEase(Ease.InOutCubic));
+        seq.Join(transform.DORotate(finalPosition.eulerAngles, duration).SetEase(Ease.InOutCubic));
+        seq.OnComplete(() =>
+        {
+            SetButtonsInteractable(true);
+            isAnimating = false;
+        });
     }
 }
