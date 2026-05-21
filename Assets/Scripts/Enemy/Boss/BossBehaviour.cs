@@ -26,6 +26,7 @@ public class BossBehaviour : MonoBehaviour
     private Coroutine slowingRoutine;
     private PlayerSetup player;
     private bool isAttacking = false;
+    private bool isUsingAttack = false;
     private List<BossAttack> bossAttacks;
     private BossAttack currentAttack;
 
@@ -84,9 +85,12 @@ public class BossBehaviour : MonoBehaviour
 
     public void InstantiateAttack()
     {
-        Debug.Log("InstantiateAttack");
-        SetStun(true);
-        StartCoroutine(currentAttack.UseAttack(this));
+        if (!isUsingAttack){
+            Debug.Log("InstantiateAttack");
+            isUsingAttack = true;
+            SetStun(true);
+            StartCoroutine(currentAttack.UseAttack(this));
+        }
     }
 
     public void ResetAttack()
@@ -94,6 +98,7 @@ public class BossBehaviour : MonoBehaviour
         Debug.Log("ResetAttack");
         SetStun(false);
         isAttacking = false;
+        isUsingAttack = false;
         attackTimer = 0f;
         attackCooldown = Random.Range(minAttackCooldown, maxAttackCooldown + 1);
     }

@@ -191,6 +191,37 @@ Transform:
   - {fileID: 3484534226284095347}
   m_Father: {fileID: 6486335127184220198}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &806501740902700004
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8103649427430773442}
+  m_Layer: 3
+  m_Name: BloodLaserAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8103649427430773442
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 806501740902700004}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.03, y: 1.186, z: 1.288}
+  m_LocalScale: {x: 0.5000001, y: 0.5000001, z: 0.5000001}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4552437513185076130}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &965071219331768627
 GameObject:
   m_ObjectHideFlags: 0
@@ -1463,6 +1494,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4232793326251660116}
   - component: {fileID: 3595327583450673993}
+  - component: {fileID: 7231149138548991810}
   m_Layer: 3
   m_Name: perso.005
   m_TagString: Untagged
@@ -1565,6 +1597,28 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.019662917, y: 0.37306753, z: -0.010427088}
     m_Extent: {x: 1.1674967, y: 0.3624551, z: 0.22567517}
   m_DirtyAABB: 0
+--- !u!95 &7231149138548991810
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5635066760664200567}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 03441ede398ea6749ba1928b3ad52f4f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &5724306527155839679
 GameObject:
   m_ObjectHideFlags: 0
@@ -2124,6 +2178,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5184300360824812744}
+  - {fileID: 8103649427430773442}
   - {fileID: 4916526552090589189}
   - {fileID: 287447139588149688}
   - {fileID: 323142238273106644}
@@ -2205,6 +2260,7 @@ MonoBehaviour:
   indicatorParent: {fileID: 0}
   bossBarPrefab: {fileID: 4923423883509360010, guid: f3c2bbfcc57890f4da736424a850df5e, type: 3}
   bossBarParent: {fileID: 0}
+  bossDefeatFade: {fileID: 0}
   deathDissolveRate: 0.0125
   deathRefreshRate: 0.025
   targetCollider: {fileID: 6455338879151990496}
@@ -2223,6 +2279,7 @@ MonoBehaviour:
   isStunned: 0
   bossData: {fileID: 11400000, guid: 30142502aabc88a4ab83ee5bde76a078, type: 2}
   _animator: {fileID: 2979595906217786394}
+  instantiateDelay: 0.5
   obstacle:
     serializedVersion: 2
     m_Bits: 640
