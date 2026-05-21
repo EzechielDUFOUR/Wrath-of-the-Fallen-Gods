@@ -46,6 +46,7 @@ public class StatsMenu : MonoBehaviour
         {
             statsPanel.SetActive(true);
             UpdateStatsUI();
+            if (QuestManager.Instance != null) QuestManager.Instance.OnStatsViewed();
             if (MiniMapScript != null) 
             {
                 MiniMapScript.SetTabZoom(true);
