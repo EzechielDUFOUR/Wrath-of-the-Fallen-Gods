@@ -8297,9 +8297,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e31862a39254c324fa42c2a93925154e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerrainGeneration
-  xSize: 800
-  zSize: 800
-  edgeMargin: 160
+  xSize: 1000
+  zSize: 1000
+  edgeMargin: 235
   noiseScale: 0.03
   heightMultiplier: 150
   islandThreshold: 0.03
