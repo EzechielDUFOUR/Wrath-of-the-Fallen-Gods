@@ -23,6 +23,7 @@ public class MinimapFollow : MonoBehaviour
     private Transform mainCameraTransform;
     
     private Camera minimapCam;
+    private float currentZoomMultiplier = 1f;
 
     void Awake()
     {
@@ -38,6 +39,7 @@ public class MinimapFollow : MonoBehaviour
         if (minimapCam == null) minimapCam = GetComponent<Camera>();
        
         minimapCam.orthographicSize = isTabPressed ? tabSize : normalSize;
+        UpdateAllIconsScale();
        
     }
 
@@ -52,6 +54,41 @@ public class MinimapFollow : MonoBehaviour
             CreatePlayerIcon();
         }
     }
+    
+    
+   public void UpdateAllIconsScale()
+    {
+        if (minimapCam == null) minimapCam = GetComponent<Camera>();
+        float newZoomMultiplier = minimapCam.orthographicSize / normalSize; 
+        if (playerIconTransform != null)
+        {
+            playerIconTransform.localScale = Vector3.one * (iconScale * newZoomMultiplier);
+        }
+
+        int minimapLayer = LayerMask.NameToLayer("MiniMapONLY");
+        if (minimapLayer == -1) return; 
+
+        SpriteRenderer[] allSprites = FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None);
+
+        foreach (SpriteRenderer sr in allSprites)
+        {
+            if (sr.gameObject.layer == minimapLayer && sr.transform != playerIconTransform)
+            {
+                Vector3 currentScale = sr.transform.localScale;
+                float baseScaleX = currentScale.x / currentZoomMultiplier;
+                float baseScaleY = currentScale.y / currentZoomMultiplier;
+                float baseScaleZ = currentScale.z / currentZoomMultiplier;
+
+                sr.transform.localScale = new Vector3(
+                    baseScaleX * newZoomMultiplier,
+                    baseScaleY * newZoomMultiplier,
+                    baseScaleZ * newZoomMultiplier
+                );
+            }
+        }
+        currentZoomMultiplier = newZoomMultiplier;
+    }
+
 
     void CreatePlayerIcon()
     {
