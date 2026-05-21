@@ -3899,17 +3899,17 @@ MonoBehaviour:
   duration: 1
   luck: 1
   dodgeProbablity: 1
-  coefMoveSpeed: 3
-  coefHealth: 20
+  coefMoveSpeed: 1
+  coefHealth: 1
   coefRegeneration: 0.01
   coefCritRate: 0
   coefCritDamage: 1.2
   coefAmount: 1
-  coefArmor: 1
+  coefArmor: 0
   coefLuck: 1
   coefDodge: 0
   coefDamage: 1
-  coefAttackSpeed: 0
+  coefAttackSpeed: 1
   coefProjectileSpeed: 1
   coefAttackRange: 1
   coefDuration: 1
