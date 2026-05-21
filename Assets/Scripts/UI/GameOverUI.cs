@@ -180,17 +180,10 @@ public class GameOverUI : MonoBehaviour
 
     private void SetAlpha(float alpha)
     {
-        if (fadeImage == null)
-        {
-            return;
-        }
-
-        Color color = fadeImage.color;
-        color.r = 0f;
-        color.g = 0f;
-        color.b = 0f;
-        color.a = alpha;
-        fadeImage.color = color;
+        if (fadeImage == null) return;
+        Color c = fadeImage.color;
+        c.a = alpha;
+        fadeImage.color = c;
     }
 
     public void RestartGame()
