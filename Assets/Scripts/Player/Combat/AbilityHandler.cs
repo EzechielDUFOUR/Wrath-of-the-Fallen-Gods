@@ -26,6 +26,7 @@ public class AbilityHandler : MonoBehaviour
             if(ability1 != null && !ability1Active && timer1 >= ability1.cooldown / PlayerData.Instance.coefDuration)
             {
                 StartCoroutine(RunAbility(ability1, 1));
+                if (QuestManager.Instance != null) QuestManager.Instance.OnAbilityUsed();
             }
         }
 
@@ -34,6 +35,7 @@ public class AbilityHandler : MonoBehaviour
             if(ability2 != null && !ability2Active && timer2 >= ability2.cooldown / PlayerData.Instance.coefDuration)
             {
                 StartCoroutine(RunAbility(ability2, 2));
+                if (QuestManager.Instance != null) QuestManager.Instance.OnAbilityUsed();
             }
         }
     }
