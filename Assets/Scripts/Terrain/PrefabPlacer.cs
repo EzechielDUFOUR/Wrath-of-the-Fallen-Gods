@@ -58,19 +58,22 @@ public class PrefabPlacer : MonoBehaviour
     [SerializeField] private List<PrefabEntry> prefabEntries = new List<PrefabEntry>();
     public Action OnPlayerSpawned;
 
-    private List<Vector3> allPlacedPositions = new List<Vector3>();
+    // --- OPTIMISATION : Remplacement de la liste lourde par un dictionnaire de coordonnées de grille ---
+    private Dictionary<Vector2Int, Vector3> gridOccupiedPositions = new Dictionary<Vector2Int, Vector3>();
+    private float gridCellSize = 3f; 
 
     void OnEnable() { if (terrainGenerator != null) terrainGenerator.OnIslandGenerated += OnIslandReady; }
     void OnDisable() { if (terrainGenerator != null) terrainGenerator.OnIslandGenerated -= OnIslandReady; }
-    void Awake() {GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);}
+    void Awake() { GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay); }
     void OnIslandReady() { StartCoroutine(PlacementRoutine()); }
 
     IEnumerator PlacementRoutine()
     {
-        yield return new WaitForEndOfFrame();
+        // On attend un tout petit peu pour s'assurer que la géométrie du terrain est physiquement présente pour les Raycasts
+        yield return new WaitForSeconds(0.1f);
 
         // Nettoyage
-        allPlacedPositions.Clear();
+        gridOccupiedPositions.Clear();
         foreach (var e in prefabEntries) e.internalPlacedPositions.Clear();
         foreach (Transform child in transform) Destroy(child.gameObject);
 
@@ -82,7 +85,6 @@ public class PrefabPlacer : MonoBehaviour
 
             if (entry.isStatue)
             {
-                // 1. Filtrer toutes les statues qui ne sont pas de la divinité principale
                 List<GameObject> validStatues = new List<GameObject>();
                 var mainDivName = DivinityManager.Instance.mainDivinity.divinityName;
 
@@ -94,17 +96,12 @@ public class PrefabPlacer : MonoBehaviour
                     }
                 }
 
-                // 2. Mélanger la liste filtrée pour en prendre 3 au hasard
                 Shuffle(validStatues);
 
-                // 3. Placer les 3 premières (ou moins si on en n'a pas assez)
                 int statuesToPlace = Mathf.Min(3, validStatues.Count);
                 for (int i = 0; i < statuesToPlace; i++)
                 {
-                    // On assigne temporairement le préfab à l'entrée pour utiliser PlaceEntry
                     entry.Prefabs = new List<GameObject> { validStatues[i] };
-                    
-                    // On force le compte à 1 pour chaque statue individuelle
                     entry.countMin = 2;
                     entry.countMax = 2;
                     
@@ -125,7 +122,6 @@ public class PrefabPlacer : MonoBehaviour
 
             List<Vector2> points = GeneratePoissonPoints(terrainGenerator.XSize, terrainGenerator.ZSize, entry.minDistIntra);
             
-            // Calcul du nombre de points à utiliser
             int desiredTotal = entry.mode == PlacementMode.Count 
                 ? UnityEngine.Random.Range(entry.countMin, entry.countMax + 1) 
                 : Mathf.RoundToInt(points.Count * (entry.percentage / 100f));
@@ -146,14 +142,25 @@ public class PrefabPlacer : MonoBehaviour
 
             for (int i = 0; i < pointsToTake; i++)
                 mixedPool.Add(new CandidatePoint { pos = points[i], config = entry });
+            
+            // Pour éviter de bloquer le jeu si tu as énormément d'entrées différentes
+            yield return null;
         }
 
         Shuffle(mixedPool);
 
+        // Pour éviter un énorme pic de lag sur les gros nombres (comme 3000 cailloux)
+        // On traite par paquets et on coupe avec un yield si ça prend trop de temps
+        int counter = 0;
         foreach (var candidate in mixedPool)
         {
             TryPlaceObject(candidate.config, candidate.pos);
+            
+            counter++;
+            if (counter % 500 == 0) // Toutes les 500 tentatives, on laisse Unity respirer une image
+                yield return null;
         }
+
         SpawnPlayerFromPoisson();
         yield return null;
     }
@@ -173,14 +180,6 @@ public class PrefabPlacer : MonoBehaviour
             Vector3 origin = terrainGenerator.transform.position + new Vector3(p.x, 500f, p.y);
             if (!Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 1000f, groundMask))
                 continue;
-
-            // Optionnel : eviter les objets deja places
-            // bool tooClose = false;
-            // foreach (var pos in allPlacedPositions)
-            // {
-            //     if (Vector3.Distance(pos, hit.point) < 3f) { tooClose = true; break; }
-            // }
-            // if (tooClose) continue;
 
             GameObject playerGO = Instantiate(playerPrefab, hit.point, Quaternion.identity);
             playerGO.name = "Player";
@@ -227,10 +226,7 @@ public class PrefabPlacer : MonoBehaviour
                 finalPt += new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * dist;
             }
 
-            // Vérification terre
             if (terrainGenerator.GetIslandMaskPublic(Mathf.RoundToInt(finalPt.x), Mathf.RoundToInt(finalPt.y)) < 0.05f) continue;
-
-            // Vérification distance du bord
             if (IsTooCloseToBorder(finalPt, entry.minDistanceFromBorder)) continue;
 
             Vector3 tPos = terrainGenerator.transform.position;
@@ -238,7 +234,6 @@ public class PrefabPlacer : MonoBehaviour
 
             if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, 1000f, groundMask))
             {
-                // Pour les membres d'un même pack, on tolère une distance très faible entre eux
                 float currentIntra = i > 0 ? 0.3f : entry.minDistIntra;
 
                 if (IsPositionInvalid(hit.point, entry, currentIntra)) continue;
@@ -247,7 +242,10 @@ public class PrefabPlacer : MonoBehaviour
                 atLeastOnePlaced = true;
                 
                 entry.internalPlacedPositions.Add(hit.point);
-                allPlacedPositions.Add(hit.point);
+                
+                // --- OPTIMISATION : On enregistre dans notre dictionnaire de grille ---
+                Vector2Int gridPos = new Vector2Int(Mathf.FloorToInt(hit.point.x / gridCellSize), Mathf.FloorToInt(hit.point.z / gridCellSize));
+                gridOccupiedPositions[gridPos] = hit.point;
             }
         }
         return atLeastOnePlaced;
@@ -255,107 +253,105 @@ public class PrefabPlacer : MonoBehaviour
 
     bool IsPositionInvalid(Vector3 targetPos, PrefabEntry entry, float intraDist)
     {
+        // On garde ton check intra-groupe d'origine qui est rapide
         foreach (Vector3 pos in entry.internalPlacedPositions)
             if (Vector3.Distance(targetPos, pos) < intraDist) return true;
 
-        foreach (Vector3 pos in allPlacedPositions)
+        // --- OPTIMISATION CHIRURGICALE ---
+        // Au lieu de boucler sur TOUS les objets du jeu, on regarde juste la cellule courante de la grille et ses voisines.
+        int centerCellX = Mathf.FloorToInt(targetPos.x / gridCellSize);
+        int centerCellY = Mathf.FloorToInt(targetPos.z / gridCellSize);
+
+        for (int x = -1; x <= 1; x++)
         {
-            if (entry.internalPlacedPositions.Contains(pos)) continue;
-            if (Vector3.Distance(targetPos, pos) < entry.minDistInter) return true;
+            for (int y = -1; y <= 1; y++)
+            {
+                Vector2Int neighborCell = new Vector2Int(centerCellX + x, centerCellY + y);
+                if (gridOccupiedPositions.TryGetValue(neighborCell, out Vector3 otherPos))
+                {
+                    // Si on teste un objet du même type qui est géré par l'intraDist au-dessus, on ignore
+                    if (entry.internalPlacedPositions.Contains(otherPos)) continue;
+
+                    if (Vector3.Distance(targetPos, otherPos) < entry.minDistInter) 
+                        return true;
+                }
+            }
         }
         return false;
     }
 
     bool IsTooCloseToBorder(Vector2 point, float borderDistance)
     {
-        // nb de directions checkées par l'algo
         int checks = 16;
-
         for (int i = 0; i < checks; i++)
         {
             float angle = (Mathf.PI * 2f / checks) * i;
-
-            // direction circulaire
             Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
-
-            // Point testé autour du point central
             Vector2 checkPoint = point + dir * borderDistance;
 
-            // Hors map = considéré comme dans le vide 
             if (checkPoint.x < 0 || checkPoint.x >= terrainGenerator.XSize || checkPoint.y < 0 || checkPoint.y >= terrainGenerator.ZSize)
-            {
                 return true;
-            }
 
-            // Si le mask est faible alors ça veut dire qu'on est proche du bord
             if (terrainGenerator.GetIslandMaskPublic(Mathf.RoundToInt(checkPoint.x), Mathf.RoundToInt(checkPoint.y)) < 0.05f)
-            {
                 return true;
-            }
         }
-
         return false;
     }
 
     void SpawnPrefab(PrefabEntry entry, RaycastHit hit)
-{
-    GameObject prefab = GetRandomValidPrefab(entry);
-    if (prefab == null) return;
-    
-    Vector3 spawnPos = hit.point + Vector3.up * entry.yOffset;
-    
-    Quaternion spawnRot = entry.alignToNormal
-        ? Quaternion.FromToRotation(Vector3.up, hit.normal) * prefab.transform.rotation
-        : prefab.transform.rotation;
-    spawnRot *= Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
-
-    GameObject go = Instantiate(prefab, spawnPos, spawnRot, entry.parent != null ? entry.parent : transform);
-
-    
-    Sprite iconToUse = entry.minimapIcon; 
-
-    // Si c'est une statue, on va chercher le logo spécifique à sa divinité
-    Statue statueComponent = go.GetComponent<Statue>();
-    if (statueComponent != null)
     {
-        var data = DivinityManager.Instance.GetDivinityData(statueComponent.divinity);
-        if (data != null && data.divinityLogo != null)
+        GameObject prefab = GetRandomValidPrefab(entry);
+        if (prefab == null) return;
+        
+        Vector3 spawnPos = hit.point + Vector3.up * entry.yOffset;
+        
+        Quaternion spawnRot = entry.alignToNormal
+            ? Quaternion.FromToRotation(Vector3.up, hit.normal) * prefab.transform.rotation
+            : prefab.transform.rotation;
+        spawnRot *= Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
+
+        GameObject go = Instantiate(prefab, spawnPos, spawnRot, entry.parent != null ? entry.parent : transform);
+
+        Sprite iconToUse = entry.minimapIcon; 
+
+        Statue statueComponent = go.GetComponent<Statue>();
+        if (statueComponent != null)
         {
-            iconToUse = data.divinityLogo;
+            var data = DivinityManager.Instance.GetDivinityData(statueComponent.divinity);
+            if (data != null && data.divinityLogo != null)
+            {
+                iconToUse = data.divinityLogo;
+            }
         }
-    }
-    if (iconToUse != null)
-    {
-        GameObject iconObj = new GameObject("MinimapIcon");
-        iconObj.transform.SetParent(go.transform);
-        iconObj.transform.localPosition = new Vector3(0, 20, 0); 
-        iconObj.transform.rotation = Quaternion.Euler(90, 0, 0); 
-        float finalSpawnScale = entry.iconScale * entry.iconScaleMultiplier;
+        if (iconToUse != null)
+        {
+            GameObject iconObj = new GameObject("MinimapIcon");
+            iconObj.transform.SetParent(go.transform);
+            iconObj.transform.localPosition = new Vector3(0, 20, 0); 
+            iconObj.transform.rotation = Quaternion.Euler(90, 0, 0); 
+            float finalSpawnScale = entry.iconScale * entry.iconScaleMultiplier;
+
+            iconObj.transform.localScale = Vector3.one * finalSpawnScale;
+
+            SpriteRenderer sr = iconObj.AddComponent<SpriteRenderer>();
+            sr.sprite = iconToUse;
+            sr.color = entry.iconColor;
+
+            iconObj.layer = LayerMask.NameToLayer("MiniMapONLY");
+        }
+
+        go.transform.localScale = new Vector3(
+            UnityEngine.Random.Range(entry.minScale.x, entry.maxScale.x),
+            UnityEngine.Random.Range(entry.minScale.y, entry.maxScale.y),
+            UnityEngine.Random.Range(entry.minScale.z, entry.maxScale.z)
+        );
+
+        SpawnContext context = (entry.parent != null) 
+            ? entry.parent.GetComponentInParent<SpawnContext>() 
+            : GetComponentInParent<SpawnContext>();
         
-
-        iconObj.transform.localScale = Vector3.one * finalSpawnScale;
-
-        SpriteRenderer sr = iconObj.AddComponent<SpriteRenderer>();
-        sr.sprite = iconToUse;
-        sr.color = entry.iconColor;
-
-        
-
-        iconObj.layer = LayerMask.NameToLayer("MiniMapONLY");
+        if (context != null) SpawnContextInjector.Inject(go, context);
     }
-
-    go.transform.localScale = new Vector3(
-        UnityEngine.Random.Range(entry.minScale.x, entry.maxScale.x),
-        UnityEngine.Random.Range(entry.minScale.y, entry.maxScale.y),
-        UnityEngine.Random.Range(entry.minScale.z, entry.maxScale.z)
-    );
-
-    SpawnContext context = (entry.parent != null) 
-        ? entry.parent.GetComponentInParent<SpawnContext>() 
-        : GetComponentInParent<SpawnContext>();
-    
-    if (context != null) SpawnContextInjector.Inject(go, context);
-}
 
     GameObject GetRandomValidPrefab(PrefabEntry entry)
     {
@@ -381,7 +377,6 @@ public class PrefabPlacer : MonoBehaviour
         List<Vector2> points = new List<Vector2>();
         List<Vector2> active = new List<Vector2>();
 
-        // Augmentation des points de départ pour éviter l'effet "milieu de map"
         for (int i = 0; i < 100; i++)
         {
             Vector2 p = new Vector2(UnityEngine.Random.Range(0f, width), UnityEngine.Random.Range(0f, height));
@@ -434,7 +429,7 @@ public class PrefabPlacer : MonoBehaviour
         int gx = (int)(candidate.x / cellSize);
         int gy = (int)(candidate.y / cellSize);
         for (int x = Mathf.Max(0, gx - 2); x <= Mathf.Min(gx + 2, gridW - 1); x++)
-            for (int y = Mathf.Max(0, gy - 2); y <= Mathf.Min(gy + 2, gridH - 1); y++)
+            for (int y = Mathf.Max(0, gy - 2); y <= Mathf.Min(gridH - 1, gy + 2); y++)
                 if (grid[x, y] != -1 && Vector2.Distance(candidate, points[grid[x, y]]) < minDist) return false;
         return true;
     }
