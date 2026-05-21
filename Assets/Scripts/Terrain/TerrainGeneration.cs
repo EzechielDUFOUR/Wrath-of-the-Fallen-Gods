@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using System.Collections.Generic;
 
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer), typeof(MeshCollider))]
 public class TerrainGeneration : MonoBehaviour
@@ -20,10 +21,19 @@ public class TerrainGeneration : MonoBehaviour
     [SerializeField] int islandCount = 5;
     [SerializeField] float islandRadius = 50f;
 
+    [Header("Shore Smoothing")]
+    [SerializeField] float shoreFade = 0.03f; // largeur de transition (utilisé pour atténuer le bottom)
+
+    [Header("Normal Smoothing")]
+    [SerializeField] float normalStrength = 2f; // Conservé mais non utilisé directement ici
+
     private Vector2[] islandCenters;
 
     [Header("Connections and distances")]
     [SerializeField] float minDistanceBetweenIslands = 60f;
+
+    [Header("Pruning")]
+    [SerializeField] int minIslandCellSize = 60; // non utilisé ici (optionnel pour post-traitement)
 
     public Action OnIslandGenerated;
     public int XSize => xSize;
@@ -86,171 +96,396 @@ public class TerrainGeneration : MonoBehaviour
             amplitude *= 0.5f;
         }
 
-        return total; 
+        return total;
     }
 
     void GenerateIsland()
     {
+        // basic sizes
         vertCount = (xSize + 1) * (zSize + 1);
 
-        Vector3[] vertices = new Vector3[vertCount * 2];
-        System.Collections.Generic.List<int> triangles = new System.Collections.Generic.List<int>();
+        // 1) pré-calcul du mask par sommet
+        float[,] vertexMask = new float[xSize + 1, zSize + 1];
+        for (int zz = 0; zz <= zSize; zz++)
+            for (int xx = 0; xx <= xSize; xx++)
+                vertexMask[xx, zz] = GetIslandMask(xx, zz);
 
-        int i = 0;
-        for (int z = 0; z <= zSize; z++)
+        // Optionnel : léger blur pour enlever le "bruit" du mask (décommente si besoin)
+        // vertexMask = SmoothMask(vertexMask, xSize + 1, zSize + 1, 1);
+
+        // 2) structures de cache pour récupérer/partager les vertices d'arêtes et de coins
+        int[,] horizEdgeIdx = new int[xSize, zSize + 1]; // edge entre (x,z) et (x+1,z)
+        int[,] vertEdgeIdx = new int[xSize + 1, zSize];  // edge entre (x,z) et (x,z+1)
+        int[,] cornerIdx = new int[xSize + 1, zSize + 1];
+
+        for (int a = 0; a < xSize; a++)
+            for (int b = 0; b < zSize + 1; b++)
+                horizEdgeIdx[a, b] = -1;
+        for (int a = 0; a < xSize + 1; a++)
+            for (int b = 0; b < zSize; b++)
+                vertEdgeIdx[a, b] = -1;
+        for (int a = 0; a <= xSize; a++)
+            for (int b = 0; b <= zSize; b++)
+                cornerIdx[a, b] = -1;
+
+        List<Vector3> topVerts = new List<Vector3>();
+        List<int> topTris = new List<int>();
+
+        // helpers locaux
+        int GetCornerIdx(int cx, int cz)
         {
-            for (int x = 0; x <= xSize; x++)
+            int id = cornerIdx[cx, cz];
+            if (id != -1) return id;
+            id = topVerts.Count;
+            topVerts.Add(new Vector3(cx, 0f, cz));
+            cornerIdx[cx, cz] = id;
+            return id;
+        }
+
+        int GetHorizEdgeIdx(int ex, int ez)
+        {
+            // edge between (ex,ez) and (ex+1, ez)
+            int id = horizEdgeIdx[ex, ez];
+            if (id != -1) return id;
+            float mA = vertexMask[ex, ez];
+            float mB = vertexMask[ex + 1, ez];
+            float denom = mB - mA;
+            float t = Mathf.Approximately(denom, 0f) ? 0.5f : Mathf.Clamp01((islandThreshold - mA) / denom);
+            Vector3 p = new Vector3(ex + t, 0f, ez);
+            id = topVerts.Count;
+            topVerts.Add(p);
+            horizEdgeIdx[ex, ez] = id;
+            return id;
+        }
+
+        int GetVertEdgeIdx(int ex, int ez)
+        {
+            // edge between (ex,ez) and (ex,ez+1)
+            int id = vertEdgeIdx[ex, ez];
+            if (id != -1) return id;
+            float mA = vertexMask[ex, ez];
+            float mB = vertexMask[ex, ez + 1];
+            float denom = mB - mA;
+            float t = Mathf.Approximately(denom, 0f) ? 0.5f : Mathf.Clamp01((islandThreshold - mA) / denom);
+            Vector3 p = new Vector3(ex, 0f, ez + t);
+            id = topVerts.Count;
+            topVerts.Add(p);
+            vertEdgeIdx[ex, ez] = id;
+            return id;
+        }
+
+        void AddTopTriangle(List<int> tris, List<Vector3> verts, int a, int b, int c)
+        {
+            // assure orientation ascendante en Y (CCW vu de dessus)
+            Vector3 va = verts[a], vb = verts[b], vc = verts[c];
+            Vector3 cross = Vector3.Cross(vb - va, vc - va);
+            if (cross.y < 0f)
             {
-                float mask = GetIslandMask(x, z);
-                float noise = FractalNoise(x, z);
-
-                float bottomY = -mask * noise * heightMultiplier;
-                float topY = mask > islandThreshold ? 0f : 0f;
-
-                vertices[i] = new Vector3(x, topY, z);
-                vertices[i + vertCount] = new Vector3(x, bottomY, z);
-
-                i++;
+                tris.Add(a); tris.Add(c); tris.Add(b);
+            }
+            else
+            {
+                tris.Add(a); tris.Add(b); tris.Add(c);
             }
         }
 
-        // face supérieure
+        // PRE-CREATION FORCÉE : créer tous les coins et intersections pour garantir indices partagés
+        for (int zz = 0; zz <= zSize; zz++)
+        {
+            for (int xx = 0; xx <= xSize; xx++)
+                GetCornerIdx(xx, zz);
+        }
+
+        for (int zz = 0; zz <= zSize; zz++)
+        {
+            for (int xx = 0; xx < xSize; xx++)
+                GetHorizEdgeIdx(xx, zz);
+        }
+
+        for (int zz = 0; zz < zSize; zz++)
+        {
+            for (int xx = 0; xx <= xSize; xx++)
+                GetVertEdgeIdx(xx, zz);
+        }
+
+        // 3) pour chaque cellule, extraire le polygone intérieur (marching squares)
         for (int z = 0; z < zSize; z++)
         {
             for (int x = 0; x < xSize; x++)
             {
-                int v = z * (xSize + 1) + x;
+                float m0 = vertexMask[x, z];
+                float m1 = vertexMask[x + 1, z];
+                float m2 = vertexMask[x + 1, z + 1];
+                float m3 = vertexMask[x, z + 1];
 
-                float m1 = GetIslandMask(x, z);
-                float m2 = GetIslandMask(x + 1, z);
-                float m3 = GetIslandMask(x, z + 1);
-                float m4 = GetIslandMask(x + 1, z + 1);
+                bool i0 = m0 >= islandThreshold;
+                bool i1 = m1 >= islandThreshold;
+                bool i2 = m2 >= islandThreshold;
+                bool i3 = m3 >= islandThreshold;
 
-                if (m1 < islandThreshold && m2 < islandThreshold && m3 < islandThreshold && m4 < islandThreshold)
+                int caseIndex = (i0 ? 1 : 0) | (i1 ? 2 : 0) | (i2 ? 4 : 0) | (i3 ? 8 : 0);
+                if (caseIndex == 0) continue; // rien
+
+                if (caseIndex == 15)
+                {
+                    // toute la cellule = land -> deux triangles
+                    int c0 = GetCornerIdx(x, z);
+                    int c1 = GetCornerIdx(x + 1, z);
+                    int c2 = GetCornerIdx(x + 1, z + 1);
+                    int c3 = GetCornerIdx(x, z + 1);
+                    AddTopTriangle(topTris, topVerts, c0, c1, c2);
+                    AddTopTriangle(topTris, topVerts, c0, c2, c3);
                     continue;
+                }
 
-                triangles.Add(v);
-                triangles.Add(v + xSize + 1);
-                triangles.Add(v + 1);
+                // cas ambigus diagonaux (5 et 10)
+                if (caseIndex == 5 || caseIndex == 10)
+                {
+                    float centerVal = (m0 + m1 + m2 + m3) * 0.25f;
+                    if (centerVal >= islandThreshold)
+                    {
+                        // remplir le quad des intersections e0,e1,e2,e3
+                        int e0 = GetHorizEdgeIdx(x, z);
+                        int e1 = GetVertEdgeIdx(x + 1, z);
+                        int e2 = GetHorizEdgeIdx(x, z + 1);
+                        int e3 = GetVertEdgeIdx(x, z);
+                        int[] poly = new int[] { e0, e1, e2, e3 };
+                        for (int k = 1; k < poly.Length - 1; k++)
+                            AddTopTriangle(topTris, topVerts, poly[0], poly[k], poly[k + 1]);
+                    }
+                    else
+                    {
+                        // deux triangles autour des coins 'inside'
+                        if (caseIndex == 5) // c0 & c2 inside
+                        {
+                            int c0 = GetCornerIdx(x, z);
+                            int e0 = GetHorizEdgeIdx(x, z);
+                            int e3 = GetVertEdgeIdx(x, z);
+                            AddTopTriangle(topTris, topVerts, c0, e0, e3);
 
-                triangles.Add(v + 1);
-                triangles.Add(v + xSize + 1);
-                triangles.Add(v + xSize + 2);
-            }
-        }
+                            int c2 = GetCornerIdx(x + 1, z + 1);
+                            int e2 = GetHorizEdgeIdx(x, z + 1);
+                            int e1 = GetVertEdgeIdx(x + 1, z);
+                            AddTopTriangle(topTris, topVerts, c2, e2, e1);
+                        }
+                        else // caseIndex == 10 => c1 & c3 inside
+                        {
+                            int c1 = GetCornerIdx(x + 1, z);
+                            int e1 = GetVertEdgeIdx(x + 1, z);
+                            int e0 = GetHorizEdgeIdx(x, z);
+                            AddTopTriangle(topTris, topVerts, c1, e1, e0);
 
-        // bas de l'île
-        for (int z = 0; z < zSize; z++)
-        {
-            for (int x = 0; x < xSize; x++)
-            {
-                int v = z * (xSize + 1) + x;
-
-                float m1 = GetIslandMask(x, z);
-                float m2 = GetIslandMask(x + 1, z);
-                float m3 = GetIslandMask(x, z + 1);
-                float m4 = GetIslandMask(x + 1, z + 1);
-
-                if (m1 < islandThreshold && m2 < islandThreshold && m3 < islandThreshold && m4 < islandThreshold)
+                            int c3 = GetCornerIdx(x, z + 1);
+                            int e3 = GetVertEdgeIdx(x, z);
+                            int e2 = GetHorizEdgeIdx(x, z + 1);
+                            AddTopTriangle(topTris, topVerts, c3, e3, e2);
+                        }
+                    }
                     continue;
+                }
 
-                int vb = v + vertCount;
+                // cas général : construire le polygone (coins intérieurs + intersections)
+                List<int> polyIndices = new List<int>(6);
+                bool[] inside = new bool[] { i0, i1, i2, i3 };
+                for (int corner = 0; corner < 4; corner++)
+                {
+                    int cx = x + (corner == 1 || corner == 2 ? 1 : 0);
+                    int cz = z + (corner >= 2 ? 1 : 0);
+                    if (inside[corner])
+                    {
+                        polyIndices.Add(GetCornerIdx(cx, cz));
+                    }
 
-                triangles.Add(vb);
-                triangles.Add(vb + 1);
-                triangles.Add(vb + xSize + 1);
+                    int next = (corner + 1) % 4;
+                    if (inside[corner] != inside[next])
+                    {
+                        // intersection sur l'arête corner->next
+                        if (corner == 0) // edge bottom between (x,z) -> (x+1,z)
+                            polyIndices.Add(GetHorizEdgeIdx(x, z));
+                        else if (corner == 1) // edge right between (x+1,z)->(x+1,z+1)
+                            polyIndices.Add(GetVertEdgeIdx(x + 1, z));
+                        else if (corner == 2) // edge top between (x+1,z+1)->(x,z+1) -> horizontale à z+1 (x->x+1 inverse)
+                            polyIndices.Add(GetHorizEdgeIdx(x, z + 1));
+                        else // corner == 3 -> left edge between (x,z+1) -> (x,z)
+                            polyIndices.Add(GetVertEdgeIdx(x, z));
+                    }
+                }
 
-                triangles.Add(vb + 1);
-                triangles.Add(vb + xSize + 2);
-                triangles.Add(vb + xSize + 1);
+                // triangulation par fan depuis le premier vertex (suffisant ici)
+                if (polyIndices.Count >= 3)
+                {
+                    for (int t = 1; t < polyIndices.Count - 1; t++)
+                        AddTopTriangle(topTris, topVerts, polyIndices[0], polyIndices[t], polyIndices[t + 1]);
+                }
             }
         }
 
-        for (int z = 0; z < zSize; z++)
+        // 4) construire la liste finale de vertices (top + bottom) et UVs
+        List<Vector3> vertices = new List<Vector3>(topVerts);
+        List<Vector2> uvs = new List<Vector2>(topVerts.Count);
+
+        // top UVs
+        foreach (var v in topVerts)
+            uvs.Add(new Vector2(v.x / xSize, v.z / zSize));
+
+        int topCount = topVerts.Count;
+
+        // bottom indices mapping
+        int[] bottomIdx = new int[topCount];
+        for (int i = 0; i < topCount; i++) bottomIdx[i] = -1;
+
+        // 5) ajouter bottom vertices (un par top vertex)
+        for (int i = 0; i < topCount; i++)
         {
-            for (int x = 0; x < xSize; x++)
-            {
-                int v = z * (xSize + 1) + x;
+            Vector3 topPos = topVerts[i];
+            float maskAtPos = SampleMask(vertexMask, topPos.x, topPos.z);
+            float blend = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(islandThreshold - shoreFade, islandThreshold + shoreFade, maskAtPos));
 
-                float m1 = GetIslandMask(x, z);
-                float m2 = GetIslandMask(x + 1, z);
-                float m3 = GetIslandMask(x, z + 1);
-                float m4 = GetIslandMask(x + 1, z + 1);
+            float noise = FractalNoise(topPos.x, topPos.z);
+            float bottomDepth = noise * heightMultiplier * maskAtPos;
+            float bottomY = -bottomDepth * blend;
 
-                bool isLand = (m1 >= islandThreshold || m2 >= islandThreshold || m3 >= islandThreshold || m4 >= islandThreshold);
-
-                if (!isLand) continue;
-
-                // FRONT
-                if (z == 0 || GetIslandMask(x, z - 1) < islandThreshold)
-                    AddSide(triangles, v, v + 1);
-
-                // BACK
-                if (z == zSize - 1 || GetIslandMask(x, z + 2) < islandThreshold)
-                    AddSide(triangles, v + xSize + 1, v + xSize + 2);
-
-                // LEFT
-                if (x == 0 || GetIslandMask(x - 1, z) < islandThreshold)
-                    AddSide(triangles, v, v + xSize + 1);
-
-                // RIGHT
-                if (x == xSize - 1 || GetIslandMask(x + 2, z) < islandThreshold)
-                    AddSide(triangles, v + 1, v + xSize + 2);
-            }
+            Vector3 bottomPos = new Vector3(topPos.x, bottomY, topPos.z);
+            bottomIdx[i] = vertices.Count;
+            vertices.Add(bottomPos);
+            uvs.Add(new Vector2(topPos.x / xSize, topPos.z / zSize));
         }
 
-        Vector2[] uvs = new Vector2[vertices.Length];
+        // 6) triangles : top + bottom (inversés) + sides (bords)
+        List<int> finalTris = new List<int>();
 
-        for (int z = 0; z <= zSize; z++)
+        // top triangles (indices déjà corrects)
+        finalTris.AddRange(topTris);
+
+        // bottom triangles (inverse winding)
+        for (int t = 0; t < topTris.Count; t += 3)
         {
-            for (int x = 0; x <= xSize; x++)
+            int a = topTris[t], b = topTris[t + 1], c = topTris[t + 2];
+            finalTris.Add(bottomIdx[c]);
+            finalTris.Add(bottomIdx[b]);
+            finalTris.Add(bottomIdx[a]);
+        }
+
+        // 7) détecter les arêtes frontières du top mesh (apparaissent une seule fois) et créer les côtés
+        var edgeDict = new Dictionary<long, (int count, int a, int b)>();
+        void AddEdgeForDict(int va, int vb)
+        {
+            int min = Mathf.Min(va, vb);
+            int max = Mathf.Max(va, vb);
+            long key = ((long)min << 32) | (uint)max;
+            if (!edgeDict.TryGetValue(key, out var val))
             {
-                int index = z * (xSize + 1) + x;
-
-                Vector2 uv = new Vector2((float)x / xSize, (float)z / zSize);
-
-                // TOP
-                uvs[index] = uv;
-
-                // BOTTOM
-                uvs[index + vertCount] = uv;
+                edgeDict[key] = (1, va, vb);
+            }
+            else
+            {
+                edgeDict[key] = (val.count + 1, val.a, val.b);
             }
         }
 
+        for (int t = 0; t < topTris.Count; t += 3)
+        {
+            int a = topTris[t], b = topTris[t + 1], c = topTris[t + 2];
+            AddEdgeForDict(a, b);
+            AddEdgeForDict(b, c);
+            AddEdgeForDict(c, a);
+        }
+
+        foreach (var kv in edgeDict)
+        {
+            if (kv.Value.count != 1) continue;
+            int a = kv.Value.a;
+            int b = kv.Value.b;
+            if (a < 0 || b < 0) continue;
+            int ba = bottomIdx[a];
+            int bb = bottomIdx[b];
+            if (ba < 0 || bb < 0) continue;
+
+            // Winding inversé (par rapport à l'état précédent)
+            finalTris.Add(a); finalTris.Add(bb); finalTris.Add(b);
+            finalTris.Add(a); finalTris.Add(ba); finalTris.Add(bb);
+        }
+
+        // 8) assignation au mesh
         mesh.Clear();
-        mesh.vertices = vertices;
-        mesh.triangles = triangles.ToArray();
-        mesh.uv = uvs;
+        var vertsArray = vertices.ToArray();
+        mesh.vertices = vertsArray;
+        mesh.triangles = finalTris.ToArray();
+
+        // recalculer les UVs à partir des positions (couvre top + sides)
+        Vector2[] uvsArray = new Vector2[vertsArray.Length];
+        for (int vi = 0; vi < vertsArray.Length; vi++)
+            uvsArray[vi] = new Vector2(vertsArray[vi].x / (float)xSize, vertsArray[vi].z / (float)zSize);
+
+        mesh.uv = uvsArray;
         mesh.RecalculateNormals();
+        mesh.RecalculateBounds();
 
         GetComponent<MeshCollider>().sharedMesh = mesh;
         Physics.SyncTransforms();
         OnIslandGenerated?.Invoke();
     }
 
-    void AddSide(System.Collections.Generic.List<int> triangles, int topA, int topB)
+    // bilinear sampling du mask (pour positions non-entières)
+    float SampleMask(float[,] mask, float fx, float fz)
     {
-        int bottomA = topA + vertCount;
-        int bottomB = topB + vertCount;
+        // clamp
+        fx = Mathf.Clamp(fx, 0f, xSize);
+        fz = Mathf.Clamp(fz, 0f, zSize);
 
-        // triangle 1
-        triangles.Add(topB);
-        triangles.Add(bottomB);
-        triangles.Add(topA);
+        int ix = Mathf.FloorToInt(fx);
+        int iz = Mathf.FloorToInt(fz);
 
-        // triangle 2
-        triangles.Add(topA);
-        triangles.Add(bottomB);
-        triangles.Add(bottomA);
+        if (ix >= xSize) ix = xSize - 1;
+        if (iz >= zSize) iz = zSize - 1;
+        float sx = fx - ix;
+        float sz = fz - iz;
 
-        // faces doubles pour le culling
-        triangles.Add(bottomB);
-        triangles.Add(topB);
-        triangles.Add(topA);
+        float m00 = mask[ix, iz];
+        float m10 = mask[ix + 1, iz];
+        float m01 = mask[ix, iz + 1];
+        float m11 = mask[ix + 1, iz + 1];
 
-        triangles.Add(bottomA);
-        triangles.Add(bottomB);
-        triangles.Add(topA);
+        float mx0 = Mathf.Lerp(m00, m10, sx);
+        float mx1 = Mathf.Lerp(m01, m11, sx);
+        return Mathf.Lerp(mx0, mx1, sz);
+    }
+
+    // (optionnel) moyenne simple pour lisser le mask
+    float[,] SmoothMask(float[,] mask, int w, int h, int passes)
+    {
+        float[,] cur = mask;
+        float[,] tmp = new float[w, h];
+        int[] dx = new int[] { -1, 0, 1 };
+        int[] dz = new int[] { -1, 0, 1 };
+        for (int p = 0; p < passes; p++)
+        {
+            for (int z = 0; z < h; z++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    float sum = 0f;
+                    int cnt = 0;
+                    foreach (int ox in dx)
+                        foreach (int oz in dz)
+                        {
+                            int nx = x + ox;
+                            int nz = z + oz;
+                            if (nx >= 0 && nx < w && nz >= 0 && nz < h)
+                            {
+                                sum += cur[nx, nz];
+                                cnt++;
+                            }
+                        }
+                    tmp[x, z] = sum / cnt;
+                }
+            }
+            // swap
+            var swap = cur;
+            cur = tmp;
+            tmp = swap;
+        }
+        return cur;
     }
 
     // masque pour donner une forme d'île plus naturelle (multi-îles)
@@ -271,5 +506,28 @@ public class TerrainGeneration : MonoBehaviour
         }
 
         return mask;
+    }
+
+    // ancienne méthode conservée si nécessaire
+    void AddSide(System.Collections.Generic.List<int> triangles, int topA, int topB)
+    {
+        int bottomA = topA + vertCount;
+        int bottomB = topB + vertCount;
+
+        triangles.Add(topB);
+        triangles.Add(bottomB);
+        triangles.Add(topA);
+
+        triangles.Add(topA);
+        triangles.Add(bottomB);
+        triangles.Add(bottomA);
+
+        triangles.Add(bottomB);
+        triangles.Add(topB);
+        triangles.Add(topA);
+
+        triangles.Add(bottomA);
+        triangles.Add(bottomB);
+        triangles.Add(topA);
     }
 }

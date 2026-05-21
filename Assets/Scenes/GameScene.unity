@@ -8305,6 +8305,8 @@ MonoBehaviour:
   islandThreshold: 0.05
   islandCount: 1
   islandRadius: 150
+  shoreFade: 0.08
+  islandElevation: 6
   minDistanceBetweenIslands: 60
 --- !u!64 &1189316738
 MeshCollider:
@@ -8852,6 +8854,36 @@ MonoBehaviour:
     iconScale: 2
     iconScaleMultiplier: 1
     parent: {fileID: 548906729}
+    internalPlacedPositions: []
+  - label: Floor Weapons
+    Prefabs:
+    - {fileID: 1056560474877368496, guid: 01e15ca259600ed4cada0cf0420a31b4, type: 3}
+    - {fileID: 720773198598214753, guid: b1ec4bf6c25b58248a2fb9396f18c95f, type: 3}
+    - {fileID: 4224840821637314808, guid: 297e81e5a58634849955bcd75fc773e0, type: 3}
+    - {fileID: 5166018603156162172, guid: 38ae5dff482a92448bedcba55f6afc90, type: 3}
+    - {fileID: 491501527298601338, guid: b720ef1ad82344849bfec718ae059b52, type: 3}
+    mode: 0
+    countMin: 30
+    countMax: 40
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 10
+    minDistInter: 1
+    minDistanceFromBorder: 4
+    useClustering: 0
+    minPack: 3
+    maxPack: 8
+    clusterRadius: 4
+    minScale: {x: 3, y: 3, z: 3}
+    maxScale: {x: 4, y: 4, z: 4}
+    alignToNormal: 0
+    yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 2
+    iconScaleMultiplier: 1
+    parent: {fileID: 177240841}
     internalPlacedPositions: []
 --- !u!1 &1216525876
 GameObject:
