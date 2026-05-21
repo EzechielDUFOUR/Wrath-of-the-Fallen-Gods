@@ -39,9 +39,10 @@ public class PrefabPlacer : MonoBehaviour
         public float yOffset = 0f;
 
         [Header("Minimap")]
-public Sprite minimapIcon;
-public Color iconColor = Color.white;
-public float iconScale = 5f;
+        public Sprite minimapIcon;
+        public Color iconColor = Color.white;
+        public float iconScale = 5f;
+        public float iconScaleMultiplier = 1f;
 
         [Header("Hierarchy")]
         public Transform parent;
@@ -329,12 +330,17 @@ public float iconScale = 5f;
         iconObj.transform.SetParent(go.transform);
         iconObj.transform.localPosition = new Vector3(0, 20, 0); 
         iconObj.transform.rotation = Quaternion.Euler(90, 0, 0); 
-        iconObj.transform.localScale = Vector3.one * entry.iconScale;
+        float finalSpawnScale = entry.iconScale * entry.iconScaleMultiplier;
+        
+
+        iconObj.transform.localScale = Vector3.one * finalSpawnScale;
 
         SpriteRenderer sr = iconObj.AddComponent<SpriteRenderer>();
         sr.sprite = iconToUse;
         sr.color = entry.iconColor;
+
         
+
         iconObj.layer = LayerMask.NameToLayer("MiniMapONLY");
     }
 
