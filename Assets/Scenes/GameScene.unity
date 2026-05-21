@@ -8302,12 +8302,13 @@ MonoBehaviour:
   edgeMargin: 160
   noiseScale: 0.03
   heightMultiplier: 150
-  islandThreshold: 0.05
+  islandThreshold: 0.03
   islandCount: 1
-  islandRadius: 150
+  islandRadius: 225
   shoreFade: 0.08
-  islandElevation: 6
+  normalStrength: 2
   minDistanceBetweenIslands: 60
+  minIslandCellSize: 60
 --- !u!64 &1189316738
 MeshCollider:
   m_ObjectHideFlags: 0

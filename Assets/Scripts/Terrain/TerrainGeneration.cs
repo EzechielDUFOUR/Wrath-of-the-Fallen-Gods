@@ -113,6 +113,110 @@ public class TerrainGeneration : MonoBehaviour
         // Optionnel : léger blur pour enlever le "bruit" du mask (décommente si besoin)
         // vertexMask = SmoothMask(vertexMask, xSize + 1, zSize + 1, 1);
 
+            {
+        // 1) cell occupancy (moyenne des 4 sommets)
+        bool[,] cellLand = new bool[xSize, zSize];
+        for (int cz = 0; cz < zSize; cz++)
+        {
+            for (int cx = 0; cx < xSize; cx++)
+            {
+                float m00 = vertexMask[cx, cz];
+                float m10 = vertexMask[cx + 1, cz];
+                float m01 = vertexMask[cx, cz + 1];
+                float m11 = vertexMask[cx + 1, cz + 1];
+                float avg = (m00 + m10 + m01 + m11) * 0.25f;
+                cellLand[cx, cz] = avg >= islandThreshold;
+            }
+        }
+
+        // 2) flood-fill pour trouver les composantes connectées
+        int[,] compIndex = new int[xSize, zSize];
+        for (int cx = 0; cx < xSize; cx++)
+            for (int cz = 0; cz < zSize; cz++)
+                compIndex[cx, cz] = -1;
+
+        List<int> compSizes = new List<int>();
+        Vector2Int[] dirs = new Vector2Int[] {
+            new Vector2Int(1,0), new Vector2Int(-1,0), new Vector2Int(0,1), new Vector2Int(0,-1)
+        };
+
+        int compId = 0;
+        for (int cz = 0; cz < zSize; cz++)
+        {
+            for (int cx = 0; cx < xSize; cx++)
+            {
+                if (!cellLand[cx, cz] || compIndex[cx, cz] != -1) continue;
+                int size = 0;
+                Queue<Vector2Int> q = new Queue<Vector2Int>();
+                q.Enqueue(new Vector2Int(cx, cz));
+                compIndex[cx, cz] = compId;
+                while (q.Count > 0)
+                {
+                    var p = q.Dequeue();
+                    size++;
+                    foreach (var d in dirs)
+                    {
+                        int nx = p.x + d.x;
+                        int nz = p.y + d.y;
+                        if (nx >= 0 && nx < xSize && nz >= 0 && nz < zSize && cellLand[nx, nz] && compIndex[nx, nz] == -1)
+                        {
+                            compIndex[nx, nz] = compId;
+                            q.Enqueue(new Vector2Int(nx, nz));
+                        }
+                    }
+                }
+                compSizes.Add(size);
+                compId++;
+            }
+        }
+
+        // 3) décider quelles composantes garder
+        if (compId > 0)
+        {
+            List<int> order = new List<int>(compId);
+            for (int i = 0; i < compId; i++) order.Add(i);
+            order.Sort((a, b) => compSizes[b].CompareTo(compSizes[a])); // décroissant
+
+            bool[] keepComp = new bool[compId];
+            for (int i = 0; i < order.Count; i++)
+                keepComp[order[i]] = (i < islandCount); // garder au plus islandCount plus grandes
+
+            // s'assurer de garder au moins la plus grande
+            keepComp[order[0]] = true;
+
+            // enlever les composantes trop petites (sauf la plus grande)
+            for (int i = 0; i < compId; i++)
+            {
+                if (!keepComp[i]) continue;
+                if (i == order[0]) continue;
+                if (compSizes[i] < minIslandCellSize) keepComp[i] = false;
+            }
+
+            // 4) appliquer au vertexMask : si un sommet n'appartient à aucune cellule gardée, on le met à 0
+            for (int vz = 0; vz <= zSize; vz++)
+            {
+                for (int vx = 0; vx <= xSize; vx++)
+                {
+                    bool keepVertex = false;
+                    for (int ox = -1; ox <= 0 && !keepVertex; ox++)
+                    {
+                        for (int oz = -1; oz <= 0 && !keepVertex; oz++)
+                        {
+                            int cx = vx + ox;
+                            int cz = vz + oz;
+                            if (cx >= 0 && cx < xSize && cz >= 0 && cz < zSize)
+                            {
+                                int cid = compIndex[cx, cz];
+                                if (cid >= 0 && keepComp[cid]) keepVertex = true;
+                            }
+                        }
+                    }
+                    if (!keepVertex) vertexMask[vx, vz] = 0f;
+                }
+            }
+        }
+    }
+
         // 2) structures de cache pour récupérer/partager les vertices d'arêtes et de coins
         int[,] horizEdgeIdx = new int[xSize, zSize + 1]; // edge entre (x,z) et (x+1,z)
         int[,] vertEdgeIdx = new int[xSize + 1, zSize];  // edge entre (x,z) et (x,z+1)
