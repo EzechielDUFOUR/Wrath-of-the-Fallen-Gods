@@ -29,6 +29,18 @@ public class BossBehaviour : MonoBehaviour
     private bool isUsingAttack = false;
     private List<BossAttack> bossAttacks;
     private BossAttack currentAttack;
+    private bool isGrounded;
+    private float groundYTolerance = 0.05f;
+
+    [SerializeField] private Transform groundCheck;
+    [SerializeField] private LayerMask groundMask;
+    [SerializeField] private LayerMask environmentMask;
+    [SerializeField] private LayerMask interactableMask;
+    [SerializeField] private Vector3 groundCheckHalfExtents = new Vector3(0.22f, 0.05f, 0.22f);
+    [SerializeField] private float groundCheckYOffset = 0.02f;
+    private LayerMask combinedMask;
+    [SerializeField] private GameObject bloodPlatform; 
+    [SerializeField] private float platformSnapOffset = 0.05f;
 
     void Awake()
     {
@@ -55,6 +67,12 @@ public class BossBehaviour : MonoBehaviour
         rb.freezeRotation = true;
         bossHealth = GetComponent<BossHealth>();
         bossSpeed = bossData.moveSpeed;
+        combinedMask = groundMask | environmentMask | interactableMask;
+
+        if (bloodPlatform != null)
+        {
+            SetPlatformActive(false);
+        }
     }
 
     void Update()
@@ -69,16 +87,12 @@ public class BossBehaviour : MonoBehaviour
                 _animator.SetTrigger(currentAttack.animationTriggerName);
                 isAttacking = true;
             }
-
-            // InstantiateAttack();
         }
     }
 
     public void AddAttack(BossAttack attack)
     {
         if(bossAttacks == null) bossAttacks = new List<BossAttack>();
-        // if (bossAttacks.Contains(attack)) return;
-
         bossAttacks.Add(attack);
         Debug.Log("Added attack");
     }
@@ -110,7 +124,6 @@ public class BossBehaviour : MonoBehaviour
         float weightIndex = 0f;
         BossAttack attack = null;
 
-
         pick = Random.Range(0f, totalWeight);
         for(int j = 0; j < bossAttacks.Count; j++)
         {
@@ -138,6 +151,7 @@ public class BossBehaviour : MonoBehaviour
     void FixedUpdate()
     {
         if (isStunned || player == null || bossData == null) return;
+        CheckGround();
 
         Vector3 direction = player.transform.position - transform.position;
         Vector3 forward = new Vector3(direction.x, 0f, direction.z).normalized;
@@ -150,46 +164,67 @@ public class BossBehaviour : MonoBehaviour
 
         if (isStuck && IsWallAhead(forward))
         {
-            velocity.y = climbSpeed; 
+            velocity.y = climbSpeed;
+            
+            // Si le boss grimpe sur un mur, il n'est plus sur sa plateforme de sang
+            SetPlatformActive(false);
         }
         else
         {
-            velocity.y = rb.linearVelocity.y; 
+            bool keepAtGroundY = !isGrounded && Mathf.Abs(transform.position.y) <= groundYTolerance;
+
+            if (keepAtGroundY)
+            {
+                velocity.y = 0f;
+                if (Mathf.Abs(transform.position.y) > 0.0001f)
+                {
+                    Vector3 p = transform.position;
+                    p.y = 0f;
+                    transform.position = p;
+                }
+
+                SetPlatformActive(true);
+            }
+            else
+            {
+                velocity.y = rb.linearVelocity.y;
+                SetPlatformActive(false);
+            }
         }
 
         rb.linearVelocity = velocity;
         transform.rotation = Quaternion.LookRotation(forward);
     }
 
+    // --- NOUVELLE MÉTHODE SÉCURISÉE ---
+    private void SetPlatformActive(bool state)
+    {
+        if (bloodPlatform != null && bloodPlatform.activeSelf != state)
+        {
+            bloodPlatform.SetActive(state);
+        }
+    }
+
     bool IsWallAhead(Vector3 forward)
     {
         Vector3 origin = transform.position + Vector3.up * obstacleCheckHeight;
         float radius = col.bounds.extents.x * 0.8f;
-
         return Physics.SphereCast(origin, radius, forward, out _, obstacleCheckDistance, obstacle);
     }
 
     private void OnDrawGizmosSelected()
     {
         if (col == null) col = GetComponent<Collider>();
-
-        // Calcul des points de départ et d'arrivée identiques à ton IsWallAhead
         Vector3 origin = transform.position + Vector3.up * obstacleCheckHeight;
         float radius = col.bounds.extents.x * 0.8f;
         Vector3 forward = transform.forward;
         Vector3 destination = origin + forward * obstacleCheckDistance;
 
-        // On vérifie si un obstacle est touché pour changer la couleur
         bool hit = Physics.SphereCast(origin, radius, forward, out _, obstacleCheckDistance, obstacle);
         Gizmos.color = hit ? Color.red : Color.gray;
 
-        // Dessine la sphère au départ
         Gizmos.DrawWireSphere(origin, radius);
-
-        // Dessine la ligne de trajet (le centre du cylindre)
         Gizmos.DrawLine(origin, destination);
-
-        // Dessine la sphère à la distance maximale
         Gizmos.DrawWireSphere(destination, radius);
     }
 
@@ -202,9 +237,68 @@ public class BossBehaviour : MonoBehaviour
         {
             constraintsBeforeStun = rb.constraints;
 
-            Vector3 v = rb.linearVelocity;
-            rb.linearVelocity = new Vector3(0f, v.y, 0f);
+            // PRIORITÉ 1 : Si le boss utilise une attaque (capa), on gère son maintien
+            if (isUsingAttack)
+            {
+                // Vérification instantanée du sol
+                Vector3 checkOrigin = groundCheck != null ? groundCheck.position : transform.position;
+                bool groundedNow = Physics.CheckBox(checkOrigin + Vector3.up * groundCheckYOffset, groundCheckHalfExtents, Quaternion.identity, combinedMask, QueryTriggerInteraction.Ignore);
+                bool treatAsGrounded = isGrounded || groundedNow || Mathf.Abs(transform.position.y) <= groundYTolerance;
 
+                // Si le boss est vraiment au sol stable
+                if (treatAsGrounded && (bloodPlatform == null || !bloodPlatform.activeSelf))
+                {
+                    // Sur le sol : stoppe la vitesse horizontale mais laisse la gravité normale (Y)
+                    Vector3 v = rb.linearVelocity;
+                    rb.linearVelocity = new Vector3(0f, v.y, 0f);
+                    rb.constraints = constraintsBeforeStun
+                        | RigidbodyConstraints.FreezePositionX
+                        | RigidbodyConstraints.FreezePositionZ;
+                }
+                else
+                {
+                    // En l'air OU sur la plateforme de sang : on bloque TOUT (X, Y, Z) pour empêcher la chute
+                    rb.linearVelocity = Vector3.zero;
+                    rb.angularVelocity = Vector3.zero;
+                    rb.constraints = constraintsBeforeStun
+                        | RigidbodyConstraints.FreezePositionX
+                        | RigidbodyConstraints.FreezePositionY
+                        | RigidbodyConstraints.FreezePositionZ;
+                }
+                return; // On s'arrête ici si c'est une attaque
+            }
+
+            // PRIORITÉ 2 : Stun classique (hors attaque) sur la plateforme de sang
+            if (bloodPlatform != null && bloodPlatform.activeSelf)
+            {
+                float topY = float.NegativeInfinity;
+                var cols = bloodPlatform.GetComponentsInChildren<Collider>();
+                foreach (var c in cols)
+                {
+                    if (c == null) continue;
+                    topY = Mathf.Max(topY, c.bounds.max.y);
+                }
+
+                if (topY > float.NegativeInfinity)
+                {
+                    Vector3 p = transform.position;
+                    p.y = topY + platformSnapOffset;
+                    transform.position = p;
+
+                    rb.linearVelocity = Vector3.zero;
+                    rb.angularVelocity = Vector3.zero;
+
+                    rb.constraints = constraintsBeforeStun
+                        | RigidbodyConstraints.FreezePositionX
+                        | RigidbodyConstraints.FreezePositionY
+                        | RigidbodyConstraints.FreezePositionZ;
+                    return;
+                }
+            }
+
+            // Comportement par défaut (Stun normal au sol sans attaque)
+            Vector3 defaultV = rb.linearVelocity;
+            rb.linearVelocity = new Vector3(0f, defaultV.y, 0f);
             rb.constraints = constraintsBeforeStun
                 | RigidbodyConstraints.FreezePositionX
                 | RigidbodyConstraints.FreezePositionZ;
@@ -226,5 +320,18 @@ public class BossBehaviour : MonoBehaviour
         bossSpeed = bossData.moveSpeed * (1-percentage);
         yield return new WaitForSeconds(3);
         bossSpeed = bossData.moveSpeed;
+    }
+
+    private void CheckGround()
+    {
+        Vector3 checkOrigin = groundCheck != null ? groundCheck.position : transform.position;
+        Vector3 boxCenter = checkOrigin + Vector3.up * groundCheckYOffset;
+        isGrounded = Physics.CheckBox(
+            boxCenter,
+            groundCheckHalfExtents,
+            Quaternion.identity,
+            combinedMask,
+            QueryTriggerInteraction.Ignore
+        );
     }
 }

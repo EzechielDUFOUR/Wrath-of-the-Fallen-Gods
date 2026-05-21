@@ -8,7 +8,6 @@ public class BloodLaser : BossAttack
     [SerializeField] private GameObject rangeAbility;
     [SerializeField] private float duration = 5f;
     [SerializeField] private float tickInterval = 0.5f;
-    [SerializeField] private float tickDamage = 1f;
     [SerializeField] private LayerMask blockingMask = ~0;
     
     private Transform parent;
@@ -78,6 +77,11 @@ public class BloodLaser : BossAttack
                 rangeGo.transform.localScale = new Vector3(2.5f, 0.25f, currentLength);
             }
 
+            // Rotate le boss (yaw seulement) progressivement vers la direction visée
+            float bossRotationSpeed = 360f / Mathf.Max(0.0001f, totalChargeTime);
+            Quaternion targetBossRotation = Quaternion.Euler(0f, aimRotation.eulerAngles.y, 0f);
+            runner.transform.rotation = Quaternion.RotateTowards(runner.transform.rotation, targetBossRotation, bossRotationSpeed * Time.deltaTime);
+
             yield return null;
         }
 
@@ -123,6 +127,15 @@ public class BloodLaser : BossAttack
             Vector3 toPlayer = player.centerPoint.position - start; 
             float distToPlayer = toPlayer.magnitude;
             Vector3 currentDir = distToPlayer > 0.0001f ? toPlayer.normalized : bloodLaserAnchor.forward;
+
+            // Faire tourner le boss pour suivre la direction du laser (yaw seulement)
+            Vector3 bossDir = new Vector3(currentDir.x, 0f, currentDir.z);
+            if (bossDir.sqrMagnitude > 0.0001f)
+            {
+                Quaternion targetBossRot = Quaternion.LookRotation(bossDir);
+                float fireRotationSpeed = 720f; // deg/s
+                runner.transform.rotation = Quaternion.RotateTowards(runner.transform.rotation, targetBossRot, fireRotationSpeed * Time.deltaTime);
+            }
 
             // Rotation globale du prefab vers la cible
             laserGO.transform.rotation = Quaternion.LookRotation(currentDir);
@@ -186,7 +199,7 @@ public class BloodLaser : BossAttack
             {
                 tickTimer = 0f;
                 if (PlayerHealth.Instance != null)
-                    PlayerHealth.Instance.TakeDamage(tickDamage, laserGO.transform);
+                    PlayerHealth.Instance.TakeDamage(damage, laserGO.transform);
             }
 
             yield return null;

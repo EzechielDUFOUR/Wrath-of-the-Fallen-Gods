@@ -21,8 +21,8 @@ MonoBehaviour:
   maxAttackCooldown: 9
   phases:
   - healthPercent: 100
-    newAttack: {fileID: 11400000, guid: ef1424fc266b3dc44a52f1d719a9eb4e, type: 2}
+    newAttack: {fileID: 11400000, guid: 1a111ed6464662d4abff8347004be3fc, type: 2}
   - healthPercent: 75
     newAttack: {fileID: 11400000, guid: a6e2f605156b3d24d9ef34fb4b10a559, type: 2}
   - healthPercent: 50
-    newAttack: {fileID: 11400000, guid: 1a111ed6464662d4abff8347004be3fc, type: 2}
+    newAttack: {fileID: 11400000, guid: ef1424fc266b3dc44a52f1d719a9eb4e, type: 2}

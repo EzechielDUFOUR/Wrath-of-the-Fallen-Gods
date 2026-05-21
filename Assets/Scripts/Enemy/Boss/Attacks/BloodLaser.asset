@@ -12,16 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ccb9bea5ba2da44c978d239e1288d3d, type: 3}
   m_Name: BloodLaser
   m_EditorClassIdentifier: 
-  damage: 0
+  damage: 10
   range: 1000
   radius: 25
   animationTriggerName: Attacking_2
   weight: 1
   bloodLaser: {fileID: 2015548088795249851, guid: 893389f204beb7143b50651e9d6ff233, type: 3}
   rangeAbility: {fileID: 8810917037567380021, guid: ab1564a25b2b60e4694dc9119033cc96, type: 3}
-  duration: 3.75
-  tickInterval: 0.5
-  tickDamage: 1
+  duration: 4.75
+  tickInterval: 0.25
   blockingMask:
     serializedVersion: 2
     m_Bits: 2688
