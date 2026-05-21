@@ -6725,6 +6725,8 @@ MonoBehaviour:
   hasFoundTomb: 0
   statuesFound: 0
   hasFoundPortal: 0
+  hasViewedStats: 0
+  hasUsedAbility: 0
 --- !u!4 &939241570
 Transform:
   m_ObjectHideFlags: 0
@@ -8303,6 +8305,7 @@ MonoBehaviour:
   noiseScale: 0.03
   heightMultiplier: 150
   islandThreshold: 0.03
+  shapeNoiseScale: 0.02
   islandCount: 1
   islandRadius: 225
   shoreFade: 0.08
@@ -8384,7 +8387,7 @@ MonoBehaviour:
     percentage: 0
     isPriority: 1
     isStatue: 1
-    minDistIntra: 50
+    minDistIntra: 40
     minDistInter: 2
     minDistanceFromBorder: 5
     useClustering: 0
@@ -8401,43 +8404,17 @@ MonoBehaviour:
     iconScaleMultiplier: 0.7
     parent: {fileID: 1857516822}
     internalPlacedPositions: []
-  - label: Crate
-    Prefabs:
-    - {fileID: 709577877538230961, guid: fc50d00da0625bf4cade98953523907e, type: 3}
-    mode: 0
-    countMin: 0
-    countMax: 0
-    percentage: 0
-    isPriority: 0
-    isStatue: 0
-    minDistIntra: 10
-    minDistInter: 2
-    minDistanceFromBorder: 5
-    useClustering: 0
-    minPack: 3
-    maxPack: 8
-    clusterRadius: 4
-    minScale: {x: 0.8, y: 0.8, z: 0.8}
-    maxScale: {x: 0.8, y: 0.8, z: 0.8}
-    alignToNormal: 0
-    yOffset: 0
-    minimapIcon: {fileID: 0}
-    iconColor: {r: 1, g: 1, b: 1, a: 1}
-    iconScale: 5
-    iconScaleMultiplier: 1
-    parent: {fileID: 1686185062}
-    internalPlacedPositions: []
   - label: Tomb
     Prefabs:
     - {fileID: 2938860275846841334, guid: 90e76f5f9dac6054fa7142d15577d73d, type: 3}
     mode: 0
-    countMin: 5
-    countMax: 10
+    countMin: 8
+    countMax: 13
     percentage: 0
     isPriority: 0
     isStatue: 0
-    minDistIntra: 7
-    minDistInter: 3
+    minDistIntra: 20
+    minDistInter: 4
     minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
@@ -8459,14 +8436,14 @@ MonoBehaviour:
     - {fileID: 766634876452366370, guid: 1370d25c5234e7c41b044c7634d4116a, type: 3}
     - {fileID: 1291402969542058385, guid: 20ba675040a33d248b312f6653258f61, type: 3}
     mode: 0
-    countMin: 200
-    countMax: 300
+    countMin: 350
+    countMax: 450
     percentage: 0
     isPriority: 0
     isStatue: 0
-    minDistIntra: 4
-    minDistInter: 4
-    minDistanceFromBorder: 5
+    minDistIntra: 3
+    minDistInter: 2
+    minDistanceFromBorder: 2
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -8480,146 +8457,6 @@ MonoBehaviour:
     iconScale: 5
     iconScaleMultiplier: 1
     parent: {fileID: 177240841}
-    internalPlacedPositions: []
-  - label: Little_Rocks
-    Prefabs:
-    - {fileID: 6154673845435777945, guid: 783cab4ecbab20c4c9268a59d21397f1, type: 3}
-    - {fileID: 3221523548865091348, guid: caa7f165c862db24ca61ccf5f2c97be7, type: 3}
-    - {fileID: 7433487488802413288, guid: 4d4e5a39ae97847479ba15aeb127a9f6, type: 3}
-    - {fileID: 3235915368942034399, guid: 21a015b1ec8fca84a9ff4d30f8c4724f, type: 3}
-    - {fileID: 1244029980322550829, guid: e9ed019c51b746b419fff3a016bc42ba, type: 3}
-    - {fileID: 4061644118312458589, guid: 325fee4b9b9d9e24ca19d2a155bf1e1f, type: 3}
-    - {fileID: 3671604364926723711, guid: 7517ee1017e4ee14096b56e5d4c79cc3, type: 3}
-    - {fileID: 7022554931003222599, guid: 64a82003f6c9cdc4db5c232b4dd0c7c7, type: 3}
-    - {fileID: 4977936875754773722, guid: 26cd7ed62cb6e2b408be9df51429dcb0, type: 3}
-    - {fileID: 5831672108881801277, guid: af5fdc5c8160cd14b892188f0ac2dd10, type: 3}
-    - {fileID: 736655251309187548, guid: 0740852bf3c9911418c2afadb55ef360, type: 3}
-    - {fileID: 1564865122996573922, guid: 1d7c767ac62d76d4da564a7085a42c22, type: 3}
-    - {fileID: 2123192306897550446, guid: 5e43ca5402e1f554196d7b870de40bf5, type: 3}
-    - {fileID: 5022777409317565104, guid: 91862c4dd0830ce48b8ffd8c121fab56, type: 3}
-    - {fileID: 18286821016074593, guid: bd490ce9df4f1cb47b8dbd793990a4c2, type: 3}
-    - {fileID: 5399018233250840795, guid: aa252c8cff44b784fa59c6e9a79dff92, type: 3}
-    - {fileID: 3460962264587305076, guid: 106dcdfa943ce5d41aa120696bd0a0e5, type: 3}
-    - {fileID: 6747200329835418174, guid: c54450f371c8ecd4abcea9e9c8b66844, type: 3}
-    - {fileID: 8349683396383128069, guid: 9906089d14a5cc841b7816d50451876a, type: 3}
-    - {fileID: 4301927810713816274, guid: a3b5a5c1944b55a43987ca789192d1da, type: 3}
-    - {fileID: 5545103117691077882, guid: b13807d35eaaa61409081377fa5c34ff, type: 3}
-    - {fileID: 8637962782865301397, guid: cbd3c31692f16c64b850477c9b379061, type: 3}
-    - {fileID: 1790961951865701445, guid: b2206993e1f83984b8590724da3acf08, type: 3}
-    - {fileID: 3025634587821892548, guid: b79e40509e1015a409d1e22d32ae21a8, type: 3}
-    - {fileID: 1217402513257433002, guid: 3f0ef2ffaa651ec4fa920170b8a79c41, type: 3}
-    - {fileID: 5545193172775884047, guid: fee1a15a8656e964eb8ab1df000dd03a, type: 3}
-    - {fileID: 5024901349541151323, guid: ca3cd4684df11c34b90990c1ee8183da, type: 3}
-    - {fileID: 7488868674187917236, guid: 5d433511f18832f48900eebd49d87350, type: 3}
-    mode: 0
-    countMin: 1000
-    countMax: 1300
-    percentage: 0
-    isPriority: 0
-    isStatue: 0
-    minDistIntra: 0.5
-    minDistInter: 0.5
-    minDistanceFromBorder: 5
-    useClustering: 1
-    minPack: 2
-    maxPack: 15
-    clusterRadius: 4
-    minScale: {x: 0.8, y: 0.8, z: 0.8}
-    maxScale: {x: 1, y: 1, z: 1}
-    alignToNormal: 0
-    yOffset: 0
-    minimapIcon: {fileID: 0}
-    iconColor: {r: 1, g: 1, b: 1, a: 1}
-    iconScale: 5
-    iconScaleMultiplier: 1
-    parent: {fileID: 85633778}
-    internalPlacedPositions: []
-  - label: Big_Rocks
-    Prefabs:
-    - {fileID: 7449328260974980589, guid: b782e80ef48b1424da925d3c2dc91a35, type: 3}
-    - {fileID: 103623651426934792, guid: fe5705f8325c0a94ebba730eaeee65f4, type: 3}
-    - {fileID: 8841562097865994191, guid: 8ee009e9c81a02f49be33e300f1e7b67, type: 3}
-    - {fileID: 1887347453242295007, guid: c7e114a552846c64daadf1a22f3c4a3e, type: 3}
-    - {fileID: 5550762538512829080, guid: e00a6aba159fa9442a503b4088e4d99f, type: 3}
-    - {fileID: 7088341587210378127, guid: 8bcd7b519500d6c429f1f2bfe6521328, type: 3}
-    - {fileID: 8401142281453568250, guid: 8ee52fd8707eaa644a07f319673fc18c, type: 3}
-    mode: 0
-    countMin: 100
-    countMax: 140
-    percentage: 0
-    isPriority: 0
-    isStatue: 0
-    minDistIntra: 3
-    minDistInter: 3
-    minDistanceFromBorder: 5
-    useClustering: 0
-    minPack: 3
-    maxPack: 8
-    clusterRadius: 4
-    minScale: {x: 0.8, y: 0.8, z: 0.8}
-    maxScale: {x: 1, y: 1, z: 1}
-    alignToNormal: 0
-    yOffset: 0
-    minimapIcon: {fileID: 0}
-    iconColor: {r: 1, g: 1, b: 1, a: 1}
-    iconScale: 5
-    iconScaleMultiplier: 1
-    parent: {fileID: 85633778}
-    internalPlacedPositions: []
-  - label: Campfire
-    Prefabs:
-    - {fileID: 6546772581271543559, guid: feecc27a88ab61d40bda62e7c8c80557, type: 3}
-    mode: 0
-    countMin: 3
-    countMax: 5
-    percentage: 0
-    isPriority: 0
-    isStatue: 0
-    minDistIntra: 40
-    minDistInter: 3
-    minDistanceFromBorder: 5
-    useClustering: 0
-    minPack: 3
-    maxPack: 8
-    clusterRadius: 4
-    minScale: {x: 1, y: 1, z: 1}
-    maxScale: {x: 1, y: 1, z: 1}
-    alignToNormal: 0
-    yOffset: 0
-    minimapIcon: {fileID: 0}
-    iconColor: {r: 1, g: 1, b: 1, a: 1}
-    iconScale: 5
-    iconScaleMultiplier: 1
-    parent: {fileID: 1765930747}
-    internalPlacedPositions: []
-  - label: Planks
-    Prefabs:
-    - {fileID: 6745382856817412789, guid: 8e20cf990c522dc489c4da9edc1d539f, type: 3}
-    - {fileID: 2713964022488624434, guid: 1127dfea86a613345a804dcc23bb9782, type: 3}
-    - {fileID: 3360676850695266574, guid: faae652888af3b5409f52470edb3c97a, type: 3}
-    - {fileID: 7692559322756465227, guid: b773c2bfe51f0a347b07ebca6df75739, type: 3}
-    mode: 0
-    countMin: 50
-    countMax: 60
-    percentage: 0
-    isPriority: 0
-    isStatue: 0
-    minDistIntra: 10
-    minDistInter: 4
-    minDistanceFromBorder: 5
-    useClustering: 0
-    minPack: 3
-    maxPack: 8
-    clusterRadius: 4
-    minScale: {x: 1, y: 1, z: 1}
-    maxScale: {x: 1, y: 1, z: 1}
-    alignToNormal: 0
-    yOffset: 0
-    minimapIcon: {fileID: 0}
-    iconColor: {r: 1, g: 1, b: 1, a: 1}
-    iconScale: 5
-    iconScaleMultiplier: 1
-    parent: {fileID: 1765930747}
     internalPlacedPositions: []
   - label: Jars
     Prefabs:
@@ -8664,13 +8501,13 @@ MonoBehaviour:
     - {fileID: 115523754853854134, guid: e88a050cd77d5e846803f1be31c1a8bf, type: 3}
     - {fileID: 5307527582118553071, guid: c3fea110e99b1b640b37e5fad88f477f, type: 3}
     mode: 0
-    countMin: 50
-    countMax: 60
+    countMin: 120
+    countMax: 140
     percentage: 0
     isPriority: 0
     isStatue: 0
     minDistIntra: 10
-    minDistInter: 4
+    minDistInter: 2
     minDistanceFromBorder: 5
     useClustering: 0
     minPack: 3
@@ -8686,6 +8523,93 @@ MonoBehaviour:
     iconScaleMultiplier: 1
     parent: {fileID: 1686185062}
     internalPlacedPositions: []
+  - label: Big_Rocks
+    Prefabs:
+    - {fileID: 7449328260974980589, guid: b782e80ef48b1424da925d3c2dc91a35, type: 3}
+    - {fileID: 103623651426934792, guid: fe5705f8325c0a94ebba730eaeee65f4, type: 3}
+    - {fileID: 8841562097865994191, guid: 8ee009e9c81a02f49be33e300f1e7b67, type: 3}
+    - {fileID: 1887347453242295007, guid: c7e114a552846c64daadf1a22f3c4a3e, type: 3}
+    - {fileID: 5550762538512829080, guid: e00a6aba159fa9442a503b4088e4d99f, type: 3}
+    - {fileID: 7088341587210378127, guid: 8bcd7b519500d6c429f1f2bfe6521328, type: 3}
+    - {fileID: 8401142281453568250, guid: 8ee52fd8707eaa644a07f319673fc18c, type: 3}
+    mode: 0
+    countMin: 140
+    countMax: 160
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 10
+    minDistInter: 4
+    minDistanceFromBorder: 5
+    useClustering: 0
+    minPack: 3
+    maxPack: 8
+    clusterRadius: 4
+    minScale: {x: 0.8, y: 0.8, z: 0.8}
+    maxScale: {x: 1, y: 1, z: 1}
+    alignToNormal: 0
+    yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
+    iconScaleMultiplier: 1
+    parent: {fileID: 85633778}
+    internalPlacedPositions: []
+  - label: Campfire
+    Prefabs:
+    - {fileID: 6546772581271543559, guid: feecc27a88ab61d40bda62e7c8c80557, type: 3}
+    mode: 0
+    countMin: 3
+    countMax: 20
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 40
+    minDistInter: 2
+    minDistanceFromBorder: 2
+    useClustering: 0
+    minPack: 3
+    maxPack: 8
+    clusterRadius: 4
+    minScale: {x: 1, y: 1, z: 1}
+    maxScale: {x: 1, y: 1, z: 1}
+    alignToNormal: 0
+    yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
+    iconScaleMultiplier: 1
+    parent: {fileID: 1765930747}
+    internalPlacedPositions: []
+  - label: Planks
+    Prefabs:
+    - {fileID: 6745382856817412789, guid: 8e20cf990c522dc489c4da9edc1d539f, type: 3}
+    - {fileID: 2713964022488624434, guid: 1127dfea86a613345a804dcc23bb9782, type: 3}
+    - {fileID: 3360676850695266574, guid: faae652888af3b5409f52470edb3c97a, type: 3}
+    - {fileID: 7692559322756465227, guid: b773c2bfe51f0a347b07ebca6df75739, type: 3}
+    mode: 0
+    countMin: 50
+    countMax: 60
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 10
+    minDistInter: 0.5
+    minDistanceFromBorder: 5
+    useClustering: 0
+    minPack: 3
+    maxPack: 8
+    clusterRadius: 4
+    minScale: {x: 1, y: 1, z: 1}
+    maxScale: {x: 1, y: 1, z: 1}
+    alignToNormal: 0
+    yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
+    iconScaleMultiplier: 1
+    parent: {fileID: 1765930747}
+    internalPlacedPositions: []
   - label: Pillars / Walls
     Prefabs:
     - {fileID: 3259797553812353952, guid: 1bcb8f5fa1c22e9478f90e8ea52b5a10, type: 3}
@@ -8697,7 +8621,7 @@ MonoBehaviour:
     percentage: 0
     isPriority: 0
     isStatue: 0
-    minDistIntra: 2
+    minDistIntra: 3
     minDistInter: 2
     minDistanceFromBorder: 5
     useClustering: 0
@@ -8706,32 +8630,6 @@ MonoBehaviour:
     clusterRadius: 4
     minScale: {x: 2, y: 2, z: 2}
     maxScale: {x: 2.5, y: 2.5, z: 2.5}
-    alignToNormal: 0
-    yOffset: 0
-    minimapIcon: {fileID: 0}
-    iconColor: {r: 1, g: 1, b: 1, a: 1}
-    iconScale: 5
-    iconScaleMultiplier: 1
-    parent: {fileID: 1765930747}
-    internalPlacedPositions: []
-  - label: Paths
-    Prefabs:
-    - {fileID: 878933894210129022, guid: 83d32abf06dda9940b73c512ff95fbc6, type: 3}
-    mode: 0
-    countMin: 3
-    countMax: 6
-    percentage: 0
-    isPriority: 0
-    isStatue: 0
-    minDistIntra: 2
-    minDistInter: 2
-    minDistanceFromBorder: 5
-    useClustering: 0
-    minPack: 3
-    maxPack: 8
-    clusterRadius: 4
-    minScale: {x: 1.5, y: 1.5, z: 1.5}
-    maxScale: {x: 2, y: 2, z: 2}
     alignToNormal: 0
     yOffset: 0
     minimapIcon: {fileID: 0}
@@ -8770,14 +8668,14 @@ MonoBehaviour:
     Prefabs:
     - {fileID: 8361569321297688848, guid: 5ffd674e526a9ab43b598415861e6be4, type: 3}
     mode: 0
-    countMin: 2
-    countMax: 3
+    countMin: 5
+    countMax: 8
     percentage: 0
     isPriority: 0
     isStatue: 0
     minDistIntra: 80
-    minDistInter: 3
-    minDistanceFromBorder: 5
+    minDistInter: 2
+    minDistanceFromBorder: 3
     useClustering: 0
     minPack: 3
     maxPack: 8
@@ -8885,6 +8783,87 @@ MonoBehaviour:
     iconScale: 2
     iconScaleMultiplier: 1
     parent: {fileID: 177240841}
+    internalPlacedPositions: []
+  - label: Little_Rocks
+    Prefabs:
+    - {fileID: 6154673845435777945, guid: 783cab4ecbab20c4c9268a59d21397f1, type: 3}
+    - {fileID: 3221523548865091348, guid: caa7f165c862db24ca61ccf5f2c97be7, type: 3}
+    - {fileID: 7433487488802413288, guid: 4d4e5a39ae97847479ba15aeb127a9f6, type: 3}
+    - {fileID: 3235915368942034399, guid: 21a015b1ec8fca84a9ff4d30f8c4724f, type: 3}
+    - {fileID: 1244029980322550829, guid: e9ed019c51b746b419fff3a016bc42ba, type: 3}
+    - {fileID: 4061644118312458589, guid: 325fee4b9b9d9e24ca19d2a155bf1e1f, type: 3}
+    - {fileID: 3671604364926723711, guid: 7517ee1017e4ee14096b56e5d4c79cc3, type: 3}
+    - {fileID: 7022554931003222599, guid: 64a82003f6c9cdc4db5c232b4dd0c7c7, type: 3}
+    - {fileID: 4977936875754773722, guid: 26cd7ed62cb6e2b408be9df51429dcb0, type: 3}
+    - {fileID: 5831672108881801277, guid: af5fdc5c8160cd14b892188f0ac2dd10, type: 3}
+    - {fileID: 736655251309187548, guid: 0740852bf3c9911418c2afadb55ef360, type: 3}
+    - {fileID: 1564865122996573922, guid: 1d7c767ac62d76d4da564a7085a42c22, type: 3}
+    - {fileID: 2123192306897550446, guid: 5e43ca5402e1f554196d7b870de40bf5, type: 3}
+    - {fileID: 5022777409317565104, guid: 91862c4dd0830ce48b8ffd8c121fab56, type: 3}
+    - {fileID: 18286821016074593, guid: bd490ce9df4f1cb47b8dbd793990a4c2, type: 3}
+    - {fileID: 5399018233250840795, guid: aa252c8cff44b784fa59c6e9a79dff92, type: 3}
+    - {fileID: 3460962264587305076, guid: 106dcdfa943ce5d41aa120696bd0a0e5, type: 3}
+    - {fileID: 6747200329835418174, guid: c54450f371c8ecd4abcea9e9c8b66844, type: 3}
+    - {fileID: 8349683396383128069, guid: 9906089d14a5cc841b7816d50451876a, type: 3}
+    - {fileID: 4301927810713816274, guid: a3b5a5c1944b55a43987ca789192d1da, type: 3}
+    - {fileID: 5545103117691077882, guid: b13807d35eaaa61409081377fa5c34ff, type: 3}
+    - {fileID: 8637962782865301397, guid: cbd3c31692f16c64b850477c9b379061, type: 3}
+    - {fileID: 1790961951865701445, guid: b2206993e1f83984b8590724da3acf08, type: 3}
+    - {fileID: 3025634587821892548, guid: b79e40509e1015a409d1e22d32ae21a8, type: 3}
+    - {fileID: 1217402513257433002, guid: 3f0ef2ffaa651ec4fa920170b8a79c41, type: 3}
+    - {fileID: 5545193172775884047, guid: fee1a15a8656e964eb8ab1df000dd03a, type: 3}
+    - {fileID: 5024901349541151323, guid: ca3cd4684df11c34b90990c1ee8183da, type: 3}
+    - {fileID: 7488868674187917236, guid: 5d433511f18832f48900eebd49d87350, type: 3}
+    mode: 0
+    countMin: 2000
+    countMax: 2300
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 1
+    minDistInter: 0.1
+    minDistanceFromBorder: 5
+    useClustering: 1
+    minPack: 2
+    maxPack: 15
+    clusterRadius: 4
+    minScale: {x: 0.8, y: 0.8, z: 0.8}
+    maxScale: {x: 1, y: 1, z: 1}
+    alignToNormal: 0
+    yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
+    iconScaleMultiplier: 1
+    parent: {fileID: 85633778}
+    internalPlacedPositions: []
+  - label: Mushrooms
+    Prefabs:
+    - {fileID: 2501836134102297393, guid: 1270a92aa391c02449ac55ed7b87aa26, type: 3}
+    - {fileID: 7720605208836732539, guid: feefaf5c2843a74488a998f6b0513e17, type: 3}
+    - {fileID: 3421071720505001905, guid: 507699a215b835a49aee34e5804bff9d, type: 3}
+    mode: 0
+    countMin: 2000
+    countMax: 2300
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 1
+    minDistInter: 0.1
+    minDistanceFromBorder: 5
+    useClustering: 1
+    minPack: 2
+    maxPack: 15
+    clusterRadius: 4
+    minScale: {x: 0.5, y: 0.5, z: 0.5}
+    maxScale: {x: 0.8, y: 0.8, z: 0.8}
+    alignToNormal: 0
+    yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
+    iconScaleMultiplier: 1
+    parent: {fileID: 85633778}
     internalPlacedPositions: []
 --- !u!1 &1216525876
 GameObject:
