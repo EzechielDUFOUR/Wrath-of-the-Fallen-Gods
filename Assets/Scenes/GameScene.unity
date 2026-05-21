@@ -5002,6 +5002,7 @@ GameObject:
   - component: {fileID: 684559711}
   - component: {fileID: 684559712}
   - component: {fileID: 684559713}
+  - component: {fileID: 684559714}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -5086,6 +5087,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pauseMenu: {fileID: 1888154604}
+--- !u!114 &684559714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 684559707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ad27934ac9a2e14ca57fc0349a7f4dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  UI: {fileID: 0}
+  stats: {fileID: 0}
+  HUD: {fileID: 0}
+  QUEST: {fileID: 0}
+  Interaction: {fileID: 0}
 --- !u!1 &689425377
 GameObject:
   m_ObjectHideFlags: 0
@@ -9411,10 +9429,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   globalMobTable: {fileID: 11400000, guid: a1e08c634c0821d458b12a4256691d57, type: 2}
   startSpawnInterval: 1
-  minimumSpawnFlux: 0.4
+  statIncreasePerSecond: 0.003
   swarmInterval: 45
   swarmDuration: 20
-  spawnRateSwarms: 0.2
   swarmTypes:
   - swarmName: 1
     mobIndexInTable: 0
@@ -9426,16 +9443,10 @@ MonoBehaviour:
     mobIndexInTable: 2
     spawnCount: 60
   mixedSwarmGroupSize: 15
-  baseContinuousCap: 100
-  waveBonusCap: 500
-  maxEnemiesCap: 1000
+  spawnRateSwarms: 0.2
   spawnRadius: 70
   spawnOffset: 15
-  timeDifficultyFactor: 0.006
-  hpScalingExponent: 1.3
-  waveScalingExponent: 1.15
-  capScalingExponent: 1.1
-  spawnRateScalingExponent: 0.8
+  maxEnemiesCap: 1000
   enemyParent: {fileID: 1117213934}
   lootParent: {fileID: 1590245207}
   indicatorParent: {fileID: 943408788}
@@ -9980,7 +9991,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 246.65, y: 100}
+  m_SizeDelta: {x: 0, y: 100}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1367254172
 MonoBehaviour:
@@ -10831,6 +10842,56 @@ Transform:
   - {fileID: 330585546}
   - {fileID: 1375677510}
   - {fileID: 1151167997}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1453920154
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1453920156}
+  - component: {fileID: 1453920155}
+  m_Layer: 0
+  m_Name: Wrapper
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1453920155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453920154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ad27934ac9a2e14ca57fc0349a7f4dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  UI: {fileID: 1738154368}
+  stats: {fileID: 4798513877309495317}
+  HUD: {fileID: 7943402510135892534}
+  QUEST: {fileID: 1392934623}
+  Interaction: {fileID: 1218624869}
+--- !u!4 &1453920156
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453920154}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 832.18176, y: 353.01364, z: 0.0031657517}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1738154369}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1471260930
@@ -13088,8 +13149,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1738154368}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.016272306, y: 2.7827473, z: -0.12351799}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -832.19806, y: -350.2309, z: -0.12668374}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13100,7 +13161,7 @@ Transform:
   - {fileID: 1666991921}
   - {fileID: 1218624870}
   - {fileID: 943408788}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1453920156}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1762136393
 GameObject:
@@ -19297,7 +19358,7 @@ SceneRoots:
   - {fileID: 936669532}
   - {fileID: 1117213934}
   - {fileID: 2100962592}
-  - {fileID: 1738154369}
+  - {fileID: 1453920156}
   - {fileID: 1590245207}
   - {fileID: 1233228892}
   - {fileID: 1713351261}
