@@ -77,6 +77,21 @@ public class BossDefeatFade : MonoBehaviour
         fadeRoutine = null;
     }
 
+    private IEnumerator FadeToBlack()
+    {
+        float elapsed = 0f;
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / fadeDuration);
+            SetAlpha(Mathf.SmoothStep(endAlpha, startAlpha, t));
+            yield return null;
+        }
+
+        SetAlpha(startAlpha);
+        fadeRoutine = null;
+    }
+
     private IEnumerator FadeInButtons()
     {
         float elapsed = 0f;
@@ -193,7 +208,7 @@ public class BossDefeatFade : MonoBehaviour
     {
         if (GameEvents.Instance != null)
         {
-            GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);
+            GameEvents.Instance.ChangeState(GameEvents.GameState.Gameplay);        
         }
     }
 

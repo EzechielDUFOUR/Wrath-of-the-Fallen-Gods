@@ -28,6 +28,7 @@ public class BossHealth : MonoBehaviour
 
     private BossData bossData;
     private bool isDead = false;
+    private bool diedToPlayer = false;
     private Coroutine bleedingRoutine;
     private float bleedingTimer = 0f;
 
@@ -68,6 +69,7 @@ public class BossHealth : MonoBehaviour
     public void DieToPlayer()
     {
         isDead = true;
+        diedToPlayer = true;
         foreach(Projectile projectile in targettingProjectiles)
         {
             if(projectile != null)
@@ -90,12 +92,13 @@ public class BossHealth : MonoBehaviour
         OnBossDied?.Invoke();
         StartCoroutine(DeathAnimation());
 
-        // ajouter un event de mort du mob et donc de victoire du joueur ?
+        bossDefeatFade?.TriggerFade();
     }
 
     public void Die()
     {
         isDead = true;
+        diedToPlayer = false;
         foreach(Projectile projectile in targettingProjectiles)
         {
             if(projectile != null)
@@ -114,8 +117,6 @@ public class BossHealth : MonoBehaviour
             targetCollider.excludeLayers |= (1 << layerToExclude);
         }
         StartCoroutine(DeathAnimation());
-
-        bossDefeatFade?.TriggerFade();
     }
     
     public void TakeDamageFromPlayer(float damage, bool isCritical = false)
@@ -183,8 +184,17 @@ public class BossHealth : MonoBehaviour
                 yield return new WaitForSeconds(deathRefreshRate);
             }
         }
+        
         Destroy(gameObject);
-        GameEvents.Instance.ChangeState(GameEvents.GameState.Win);
+
+        if (diedToPlayer)
+        {
+            bool playerAlive = PlayerHealth.Instance != null && PlayerHealth.Instance.currentHealth > 0f;
+            if (playerAlive)
+            {
+                GameEvents.Instance.ChangeState(GameEvents.GameState.Win);
+            }
+        }
     }
 
     IEnumerator Bleeding(float damage)
