@@ -141,7 +141,7 @@ MonoBehaviour:
     x: 186
     y: -492
     width: 3442
-    height: 2133
+    height: 2097
 --- !u!114 &114350483966674976
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1965,7 +1965,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEngine.Color, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"r":16.0,"g":0.0,"b":0.0,"a":1.0}'
+      m_SerializableObject: '{"r":0.8274509906768799,"g":0.0470588244497776,"b":0.03529411926865578,"a":1.0}'
     m_Space: -1
   m_Property:
     name: _SlashColor
@@ -3115,7 +3115,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
           PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: True
+      m_SerializableObject: False
     m_Space: -1
   m_Property:
     name: _vfx_enabled
@@ -7977,7 +7977,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"x":0.09433960914611817,"y":0.0938946083188057,"z":0.0938946083188057}'
+      m_SerializableObject: '{"x":0.25,"y":0.020588235929608346,"z":0.03235294297337532}'
     m_Space: -1
   m_Property:
     name: A
@@ -8113,7 +8113,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"x":0.2641509175300598,"y":0.2641509175300598,"z":0.2641509175300598}'
+      m_SerializableObject: '{"x":0.14395388960838319,"y":0.02206592448055744,"z":0.024167440831661226}'
     m_Space: -1
   m_Property:
     name: B
