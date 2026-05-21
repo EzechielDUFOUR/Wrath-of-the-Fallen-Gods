@@ -155,10 +155,11 @@ public class BloodLaser : BossAttack
             // APPLICATION AU CYLINDRE SANS TOUCHER AU PIVOT
             if (laserTransform != null)
             {
+                float meshLength = meshScaleZMultiplier;
+                float parentScaleZ = laserTransform.parent != null ? laserTransform.parent.lossyScale.z : 1f;
+
                 Vector3 currentScale = laserTransform.localScale;
-                
-                currentScale.z = actualLength / (2*meshScaleZMultiplier);
-                
+                currentScale.z = actualLength / (meshLength * parentScaleZ);
                 laserTransform.localScale = currentScale;
             }
 
