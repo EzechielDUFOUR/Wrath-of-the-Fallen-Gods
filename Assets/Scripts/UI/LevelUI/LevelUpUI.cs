@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using TMPro;
@@ -33,6 +34,14 @@ public class LevelUpUI : MonoBehaviour
     private int currentBans;
     private bool hasBannedThisTurn = false;
 
+    [SerializeField] private Image darkOverlay;
+
+    [Header("Overlay Settings")]
+    [SerializeField] private float overlayTargetAlpha = 0.8f;
+    [SerializeField] private float overlayFadeDuration = 0.25f;
+
+    private Coroutine overlayRoutine;
+
     [Header("Level Up Menu")]
     [SerializeField] private Transform player;
     [SerializeField] private GameObject levelUpMenu;
@@ -47,6 +56,7 @@ public class LevelUpUI : MonoBehaviour
         currentBans = maxBans;
         bannedStats.Clear();
         levelUpMenu.SetActive(false);
+        darkOverlay.gameObject.SetActive(false);
     }
 
     void OnEnable()
@@ -61,12 +71,12 @@ public class LevelUpUI : MonoBehaviour
 
     void HandleStateChange(GameEvents.GameState newState)
     {
-        if(newState == GameEvents.GameState.LevelUp)
+        if (newState == GameEvents.GameState.LevelUp)
         {
             hasBannedThisTurn = false;
-            // On affiche le menu
             RollUpgrades();
             levelUpMenu.SetActive(true);
+            FadeOverlay(overlayTargetAlpha);
             ShowUpgrades();
             card1.PlayEntrance();
             card2.PlayEntrance();
@@ -76,6 +86,7 @@ public class LevelUpUI : MonoBehaviour
         else
         {
             levelUpMenu.SetActive(false);
+            FadeOverlay(0f);
         }
     }
 
@@ -432,6 +443,44 @@ public class LevelUpUI : MonoBehaviour
             else if (cardIndex == 2) card3.FlipCard();
 
             UpdateRerollBanUI();
+        }
+    }
+
+    private void FadeOverlay(float targetAlpha)
+    {
+        if (overlayRoutine != null)
+            StopCoroutine(overlayRoutine);
+
+        overlayRoutine = StartCoroutine(FadeOverlayCoroutine(targetAlpha));
+    }
+
+    private IEnumerator FadeOverlayCoroutine(float targetAlpha)
+    {
+        darkOverlay.gameObject.SetActive(true);
+
+        Color color = darkOverlay.color;
+        float startAlpha = color.a;
+
+        float elapsed = 0f;
+
+        while (elapsed < overlayFadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            float t = elapsed / overlayFadeDuration;
+
+            color.a = Mathf.Lerp(startAlpha, targetAlpha, t);
+            darkOverlay.color = color;
+
+            yield return null;
+        }
+
+        color.a = targetAlpha;
+        darkOverlay.color = color;
+
+        if (Mathf.Approximately(targetAlpha, 0f))
+        {
+            darkOverlay.gameObject.SetActive(false);
         }
     }
 
