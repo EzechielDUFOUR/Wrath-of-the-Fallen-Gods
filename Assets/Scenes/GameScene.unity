@@ -707,7 +707,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a807d996370f4b41ae5ef582ae6daab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clumpRange: 1.5
+  clumpRange: 2
   xpOrbMask:
     serializedVersion: 2
     m_Bits: 1024
@@ -8754,7 +8754,7 @@ MonoBehaviour:
     iconScaleMultiplier: 1
     parent: {fileID: 548906729}
     internalPlacedPositions: []
-  - label: Floor Weapons
+  - label: Floor log
     Prefabs:
     - {fileID: 1056560474877368496, guid: 01e15ca259600ed4cada0cf0420a31b4, type: 3}
     - {fileID: 720773198598214753, guid: b1ec4bf6c25b58248a2fb9396f18c95f, type: 3}
@@ -8848,7 +8848,34 @@ MonoBehaviour:
     percentage: 0
     isPriority: 0
     isStatue: 0
-    minDistIntra: 1
+    minDistIntra: 2
+    minDistInter: 0.1
+    minDistanceFromBorder: 5
+    useClustering: 1
+    minPack: 2
+    maxPack: 15
+    clusterRadius: 4
+    minScale: {x: 0.5, y: 0.5, z: 0.5}
+    maxScale: {x: 0.8, y: 0.8, z: 0.8}
+    alignToNormal: 0
+    yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
+    iconScaleMultiplier: 1
+    parent: {fileID: 85633778}
+    internalPlacedPositions: []
+  - label: Grass
+    Prefabs:
+    - {fileID: 919132149155446097, guid: a521b06884957934d8139fcd303ee9d7, type: 3}
+    - {fileID: 9181073323458238841, guid: a90b80194e282ab4a9aa55e2a3939a54, type: 3}
+    mode: 0
+    countMin: 2000
+    countMax: 2300
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 2
     minDistInter: 0.1
     minDistanceFromBorder: 5
     useClustering: 1
