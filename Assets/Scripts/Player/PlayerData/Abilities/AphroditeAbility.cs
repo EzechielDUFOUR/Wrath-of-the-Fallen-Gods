@@ -60,7 +60,7 @@ public class AphroditeAbility : DivinityAbility
             hitCount = Physics.OverlapSphereNonAlloc(origin, radius, results);
         }
 
-        List<EnemyHealth> affected = new List<EnemyHealth>();
+        List<Component> affected = new List<Component>();
 
         for (int i = 0; i < hitCount; i++)
         {
@@ -68,13 +68,27 @@ public class AphroditeAbility : DivinityAbility
             if (c == null) continue;
 
             EnemyHealth enemy = c.GetComponentInParent<EnemyHealth>();
-            if (enemy == null || enemy.currentHealth <= 0) continue;
+            BossHealth boss = c.GetComponentInParent<BossHealth>();
 
-            AphroditeCharmEffect charmEffect = enemy.GetComponent<AphroditeCharmEffect>();
-            if (charmEffect == null) charmEffect = enemy.gameObject.AddComponent<AphroditeCharmEffect>();
+            if (enemy != null && enemy.currentHealth > 0)
+            {
+                AphroditeCharmEffect charmEffect = enemy.GetComponent<AphroditeCharmEffect>();
+                if (charmEffect == null) charmEffect = enemy.gameObject.AddComponent<AphroditeCharmEffect>();
 
-            charmEffect.Initialize(effectiveDuration, heartStunVfxPrefab);
-            affected.Add(enemy);
+                charmEffect.Initialize(effectiveDuration, heartStunVfxPrefab);
+                affected.Add(enemy);
+                continue;
+            }
+
+            if (boss != null && boss.currentHealth > 0)
+            {
+                AphroditeCharmEffect charmEffect = boss.GetComponent<AphroditeCharmEffect>();
+                if (charmEffect == null) charmEffect = boss.gameObject.AddComponent<AphroditeCharmEffect>();
+
+                charmEffect.Initialize(effectiveDuration, heartStunVfxPrefab);
+                affected.Add(boss);
+                continue;
+            }
         }
 
         if (affected.Count == 0)
@@ -89,8 +103,18 @@ public class AphroditeAbility : DivinityAbility
             bool anyAlive = false;
             for (int i = 0; i < affected.Count; i++)
             {
-                var enemy = affected[i];
-                if (enemy != null && enemy.currentHealth > 0)
+                var h = affected[i];
+                if (h == null) continue;
+
+                EnemyHealth eh = h as EnemyHealth;
+                if (eh != null && eh.currentHealth > 0)
+                {
+                    anyAlive = true;
+                    break;
+                }
+
+                BossHealth bh = h as BossHealth;
+                if (bh != null && bh.currentHealth > 0)
                 {
                     anyAlive = true;
                     break;
@@ -126,7 +150,9 @@ public class AphroditeCharmEffect : MonoBehaviour
     private IEnumerator CharmRoutine()
     {
         EnemyHealth enemyHealth = GetComponent<EnemyHealth>();
+        BossHealth bossHealth = GetComponent<BossHealth>();
         EnemyBehaviour movement = GetComponent<EnemyBehaviour>();
+        BossBehaviour bossMovement = GetComponent<BossBehaviour>();
         EnemyAttack attack = GetComponentInChildren<EnemyAttack>(); // Attaché à la hitbox
         Rigidbody rb = GetComponent<Rigidbody>();
         Animator animator = GetComponentInChildren<Animator>();
@@ -134,6 +160,7 @@ public class AphroditeCharmEffect : MonoBehaviour
         // 1. STUN ET PACIFICATION
         if (animator != null) animator.SetBool("isStunned", true);
         if (movement != null) movement.SetStun(true);
+        if (bossMovement != null) bossMovement.SetStun(true);
         if (attack != null) attack.enabled = false;
 
         // Stopper le momentum
@@ -162,9 +189,14 @@ public class AphroditeCharmEffect : MonoBehaviour
 
         if (animator != null) animator.SetBool("isStunned", false);
         if (movement != null) movement.SetStun(false);
+        if (bossMovement != null) bossMovement.SetStun(false);
         if (enemyHealth != null && enemyHealth.currentHealth > 0)
         {
             if (attack != null) attack.enabled = true;
+        }
+        if (bossHealth != null && bossHealth.currentHealth > 0)
+        {
+            // Boss attacks are driven by BossBehaviour; un-stunning the boss is sufficient.
         }
 
         if (heartsInstance != null) Destroy(heartsInstance);
