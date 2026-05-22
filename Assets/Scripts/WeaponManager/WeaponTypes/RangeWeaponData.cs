@@ -65,7 +65,7 @@ public abstract class RangeWeaponData : WeaponData
         Transform center = player.centerPoint;
 
         Vector3 spawnPos = center.position;
-        if (groundSpawn) spawnPos.y -= 1;
+        if (groundSpawn) spawnPos.y = 0;
 
         // On utilise la direction passée en paramètre au lieu de la cible
         Quaternion rotation = Quaternion.LookRotation(direction.normalized);
