@@ -183,6 +183,7 @@ public class PrefabPlacer : MonoBehaviour
 
             GameObject playerGO = Instantiate(playerPrefab, hit.point, Quaternion.identity);
             playerGO.name = "Player";
+            Debug.Log("Player spawned");
             OnPlayerSpawned?.Invoke();
             var ph = playerGO.GetComponent<PlayerHealth>();
             if (ph != null) ph.indicatorParent = indicatorParent;

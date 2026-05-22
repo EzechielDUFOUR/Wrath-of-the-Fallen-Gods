@@ -9,6 +9,11 @@ public class FadeCamera : MonoBehaviour
     private bool _done;
     private float _time;
 
+    [SerializeField] private PrefabPlacer prefabPlacer;
+
+    void OnEnable() {if(prefabPlacer != null) prefabPlacer.OnPlayerSpawned += Reset; }
+    void OnDisable() {if(prefabPlacer != null) prefabPlacer.OnPlayerSpawned -= Reset; }
+
     public void Reset()
     {
         _done = false;
@@ -16,7 +21,7 @@ public class FadeCamera : MonoBehaviour
         _time = 0;
     }
 
-    [RuntimeInitializeOnLoadMethod]
+    // [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     public void RedoFade()
     {
         Reset();

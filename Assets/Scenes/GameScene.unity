@@ -2251,6 +2251,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FadeDuration: 3
+  prefabPlacer: {fileID: 1189316739}
 --- !u!1 &332951082
 GameObject:
   m_ObjectHideFlags: 0
@@ -2945,6 +2946,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timer: 0
+  prefabPlacer: {fileID: 1189316739}
 --- !u!114 &387032468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2965,7 +2967,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 00:00:24
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9f20f25108acea449a01406075501bef, type: 2}
   m_sharedMaterial: {fileID: -1689716557611769229, guid: 9f20f25108acea449a01406075501bef, type: 2}
@@ -8997,6 +8999,33 @@ MonoBehaviour:
     clusterRadius: 4
     minScale: {x: 0.5, y: 0.5, z: 0.5}
     maxScale: {x: 0.8, y: 0.8, z: 0.8}
+    alignToNormal: 0
+    yOffset: 0
+    minimapIcon: {fileID: 0}
+    iconColor: {r: 1, g: 1, b: 1, a: 1}
+    iconScale: 5
+    iconScaleMultiplier: 1
+    parent: {fileID: 85633778}
+    internalPlacedPositions: []
+  - label: Dead Bushes
+    Prefabs:
+    - {fileID: 6950282411362405610, guid: 59ae809428e5b0347bb1782a35c105ac, type: 3}
+    - {fileID: 2184861181913231734, guid: 8f6f31cd89ed8394ab7b1214656698cd, type: 3}
+    mode: 0
+    countMin: 20000
+    countMax: 20000
+    percentage: 0
+    isPriority: 0
+    isStatue: 0
+    minDistIntra: 1
+    minDistInter: 0.1
+    minDistanceFromBorder: 5
+    useClustering: 0
+    minPack: 2
+    maxPack: 15
+    clusterRadius: 4
+    minScale: {x: 0.7, y: 0.7, z: 0.7}
+    maxScale: {x: 1.1, y: 1.1, z: 1.1}
     alignToNormal: 0
     yOffset: 0
     minimapIcon: {fileID: 0}
