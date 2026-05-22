@@ -19226,6 +19226,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3458563618285888534}
+  - component: {fileID: 7943402510135892535}
   m_Layer: 0
   m_Name: HUD_Player
   m_TagString: Untagged
@@ -19233,6 +19234,24 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7943402510135892535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7943402510135892534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47475973568ffbc4d83020d7d24347a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volume: {fileID: 1567034273}
+  flashIntensity: 0.5
+  fadeSpeed: 2
+  flashColor: {r: 0.33962262, g: 0.030437868, b: 0.030437868, a: 1}
+  lowHealthThreshold: 0.1
+  pulseSpeed: 1
 --- !u!222 &7975927208850093798
 CanvasRenderer:
   m_ObjectHideFlags: 0
