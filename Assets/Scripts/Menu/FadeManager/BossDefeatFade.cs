@@ -17,6 +17,26 @@ public class BossDefeatFade : MonoBehaviour
     private Coroutine fadeRoutine;
     private CanvasGroup[] resolvedButtonCanvasGroups;
 
+    [Header("Gradient")]
+    [SerializeField] private bool useGradient = true;
+    [SerializeField] private Color topGradientColor = Color.yellow;
+    [SerializeField] private Color bottomGradientColor = Color.white;
+    [SerializeField, Range(2, 1024)] private int gradientHeight = 256;
+
+    [SerializeField, Range(0f, 1f)] private float topSolidPercent = 0.15f;
+    [SerializeField, Range(0f, 1f)] private float blendRangePercent = 0.15f;
+
+    private Texture2D gradientTexture;
+    private Sprite gradientSprite;
+
+    // track last values so we can regenerate at runtime when inspector values change
+    private int lastGradientHeight = -1;
+    private Color lastTopGradientColor = Color.clear;
+    private Color lastBottomGradientColor = Color.clear;
+    private bool lastUseGradient = false;
+    private float lastTopSolidPercent = -1f;
+    private float lastBlendRangePercent = -1f;
+
     void Awake()
     {
         fadeImage = GetComponent<Image>();
@@ -163,8 +183,25 @@ public class BossDefeatFade : MonoBehaviour
             return;
         }
 
-        fadeImage.color = Color.white;
         fadeImage.raycastTarget = false;
+
+        if (useGradient)
+        {
+            Sprite gradient = CreateVerticalGradientSprite(topGradientColor, bottomGradientColor, gradientHeight, topSolidPercent, blendRangePercent);
+            fadeImage.sprite = gradient;
+            fadeImage.type = Image.Type.Simple;
+            fadeImage.preserveAspect = false;
+            fadeImage.color = Color.white;
+        }
+        else
+        {
+            if (fadeImage.sprite != null)
+            {
+                fadeImage.sprite = null;
+            }
+            fadeImage.type = Image.Type.Simple;
+            fadeImage.color = bottomGradientColor;
+        }
 
         RectTransform rectTransform = transform as RectTransform;
         if (rectTransform != null)
@@ -189,6 +226,168 @@ public class BossDefeatFade : MonoBehaviour
         color.b = 1f;
         color.a = alpha;
         fadeImage.color = color;
+    }
+
+    private Sprite CreateVerticalGradientSprite(Color topColor, Color bottomColor, int height = 128, float topSolidPercent = 0.15f, float blendRangePercent = 0.15f)
+    {
+        int width = 1;
+        height = Mathf.Max(2, height);
+
+        // Clean up previous generated resources if any
+        bool isPlaying = Application.isPlaying;
+        if (gradientSprite != null)
+        {
+            if (fadeImage != null && fadeImage.sprite == gradientSprite)
+            {
+                fadeImage.sprite = null;
+            }
+            if (isPlaying)
+            {
+                Destroy(gradientSprite);
+            }
+            else
+            {
+                DestroyImmediate(gradientSprite);
+            }
+            gradientSprite = null;
+        }
+
+        if (gradientTexture != null)
+        {
+            if (isPlaying)
+            {
+                Destroy(gradientTexture);
+            }
+            else
+            {
+                DestroyImmediate(gradientTexture);
+            }
+            gradientTexture = null;
+        }
+
+        // Clamp input parameters
+        topSolidPercent = Mathf.Clamp01(topSolidPercent);
+        blendRangePercent = Mathf.Clamp01(blendRangePercent);
+        if (topSolidPercent + blendRangePercent > 1f)
+        {
+            blendRangePercent = Mathf.Max(0f, 1f - topSolidPercent);
+        }
+
+        float topStartUv = 1f - topSolidPercent; // uv >= topStartUv => topColor
+        float blendStart = topStartUv - blendRangePercent; // uv <= blendStart => bottomColor
+
+        Texture2D tex = new Texture2D(width, height, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+        tex.filterMode = FilterMode.Bilinear;
+        for (int y = 0; y < height; y++)
+        {
+            float uv = (float)y / (height - 1); // 0 bottom, 1 top
+            Color c;
+            if (uv >= topStartUv)
+            {
+                c = topColor;
+            }
+            else if (uv <= blendStart)
+            {
+                c = bottomColor;
+            }
+            else
+            {
+                float t = Mathf.InverseLerp(blendStart, topStartUv, uv);
+                c = Color.Lerp(bottomColor, topColor, t);
+            }
+            tex.SetPixel(0, y, c);
+        }
+        tex.Apply();
+        tex.hideFlags = HideFlags.DontSave;
+
+        Rect rect = new Rect(0, 0, width, height);
+        Vector2 pivot = new Vector2(0.5f, 0.5f);
+
+        gradientTexture = tex;
+        gradientSprite = Sprite.Create(tex, rect, pivot, 1f);
+        gradientSprite.hideFlags = HideFlags.DontSave;
+
+        return gradientSprite;
+    }
+
+    private void OnValidate()
+    {
+        // Regenerate gradient in the editor when properties change
+        if (!useGradient)
+        {
+            if (fadeImage == null) fadeImage = GetComponent<Image>();
+            if (fadeImage != null)
+            {
+                fadeImage.sprite = null;
+                fadeImage.color = bottomGradientColor;
+            }
+            return;
+        }
+
+        if (!Application.isPlaying)
+        {
+            if (fadeImage == null) fadeImage = GetComponent<Image>();
+            Sprite s = CreateVerticalGradientSprite(topGradientColor, bottomGradientColor, gradientHeight, topSolidPercent, blendRangePercent);
+            if (fadeImage != null)
+            {
+                fadeImage.sprite = s;
+                fadeImage.type = Image.Type.Simple;
+                fadeImage.preserveAspect = false;
+                fadeImage.color = Color.white;
+            }
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (gradientSprite != null)
+        {
+            Destroy(gradientSprite);
+            gradientSprite = null;
+        }
+
+        if (gradientTexture != null)
+        {
+            Destroy(gradientTexture);
+            gradientTexture = null;
+        }
+    }
+
+    private void Update()
+    {
+        // Detect runtime inspector changes and regenerate gradient if needed
+        if (lastGradientHeight != gradientHeight || lastTopGradientColor != topGradientColor || lastBottomGradientColor != bottomGradientColor || lastUseGradient != useGradient || lastTopSolidPercent != topSolidPercent || lastBlendRangePercent != blendRangePercent)
+        {
+            lastGradientHeight = gradientHeight;
+            lastTopGradientColor = topGradientColor;
+            lastBottomGradientColor = bottomGradientColor;
+            lastUseGradient = useGradient;
+            lastTopSolidPercent = topSolidPercent;
+            lastBlendRangePercent = blendRangePercent;
+
+            if (fadeImage == null) fadeImage = GetComponent<Image>();
+
+            if (useGradient)
+            {
+                Sprite s = CreateVerticalGradientSprite(topGradientColor, bottomGradientColor, gradientHeight, topSolidPercent, blendRangePercent);
+                if (fadeImage != null)
+                {
+                    fadeImage.sprite = s;
+                    fadeImage.type = Image.Type.Simple;
+                    fadeImage.preserveAspect = false;
+                    fadeImage.color = Color.white;
+                }
+            }
+            else
+            {
+                if (fadeImage != null)
+                {
+                    fadeImage.sprite = null;
+                    fadeImage.color = bottomGradientColor;
+                }
+            }
+        }
     }
 
     public void TriggerFade()
