@@ -10,6 +10,15 @@ public class InputUsername : MonoBehaviour
     [SerializeField] private Button validateButton;
     [SerializeField] private UserData userData;
     [SerializeField] private FadeManager fadeManager;
+    [SerializeField] private TextMeshProUGUI text;
+
+    void Awake()
+    {
+        if (text != null)
+        {
+            text.enableWordWrapping = true; 
+        }
+    }
 
     public void GetUsername()
     {
