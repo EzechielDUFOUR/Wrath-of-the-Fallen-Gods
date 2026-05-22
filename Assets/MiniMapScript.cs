@@ -7,7 +7,7 @@ public class MinimapFollow : MonoBehaviour
     [SerializeField] private PrefabPlacer prefabPlacer;
     
     [Header("Réglages Caméra Minimap")]
-    [SerializeField] private float height = 25f;
+    [SerializeField] private float height;
 
     [Header("Réglages Icône Joueur")]
     [SerializeField] private Sprite playerIconSprite;
@@ -15,8 +15,8 @@ public class MinimapFollow : MonoBehaviour
     [SerializeField] private float iconScale = 5f;
 
     [Header("Zoom")]
-    [SerializeField] private float normalSize = 50f;
-    [SerializeField] private float tabSize = 200f;
+    [SerializeField] private float normalSize;
+    [SerializeField] private float tabSize; 
 
     private Transform playerTransform;
     private Transform playerIconTransform;
@@ -27,11 +27,18 @@ public class MinimapFollow : MonoBehaviour
 
     void Awake()
     {
-        
         minimapCam = GetComponent<Camera>();
 
         if (Camera.main != null) 
             mainCameraTransform = Camera.main.transform;
+    }
+
+    void Start()
+    {
+        if (minimapCam == null) minimapCam = GetComponent<Camera>();
+        
+        minimapCam.orthographicSize = normalSize;
+        currentZoomMultiplier = 1f; 
     }
 
     public void SetTabZoom(bool isTabPressed)
@@ -40,7 +47,6 @@ public class MinimapFollow : MonoBehaviour
        
         minimapCam.orthographicSize = isTabPressed ? tabSize : normalSize;
         UpdateAllIconsScale();
-       
     }
 
     void OnEnable() { if (prefabPlacer != null) prefabPlacer.OnPlayerSpawned += StartFollowing; }
@@ -55,8 +61,7 @@ public class MinimapFollow : MonoBehaviour
         }
     }
     
-    
-   public void UpdateAllIconsScale()
+    public void UpdateAllIconsScale()
     {
         if (minimapCam == null) minimapCam = GetComponent<Camera>();
         float newZoomMultiplier = minimapCam.orthographicSize / normalSize; 
@@ -89,7 +94,6 @@ public class MinimapFollow : MonoBehaviour
         currentZoomMultiplier = newZoomMultiplier;
     }
 
-
     void CreatePlayerIcon()
     {
         if (playerIconSprite == null) return;
@@ -107,6 +111,9 @@ public class MinimapFollow : MonoBehaviour
         if (layerIndex != -1) iconObj.layer = layerIndex;
 
         playerIconTransform = iconObj.transform;
+
+        float newZoomMultiplier = minimapCam.orthographicSize / normalSize;
+        playerIconTransform.localScale = Vector3.one * (iconScale * newZoomMultiplier);
     }
 
     void LateUpdate()

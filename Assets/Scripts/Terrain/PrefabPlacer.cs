@@ -18,6 +18,8 @@ public class PrefabPlacer : MonoBehaviour
 
         public bool isPriority = false;
         public bool isStatue = false;
+        
+        public bool placeLast = false; 
 
         [Header("Distances")]
         public float minDistIntra = 10f; // Distance entre deux groupes ou objets isolés
@@ -58,7 +60,6 @@ public class PrefabPlacer : MonoBehaviour
     [SerializeField] private List<PrefabEntry> prefabEntries = new List<PrefabEntry>();
     public Action OnPlayerSpawned;
 
-    // --- OPTIMISATION : Remplacement de la liste lourde par un dictionnaire de coordonnées de grille ---
     private Dictionary<Vector2Int, Vector3> gridOccupiedPositions = new Dictionary<Vector2Int, Vector3>();
     private float gridCellSize = 3f; 
 
@@ -69,7 +70,6 @@ public class PrefabPlacer : MonoBehaviour
 
     IEnumerator PlacementRoutine()
     {
-        // On attend un tout petit peu pour s'assurer que la géométrie du terrain est physiquement présente pour les Raycasts
         yield return new WaitForSeconds(0.1f);
 
         // Nettoyage
@@ -82,6 +82,8 @@ public class PrefabPlacer : MonoBehaviour
         {
             if (entry.Prefabs.Count == 0 && !entry.isStatue) continue;
             if (!entry.isPriority) continue;
+            
+            if (entry.placeLast) continue; 
 
             if (entry.isStatue)
             {
@@ -114,55 +116,78 @@ public class PrefabPlacer : MonoBehaviour
             }
         }
 
-        // --- PHASE 2 : VRAC MÉLANGÉ ---
+        // --- PHASE 2 : VRAC MÉLANGÉ (SANS les objets "placeLast") ---
         List<CandidatePoint> mixedPool = new List<CandidatePoint>();
         foreach (var entry in prefabEntries)
         {
-            if (entry.Prefabs.Count == 0 || entry.isPriority) continue;
+            if (entry.Prefabs.Count == 0 || entry.isPriority || entry.placeLast) continue;
 
-            List<Vector2> points = GeneratePoissonPoints(terrainGenerator.XSize, terrainGenerator.ZSize, entry.minDistIntra);
-            
-            int desiredTotal = entry.mode == PlacementMode.Count 
-                ? UnityEngine.Random.Range(entry.countMin, entry.countMax + 1) 
-                : Mathf.RoundToInt(points.Count * (entry.percentage / 100f));
-
-            int pointsToTake;
-            if (entry.useClustering)
-            {
-                float avgPack = (entry.minPack + entry.maxPack) / 2f;
-                pointsToTake = Mathf.CeilToInt(desiredTotal / avgPack);
-            }
-            else
-            {
-                pointsToTake = desiredTotal;
-            }
-
-            pointsToTake = Mathf.Min(pointsToTake, points.Count);
-            Shuffle(points);
-
-            for (int i = 0; i < pointsToTake; i++)
-                mixedPool.Add(new CandidatePoint { pos = points[i], config = entry });
-            
-            // Pour éviter de bloquer le jeu si tu as énormément d'entrées différentes
+            PrepareCandidatePoints(entry, mixedPool);
             yield return null;
         }
 
         Shuffle(mixedPool);
 
-        // Pour éviter un énorme pic de lag sur les gros nombres (comme 3000 cailloux)
-        // On traite par paquets et on coupe avec un yield si ça prend trop de temps
         int counter = 0;
         foreach (var candidate in mixedPool)
         {
             TryPlaceObject(candidate.config, candidate.pos);
-            
             counter++;
-            if (counter % 500 == 0) // Toutes les 500 tentatives, on laisse Unity respirer une image
-                yield return null;
+            if (counter % 500 == 0) yield return null;
         }
 
+        // --- PHASE 3 : TAPISSAGE DU SOL (Objets en retardement "placeLast") ---
+        List<CandidatePoint> lastPool = new List<CandidatePoint>();
+        foreach (var entry in prefabEntries)
+        {
+            if (entry.Prefabs.Count == 0 || !entry.placeLast) continue;
+
+            PrepareCandidatePoints(entry, lastPool);
+            yield return null;
+        }
+
+        Shuffle(lastPool);
+
+        int lastCounter = 0;
+        foreach (var candidate in lastPool)
+        {
+           
+            TryPlaceObject(candidate.config, candidate.pos);
+            lastCounter++;
+            if (lastCounter % 500 == 0) yield return null;
+        }
+
+        // --- FIN : SPAWN DU JOUEUR ---
         SpawnPlayerFromPoisson();
         yield return null;
+    }
+
+    void PrepareCandidatePoints(PrefabEntry entry, List<CandidatePoint> pool)
+    {
+        List<Vector2> points = GeneratePoissonPoints(terrainGenerator.XSize, terrainGenerator.ZSize, entry.minDistIntra);
+        
+        int desiredTotal = entry.mode == PlacementMode.Count 
+            ? UnityEngine.Random.Range(entry.countMin, entry.countMax + 1) 
+            : Mathf.RoundToInt(points.Count * (entry.percentage / 100f));
+
+        int pointsToTake;
+        if (entry.useClustering)
+        {
+            float avgPack = (entry.minPack + entry.maxPack) / 2f;
+            pointsToTake = Mathf.CeilToInt(desiredTotal / avgPack);
+        }
+        else
+        {
+            pointsToTake = desiredTotal;
+        }
+
+        pointsToTake = Mathf.Min(pointsToTake, points.Count);
+        Shuffle(points);
+
+        for (int i = 0; i < pointsToTake; i++)
+        {
+            pool.Add(new CandidatePoint { pos = points[i], config = entry });
+        }
     }
 
     void SpawnPlayerFromPoisson()
@@ -183,7 +208,6 @@ public class PrefabPlacer : MonoBehaviour
 
             GameObject playerGO = Instantiate(playerPrefab, hit.point, Quaternion.identity);
             playerGO.name = "Player";
-            Debug.Log("Player spawned");
             OnPlayerSpawned?.Invoke();
             var ph = playerGO.GetComponent<PlayerHealth>();
             if (ph != null) ph.indicatorParent = indicatorParent;
@@ -244,7 +268,6 @@ public class PrefabPlacer : MonoBehaviour
                 
                 entry.internalPlacedPositions.Add(hit.point);
                 
-                // --- OPTIMISATION : On enregistre dans notre dictionnaire de grille ---
                 Vector2Int gridPos = new Vector2Int(Mathf.FloorToInt(hit.point.x / gridCellSize), Mathf.FloorToInt(hit.point.z / gridCellSize));
                 gridOccupiedPositions[gridPos] = hit.point;
             }
@@ -254,12 +277,9 @@ public class PrefabPlacer : MonoBehaviour
 
     bool IsPositionInvalid(Vector3 targetPos, PrefabEntry entry, float intraDist)
     {
-        // On garde ton check intra-groupe d'origine qui est rapide
         foreach (Vector3 pos in entry.internalPlacedPositions)
             if (Vector3.Distance(targetPos, pos) < intraDist) return true;
 
-        // --- OPTIMISATION CHIRURGICALE ---
-        // Au lieu de boucler sur TOUS les objets du jeu, on regarde juste la cellule courante de la grille et ses voisines.
         int centerCellX = Mathf.FloorToInt(targetPos.x / gridCellSize);
         int centerCellY = Mathf.FloorToInt(targetPos.z / gridCellSize);
 
@@ -270,7 +290,6 @@ public class PrefabPlacer : MonoBehaviour
                 Vector2Int neighborCell = new Vector2Int(centerCellX + x, centerCellY + y);
                 if (gridOccupiedPositions.TryGetValue(neighborCell, out Vector3 otherPos))
                 {
-                    // Si on teste un objet du même type qui est géré par l'intraDist au-dessus, on ignore
                     if (entry.internalPlacedPositions.Contains(otherPos)) continue;
 
                     if (Vector3.Distance(targetPos, otherPos) < entry.minDistInter) 
