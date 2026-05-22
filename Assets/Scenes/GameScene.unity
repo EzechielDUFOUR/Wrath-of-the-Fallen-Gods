@@ -5267,8 +5267,8 @@ GameObject:
   - component: {fileID: 700689905}
   - component: {fileID: 700689904}
   - component: {fileID: 700689909}
-  - component: {fileID: 700689908}
   - component: {fileID: 700689907}
+  - component: {fileID: 700689908}
   m_Layer: 5
   m_Name: GameOverMenu
   m_TagString: Untagged
@@ -5380,6 +5380,12 @@ MonoBehaviour:
   endAlpha: 1
   buttonsCanvasGroup: {fileID: 0}
   buttonsFadeDuration: 1
+  useGradient: 1
+  topGradientColor: {r: 1, g: 0, b: 0, a: 1}
+  bottomGradientColor: {r: 0, g: 0, b: 0, a: 1}
+  gradientHeight: 1024
+  topSolidPercent: 0
+  blendRangePercent: 0.5
   deathText: {fileID: 1899865850}
   deathMessages:
   - Zeus himself couldn't carry your heavy ass !
@@ -5405,7 +5411,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 2100000, guid: b9148e8e1d4a51241a956a7423354e5f, type: 2}
+  m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -6559,6 +6565,12 @@ MonoBehaviour:
   endAlpha: 1
   buttonsCanvasGroup: {fileID: 0}
   buttonsFadeDuration: 1
+  useGradient: 1
+  topGradientColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  bottomGradientColor: {r: 1, g: 1, b: 1, a: 1}
+  gradientHeight: 1024
+  topSolidPercent: 0
+  blendRangePercent: 0.43
 --- !u!114 &925400242
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6571,7 +6583,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 2100000, guid: 78b8303318b46bf41a17f89b0d49c953, type: 2}
+  m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}

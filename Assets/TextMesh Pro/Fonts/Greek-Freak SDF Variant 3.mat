@@ -36,9 +36,11 @@ Material:
     - _GlowOuter: 1
     - _GlowPower: 1
     - _LightAngle: 1.67
+    - _OutlineWidth: 0
+    - _ScaleRatioA: 0.85714287
     - _ScaleRatioB: 0.3482143
     m_Colors:
-    - _FaceColor: {r: 0.5943396, g: 0, b: 0.016134428, a: 1}
+    - _FaceColor: {r: 0.2924528, g: 0.009656467, b: 0.017098447, a: 1}
     - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
     - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
