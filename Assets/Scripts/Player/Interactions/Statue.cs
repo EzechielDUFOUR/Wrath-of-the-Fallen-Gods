@@ -41,6 +41,12 @@ public class Statue : MonoBehaviour, IInteractable, IInteractionPromptAnchor
     public void ActivateStatue(Divinity divinity)
     {
         StatueManager.Instance.RegisterStatue(divinity);
+
+        if (playerAnim == null && GameManager.Instance.player != null)
+        {
+            playerAnim = GameManager.Instance.player.GetComponentInChildren<PlayerAnimationController>();
+        }
+        
         if (playerAnim != null)
         {
             playerAnim.StartPrayingAnimation();
@@ -48,6 +54,8 @@ public class Statue : MonoBehaviour, IInteractable, IInteractionPromptAnchor
 
         return;
     }
+
+    
 
     public bool CanInteract()
     {
