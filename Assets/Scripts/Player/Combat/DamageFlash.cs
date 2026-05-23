@@ -19,6 +19,7 @@ public class DamageFlash : MonoBehaviour
     private Coroutine tempFlashCoroutine;
     private Coroutine restoreCoroutine;
     private bool lowHealthActive = false;
+    private bool isDead = false;
 
     void Awake()
     {
@@ -33,6 +34,7 @@ public class DamageFlash : MonoBehaviour
     void OnEnable()
     {
         PlayerHealth.OnPlayerDamaged += OnPlayerDamaged;
+        PlayerHealth.OnPlayerDeath += HandlePlayerDeath; 
         if (PlayerHealth.Instance != null)
         {
             float ratio = PlayerHealth.Instance.maxHealth > 0f ? PlayerHealth.Instance.currentHealth / PlayerHealth.Instance.maxHealth : 0f;
@@ -43,19 +45,29 @@ public class DamageFlash : MonoBehaviour
     void OnDisable()
     {
         PlayerHealth.OnPlayerDamaged -= OnPlayerDamaged;
-        SetLowHealthState(false);
+        PlayerHealth.OnPlayerDeath -= HandlePlayerDeath; 
+    }
+
+    private void HandlePlayerDeath()
+    {
+        isDead = true;
+
+        if (pulseCoroutine != null) StopCoroutine(pulseCoroutine);
+        if (tempFlashCoroutine != null) StopCoroutine(tempFlashCoroutine);
+        if (restoreCoroutine != null) StopCoroutine(restoreCoroutine);
+        StartCoroutine(RestoreRoutine());
     }
 
     void Update()
     {
-        if (PlayerHealth.Instance == null) return;
+        if (isDead || PlayerHealth.Instance == null) return;
         float ratio = PlayerHealth.Instance.maxHealth > 0f ? PlayerHealth.Instance.currentHealth / PlayerHealth.Instance.maxHealth : 0f;
         SetLowHealthState(ratio <= lowHealthThreshold);
     }
 
     private void OnPlayerDamaged(Transform attacker)
     {
-        if (PlayerHealth.Instance == null) return;
+        if (isDead || PlayerHealth.Instance == null) return;
         float ratio = PlayerHealth.Instance.maxHealth > 0f ? PlayerHealth.Instance.currentHealth / PlayerHealth.Instance.maxHealth : 0f;
         SetLowHealthState(ratio <= lowHealthThreshold);
     }
@@ -120,7 +132,7 @@ public class DamageFlash : MonoBehaviour
 
     public void Flash()
     {
-        if (vignette == null || lowHealthActive) return;
+        if (isDead || vignette == null || lowHealthActive) return;
         if (tempFlashCoroutine != null) StopCoroutine(tempFlashCoroutine);
         tempFlashCoroutine = StartCoroutine(TempFlashRoutine());
     }

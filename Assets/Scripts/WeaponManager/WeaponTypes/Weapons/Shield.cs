@@ -11,7 +11,7 @@ public class Shield : RangeWeaponData
     {
         PlayerSetup player = GameManager.Instance.player;
         Transform center = player.centerPoint;
-        List<Transform> targets = FindClosestEnemies(attackRange, center, (int)(PlayerData.Instance.amount * PlayerData.Instance.coefAmount));
+        List<Transform> targets = FindClosestEnemies(attackRange * PlayerData.Instance.coefAttackRange, center, (int)(PlayerData.Instance.amount * PlayerData.Instance.coefAmount));
         
         if (projectileParent == null)
         {

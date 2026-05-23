@@ -17,7 +17,7 @@ public class Sword : RangeWeaponData
         if (projectileParent == null)
             projectileParent = new GameObject("ProjectilesContainer").transform;
 
-        List<Transform> targets = FindClosestEnemies(attackRange, center, 1);
+        List<Transform> targets = FindClosestEnemies(attackRange * PlayerData.Instance.coefAttackRange, center, 1);
         
         if (targets != null && targets.Count > 0 && targets[0] != null)
         {

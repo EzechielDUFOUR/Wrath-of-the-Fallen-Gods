@@ -100,7 +100,7 @@ public class StatsMenu : MonoBehaviour
 
         if(luckText != null) luckText.text = (PlayerData.Instance.luck * PlayerData.Instance.coefLuck).ToString("0.#");
         if(critRateText != null) critRateText.text = (PlayerData.Instance.critRate * PlayerData.Instance.coefCritRate * 100f).ToString("0.#") + "%";
-        if(critDamageText != null) critDamageText.text = "x" + (PlayerData.Instance.critDamage * PlayerData.Instance.critDamage).ToString("0.#");
+        if(critDamageText != null) critDamageText.text = "x" + (PlayerData.Instance.critDamage * PlayerData.Instance.coefCritDamage).ToString("0.#");
         if(dodgeText != null) dodgeText.text = (Mathf.Min(PlayerData.Instance.dodgeProbablity * PlayerData.Instance.coefDodge, 0.9f) * 100f).ToString("0.#") + "%";
     // duration ?
     }

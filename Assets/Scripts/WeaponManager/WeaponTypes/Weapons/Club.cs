@@ -16,7 +16,7 @@ public class Club : RangeWeaponData
             projectileParent = new GameObject("ProjectilesContainer").transform;
 
         // Trouver la cible la plus proche pour orienter le "cercle" de tirs
-        List<Transform> targets = FindClosestEnemies(attackRange, center, 1);
+        List<Transform> targets = FindClosestEnemies(attackRange * PlayerData.Instance.coefAttackRange, center, 1);
         
         Vector3 referenceDir;
         if (targets != null && targets.Count > 0 && targets[0] != null)
