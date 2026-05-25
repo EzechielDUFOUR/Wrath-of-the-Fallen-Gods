@@ -73,6 +73,7 @@ public class ChangeSelectedWeapon : MonoBehaviour
         displayName = displayName.Replace('_', ' ');
 
         string formattedText = $"<size=120%>{displayName}</size>\n\n";
+        formattedText += $"<size=90%><i>Difficulty : {w.weaponDifficulty}</i></size>\n\n";
 
         string desc = w.weaponDescription ?? string.Empty;
         if (!string.IsNullOrEmpty(desc))
