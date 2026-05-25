@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bossName: 
   bossPrefab: {fileID: 8024674357532484570, guid: eba4594b03610cb43a2553b663a1b9e5, type: 3}
-  maxHealth: 1000
+  maxHealth: 15000
   moveSpeed: 3
   enemyDamage: 2
   minAttackCooldown: 7
