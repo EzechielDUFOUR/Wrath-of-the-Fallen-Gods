@@ -48,11 +48,17 @@ public class EnemyHealth : MonoBehaviour
             {
                 projectile.ClearInitialTarget();
             }
-        }
+        } if (enemyType != null && enemyType.enemyMaxHealth > 0f)
+        {
+            coef = maxHealth / enemyType.enemyMaxHealth;
         targettingProjectiles.Clear();
         enemyType.dropTable.Roll(); // loots
 
-        LootManager.Instance.InstantiateLoot(enemyType.dropTable, lootParent, transform);
+        float coef = 1f;
+       
+        }
+
+        LootManager.Instance.InstantiateLoot(enemyType.dropTable, lootParent, transform, coef);
 
         OnEnemyDied?.Invoke();
         // On invoke l'event OnEnemyDied lors de la mort de l'ennemi.

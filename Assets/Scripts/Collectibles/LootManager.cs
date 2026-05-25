@@ -23,7 +23,7 @@ public class LootManager : MonoBehaviour
         }
     }
 
-    public void InstantiateLoot(DropTable dropTable, Transform lootParent, Transform spawn)
+    public void InstantiateLoot(DropTable dropTable, Transform lootParent, Transform spawn, float coef = 1f)
     {
         float raycastDistance = 30f;
         spawnedXpBuffer.Clear();
@@ -54,6 +54,9 @@ public class LootManager : MonoBehaviour
                     GetXP xpOrb;
                     if (lootObj.TryGetComponent<GetXP>(out xpOrb))
                     {
+                        int baseXp = xpOrb.CurrentXP;
+                        int scaledXp = Mathf.Max(1, Mathf.RoundToInt(baseXp * coef));
+                        xpOrb.SetXP(scaledXp);
                         spawnedXpBuffer.Add(xpOrb);
                     }
                 }
