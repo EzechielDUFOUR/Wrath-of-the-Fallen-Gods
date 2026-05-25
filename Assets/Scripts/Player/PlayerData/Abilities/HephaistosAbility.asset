@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: HephaistosAbility
   m_EditorClassIdentifier: 
   cooldown: 30
-  duration: 7
+  duration: 10
   hephaistosAbility: {fileID: 6494603190431706835, guid: 2776302ec41fc094abdf47ce4dd5b9bf, type: 3}
   WeaponPrefabs:
   - {fileID: 6951339176444030889, guid: 2fb082fd4cd7dc243b227d9d603d0ec6, type: 3}

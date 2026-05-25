@@ -10304,8 +10304,9 @@ GameObject:
   - component: {fileID: 457555187}
   - component: {fileID: 457555188}
   - component: {fileID: 457555189}
+  - component: {fileID: 457555190}
   m_Layer: 5
-  m_Name: Credits
+  m_Name: Leaderboard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10376,7 +10377,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 457555184}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 457555190}
+        m_TargetAssemblyTypeName: LeaderboardRedirect, Assembly-CSharp
+        m_MethodName: OpenLeaderboard
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &457555184
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10520,6 +10533,18 @@ MonoBehaviour:
   hoverColor: {r: 1, g: 1, b: 1, a: 1}
   normalGlow: 0.5
   hoverGlow: 1
+--- !u!114 &457555190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 457555181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64e6f174a8f89b14c8c5d2103cd17283, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &624309404
 GameObject:
   m_ObjectHideFlags: 0
@@ -21049,9 +21074,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Credits
-
-'
+  m_text: Leaderboard
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7b4597b169b12a342beed384e7837977, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 6ee99ec42d70deb48866f9f57e247073, type: 2}
@@ -21180,7 +21203,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 194, y: 7}
+  m_AnchoredPosition: {x: 238, y: 7}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1426246634
@@ -26478,7 +26501,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -25, y: 7}
+  m_AnchoredPosition: {x: -69, y: 7}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1792094943

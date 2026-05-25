@@ -16,9 +16,9 @@ MonoBehaviour:
   bossPrefab: {fileID: 8024674357532484570, guid: eba4594b03610cb43a2553b663a1b9e5, type: 3}
   maxHealth: 15000
   moveSpeed: 3
-  enemyDamage: 2
-  minAttackCooldown: 7
-  maxAttackCooldown: 9
+  enemyDamage: 50
+  minAttackCooldown: 6
+  maxAttackCooldown: 8
   phases:
   - healthPercent: 100
     newAttack: {fileID: 11400000, guid: 1a111ed6464662d4abff8347004be3fc, type: 2}
