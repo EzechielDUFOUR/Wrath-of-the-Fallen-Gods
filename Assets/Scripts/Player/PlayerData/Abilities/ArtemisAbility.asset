@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd120822ef8f6ac49bed37ea4b3a224a, type: 3}
   m_Name: ArtemisAbility
   m_EditorClassIdentifier: 
-  cooldown: 10
+  cooldown: 30
   duration: 15
   baseSize: 3
   prefab: {fileID: 6025548916058106978, guid: 403f3011d92c3e04585bd6bc6122475d, type: 3}

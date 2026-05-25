@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc1594e51fd5da24483deaaa5bedd629, type: 3}
   m_Name: AthenaAbility
   m_EditorClassIdentifier: 
-  cooldown: 2
+  cooldown: 15
   duration: 10
   spear: {fileID: 4214660783642347950, guid: 62461c255e2dbc74997f13cac21216db, type: 3}

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26eebe8d4f527cc4f98b2f03085d596a, type: 3}
   m_Name: HeraAbility
   m_EditorClassIdentifier: 
-  cooldown: 5
+  cooldown: 45
   duration: 5
   range: 10
   damagePerSecond: 10

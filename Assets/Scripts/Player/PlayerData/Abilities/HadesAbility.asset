@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb4a111f199619346a7c6853c816992b, type: 3}
   m_Name: HadesAbility
   m_EditorClassIdentifier: 
-  cooldown: 20
+  cooldown: 30
   duration: 30
   soulLifetime: 10
   soulVFX: {fileID: 2549221055154544071, guid: 1911c90cef305c04f97a0520896612ba, type: 3}

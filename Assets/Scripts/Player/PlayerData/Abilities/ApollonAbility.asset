@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 186116d70fb63c74c939ddcb59a83648, type: 3}
   m_Name: ApollonAbility
   m_EditorClassIdentifier: 
-  cooldown: 2
+  cooldown: 30
   duration: 1
   baseSize: 3
   prefab: {fileID: 5958653439608921721, guid: 6fffed24ac4521d4195b28d1ab23ea7c, type: 3}

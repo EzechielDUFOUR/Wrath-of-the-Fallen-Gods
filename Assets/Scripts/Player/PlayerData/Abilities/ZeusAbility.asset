@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82576e590fa23f949a1612389daf56fa, type: 3}
   m_Name: ZeusAbility
   m_EditorClassIdentifier: 
-  cooldown: 5
+  cooldown: 40
   duration: 0.5
   damageMultiplier: 50
   lightningPrefab: {fileID: 7761052661534874885, guid: f3555c5a1229ad544ad979092139922e, type: 3}

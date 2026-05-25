@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6fe0b930baf3aa47a9a4428d2850aad, type: 3}
   m_Name: DionysosAbility
   m_EditorClassIdentifier: 
-  cooldown: 5
+  cooldown: 20
   duration: 5
   baseSize: 100
   prefab: {fileID: 3171462756550006810, guid: 67f71388200ab944b9bb46afb979ca53, type: 3}
