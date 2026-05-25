@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class BossBehaviour : MonoBehaviour
@@ -41,6 +42,7 @@ public class BossBehaviour : MonoBehaviour
     private LayerMask combinedMask;
     [SerializeField] private GameObject bloodPlatform; 
     [SerializeField] private float platformSnapOffset = 0.05f;
+    [SerializeField] private TextMeshProUGUI name;
 
     void Awake()
     {
@@ -95,6 +97,25 @@ public class BossBehaviour : MonoBehaviour
         if(bossAttacks == null) bossAttacks = new List<BossAttack>();
         bossAttacks.Add(attack);
         Debug.Log("Added attack");
+    }
+
+    public void ChangeName(string bossName)
+    {
+        if (name != null)
+        {
+            name.text = bossName;
+        }
+    }
+
+    // Assigne le TextMeshProUGUI provenant de la barre de vie instanciée.
+    public void SetNameText(TextMeshProUGUI text)
+    {
+        if (text == null) return;
+        name = text;
+        if (bossData != null)
+        {
+            name.text = bossData.bossName;
+        }
     }
 
     public void InstantiateAttack()
@@ -196,7 +217,6 @@ public class BossBehaviour : MonoBehaviour
         transform.rotation = Quaternion.LookRotation(forward);
     }
 
-    // --- NOUVELLE MÉTHODE SÉCURISÉE ---
     private void SetPlatformActive(bool state)
     {
         if (bloodPlatform != null && bloodPlatform.activeSelf != state)

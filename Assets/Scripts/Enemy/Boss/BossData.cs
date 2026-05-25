@@ -6,6 +6,7 @@ public class BossPhase
 {
     public float healthPercent;
     public BossAttack newAttack;
+    public string bossName;
 }
 
 [CreateAssetMenu(fileName = "BossData", menuName = "Scriptable Objects/Boss/BossData")]
