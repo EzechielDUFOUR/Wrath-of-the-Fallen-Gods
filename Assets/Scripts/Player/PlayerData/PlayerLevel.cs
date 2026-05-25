@@ -4,18 +4,36 @@ public class PlayerLevel : MonoBehaviour
 {
     public PlayerData playerData;
 
+    [SerializeField] private int baseXpPerLevel = 10;
+    [SerializeField] private int xpPerLevelIncrement = 15;
+    [SerializeField] private int tenLevelBonus = 200;
+
     private int pendingLevelUps = 0;
     private bool waitingForUpgradeChoice = false;
     private bool reopenLevelUpRequested = false;
 
     public void IncreaseXP(int amount)
     {
-        playerData.xpAmount += (ulong)amount;
+        if (playerData == null)
+            playerData = GetComponent<PlayerData>();
+
+        int finalAmount = Mathf.Max(0, amount);
+        playerData.xpAmount += (ulong)finalAmount;
     }
 
+ 
     public int GetXPRequired(int level)
     {
-        return Mathf.RoundToInt(5 * Mathf.Pow(1.25f, level));
+        if (level < 1) level = 1;
+
+        // Progression linéaire : base + increment * (niveau-1)
+        int xp = baseXpPerLevel + (level - 1) * xpPerLevelIncrement;
+
+        // Prime ponctuelle tous les 10 niveaux (non cumulatif)
+        if (level % 10 == 0)
+            xp += tenLevelBonus;
+
+        return xp;
     }
 
     public void LevelUp()
