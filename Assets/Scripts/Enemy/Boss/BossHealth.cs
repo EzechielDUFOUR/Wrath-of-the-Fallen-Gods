@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections;
 using System.Linq.Expressions;
+using TMPro;
 
 public class BossHealth : MonoBehaviour
 {
@@ -34,6 +35,7 @@ public class BossHealth : MonoBehaviour
 
     private List<Projectile> targettingProjectiles = new List<Projectile>();
     private Transform bossHealthBar;
+    private TextMeshProUGUI bossNameText;
     private int phaseIterator = 0;
 
     public static event Action OnBossDied;
@@ -57,6 +59,22 @@ public class BossHealth : MonoBehaviour
         {
             bossHealthBar = Instantiate(bossBarPrefab, bossBarParent);
             bossHealthBar.GetComponent<BossHealthBar>().SetMaxHealth(maxHealth);
+
+            // Récupère le TextMeshProUGUI dans la barre de vie instanciée et applique le nom du boss
+            bossNameText = bossHealthBar.GetComponentInChildren<TextMeshProUGUI>();
+            if (bossNameText != null && bossData != null)
+            {
+                bossNameText.text = bossData.bossName;
+            }
+
+            // Transmets la référence du TMP instancié au BossBehaviour pour que
+            // les appels à ChangeName() fonctionnent même si le TMP ne peut
+            // pas être assigné dans l'inspecteur (prefab).
+            var bossBehaviour = GetComponent<BossBehaviour>();
+            if (bossBehaviour != null && bossNameText != null)
+            {
+                bossBehaviour.SetNameText(bossNameText);
+            }
         }
         SkinnedMeshRenderer[] allMeshs = GetComponentsInChildren<SkinnedMeshRenderer>();
 
@@ -133,7 +151,14 @@ public class BossHealth : MonoBehaviour
             {
                 phaseIterator++;
                 var nextAttack = bossData.phases[phaseIterator].newAttack;
-                if (nextAttack != null) GetComponent<BossBehaviour>()?.AddAttack(nextAttack);
+                var newName = bossData.phases[phaseIterator].bossName;
+                var bossBehaviour = GetComponent<BossBehaviour>();
+                if (nextAttack != null) bossBehaviour?.AddAttack(nextAttack);
+                if (!string.IsNullOrEmpty(newName))
+                {
+                    bossBehaviour?.ChangeName(newName);
+                    if (bossNameText != null) bossNameText.text = newName;
+                }
             }
         }
         ShowIndicator(damage, isCritical);
