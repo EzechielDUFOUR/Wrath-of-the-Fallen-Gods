@@ -146,7 +146,7 @@ public class LevelUpUI : MonoBehaviour
             {
                 before = PlayerData.Instance.regenerationAmount * PlayerData.Instance.coefRegeneration;
                 after = PlayerData.Instance.regenerationAmount * (PlayerData.Instance.coefRegeneration + optionBonus);
-                symbol = "";
+                symbol = "%";
                 sprite = spriteList[5];
             }
             else if(upgrade.affectedStat == Stats.PROJECTILE_SPEED)
