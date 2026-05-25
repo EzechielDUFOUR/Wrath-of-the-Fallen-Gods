@@ -3925,6 +3925,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerData: {fileID: 0}
+  baseXpPerLevel: 5
+  xpPerLevelIncrement: 10
+  tenLevelBonus: 600
 --- !u!114 &1044795942162459551
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3937,7 +3940,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89e31665e18d72240bf80fb4df52afff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attractRadius: 1.75
+  attractRadius: 3
   center: {fileID: 8797725383104504840}
   grabbableLayer:
     serializedVersion: 2
