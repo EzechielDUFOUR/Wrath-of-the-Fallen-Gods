@@ -7,11 +7,20 @@ public enum WeaponType
     CONTACT
 }
 
+public enum WeaponDifficulty
+{
+    Easy,
+    Medium,
+    Hard
+}
+
 [CreateAssetMenu(fileName = "WeaponData", menuName = "Scriptable Objects/Data/WeaponData")]
 
 public abstract class WeaponData : ScriptableObject
 {
     public string weaponName;
+    [Header("Info")]
+    public WeaponDifficulty weaponDifficulty = WeaponDifficulty.Medium;
     [Header("Description")]
     [TextArea(5, 15)]
     public string weaponDescription;

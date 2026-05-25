@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bc11595cf15c2940bb3b91ce5f8e5a7, type: 3}
   m_Name: HermesAbility
   m_EditorClassIdentifier: 
-  cooldown: 2
-  dashForce: 30
+  cooldown: 5
   duration: 0.3
+  dashForce: 30
   trailLifetime: 0.35
   meshRefreshRate: 0.06
   trailPrefab: {fileID: 993491110190312997, guid: 811afe17cf114914cb758aa4e70eba67, type: 3}

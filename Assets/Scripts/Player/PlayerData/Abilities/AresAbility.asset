@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 558215be332d7234aacbf9cee163b6a5, type: 3}
   m_Name: AresAbility
   m_EditorClassIdentifier: 
-  cooldown: 5
+  cooldown: 30
   duration: 10
   fadeDuration: 1.5
   damageMultiplier: 2

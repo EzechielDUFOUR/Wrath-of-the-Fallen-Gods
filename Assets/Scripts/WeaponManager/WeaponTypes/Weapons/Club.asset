@@ -13,14 +13,15 @@ MonoBehaviour:
   m_Name: Club
   m_EditorClassIdentifier: 
   weaponName: Club
+  weaponDifficulty: 2
   weaponDescription: 'A heavy bludgeon for crushing blows, <color=red>it deals {attackDamage}
     damage</color> with <color=#0022ff>a measured {attackSpeed}</color> and <color=green>hits
     within {attackRange}</color>.
 
-    
 
-    Powerful impacts stagger and slow
-    enemies, <color=yellow>reducing their movement by {slowingBonus}</color>.'
+
+    Powerful impacts stagger and slow enemies,
+    <color=yellow>reducing their movement by {slowingBonus}</color>.'
   attackDamage: 20
   attackSpeed: 1
   attackRange: 10
