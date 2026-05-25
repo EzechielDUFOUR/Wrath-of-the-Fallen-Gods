@@ -12,6 +12,10 @@ public class AthenaAbility : DivinityAbility
         PlayerSetup player = GameManager.Instance.player;
         if (spear == null || player == null) yield break;
 
+        // Make player invulnerable while ability is active
+        PlayerHealth ph = PlayerHealth.Instance;
+        if (ph != null) ph.SetInvulnerable(true);
+
         Transform[] anchors = {
             player.playerModel.transform.Find("middleSpearAnchor") ?? player.transform,
             player.playerModel.transform.Find("leftSpearAnchor") ?? player.transform,
@@ -45,5 +49,7 @@ public class AthenaAbility : DivinityAbility
 
         // Destroy any remaining spears (not fired) at the end of the ability
         for (int i = 0; i < 3; i++) if (spawnedSpears[i] != null) Destroy(spawnedSpears[i]);
+
+        if (ph != null) ph.SetInvulnerable(false);
     }
 }

@@ -12,6 +12,7 @@ public class PlayerHealth : MonoBehaviour
     private float oldCoef;
     public float noDamageTimer;
     private bool isDead = false;
+    private bool isInvulnerable = false;
 
     [Header("Damage Indicator")]
     [SerializeField] private GameObject indicatorPrefab;
@@ -80,6 +81,15 @@ public class PlayerHealth : MonoBehaviour
     public void TakeDamage(float amount, Transform attacker)
     {
         if(isDead) return;
+
+        // If player is invulnerable (e.g. Athena ability), don't reduce health
+        // but still notify listeners so abilities (like Athena spears) can react to the hit.
+        if (isInvulnerable)
+        {
+            OnPlayerDamaged?.Invoke(attacker);
+            return;
+        }
+
         if (UnityEngine.Random.Range(1, 101) <= (Mathf.Min(PlayerData.Instance.dodgeProbablity * PlayerData.Instance.coefDodge, 0.9f) * 100)) return;
 
         // Si Hades active et possède des souls, la plus vieille prend les dégâts à notre place
@@ -119,6 +129,13 @@ public class PlayerHealth : MonoBehaviour
         ShowIndicator(newAmount, Color.red, false);
 
         OnPlayerDamaged?.Invoke(attacker);
+    }
+
+    public bool IsInvulnerable() => isInvulnerable;
+
+    public void SetInvulnerable(bool value)
+    {
+        isInvulnerable = value;
     }
 
     public void Heal(float amount)
