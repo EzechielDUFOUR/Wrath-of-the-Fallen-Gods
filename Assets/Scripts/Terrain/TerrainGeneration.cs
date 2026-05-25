@@ -26,9 +26,6 @@ public class TerrainGeneration : MonoBehaviour
     [Header("Shore Smoothing")]
     [SerializeField] float shoreFade = 0.03f;
 
-    [Header("Normal Smoothing")]
-    [SerializeField] float normalStrength = 2f;
-
     private Vector2[] islandCenters;
 
     [Header("Connections and distances")]
