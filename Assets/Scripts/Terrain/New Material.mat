@@ -39,7 +39,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _GrassTex:
-        m_Texture: {fileID: 2800000, guid: e0c355ddcd7a86b439cb414fd95f4603, type: 3}
+        m_Texture: {fileID: 2800000, guid: fab865d403b02db44a965f005da608af, type: 3}
         m_Scale: {x: 10000, y: 10000}
         m_Offset: {x: 0, y: 0}
     - _RockTex:
@@ -49,7 +49,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _BlendStrength: 10
-    - _MaxHeight: 120
+    - _MaxHeight: 140
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1
