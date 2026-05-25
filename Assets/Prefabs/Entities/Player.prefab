@@ -3889,8 +3889,8 @@ MonoBehaviour:
   xpAmount: 0
   jumpForce: 5
   moveSpeed: 5
-  maxHealth: 10
-  regenerationAmount: 1
+  maxHealth: 100
+  regenerationAmount: 10
   critRate: 1
   critDamage: 1
   amount: 1

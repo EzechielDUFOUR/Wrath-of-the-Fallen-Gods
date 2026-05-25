@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Shield_L
   m_EditorClassIdentifier: 
   weaponName: Shield_L
+  weaponDifficulty: 1
   weaponDescription: 
   attackDamage: 13
   attackSpeed: 0.75

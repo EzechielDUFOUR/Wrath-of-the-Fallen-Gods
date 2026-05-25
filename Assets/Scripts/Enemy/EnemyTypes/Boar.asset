@@ -15,6 +15,6 @@ MonoBehaviour:
   enemyName: Boar
   enemyPrefab: {fileID: 8024674357532484570, guid: 5ce0f52f4070e15428842a71bed370c7, type: 3}
   enemyVelocity: 4
-  enemyDamage: 5
+  enemyDamage: 30
   enemyMaxHealth: 12
   dropTable: {fileID: 11400000, guid: dba770b691f5ecc468ef99d7bd54c1c3, type: 2}

@@ -23,6 +23,7 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private CapsuleCollider targetCollider;
 
     private bool isDead = false;
+    private float coef;
 
     private Coroutine bleedingRoutine;
     private float bleedingTimer = 0f;
@@ -54,7 +55,7 @@ public class EnemyHealth : MonoBehaviour
         targettingProjectiles.Clear();
         enemyType.dropTable.Roll(); // loots
 
-        float coef = 1f;
+        coef = 1f;
        
         }
 

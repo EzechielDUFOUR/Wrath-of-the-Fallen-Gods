@@ -61,6 +61,9 @@ public abstract class WeaponData : ScriptableObject
                 EnemyHealth enemyHealthScript = c.GetComponent<EnemyHealth>();
                 if (enemyHealthScript != null && enemyHealthScript.IsTargetable())
                     ClosestEnemies.Add(c.transform);
+                BossHealth bossHealthScript = c.GetComponent<BossHealth>();
+                if(bossHealthScript != null && bossHealthScript.IsTargetable())
+                    ClosestEnemies.Add(c.transform);
             }
         }
         else
