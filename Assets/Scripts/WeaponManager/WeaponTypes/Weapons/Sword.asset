@@ -13,15 +13,16 @@ MonoBehaviour:
   m_Name: Sword
   m_EditorClassIdentifier: 
   weaponName: Sword
+  weaponDifficulty: 0
   weaponDescription: 'Forged for swift, precise strikes, <color=red>it deals {attackDamage}
     base damage</color> <color=#0022ff>with a quick {attackSpeed} cadence</color>
     and a <color=green>reach of {attackRange}</color>.
 
-    
 
-    Each slash rends
-    flesh, leaving a lingering wound that <color=yellow>deals additional damage over
-    time equal to {bleedingBonus}</color>.'
+
+    Each slash rends flesh,
+    leaving a lingering wound that <color=yellow>deals additional damage over time
+    equal to {bleedingBonus}</color>.'
   attackDamage: 20
   attackSpeed: 1
   attackRange: 10

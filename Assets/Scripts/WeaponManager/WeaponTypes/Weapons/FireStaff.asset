@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: FireStaff
   m_EditorClassIdentifier: 
   weaponName: FireStaff
+  weaponDifficulty: 1
   weaponDescription: 'Channels volatile fire into exploding bolts, <color=red>the
     staff deals {attackDamage} damage</color>, <color=#0022ff>fires projectiles at
     {projectileSpeed}</color>, and <color=green>reaches {attackRange}</color>.
 
-    
+
 
     Explosive
     impacts <color=yellow>expand the burn area by {explosionRangeBonus}</color>.'
