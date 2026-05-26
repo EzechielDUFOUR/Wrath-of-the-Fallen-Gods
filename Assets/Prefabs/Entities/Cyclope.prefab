@@ -1465,8 +1465,8 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.55
-  m_Height: 2.02
+  m_Radius: 0.57
+  m_Height: 2.04
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
 --- !u!114 &3208531886514679160
@@ -1482,6 +1482,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyData: {fileID: 0}
+  bossData: {fileID: 0}
   attackCooldown: 0.5
 --- !u!1 &8807320005287792660
 GameObject:
