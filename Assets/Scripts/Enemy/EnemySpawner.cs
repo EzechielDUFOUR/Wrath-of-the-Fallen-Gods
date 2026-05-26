@@ -38,7 +38,7 @@ public class EnemySpawner : MonoBehaviour
     public LayerMask groundMask;
 
     [Header("Endgame Overdrive (7min30+)")]
-    [Tooltip("Temps avant le début du boost exponentiel (450s = 7m30s)")]
+    [Tooltip("Temps avant le début du boost exponentiel (480s = 8min)")]
     [SerializeField] private float endgameTriggerTime = 450f;
     [Tooltip("Intervalle de temps pour chaque nouveau palier de boost (sec)")]
     [SerializeField] private float endgameInterval = 30f;

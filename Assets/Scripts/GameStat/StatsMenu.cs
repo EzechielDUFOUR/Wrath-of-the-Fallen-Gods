@@ -85,7 +85,7 @@ public class StatsMenu : MonoBehaviour
         if(attackRangeText != null) attackRangeText.text = rangeValue.ToString("0.#") + "m";
 
         if(amountText != null) amountText.text = Mathf.Max(1, Mathf.FloorToInt(PlayerData.Instance.amount * PlayerData.Instance.coefAmount)).ToString("0.#");
-        if(armorText != null) armorText.text = (PlayerData.Instance.armor * PlayerData.Instance.coefArmor).ToString("0.#") + "%";
+        if(armorText != null) armorText.text = (PlayerData.Instance.armor * PlayerData.Instance.coefArmor * 100f).ToString("0.#") + "%";
 
         float projectileSpeedValue = 0f;
         if(WeaponManager.Instance.equippedWeapon is RangeWeaponData rangeW) projectileSpeedValue = rangeW.projectileSpeed;
