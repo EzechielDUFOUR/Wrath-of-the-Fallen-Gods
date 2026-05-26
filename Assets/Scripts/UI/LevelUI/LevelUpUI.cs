@@ -220,7 +220,7 @@ public class LevelUpUI : MonoBehaviour
                         var thrownShield = shield.projectilePrefab.GetComponent<ThrownShield>();
                         float baseReboundsAmount = thrownShield != null ? thrownShield.GetReboundsAmount() : 0f;
 
-                        before = baseReboundsAmount + shield.reboundsBonus;
+                        before = baseReboundsAmount + shield.reboundsBonus - 1;
                         after = before + 1f;
                         symbol = "x";
                         sprite = specificSpriteList[0];
@@ -276,7 +276,7 @@ public class LevelUpUI : MonoBehaviour
                         float baseSlowing = groundSlash != null ? groundSlash.GetSlowingPercentage() : 0f;
 
                         before = baseSlowing + club.slowingBonus;
-                        after = before + 0.05f;
+                        after = before + 0.025f;
                         symbol = "%";
                         sprite = specificSpriteList[4];
                         break;
@@ -395,7 +395,7 @@ public class LevelUpUI : MonoBehaviour
                         sword.bleedingBonus += 0.05f;
                         break;
                     case Club club:
-                        club.slowingBonus += 0.05f;
+                        club.slowingBonus += 0.025f;
                         break;
                     default:
                         break;
