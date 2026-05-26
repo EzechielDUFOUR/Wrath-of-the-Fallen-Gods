@@ -21,7 +21,7 @@ MonoBehaviour:
 
 
     Powerful impacts stagger and slow enemies,
-    <color=yellow>reducing their movement by {slowingBonus}</color>.'
+    <color=yellow>reducing their movement speed</color>.'
   attackDamage: 20
   attackSpeed: 1
   attackRange: 10

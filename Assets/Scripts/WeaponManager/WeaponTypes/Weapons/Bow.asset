@@ -21,8 +21,7 @@ MonoBehaviour:
 
 
     Arrows
-    can pierce through multiple targets, <color=yellow>passing through up to {piercedBonus}
-    enemies</color>.'
+    can pierce through multiple targets, <color=yellow>passing through enemies</color>.'
   attackDamage: 15
   attackSpeed: 0.75
   attackRange: 17

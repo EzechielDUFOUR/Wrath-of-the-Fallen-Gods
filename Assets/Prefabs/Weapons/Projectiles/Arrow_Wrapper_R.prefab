@@ -161,8 +161,8 @@ MonoBehaviour:
   damage: 0
   isCritical: 0
   sourceWeapon: {fileID: 0}
-  retargetRange: 0.3
   spinSpeed: 360
+  piercedEnemiesAmount: 0
 --- !u!54 &67207393541794255
 Rigidbody:
   m_ObjectHideFlags: 0

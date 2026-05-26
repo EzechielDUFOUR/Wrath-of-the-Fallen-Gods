@@ -156,6 +156,7 @@ MonoBehaviour:
   damage: 0
   isCritical: 0
   sourceWeapon: {fileID: 0}
+  bleedingPercentage: 0.05
 --- !u!1 &3173892313126515541
 GameObject:
   m_ObjectHideFlags: 0

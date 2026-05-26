@@ -21,7 +21,7 @@ MonoBehaviour:
 
 
     Explosive
-    impacts <color=yellow>expand the burn area by {explosionRangeBonus}</color>.'
+    impacts <color=yellow>expand the burn area</color>.'
   attackDamage: 15
   attackSpeed: 0.75
   attackRange: 17
