@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cooldown: 30
   duration: 1
-  baseSize: 3
+  baseSize: 10
   prefab: {fileID: 5958653439608921721, guid: 6fffed24ac4521d4195b28d1ab23ea7c, type: 3}

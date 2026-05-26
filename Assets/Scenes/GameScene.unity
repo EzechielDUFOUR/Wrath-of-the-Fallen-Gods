@@ -9642,6 +9642,8 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 64
+  endgameTriggerTime: 450
+  endgameInterval: 30
 --- !u!4 &1260790078
 Transform:
   m_ObjectHideFlags: 0
