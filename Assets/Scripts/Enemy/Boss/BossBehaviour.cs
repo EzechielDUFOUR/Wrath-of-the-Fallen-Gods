@@ -107,7 +107,6 @@ public class BossBehaviour : MonoBehaviour
         }
     }
 
-    // Assigne le TextMeshProUGUI provenant de la barre de vie instanciée.
     public void SetNameText(TextMeshProUGUI text)
     {
         if (text == null) return;

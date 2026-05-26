@@ -273,6 +273,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyParent: {fileID: 0}
+  indicatorParent: {fileID: 0}
   bossData: {fileID: 11400000, guid: 30142502aabc88a4ab83ee5bde76a078, type: 2}
   fallbackHeight: 1
   promptAnchor: {fileID: 6876660167643355940}
+  bossBarParent: {fileID: 0}
