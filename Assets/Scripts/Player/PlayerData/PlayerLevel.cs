@@ -4,9 +4,9 @@ public class PlayerLevel : MonoBehaviour
 {
     public PlayerData playerData;
 
-    [SerializeField] private int baseXpPerLevel = 10;
-    [SerializeField] private int xpPerLevelIncrement = 15;
-    [SerializeField] private int tenLevelBonus = 200;
+    [SerializeField] private int baseXpPerLevel = 20;
+    [SerializeField] private int xpPerLevelIncrement = 40;
+    [SerializeField] private int tenLevelBonus = 300;
 
     private int pendingLevelUps = 0;
     private bool waitingForUpgradeChoice = false;
