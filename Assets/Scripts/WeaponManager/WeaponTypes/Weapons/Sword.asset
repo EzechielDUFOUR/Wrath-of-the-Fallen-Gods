@@ -21,8 +21,7 @@ MonoBehaviour:
 
 
     Each slash rends flesh,
-    leaving a lingering wound that <color=yellow>deals additional damage over time
-    equal to {bleedingBonus}</color>.'
+    leaving a lingering wound that <color=yellow>deals additional damage over time</color>.'
   attackDamage: 15
   attackSpeed: 1
   attackRange: 5

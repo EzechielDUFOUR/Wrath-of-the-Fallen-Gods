@@ -85,7 +85,7 @@ public class GroundSlash : Projectile
 
         if (other.gameObject.layer == LayerMask.NameToLayer("Environment") || other.gameObject.layer == LayerMask.NameToLayer("Interactable"))
         {
-            StopProjectile();
+            Destroy(gameObject);
         }
     }
 

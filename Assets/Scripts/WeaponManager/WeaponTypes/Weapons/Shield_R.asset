@@ -13,15 +13,16 @@ MonoBehaviour:
   m_Name: Shield_R
   m_EditorClassIdentifier: 
   weaponName: Shield_R
+  weaponDifficulty: 1
   weaponDescription: 'Balanced between defense and offense, the shield deals <color=red>{attackDamage}</color>
     damage when thrown and <color=green>reaches {attackRange}</color>. You can throw
     it at a rate of <color=#0022ff>{attackSpeed}</color> per second.
 
-    
+
 
     When
-    thrown, the shield ricochets between enemies, granting up to <color=green>{reboundsBonus}</color>
-    extra bounces.'
+    thrown, the shield ricochets between enemies, <color=yellow>granting extra bounces.
+    </color>'
   attackDamage: 13
   attackSpeed: 0.75
   attackRange: 17

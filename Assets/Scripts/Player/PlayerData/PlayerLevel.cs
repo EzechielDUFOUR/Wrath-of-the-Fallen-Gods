@@ -140,22 +140,22 @@ public class PlayerLevel : MonoBehaviour
                 playerData.coefAttackRange += value;
                 break;
             case Stats.REGENERATION:
-                playerData.regenerationAmount += value;
+                playerData.coefRegeneration += value;
                 break;
             case Stats.AMOUNT:
-                playerData.amount += value;
+                playerData.coefAmount += value;
                 break;
             case Stats.CRIT_RATE:
-                playerData.critRate += value;
+                playerData.coefCritRate += value;
                 break;
             case Stats.DODGE_PROBABILITY:
-                playerData.dodgeProbablity += value;
+                playerData.coefDodge += value;
                 break;
             case Stats.LUCK:
-                playerData.luck += value;
+                playerData.coefLuck += value;
                 break;
             case Stats.ARMOR:
-                playerData.armor += value;
+                playerData.coefArmor += value;
                 break;
             case Stats.DURATION:
                 playerData.coefDuration += value;
