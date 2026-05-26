@@ -89,7 +89,7 @@ public class StatsMenu : MonoBehaviour
 
         float projectileSpeedValue = 0f;
         if(WeaponManager.Instance.equippedWeapon is RangeWeaponData rangeW) projectileSpeedValue = rangeW.projectileSpeed;
-        if(projectileSpeedText != null) projectileSpeedText.text = (projectileSpeedValue * PlayerData.Instance.coefProjectileSpeed).ToString("0.#") + "m/s";
+        if(projectileSpeedText != null) projectileSpeedText.text = (projectileSpeedValue * PlayerData.Instance.coefProjectileSpeed).ToString("0.##") + "m/s";
         
 
         // on utilise h = v²/2g

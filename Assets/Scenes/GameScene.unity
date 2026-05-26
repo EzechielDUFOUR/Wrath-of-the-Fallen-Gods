@@ -8424,7 +8424,6 @@ MonoBehaviour:
   islandCount: 1
   islandRadius: 225
   shoreFade: 0.08
-  normalStrength: 2
   minDistanceBetweenIslands: 60
   minIslandCellSize: 60
 --- !u!64 &1189316738
@@ -9625,33 +9624,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51f6e0addc5243149a2c5b913c5b778c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  globalMobTable: {fileID: 11400000, guid: a1e08c634c0821d458b12a4256691d57, type: 2}
-  startSpawnInterval: 1
-  statIncreasePerSecond: 0.003
+  mobTable: {fileID: 11400000, guid: a1e08c634c0821d458b12a4256691d57, type: 2}
+  startSpawnInterval: 3
+  minSpawnIntervalFactor: 0.05
+  minSpawnIntervalAbsolute: 0.1
+  statIncreasePerSecond: 0.007
+  spawnCountIncreasePerSecond: 0.03
   swarmInterval: 45
   swarmDuration: 20
-  swarmTypes:
-  - swarmName: 1
-    mobIndexInTable: 0
-    spawnCount: 60
-  - swarmName: 2
-    mobIndexInTable: 1
-    spawnCount: 60
-  - swarmName: 3
-    mobIndexInTable: 2
-    spawnCount: 60
-  mixedSwarmGroupSize: 15
-  spawnRateSwarms: 0.2
+  spawnRateSwarms: 0.1
   spawnRadius: 70
   spawnOffset: 15
-  maxEnemiesCap: 1000
+  maxEnemiesCap: 1500
   enemyParent: {fileID: 1117213934}
   lootParent: {fileID: 1590245207}
   indicatorParent: {fileID: 943408788}
   groundMask:
     serializedVersion: 2
     m_Bits: 64
-  isPlayerDead: 0
 --- !u!4 &1260790078
 Transform:
   m_ObjectHideFlags: 0
