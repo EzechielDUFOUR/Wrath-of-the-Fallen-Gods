@@ -11,6 +11,8 @@ public class BloodSpear : BossAttack
     {
         PlayerSetup player = GameManager.Instance.player;
 
+        BossHealth bossHealth = runner != null ? runner.GetComponent<BossHealth>() : null;
+
         if (bloodSpear != null)
         {
             if (parent == null)
@@ -64,10 +66,26 @@ public class BloodSpear : BossAttack
                     rangeGo.transform.position = player.transform.position;
                 }
 
+                // Si le boss meurt pendant la charge, nettoyer et sortir
+                if (bossHealth != null && bossHealth.IsDead)
+                {
+                    if (rangeGo != null) Object.Destroy(rangeGo);
+                    if (go != null) Object.Destroy(go);
+                    yield break;
+                }
+
                 yield return null; 
             }
 
             if (rangeGo != null) rangeGo.transform.SetParent(null);
+
+            if (bossHealth != null && bossHealth.IsDead)
+            {
+                if (rangeGo != null) Object.Destroy(rangeGo);
+                if (go != null) Object.Destroy(go);
+                yield break;
+            }
+
             yield return new WaitForSeconds(.5f);
 
             var spear = go.GetComponent<BloodSpearScript>();

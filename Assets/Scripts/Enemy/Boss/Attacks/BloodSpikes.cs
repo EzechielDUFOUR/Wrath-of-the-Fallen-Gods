@@ -11,6 +11,8 @@ public class BloodSpikes : BossAttack
     {
         PlayerSetup player = GameManager.Instance.player;
 
+        BossHealth bossHealth = runner != null ? runner.GetComponent<BossHealth>() : null;
+
         if (bloodSpikes != null)
         {
             if (parent == null)
@@ -44,7 +46,20 @@ public class BloodSpikes : BossAttack
                     rangeGo.transform.localScale = Vector3.Lerp(Vector3.one * 0.01f, rangeTargetScale, t) * 5;
                 }
 
+                // Si le boss meurt pendant la charge, nettoyer et sortir
+                if (bossHealth != null && bossHealth.IsDead)
+                {
+                    if (rangeGo != null) Object.Destroy(rangeGo);
+                    yield break;
+                }
+
                 yield return null; 
+            }
+
+            if (bossHealth != null && bossHealth.IsDead)
+            {
+                if (rangeGo != null) Object.Destroy(rangeGo);
+                yield break;
             }
 
             GameObject spikes = Object.Instantiate(bloodSpikes, rangeGo.transform.position, Quaternion.identity, parent);

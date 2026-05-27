@@ -16,6 +16,9 @@ public class BloodLaser : BossAttack
     {
         PlayerSetup player = GameManager.Instance.player;
 
+        // Récupère l'état de vie du boss pour pouvoir annuler l'attaque si le boss meurt
+        BossHealth bossHealth = runner != null ? runner.GetComponent<BossHealth>() : null;
+
         if (bloodLaser == null || player == null)
         {
             yield break;
@@ -82,6 +85,13 @@ public class BloodLaser : BossAttack
             Quaternion targetBossRotation = Quaternion.Euler(0f, aimRotation.eulerAngles.y, 0f);
             runner.transform.rotation = Quaternion.RotateTowards(runner.transform.rotation, targetBossRotation, bossRotationSpeed * Time.deltaTime);
 
+            // Si le boss est mort pendant la phase de charge, on nettoie et on sort
+            if (bossHealth != null && bossHealth.IsDead)
+            {
+                if (rangeGo != null) Object.Destroy(rangeGo);
+                yield break;
+            }
+
             yield return null;
         }
 
@@ -122,6 +132,19 @@ public class BloodLaser : BossAttack
         {
             elapsed += Time.deltaTime;
             tickTimer += Time.deltaTime;
+
+            // Si le boss est mort pendant le tir, on nettoie les effets et on quitte
+            if (bossHealth != null && bossHealth.IsDead)
+            {
+                if (impactInstance != null)
+                {
+                    var ps = impactInstance.GetComponent<ParticleSystem>();
+                    if (ps != null) ps.Stop();
+                    Object.Destroy(impactInstance, 1.5f);
+                }
+                Object.Destroy(laserGO, 0.05f);
+                yield break;
+            }
 
             Vector3 start = bloodLaserAnchor.position;
             Vector3 toPlayer = player.centerPoint.position - start; 

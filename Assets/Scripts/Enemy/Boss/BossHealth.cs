@@ -29,6 +29,7 @@ public class BossHealth : MonoBehaviour
 
     private BossData bossData;
     private bool isDead = false;
+    public bool IsDead { get { return isDead; } }
     private bool diedToPlayer = false;
     private Coroutine bleedingRoutine;
     private float bleedingTimer = 0f;
