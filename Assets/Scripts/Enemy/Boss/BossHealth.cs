@@ -108,6 +108,10 @@ public class BossHealth : MonoBehaviour
             targetCollider.excludeLayers |= (1 << layerToExclude);
         }
         OnBossDied?.Invoke();
+        if(PlayerHealth.Instance != null)
+        {
+            PlayerHealth.Instance.SetInvulnerable(true);
+        }
         StartCoroutine(DeathAnimation());
 
         bossDefeatFade?.TriggerFade();
