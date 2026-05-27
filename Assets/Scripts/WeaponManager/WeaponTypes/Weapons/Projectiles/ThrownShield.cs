@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
 
 public class ThrownShield : Projectile
@@ -110,6 +111,23 @@ public class ThrownShield : Projectile
                 enemyHealth.TakeDamageFromPlayer(damage, isCritical);
                 ClearReservation();
 
+                // Evite que le projectile reste coincé dans le collider de l'ennemi :
+                Collider projCol = GetComponent<Collider>();
+                if (projCol != null)
+                {
+                    Physics.IgnoreCollision(other, projCol, true);
+                    // Repousse légèrement le projectile vers l'extérieur du collider
+                    Vector3 closest = other.ClosestPoint(transform.position);
+                    Vector3 pushDir = (transform.position - closest).normalized;
+                    if (pushDir.sqrMagnitude < 0.0001f)
+                    {
+                        pushDir = (transform.position - enemyHealth.transform.position).normalized;
+                        if (pushDir.sqrMagnitude < 0.0001f) pushDir = transform.forward;
+                    }
+                    transform.position = closest + pushDir * 0.12f;
+                    StartCoroutine(ReenableCollision(other, 0.2f));
+                }
+
                 reboundsAmount -= 1f;
                 if (reboundsAmount <= 0f)
                 {
@@ -124,6 +142,22 @@ public class ThrownShield : Projectile
                 BossHealth bossHealth = other.GetComponent<BossHealth>();
                 bossHealth.TakeDamageFromPlayer(damage, isCritical);
                 ClearReservation();
+
+                // Evite que le projectile reste coincé dans le collider du boss :
+                Collider projCol = GetComponent<Collider>();
+                if (projCol != null)
+                {
+                    Physics.IgnoreCollision(other, projCol, true);
+                    Vector3 closest = other.ClosestPoint(transform.position);
+                    Vector3 pushDir = (transform.position - closest).normalized;
+                    if (pushDir.sqrMagnitude < 0.0001f)
+                    {
+                        pushDir = (transform.position - bossHealth.transform.position).normalized;
+                        if (pushDir.sqrMagnitude < 0.0001f) pushDir = transform.forward;
+                    }
+                    transform.position = closest + pushDir * 0.12f;
+                    StartCoroutine(ReenableCollision(other, 0.2f));
+                }
 
                 reboundsAmount -= 1f;
                 if (reboundsAmount <= 0f)
@@ -173,6 +207,16 @@ public class ThrownShield : Projectile
         reservedTargetHealth = null;
         bossReservedTargetHealth = null;
         reserveCleared = true;
+    }
+
+    private IEnumerator ReenableCollision(Collider otherCollider, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        Collider projCol = GetComponent<Collider>();
+        if (otherCollider != null && projCol != null)
+        {
+            Physics.IgnoreCollision(otherCollider, projCol, false);
+        }
     }
 
     private void ReserveTarget(Transform newTarget)
