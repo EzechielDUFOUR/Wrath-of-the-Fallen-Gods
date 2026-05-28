@@ -71,7 +71,7 @@ public class PlayerLevel : MonoBehaviour
             reopenLevelUpRequested = true;
     }
 
-    public void Update()
+    public void FixedUpdate()
     {
         if (reopenLevelUpRequested)
         {
