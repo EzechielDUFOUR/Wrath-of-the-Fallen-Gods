@@ -71,7 +71,7 @@ public class PlayerLevel : MonoBehaviour
             reopenLevelUpRequested = true;
     }
 
-    public void FixedUpdate()
+    public void Update()
     {
         if (reopenLevelUpRequested)
         {
@@ -89,24 +89,24 @@ public class PlayerLevel : MonoBehaviour
     }
 
     // On gère de façon séquentielle les levelups ; on ne levelup pas plusieurs fois d'un coup.
-    private void QueueAllAvailableLevelUps()
-    {
-        while (true)
-        {
-            ulong xpRequired = (ulong)GetXPRequired(playerData.playerLevel);
-            if (playerData.xpAmount < xpRequired)
-                break;
+private void QueueAllAvailableLevelUps()
+{
+    if (pendingLevelUps > 0)
+        return;
 
-            playerData.xpAmount -= xpRequired;
-            LevelUp();
-            ApplyLevelUpgradeBonus(DivinityManager.Instance.mainDivinity);
+    ulong xpRequired = (ulong)GetXPRequired(playerData.playerLevel);
+    if (playerData.xpAmount < xpRequired)
+        return;
 
-            if (DivinityManager.Instance.secondaryDivinity != null)
-                ApplyLevelUpgradeBonus(DivinityManager.Instance.secondaryDivinity);
+    playerData.xpAmount -= xpRequired;
+    LevelUp();
+    ApplyLevelUpgradeBonus(DivinityManager.Instance.mainDivinity);
 
-            pendingLevelUps++;
-        }
-    }
+    if (DivinityManager.Instance.secondaryDivinity != null)
+        ApplyLevelUpgradeBonus(DivinityManager.Instance.secondaryDivinity);
+
+    pendingLevelUps = 1;
+}
 
     private void TryOpenLevelUpMenu()
     {
