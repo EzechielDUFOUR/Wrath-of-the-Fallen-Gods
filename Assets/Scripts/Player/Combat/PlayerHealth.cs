@@ -115,7 +115,7 @@ public class PlayerHealth : MonoBehaviour
             }
         }
 
-        float newAmount = amount * Mathf.Max(0f, 1-(PlayerData.Instance.armor * PlayerData.Instance.coefArmor));
+        float newAmount = amount * Mathf.Max(0.1f, 1-(PlayerData.Instance.armor * PlayerData.Instance.coefArmor));
         currentHealth -= newAmount;
         noDamageTimer = 0f;
 
