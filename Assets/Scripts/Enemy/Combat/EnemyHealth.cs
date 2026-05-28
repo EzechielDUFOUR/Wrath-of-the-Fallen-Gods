@@ -42,6 +42,7 @@ public class EnemyHealth : MonoBehaviour
 
     public void DieToPlayer()
     {
+        if(isDead) return;
         isDead = true;
         foreach(Projectile projectile in targettingProjectiles)
         {
@@ -79,6 +80,7 @@ public class EnemyHealth : MonoBehaviour
 
     public void Die()
     {
+        if(isDead) return;
         isDead = true;
         foreach(Projectile projectile in targettingProjectiles)
         {
