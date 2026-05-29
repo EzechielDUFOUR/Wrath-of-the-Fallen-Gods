@@ -65,7 +65,7 @@ public class LootManager : MonoBehaviour
 
         if (spawnedXpBuffer.Count > 0 && ClumpSystem.Instance != null)
         {
-            ClumpSystem.Instance.ClumpFromSpawned(spawnedXpBuffer);
+            ClumpSystem.Instance.EnqueueSpawned(spawnedXpBuffer);
         }
     }
 }
