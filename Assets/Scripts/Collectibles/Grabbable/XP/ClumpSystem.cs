@@ -1,4 +1,5 @@
 // ClumpSystem.cs (remplacement complet)
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,6 +11,10 @@ public class ClumpSystem : MonoBehaviour
     [SerializeField] private int initialOverlapBufferSize = 128;
     [SerializeField] private int maxMergesPerCall = 12;
 
+    private readonly List<GetXP> pendingOrbs = new List<GetXP>(256);
+    private readonly HashSet<int> pendingIds = new HashSet<int>();
+    private bool processScheduled;
+
     private Collider[] overlapBuffer;
     private readonly List<GetXP> candidates = new List<GetXP>(128);
     private readonly List<GetXP> bestGroup = new List<GetXP>(128);
@@ -18,6 +23,8 @@ public class ClumpSystem : MonoBehaviour
 
     private float clumpRangeSqr;
     private float candidateRange;
+
+    private int scheduledFrame = -1;
 
     public static ClumpSystem Instance { get; private set; }
 
@@ -59,6 +66,84 @@ public class ClumpSystem : MonoBehaviour
                 if (mergeCount >= maxMergesPerCall)
                     break;
             }
+        }
+    }
+
+    public void EnqueueSpawned(List<GetXP> spawnedOrbs)
+    {
+        if (spawnedOrbs == null || spawnedOrbs.Count == 0)
+            return;
+
+        for (int i = 0; i < spawnedOrbs.Count; i++)
+        {
+            GetXP orb = spawnedOrbs[i];
+            if (orb == null || orb.IsMergeLocked)
+                continue;
+
+            int id = orb.GetInstanceID();
+            if (pendingIds.Add(id))
+                pendingOrbs.Add(orb);
+        }
+
+        processScheduled = pendingOrbs.Count > 0;
+        scheduledFrame = Time.frameCount;
+    }
+
+    private void LateUpdate()
+    {
+        if (!processScheduled)
+            return;
+
+        // Traite dans la meme frame (LateUpdate precede le rendu)
+        if (scheduledFrame != Time.frameCount)
+            return;
+
+        processScheduled = false;
+
+        if (pendingOrbs.Count > 0)
+            ClumpFromSpawned(pendingOrbs);
+
+        pendingOrbs.Clear();
+        pendingIds.Clear();
+    }
+
+
+    private IEnumerator ProcessPendingEndOfFrame()
+    {
+        processScheduled = true;
+        yield return new WaitForEndOfFrame();
+        processScheduled = false;
+
+        if (pendingOrbs.Count > 0)
+            ClumpFromSpawned(pendingOrbs);
+
+        pendingOrbs.Clear();
+        pendingIds.Clear();
+    }
+
+    private void CollectCandidates(Vector3 center, float radius, HashSet<int> blockedIds, List<GetXP> outList)
+    {
+        outList.Clear();
+        idDedup.Clear();
+
+        int hitCount = OverlapWithAutoGrow(center, radius);
+
+        for (int i = 0; i < hitCount; i++)
+        {
+            Collider col = overlapBuffer[i];
+            if (col == null)
+                continue;
+
+            GetXP orb;
+            if (!col.TryGetComponent<GetXP>(out orb) || orb == null || orb.IsMergeLocked)
+                continue;
+
+            int id = orb.GetInstanceID();
+            if (blockedIds.Contains(id))
+                continue;
+
+            if (idDedup.Add(id))
+                outList.Add(orb);
         }
     }
 
@@ -113,36 +198,6 @@ public class ClumpSystem : MonoBehaviour
         return true;
     }
 
-    private void CollectCandidates(
-        Vector3 center,
-        float radius,
-        HashSet<int> blockedIds,
-        List<GetXP> outList)
-    {
-        outList.Clear();
-        idDedup.Clear();
-
-        int hitCount = OverlapWithAutoGrow(center, radius);
-
-        for (int i = 0; i < hitCount; i++)
-        {
-            Collider col = overlapBuffer[i];
-            if (col == null)
-                continue;
-
-            GetXP orb;
-            if (!col.TryGetComponent<GetXP>(out orb) || orb == null)
-                continue;
-
-            int id = orb.GetInstanceID();
-            if (blockedIds.Contains(id))
-                continue;
-
-            if (idDedup.Add(id))
-                outList.Add(orb);
-        }
-    }
-
     private int OverlapWithAutoGrow(Vector3 center, float radius)
     {
         while (true)
@@ -188,6 +243,7 @@ public class ClumpSystem : MonoBehaviour
             if (orb == survivor)
                 continue;
 
+            orb.MarkMerged();
             Destroy(orb.gameObject);
         }
 

@@ -35,12 +35,25 @@ public class GetXP : MonoBehaviour
     private float acceleration = 20f;
     private bool isAttracted = false;
 
+    [SerializeField] private Collider triggerCollider;
+    private bool consumed;
+
     [SerializeField] private int xpValue = 1;
 
     void Awake()
     {
+        if (triggerCollider == null) triggerCollider = GetComponent<Collider>();
         CacheRuntimeMaterials();
         UpdateColor();
+    }
+
+    public bool IsMergeLocked => consumed;
+
+    public void MarkMerged()
+    {
+        if (consumed) return;
+        consumed = true;
+        if (triggerCollider != null) triggerCollider.enabled = false;
     }
 
     void OnDestroy()
@@ -67,16 +80,18 @@ public class GetXP : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (consumed) return;
+        if (!other.CompareTag("Player")) return;
+
+        consumed = true;
+        if (triggerCollider != null) triggerCollider.enabled = false;
+
+        PlayerLevel playerLevel = other.GetComponent<PlayerLevel>();
+        if (playerLevel != null)
         {
-            PlayerLevel playerLevel = other.GetComponent<PlayerLevel>();
-            if(playerLevel != null)
-            {
-                // Incrémente le compteur d'xp du joueur
-                playerLevel.IncreaseXP(xpValue);
-            }
-            Destroy(gameObject);
+            playerLevel.IncreaseXP(xpValue);
         }
+        Destroy(gameObject);
     }
 
     // Le script gère l'attraction des orbes d'xp lors de la prise d'un magnet + l'augmentation du 
